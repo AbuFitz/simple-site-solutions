@@ -9,11 +9,13 @@ import dOverview from "@/assets/commerce/d-overview.webp";
 import dOrders from "@/assets/commerce/d-orders.webp";
 import dProducts from "@/assets/commerce/d-products.webp";
 import dInventory from "@/assets/commerce/d-inventory.webp";
+import imgCeramics from "@/assets/photo/ceramics.webp";
+import { PhotoStage } from "@/components/v2/homeParts";
 import mOverview from "@/assets/commerce/m-overview.webp";
 import mOrders from "@/assets/commerce/m-orders.webp";
 import mProducts from "@/assets/commerce/m-products.webp";
 import mInventory from "@/assets/commerce/m-inventory.webp";
-import { BentoCard, FitFlow, OrderFeed, StockBars, StoreWithNotice, TOGGLES, ToggleStack } from "@/components/v2/bento";
+import { BentoCard, FitFlow, OrderFeed, StockBars, TOGGLES, ToggleStack } from "@/components/v2/bento";
 
 const DESK: Shot[] = [
   { src: dOverview, label: "Overview", alt: "The dashboard overview: the next order to ship, order status and sales", w: 1920, h: 1200 },
@@ -68,7 +70,7 @@ export default function Commerce() {
         <div className="v-wrap">
           <h2 className="v-h2" style={{ maxWidth: 760 }}>Everything a shop needs, built around yours.</h2>
           <div className="bn-grid">
-            <Reveal><BentoCard badge="Your brand" title="A storefront that looks like you." sub="Designed around your products and your story, not a shared theme."><StoreWithNotice /></BentoCard></Reveal>
+            <Reveal><BentoCard badge="Your catalogue" title="Products, photos and prices in one place." sub="Add a product, set the price and the stock, and it is on your store."><PhotoStage tone="light" photo={{ src: imgCeramics, alt: "Handmade ceramics on a wooden shelf", w: 1400, h: 933 }} desk={{ src: dProducts, alt: "The products screen of the store dashboard", w: 1920, h: 1200 }} url="dashboard.yourstore.co.uk" /></BentoCard></Reveal>
             <Reveal><BentoCard dark badge="All-in-one" title="Getting the basics done? Done." sub="Payments set up around Stripe, delivery rules and discount codes, together from day one."><ToggleStack items={TOGGLES} /></BentoCard></Reveal>
           </div>
         </div>

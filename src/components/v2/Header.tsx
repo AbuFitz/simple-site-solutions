@@ -16,14 +16,14 @@ export const PRODUCT = [
   { href: "/packages", label: "Websites", note: "Fixed-price sites from £189", icon: "globe" },
   { href: "/solutions/garages", label: "Garages and mechanics", note: "Jobs, invoices and live tracking. In development", icon: "wrench" },
 ] as const;
-const LINKS = [{ href: "/demo", label: "Live demo" }, { href: "/work", label: "Work" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/contact", label: "Contact" }] as const;
+const LINKS = [{ href: "/work", label: "Work" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/contact", label: "Contact" }] as const;
 const MORE = [{ href: "/about", label: "About" }, { href: "/guides", label: "Guides" }] as const;
 
 function Wordmark() {
   return (
     <span className="logo">
-      <img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={118} height={24} />
-      <img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={118} height={24} />
+      <img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={147} height={30} />
+      <img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={147} height={30} />
     </span>
   );
 }

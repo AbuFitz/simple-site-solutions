@@ -1,3 +1,4 @@
+import { VisaMark, StripeMark, RoyalMailMark } from "./brandMarks";
 import { ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
@@ -36,9 +37,9 @@ export function ToggleStack({ items }: { items: { icon: ReactNode; label: string
   );
 }
 export const TOGGLES = [
-  { icon: <CreditCard size={22} aria-hidden="true" />, label: "Card payments" },
-  { icon: <Banknote size={22} aria-hidden="true" />, label: "Stripe payouts" },
-  { icon: <Truck size={22} aria-hidden="true" />, label: "Delivery rules" },
+  { icon: <VisaMark />, label: "Card payments" },
+  { icon: <StripeMark />, label: "Stripe payouts" },
+  { icon: <RoyalMailMark />, label: "Delivery rules" },
   { icon: <Percent size={22} aria-hidden="true" />, label: "Discount codes" },
 ];
 

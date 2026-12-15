@@ -74,5 +74,5 @@ html[data-theme=dark] .vn .mi:nth-child(3n) .ic{color:var(--amber)}
 .vn .tgl svg{width:18px;height:18px}
 .vn .tgl:hover{background:var(--line2)}
 /* Wordmark artwork carries descender space, so nudge it down to sit on the optical centre line. */
-.vn .logo img{height:22px;width:auto;transform:translateY(2px)}
+.vn .logo img{height:30px;width:auto;transform:translateY(2px)}
 .vn .nav-r{align-items:center}

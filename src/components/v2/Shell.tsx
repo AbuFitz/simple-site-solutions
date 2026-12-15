@@ -15,7 +15,6 @@ export const SOLUTIONS = [
 ] as const;
 
 const TOP = [
-  { to: "/demo", label: "Live demo" },
   { to: "/work", label: "Work" },
   { to: "/how-it-works", label: "How it works" },
   { to: "/pricing", label: "Pricing" },
@@ -129,7 +128,6 @@ export function Foot() {
           <nav aria-label="Company">
             <h2>Company</h2>
             <ul>
-              <li><Link to="/demo">Live demo</Link></li>
               <li><Link to="/work">Work</Link></li>
               <li><Link to="/how-it-works">How it works</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
