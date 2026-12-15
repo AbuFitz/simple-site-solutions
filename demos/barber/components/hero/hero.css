@@ -1,0 +1,37 @@
+/* Hero collage: three real photos, a floating Google rating card and a caption bar; a facts strip sits below the hero grid. */
+.collage { position: relative; display: grid; gap: 12px; min-width: 0; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1.25fr 1fr; aspect-ratio: 1 / 1.02; }
+.cl { position: relative; margin: 0; overflow: hidden; border-radius: 28px; background: var(--ink-2); isolation: isolate; }
+.cl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cl-a { grid-row: 1 / span 2; border-radius: 34px 34px 34px 120px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.cl-a img { object-position: 30% 50%; }
+.cl-b img { object-position: 50% 50%; }
+.cl-c img { object-position: 50% 35%; }
+.cl-c { border-radius: 28px 28px 90px 28px; }
+.cl-google { position: absolute; z-index: 3; left: -14px; top: 18px; max-width: 15.5rem; padding: 14px 16px 15px; border-radius: 22px; background: var(--cream); color: var(--black); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.7); display: grid; gap: 4px; }
+.cl-stars { display: flex; align-items: center; gap: 8px; margin: 0; }
+.cl-score { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1; }
+.cl-stars svg { width: 15px; height: 15px; fill: #f4b81d; stroke: #f4b81d; }
+.cl-count { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+.cl-quote { margin: 6px 0 0; font-size: 0.875rem; line-height: 1.35; }
+.cl-cap { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 10px; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; border-radius: 999px; background: rgba(14, 14, 13, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); color: #fff; font-weight: 600; font-size: 0.9rem; }
+.cl-cap a { flex: none; display: inline-flex; align-items: center; min-height: 42px; padding: 0 18px; border-radius: 999px; background: var(--taupe); color: var(--black); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+
+.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: clamp(26px, 4vw, 44px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.facts li { display: flex; align-items: center; gap: 12px; padding: 18px 16px 4px 0; }
+.facts li + li { padding-left: 16px; border-left: 1px solid var(--line); }
+.facts svg { flex: none; width: 22px; height: 22px; color: var(--taupe); stroke-width: 1.8; }
+.facts span { display: grid; gap: 2px; font-size: 0.8125rem; color: rgba(248, 240, 232, 0.7); line-height: 1.25; }
+.facts strong { font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--cream); }
+.facts a { color: inherit; text-decoration: none; }
+
+@media (max-width: 1020px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; } .facts li:nth-child(odd) { padding-left: 0; border-left: 0; } .facts li:nth-child(n+3) { border-top: 1px solid var(--line); } .facts li:nth-child(5) { grid-column: 1 / -1; padding-left: 0; border-left: 0; } }
+@media (max-width: 899px) {
+  .collage { aspect-ratio: 1 / 1.05; gap: 10px; }
+  .cl-google { left: 8px; top: 8px; max-width: 13.2rem; padding: 12px 14px; }
+  .cl-quote { display: none; }
+  .cl-cap { font-size: 0.8125rem; padding-left: 16px; }
+  .cl-cap > span { line-height: 1.2; }
+}
+
+.cl-starrow { display: inline-flex; gap: 2px; }
+.hero-grid { align-items: center; }

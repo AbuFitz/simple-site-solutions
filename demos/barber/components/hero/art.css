@@ -1,0 +1,9 @@
+/* Floating UI chips over the stock photography. */
+.art-next { background: #fffaf0; }
+.art-next__k { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a6400; }
+.art-next__k svg { width: 14px; height: 14px; }
+.art-next__t { margin: 2px 0 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+.art-next__s { margin: 0; font-size: .8rem; opacity: .7; }
+.art-chip--sms { position: absolute; z-index: 3; right: 14px; top: 56%; margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #fffaf0; color: #1c1710; font-weight: 700; font-size: .74rem; box-shadow: 0 16px 30px -14px rgba(0,0,0,.6); }
+.art-chip--sms svg { width: 14px; height: 14px; color: #1d5fd1; }
+@media (max-width: 899px) { .art-chip--sms { top: 52%; right: 8px; font-size: .68rem; padding: 7px 11px; } }

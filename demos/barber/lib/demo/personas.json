@@ -1,0 +1,12 @@
+{
+  "domain": "halden-demo.test",
+  "note": "Synthetic demo identities on a reserved .test domain. No real person or customer is represented.",
+  "personas": [
+    { "key": "owner",  "role": "owner",    "email": "owner@halden-demo.test",  "name": "Demo Owner",   "label": "Shop owner",    "lands": "/studio" },
+    { "key": "chair1",   "role": "barber",   "email": "chair1@halden-demo.test",   "name": "Marcus",  "label": "Barber: Marcus",    "lands": "/studio", "barber": "chair1" },
+    { "key": "chair2",  "role": "barber",   "email": "chair2@halden-demo.test",  "name": "Theo",   "label": "Barber: Theo",   "lands": "/studio", "barber": "chair2" },
+    { "key": "chair3",   "role": "barber",   "email": "chair3@halden-demo.test",   "name": "Jonah",  "label": "Barber: Jonah",    "lands": "/studio", "barber": "chair3" },
+    { "key": "casey",  "role": "customer", "email": "casey@customers.halden-demo.test", "name": "Casey Porter", "label": "Customer: Casey", "lands": "/account" },
+    { "key": "riley",  "role": "customer", "email": "riley@customers.halden-demo.test", "name": "Riley Chen",   "label": "Customer: Riley", "lands": "/account" }
+  ]
+}
