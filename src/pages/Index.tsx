@@ -79,7 +79,7 @@ export default function Index() {
       <section className="v-sec tone-bone" aria-label="Small things that do the work">
         <div className="v-wrap">
           <h2 className="h-title">Small things that <em className="ser">do the work.</em></h2>
-          <p className="v-lede" style={{ marginBottom: 6 }}>A few of the details inside the systems. Tap the slots and the switches.</p>
+          <p className="v-lede" style={{ marginBottom: 6 }}>A few of the details inside the systems.</p>
           <Reveal><WidgetBoard /></Reveal>
         </div>
       </section>

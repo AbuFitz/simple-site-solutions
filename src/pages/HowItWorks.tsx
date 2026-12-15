@@ -1,47 +1,56 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, PageHero } from "@/components/v2/ui";
+import { CtaBlock } from "@/components/v2/ui";
+import imgBarbershop from "@/assets/photo/barbershop.webp";
+import imgDesk from "@/assets/photo/desk.webp";
 
 const SYSTEMS = [
-  { t: "Talk", d: "Tell us how the business runs and what is getting in the way. One conversation, by message, call or WhatsApp." },
-  { t: "Scope and quote", d: "We write down what we will build, what it costs, what is not included and what it costs to run each month." },
-  { t: "Build and preview", d: "You see it working early, with your own services, prices and wording, and tell us what to change." },
-  { t: "Launch and look after", d: "We move your data across, go live and stay around for hosting, fixes and the next improvement." },
+  ["Talk", "One conversation about how the business runs."],
+  ["Quote", "A written scope and price, before anything is built."],
+  ["Build", "You see it working early, with your own content."],
+  ["Launch", "We move your data across, go live and look after it."],
 ];
 const SITES = [
-  { t: "Choose your package", d: "Launch or Growth at a fixed price, with optional extras and Hosting & Care if you want it." },
-  { t: "Send your details", d: "One short form: your business, services and contact details. Missing wording or photos? We will help." },
-  { t: "We design and build", d: "Your information becomes clear wording and pages built around your business and branding." },
-  { t: "Review and launch", d: "Check it, ask for changes within your package, and it goes live once any payment due before launch is made." },
+  ["Choose", "Launch or Growth, at a fixed price."],
+  ["Send", "One short form with your details and services."],
+  ["Build", "We write, design and build the pages."],
+  ["Launch", "You review it, ask for changes, and it goes live."],
 ];
+
+function Lane({ photo, alt, eyebrow, title, steps, cta }: { photo: string; alt: string; eyebrow: string; title: string; steps: string[][]; cta: { to: string; label: string } }) {
+  return (
+    <section className="hw" aria-label={eyebrow}>
+      <img className="hw__bg" src={photo} alt={alt} width={1400} height={930} loading="lazy" />
+      <div className="v-wrap hw__in">
+        <span className="v-eyebrow">{eyebrow}</span>
+        <h2 className="hw__h">{title}</h2>
+        <ol className="hw__steps">
+          {steps.map(([t, d], i) => (
+            <li key={t + i}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><b>{t}</b><p>{d}</p></li>
+          ))}
+        </ol>
+        <p><Link className="v-btn v-btn--pri" to={cta.to}>{cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></p>
+      </div>
+    </section>
+  );
+}
 
 export default function HowItWorks() {
   return (
     <Layout>
       <Seo path="/how-it-works" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "How it works", path: "/how-it-works" }])} />
-      <PageHero eyebrow="How it works" title={<>Talk first. <span className="v-grad">Build second.</span></>} lede="Two routes, both plain: a quoted system built with you, or a fixed-price website you can order from the page." />
-      <section className="v-sec" style={{ paddingTop: 0 }}>
+      <section className="pr">
         <div className="v-wrap">
-          <span className="v-eyebrow">Booking systems and online stores</span>
-          <h2 className="v-h2">Quoted, built with you, looked after.</h2>
-          <ol className="v-steps">{SYSTEMS.map((s) => <li key={s.t}><b>{s.t}</b><p>{s.d}</p></li>)}</ol>
+          <h1 className="pr__h">Talk first. <span className="v-grad">Build second.</span></h1>
+          <p className="v-lede" style={{ maxWidth: "46ch" }}>Two routes, both plain: a quoted system built with you, or a fixed-price website you can order from the page.</p>
         </div>
       </section>
-      <section className="v-sec tone-mint">
-        <div className="v-wrap">
-          <span className="v-eyebrow">Websites</span>
-          <h2 className="v-h2">Fixed price, short process.</h2>
-          <ol className="v-steps">{SITES.map((s) => <li key={s.t}><b>{s.t}</b><p>{s.d}</p></li>)}</ol>
-          <p className="v-mut" style={{ marginTop: 22, maxWidth: "64ch" }}>Estimated 5 to 7 working days for Launch and 10 to 14 for Growth, from when we have everything we need. Launch includes one revision round and Growth three. After full payment the website is yours, with source files handed over.</p>
-          <p style={{ marginTop: 20 }}><Link className="v-btn" to="/packages">See packages</Link></p>
-        </div>
-      </section>
-      <section className="v-sec tone-sand">
-        <div className="v-wrap v-split" style={{ alignItems: "start" }}>
-          <div><span className="v-eyebrow">What we need from you</span><h2 className="v-h2">The more you send, the sooner we start.</h2></div>
-          <ul className="v-list"><li><span>Your business name and contact details</span></li><li><span>A list of your services and prices</span></li><li><span>Any images or logos you want to use</span></li><li><span>Rough notes on what you want to say. We turn them into clear wording.</span></li></ul>
-        </div>
+      <Lane photo={imgBarbershop} alt="A barbershop with three chairs" eyebrow="Booking systems and online stores" title="Quoted, built with you, looked after." steps={SYSTEMS} cta={{ to: "/contact", label: "Talk to us" }} />
+      <Lane photo={imgDesk} alt="A laptop on a desk" eyebrow="Websites" title="Fixed price, short process." steps={SITES} cta={{ to: "/packages", label: "See packages" }} />
+      <section className="v-sec" style={{ paddingTop: 36, paddingBottom: 0 }}>
+        <div className="v-wrap"><p className="v-mut" style={{ maxWidth: "62ch" }}>Estimated 5 to 7 working days for Launch and 10 to 14 for Growth, from when we have everything we need. Have your business name, services and prices, and any images or logos ready, and we will help with the wording.</p></div>
       </section>
       <CtaBlock title="Ready to start?" lede="Tell us about the business. We will reply with the next steps." secondary={{ to: "/start", label: "Start a website project" }} />
     </Layout>

@@ -36,15 +36,13 @@ function Revenue() {
 
 function Diary() {
   const times = ["09:00", "09:45", "10:30", "11:15", "12:00", "12:45", "13:30", "14:15"];
-  const [taken, setTaken] = useState<Record<string, boolean>>({ "09:00": true, "10:30": true, "12:00": true });
+  const taken = new Set(["09:00", "10:30", "12:00"]);
   return (
     <div className="wb wb-diary">
-      <small>Thursday · Theo · tap a slot</small>
+      <small>Thursday · Theo</small>
       <div className="wb-slots">
         {times.map((t) => (
-          <button key={t} type="button" aria-pressed={!!taken[t]} className={taken[t] ? "on" : ""} onClick={() => setTaken((s) => ({ ...s, [t]: !s[t] }))}>
-            <span>{t}</span><em>{taken[t] ? "Booked" : "Free"}</em>
-          </button>
+          <div key={t} className={taken.has(t) ? "on" : ""}><span>{t}</span><em>{taken.has(t) ? "Booked" : "Free"}</em></div>
         ))}
       </div>
     </div>
@@ -78,17 +76,13 @@ function Fee() {
 }
 
 function Rules() {
-  const [s, setS] = useState({ dep: true, sms: false, lunch: true });
-  const rows: [keyof typeof s, string][] = [["dep", "Take a deposit"], ["sms", "Text a reminder"], ["lunch", "Block lunch"]];
+  const rows: [string, boolean][] = [["Take a deposit", true], ["Text a reminder", true], ["Block lunch", true]];
   return (
     <div className="wb wb-rules">
-      {rows.map(([k, l]) => (
-        <button key={k} type="button" role="switch" aria-checked={s[k]} onClick={() => setS((v) => ({ ...v, [k]: !v[k] }))} className="wb-row">
-          <span>{l}</span>
-          <span className={`wg-sw ${s[k] ? "on" : ""}`} aria-hidden="true"><motion.i animate={{ x: s[k] ? 22 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 28 }} /></span>
-        </button>
+      {rows.map(([l, on]) => (
+        <div key={l} className="wb-row"><span>{l}</span><span className={`wg-sw ${on ? "on" : ""}`} aria-hidden="true"><i style={{ transform: on ? "translateX(22px)" : undefined }} /></span></div>
       ))}
-      <small>Rules you set once. Try them.</small>
+      <small>Rules you set once.</small>
     </div>
   );
 }

@@ -129,34 +129,6 @@ export default function Commerce() {
       </section>
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap">
-          <span className="v-eyebrow">The operating loop</span>
-          <h2 className="v-h2">From product to parcel, without the platform sprawl.</h2>
-          <ol className="v-steps">{LOOP.map(([n, t, d]) => <li key={n}><b>{t}</b><p>{d}</p></li>)}</ol>
-        </div>
-      </section>
-
-      <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap v-split">
-          <div><span className="v-eyebrow">Built to your brand</span><h2 className="v-h2">Your catalogue, your look, your checkout.</h2><p className="v-lede">The platform covers the dependable commerce work. The build can add the parts that make the business different.</p></div>
-          <ul className="v-list">
-            <li><span><b>Sell a fitted service by postcode.</b> Check coverage, choose supply or fitting, and keep the purchase in one flow.</span></li>
-            <li><span><b>Personalise before checkout.</b> Collect the options a maker needs without a form maze.</span></li>
-            <li><span><b>Run timed offers and drops.</b> Schedule what appears and when, with stock and orders in one system.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap">
-          <span className="v-eyebrow">Where it fits</span>
-          <h2 className="v-h2">Not another builder. Not a hand-off.</h2>
-          <p className="v-lede">For an independent business that wants something distinctive without becoming its own ecommerce department.</p>
-          <div className="v-grid v-grid--3">{COMPARE.map((c) => <div key={c.name} className="v-card" style={"ours" in c ? { borderColor: "rgba(140,153,255,0.55)" } : undefined}><span className="v-chip">{c.name}</span><h3 className="v-h3" style={{ marginTop: 14 }}>{c.lead}</h3><ul className="v-list">{c.points.map((p) => <li key={p}><span>{p}</span></li>)}</ul></div>)}</div>
-        </div>
-      </section>
-
-      <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap v-split">
           <div><span className="v-eyebrow">Straightforward pricing</span><h2 className="v-h2">One build. One monthly price.</h2><p className="v-lede">The written scope confirms the storefront, data, integrations and custom work before the build starts.</p></div>
           <div className="v-card">

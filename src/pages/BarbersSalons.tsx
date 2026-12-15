@@ -99,16 +99,6 @@ export default function BarbersSalons() {
         </div>
       </section>
 
-      <section className="v-sec tone-bone">
-        <div className="v-wrap">
-          <span className="v-eyebrow">Everything in the studio</span>
-          <h2 className="v-h2">One place for the day.</h2>
-          <div className="v-grid v-grid--4">
-            {[["Online booking", "Service, barber or first available, then a time that is genuinely free."], ["Deposits", "On the services you choose. Notice rules decide what is refunded."], ["Messages", "Confirmations and reminders at the times you set, with a link to change."], ["Client records", "Visit history, preferred barber, notes and no-show history on one record."], ["A diary per chair", "Day and week views with a column for every barber, on desktop or phone."], ["Time off and walk-ins", "Block time, add walk-ins, and keep the online diary honest."], ["Calendar links", "Clients add the appointment to their own calendar from the email."], ["Roles", "Owner, barber and front-desk access that matches the job."]].map(([t, d]) => <Reveal key={t}><div className="v-card" style={{ height: "100%" }}><h3 className="v-h3">{t}</h3><p>{d}</p></div></Reveal>)}
-          </div>
-        </div>
-      </section>
-
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
           <span className="v-eyebrow">Already on another booking app?</span>
