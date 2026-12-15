@@ -1,16 +1,15 @@
 import { ReactNode, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Navbar } from "./Navbar";
-import { Footer } from "./Footer";
+import { Foot, Nav, WhatsAppFloat } from "@/components/v2/Shell";
 import { CookieConsent } from "@/components/CookieConsent";
 
 interface LayoutProps {
   children: ReactNode;
-  /** Page class for the redesigned compositions, e.g. "pg pg-home". */
+  /** Page class for older page compositions, e.g. "pg pg-inner ab". New pages need none. */
   pageClass?: string;
 }
 
-export function Layout({ children, pageClass = "pg-inner" }: LayoutProps) {
+export function Layout({ children, pageClass = "" }: LayoutProps) {
   const { pathname } = useLocation();
 
   // Scroll to top on route change
@@ -19,12 +18,13 @@ export function Layout({ children, pageClass = "pg-inner" }: LayoutProps) {
   }, [pathname]);
 
   return (
-    <div className={`page-container overflow-x-clip ${pageClass}`.trim()}>
+    <div className={`v2 page-container overflow-x-clip ${pageClass}`.trim()}>
       <a href="#main" className="skip-link">Skip to main content</a>
-      <Navbar />
+      <Nav />
       <main id="main" tabIndex={-1}>{children}</main>
       <CookieConsent />
-      <Footer />
+      <Foot />
+      {pathname !== "/start" && <WhatsAppFloat />}
     </div>
   );
 }

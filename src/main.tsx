@@ -1,6 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource-variable/funnel-display/wght.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
@@ -13,6 +15,7 @@ import "./styles/oss-extra.css";
 import "./styles/oss-home.css";
 import "./styles/oss-inner.css";
 import "./styles/oss-commerce.css";
+import "./styles/v2.css";
 
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>

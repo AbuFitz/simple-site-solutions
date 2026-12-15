@@ -1,8 +1,13 @@
 # OneSimpleSite
 
-> OneSimpleSite provides web design and development for businesses across the UK. Fixed-price websites for local businesses such as plumbers, electricians, mechanics, cleaners, barbers, tutors, shops and builders. Work is done online.
+> OneSimpleSite is a UK provider of bespoke software and digital systems for small businesses: booking platforms with deposits and SMS reminders, customer portals, CRMs and management dashboards (for barbers and salons first), plus fixed-price websites. OneSimpleCommerce is our dedicated online-store product. Fixed-price websites for local businesses such as plumbers, electricians, mechanics, cleaners, barbers, tutors, shops and builders. Work is done online.
 
 ## Key pages
+- [Solutions](https://onesimplesite.co.uk/solutions): booking and back-office systems, online stores, garages (in development), websites and custom systems. Systems are priced by quotation.
+- [Barbers and salons](https://onesimplesite.co.uk/solutions/barbers-salons): online booking, deposits, SMS reminders, diary and customer CRM.
+- [Live demo](https://onesimplesite.co.uk/demo): a sandbox barber system with a fictional shop; deposits and SMS are simulated.
+- [Integrations](https://onesimplesite.co.uk/integrations): payments, SMS, calendars and more.
+- [Our work](https://onesimplesite.co.uk/work): client projects including PokePieceTCG and Graceful Divine Melts.
 - [Packages and prices](https://onesimplesite.co.uk/packages): Launch £189 and Growth £489, plus tailored quotations for Enterprise projects, with what each includes. Optional Hosting & Care at £29/month.
 - [How it works](https://onesimplesite.co.uk/how-it-works): the process from brief to launch.
 - [Web design by area](https://onesimplesite.co.uk/web-design): local pages for Hemel Hempstead, St Albans, Watford, London, Luton, Dunstable, Harpenden, Hatfield, Welwyn Garden City, Stevenage, Aylesbury and Milton Keynes.

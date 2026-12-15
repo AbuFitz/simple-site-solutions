@@ -49,3 +49,8 @@ How it fails closed: checkout is enabled only if `CHECKOUT_ENABLED`, `PRICING_AP
 - Resolve the BLOCKED items in `docs/fact-ledger.md`.
 - Replace the draft legal pages after review and add the company details.
 - Run `npm run build && npx playwright test` (set `PW_CHROMIUM` if needed) and `npm test`.
+
+## Barber demo subdomain (owner action)
+1. Create a new Vercel project from this repo with Root Directory `demos/barber` (no env vars).
+2. Add domain `barber.onesimplesite.co.uk` (or `demo-barber...`); create the DNS record Vercel shows.
+3. If the hostname differs, change `DEMO_URL` in `src/data/site.ts`. The `/demo` page loads it in an iframe on click.

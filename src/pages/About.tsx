@@ -1,67 +1,37 @@
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBand } from "@/components/oss/CtaBand";
-import { Scramble } from "@/components/oss/Scramble";
-import { Link } from "react-router-dom";
+import { CtaBlock, PageHero, Reveal } from "@/components/v2/ui";
+import { team } from "@/data/team";
 
-const principles = [
-  { t: "Fixed prices", d: "Launch and Growth at a fixed price, and a tailored quotation for bigger projects. The price, page count and inclusions are written down before you start." },
-  { t: "Designed around you", d: "Colours, typography and layout agreed with you, using your branding and images, and built around your details." },
-  { t: "Plain English", d: "No jargon. We tell you what we need from you, and what happens next." },
-  { t: "Nothing invented", d: "No made-up reviews, logos or results. If we can't show it, we don't say it." },
-];
-const team = [
-  { slug: "farhan-m", name: "Farhan M", role: "Client Director", text: "Client relationships, briefs, communication and project coordination." },
-  { slug: "matthew-r", name: "Matthew R", role: "Design Director", text: "Website design, interaction, visual systems and digital experience." },
-  { slug: "abukar-s", name: "Abukar S", role: "Creative Director", text: "Creative direction, website strategy, design and overall experience." },
+const PRINCIPLES = [
+  { t: "Built around your business", d: "We start with how you work and what your customers need, then build the system or site around that." },
+  { t: "Prices you can read", d: "Fixed prices where we can, written quotations where we must. What is and is not included is always stated." },
+  { t: "Plain English", d: "No jargon. We tell you what we need from you and what happens next." },
+  { t: "Nothing invented", d: "No made-up reviews, logos or results. If we cannot show it, we do not say it." },
 ];
 
 export default function About() {
   return (
-    <Layout pageClass="pg pg-inner ab">
+    <Layout>
       <Seo path="/about" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
-      <section className="ab-hero" data-tone="dark">
-        <h1>
-          <span><Scramble text="Websites for" /></span>
-          <span><Scramble text="UK businesses." delay={200} /></span>
-        </h1>
-        <p className="ab-lede">Trades, mechanics, cleaners, barbers, tutors, small shops and similar. A clear fixed price, a design built around your business, and a short process.</p>
+      <PageHero eyebrow="About" title={<>A small studio building <span className="v-grad">software for small businesses.</span></>} lede="OneSimpleSite builds booking platforms, online stores, back offices and websites for UK businesses. We began with websites and grew into the systems behind them." />
+      <section className="v-sec" style={{ paddingTop: 0 }}>
+        <div className="v-wrap">
+          <span className="v-eyebrow">The team</span>
+          <div className="v-grid v-grid--3">
+            {team.map((m) => <Reveal key={m.slug}><Link to={`/about/${m.slug}`} className="v-card v-card--link" style={{ height: "100%" }}><span className="v-chip">{m.role}</span><h2 className="v-h3" style={{ marginTop: 16 }}>{m.name}</h2><p>{m.does}</p></Link></Reveal>)}
+          </div>
+        </div>
       </section>
-
-      <section className="ab-quote" data-tone="dark">
-        <p className="ab-statement">Every site is planned around <em>your trade, your area</em> and the questions your customers ask before they call.</p>
+      <section className="v-sec" style={{ paddingTop: 0 }}>
+        <div className="v-wrap">
+          <span className="v-eyebrow">How we work</span>
+          <h2 className="v-h2">Four rules we keep.</h2>
+          <div className="v-grid v-grid--4">{PRINCIPLES.map((p) => <div className="v-card" key={p.t}><h3 className="v-h3">{p.t}</h3><p>{p.d}</p></div>)}</div>
+        </div>
       </section>
-
-      <section className="ab-team" data-tone="light" aria-label="The team">
-        <ul>
-          {team.map((m) => (
-            <li key={m.name}>
-              <Link to={`/about/${m.slug}`}>
-                <small>{m.role}</small>
-                <b>{m.name}</b>
-                <span>{m.text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="ab-how" data-tone="dark" aria-labelledby="how-t">
-        <h2 id="how-t"><Scramble text="How we work" /></h2>
-        <ol>
-          {principles.map((p, i) => (
-            <li key={p.t}>
-              <i aria-hidden="true">{String(i + 1).padStart(2, "0")}</i>
-              <b>{p.t}</b>
-              <span>{p.d}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="ab-fit">
-          It suits you if you want a clean, working site without managing a design project. For online shops, customer portals or a custom web app, ask us about Enterprise.
-        </p>
-      </section>
-      <CtaBand />
+      <CtaBlock />
     </Layout>
   );
 }

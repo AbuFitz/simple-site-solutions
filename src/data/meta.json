@@ -4,8 +4,8 @@
     "description": "How we aim to make this website accessible, what we test, and how to report a problem."
   },
   "/work": {
-    "title": "Our Work | Real Sites We've Built | OneSimpleSite",
-    "description": "Websites we have built for UK businesses and our own projects, with what was built and the stack. No invented results."
+    "title": "Our Work: Online Stores, Systems & Websites | OneSimpleSite",
+    "description": "Stores, platforms and websites we have built for UK businesses, including PokePieceTCG and Graceful Divine Melts. What we built and the stack, with no invented results."
   },
   "/contact": {
     "title": "Contact OneSimpleSite | Questions Before You Order",
@@ -38,8 +38,8 @@
     "description": "OneSimpleSite builds fixed-price websites for UK businesses, designed around your business."
   },
   "/": {
-    "title": "OneSimpleSite | Fixed-Price Websites for UK Local Businesses",
-    "description": "Fixed-price websites for UK businesses, designed around your business. Launch £189 and Growth £489, with tailored quotations for larger projects."
+    "title": "Bespoke Booking Software & Websites for UK Small Businesses | OneSimpleSite",
+    "description": "OneSimpleSite builds booking platforms with deposits and SMS reminders, online stores, back offices and websites for UK small businesses. Try the live barber and salon demo."
   },
   "/how-it-works": {
     "title": "How It Works | From Brief to Live Site | OneSimpleSite",
@@ -113,5 +113,33 @@
   "/about/abukar-s": {
     "title": "Abukar S, Creative Director | OneSimpleSite",
     "description": "Abukar S is Creative Director at OneSimpleSite. Creative direction, website strategy, design and overall experience."
+  },
+  "/solutions": {
+    "title": "Solutions: Booking Systems, Online Stores, Websites | OneSimpleSite",
+    "description": "Bespoke software for small businesses: booking and back-office systems for barbers and salons, online stores, garage job management, custom portals and fixed-price websites."
+  },
+  "/solutions/barbers-salons": {
+    "title": "Barber & Salon Booking System with Deposits & SMS Reminders | OneSimpleSite",
+    "description": "Online booking, deposits, SMS reminders, customer records and a back office for barbershops and hair salons. Built to your rules, with a live demo you can try."
+  },
+  "/solutions/garages": {
+    "title": "Garage & Mobile Mechanic Job Management Software | OneSimpleSite",
+    "description": "Jobs, estimates, invoices, payments and live customer tracking links for garages and mobile mechanics. In development, built with real workshops. Talk to us."
+  },
+  "/solutions/custom": {
+    "title": "Custom Business Software: Portals, CRMs, Dashboards | OneSimpleSite",
+    "description": "Bespoke customer portals, simple CRMs, booking systems and management dashboards for UK small businesses. Written scope and price before we build."
+  },
+  "/demo": {
+    "title": "Live Demo: Barber & Salon Booking System | OneSimpleSite",
+    "description": "Try a working booking system and back office for a fictional barbershop. Book, pay a sample deposit, watch the SMS reminders send and run the day from the diary."
+  },
+  "/integrations": {
+    "title": "Deposits & SMS Reminders for Appointment Businesses | OneSimpleSite",
+    "description": "How online deposits and SMS reminders work in our booking systems: per-service deposits, automatic refunds by your notice rules, and reminder texts in your own words."
+  },
+  "/pricing": {
+    "title": "Pricing: Websites from £189, Stores, Booking Systems | OneSimpleSite",
+    "description": "Fixed-price websites from £189, OneSimpleCommerce stores from £479 plus £39 a month, and booking systems and custom software by written quotation."
   }
 }

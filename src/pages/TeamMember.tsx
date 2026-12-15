@@ -1,8 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBand } from "@/components/oss/CtaBand";
-import { Scramble } from "@/components/oss/Scramble";
+import { CtaBlock } from "@/components/v2/ui";
 import { getMember, team } from "@/data/team";
 import NotFound from "./NotFound";
 
@@ -11,54 +10,28 @@ export default function TeamMember() {
   const m = getMember(slug);
   if (!m) return <NotFound />;
   const others = team.filter((t) => t.slug !== m.slug);
-
   return (
-    <Layout pageClass="pg pg-inner tm">
-      <Seo
-        path={`/about/${m.slug}`}
-        title={`${m.name}, ${m.role} | OneSimpleSite`}
-        description={`${m.name} is ${m.role} at OneSimpleSite. ${m.does}`}
-        jsonLd={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-          { name: m.name, path: `/about/${m.slug}` },
-        ])}
-      />
-      <section className="tm-hero" data-tone="dark">
-        <Link to="/about" className="tm-back">&#8592; The team</Link>
-        <h1>
-          <Scramble text={m.name} />
-        </h1>
-        <p className="tm-role">{m.role}</p>
-      </section>
-      <section className="tm-body" data-tone="light">
-        <div className="tm-story">
-          {m.story.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+    <Layout>
+      <Seo path={`/about/${m.slug}`} title={`${m.name}, ${m.role} | OneSimpleSite`} description={`${m.name} is ${m.role} at OneSimpleSite. ${m.does}`} jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "About", path: "/about" }, { name: m.name, path: `/about/${m.slug}` }])} />
+      <section className="v-page-hero">
+        <div className="v-wrap">
+          <Link to="/about" className="v-mut" style={{ textDecoration: "none", fontSize: 14 }}>← The team</Link>
+          <p style={{ marginTop: 18 }}><span className="v-eyebrow">{m.role}</span></p>
+          <h1 className="v-h1" style={{ marginTop: 14 }}>{m.name}</h1>
+          <p className="v-lede">{m.does}</p>
         </div>
-        <dl className="tm-facts">
-          {m.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-          <div>
-            <dt>Email</dt>
-            <dd><a href={`mailto:${m.email}`}>{m.email}</a></dd>
-          </div>
-        </dl>
       </section>
-      <section className="tm-next" data-tone="dark" aria-label="Rest of the team">
-        {others.map((o) => (
-          <Link key={o.slug} to={`/about/${o.slug}`}>
-            <small>{o.role}</small>
-            <b>{o.name} &#8594;</b>
-          </Link>
-        ))}
+      <section className="v-sec--tight">
+        <div className="v-wrap v-split" style={{ alignItems: "start" }}>
+          <div>{m.story.map((p) => <p key={p} className="v-lede" style={{ marginTop: 0, marginBottom: 18 }}>{p}</p>)}</div>
+          <dl className="v-card" style={{ display: "grid", gap: 14, margin: 0 }}>
+            {m.facts.map((f) => <div key={f.label}><dt className="v-eyebrow">{f.label}</dt><dd style={{ margin: "4px 0 0" }}>{f.value}</dd></div>)}
+            <div><dt className="v-eyebrow">Email</dt><dd style={{ margin: "4px 0 0" }}><a href={`mailto:${m.email}`}>{m.email}</a></dd></div>
+          </dl>
+        </div>
       </section>
-      <CtaBand />
+      <section className="v-sec--tight"><div className="v-wrap" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>{others.map((o) => <Link key={o.slug} to={`/about/${o.slug}`} className="v-btn">{o.name} · {o.role} →</Link>)}</div></section>
+      <CtaBlock />
     </Layout>
   );
 }

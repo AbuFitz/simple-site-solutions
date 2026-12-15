@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
-import { DottedGrid } from "@/components/ui/DottedGrid";
+import { CtaBlock, PageHero } from "@/components/v2/ui";
 import { SITE } from "@/data/site";
 import guideData from "@/data/guides.json";
 import { GUIDES_PATH, guidePath, guidesHubDescription, guidesHubJsonLd, guidesHubTitle, type GuideData } from "@/lib/guideSeo.mjs";
@@ -11,33 +10,20 @@ const data = guideData as GuideData;
 
 export default function GuidesHub() {
   return (
-    <Layout pageClass="pg pg-inner gd">
+    <Layout>
       <Seo path={GUIDES_PATH} title={guidesHubTitle} description={guidesHubDescription} jsonLd={guidesHubJsonLd(data, SITE.url)} />
-      <section className="relative pb-8 pt-24 sm:pb-12 sm:pt-32">
-        <DottedGrid className="opacity-30" spacing={32} />
-        <div className="content-width relative z-10 max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
-            <span aria-current="page">Guides</span>
-          </nav>
-          <h1 className="text-headline">Website guides for <span className="text-primary">small businesses</span></h1>
-          <p className="text-body-lg mt-4">Plain guides to choosing between a do-it-yourself website builder and a web designer, written for UK small businesses.</p>
-        </div>
-      </section>
-      <section className="pb-16 sm:pb-24">
-        <div className="content-width">
-          <ul className="gd-grid">
+      <PageHero eyebrow="Guides" title={<>Guides for <span className="v-grad">small businesses</span></>} lede="Plain guides to choosing between a do-it-yourself website builder and a web designer, written for UK small businesses." />
+      <section className="v-sec">
+        <div className="v-wrap">
+          <div className="v-grid v-grid--2">
             {data.guides.map((g) => (
-              <li key={g.slug}>
-                <Link to={guidePath(g.slug)} className="gd-card group">
-                  <span className="gd-card__t">{g.h1}<ArrowUpRight className="gd-card__ar" aria-hidden="true" /></span>
-                  <span className="gd-card__d">{g.dek}</span>
-                </Link>
-              </li>
+              <Link key={g.slug} to={guidePath(g.slug)} className="v-card v-card--link"><h3 className="v-h3">{g.h1}</h3><p>{g.dek}</p></Link>
             ))}
-          </ul>
-          <p className="mt-8 max-w-3xl text-xs text-muted-foreground">{data.disclaimer}</p>
+          </div>
+          <p className="v-note">{data.disclaimer}</p>
         </div>
       </section>
+      <CtaBlock />
     </Layout>
   );
 }

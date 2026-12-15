@@ -1,0 +1,187 @@
+import { ReactNode, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { WHATSAPP } from "./Shell";
+
+/** Fades a block in once as it scrolls into view. Content stays visible without JavaScript or with reduced motion. */
+export function Reveal({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "li" }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    el.classList.add("v-rev");
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.disconnect())), { rootMargin: "0px 0px -8% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const T = Tag as "div";
+  return <T ref={ref as React.RefObject<HTMLDivElement>} className={className}>{children}</T>;
+}
+
+export function Marquee({ items }: { items: string[] }) {
+  const row = [...items, ...items];
+  return (
+    <div className="v-marq" aria-label={items.join(", ")} role="group">
+      <div className="v-marq__t" aria-hidden="true">{row.map((t, i) => <span className="v-chip" key={i}>{t}</span>)}</div>
+    </div>
+  );
+}
+
+/** A 3D stage that leans toward the pointer. Static when reduced motion is on or no hover is available. */
+export function Stage3D({ children, height = 520, rx = 8, ry = -14, className = "" }: { children: ReactNode; height?: number; rx?: number; ry?: number; className?: string }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const s = stage.current, sc = scene.current;
+    if (!s || !sc) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce), (hover: none)");
+    if (mq.matches) return;
+    const move = (e: PointerEvent) => {
+      const r = s.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      sc.style.setProperty("--ry", `${ry + x * 14}deg`);
+      sc.style.setProperty("--rx", `${rx - y * 12}deg`);
+    };
+    const leave = () => { sc.style.removeProperty("--ry"); sc.style.removeProperty("--rx"); };
+    s.addEventListener("pointermove", move);
+    s.addEventListener("pointerleave", leave);
+    return () => { s.removeEventListener("pointermove", move); s.removeEventListener("pointerleave", leave); };
+  }, [rx, ry]);
+  return (
+    <div ref={stage} className={`v3 ${className}`} style={{ minHeight: height }}>
+      <div ref={scene} className="v3__scene" style={{ ["--rx" as string]: `${rx}deg`, ["--ry" as string]: `${ry}deg`, minHeight: height }}>{children}</div>
+    </div>
+  );
+}
+
+/** Sample back-office glimpse. Labelled as sample data wherever it is used. */
+export function DashPreview() {
+  const rows: [string, string, string, string?][] = [
+    ["09:15", "Finn C. · Hot towel shave", "Completed", "ok"],
+    ["10:30", "Mei B. · The works", "In the chair", "warn"],
+    ["11:15", "Lola D. · Skin fade", "Deposit paid", "ok"],
+    ["13:00", "Nina Y. · The works", "Deposit paid", "ok"],
+    ["13:20", "Sana F. · Cut and beard", "Booked"],
+  ];
+  return (
+    <div className="v-dash" role="img" aria-label="Sample back office showing today's appointments, takings and deposits">
+      <div className="v-dash__bar"><i /><i /><i /><span>SAMPLE DATA</span></div>
+      <div className="v-dash__body">
+        <div><small>Today</small><b>20</b></div><div><small>Taken</small><b>£97</b></div><div><small>Deposits held</small><b>£521</b></div><div><small>No-shows</small><b>1</b></div>
+      </div>
+      <div className="v-dash__rows">{rows.map(([t, w, s, c]) => <div className="v-dash__row" key={t}><time>{t}</time><span>{w}</span><em className={c}>{s}</em></div>)}</div>
+    </div>
+  );
+}
+
+export function PhoneTexts({ variant = "reminders" }: { variant?: "reminders" | "deposit" }) {
+  return (
+    <div className="v-phone">
+      <div className="v-phone__in">
+        <div className="v-phone__hd"><b>Your barber</b>Text message</div>
+        {variant === "reminders" ? (
+          <>
+            <div className="v-bub">Hi Sam, you're booked: Skin fade, Sat 12 at 13:00. Deposit of £5 received. Change or cancel: link<small>Sent straight away</small></div>
+            <div className="v-bub">Reminder: Skin fade tomorrow at 13:00. Can't make it? Let us know here.<small>24 hours before</small></div>
+            <div className="v-bub">See you soon Sam! We're expecting you at 13:00 today.<small>2 hours before</small></div>
+            <div className="v-bub v-bub--me">Can I move it to 14:00?</div>
+            <div className="v-bub">Done. New time 14:00. Your reminders have moved too.<small>Automatic</small></div>
+          </>
+        ) : (
+          <>
+            <div className="v-bub">Hi Sam, to hold your Saturday 13:00 slot please pay the deposit.</div>
+            <div className="v-bub v-bub--pay"><span>Deposit</span><b>£5.00</b><u>Pay securely</u></div>
+            <div className="v-bub">Deposit received. See you Saturday, Sam.<small>Confirmation</small></div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function PayCard() {
+  return (
+    <div className="v-pay" role="img" aria-label="Example deposit checkout">
+      <h4>Secure your slot</h4>
+      <div className="row"><span>Skin fade · Sat 13:00</span><b>£28</b></div>
+      <div className="row"><span>Deposit today</span><b>£5.00</b></div>
+      <div className="card">4242 4242 4242 4242</div>
+      <div className="go">Pay £5.00 deposit</div>
+      <div className="ok">Comes off the price on the day</div>
+    </div>
+  );
+}
+
+export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; title: ReactNode; lede?: string; children?: ReactNode }) {
+  return (
+    <section className="v-page-hero">
+      <div className="v-wrap">
+        <span className="v-eyebrow">{eyebrow}</span>
+        <h1 className="v-h1">{title}</h1>
+        {lede && <p className="v-lede">{lede}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function CtaBlock({ title = "Let's build yours.", lede = "Tell us how your business runs. We'll say honestly whether we are the right people, and what it would take.", primary = { to: "/contact", label: "Talk to us" }, secondary }: { title?: string; lede?: string; primary?: { to: string; label: string }; secondary?: { to: string; label: string } }) {
+  return (
+    <section className="v-sec">
+      <div className="v-wrap">
+        <div className="v-cta">
+          <h2 className="v-h2">{title}</h2>
+          <p className="v-lede">{lede}</p>
+          <div className="v-actions">
+            <Link className="v-btn v-btn--pri" to={primary.to}>{primary.label}</Link>
+            {secondary && <Link className="v-btn" to={secondary.to}>{secondary.label}</Link>}
+            <a className="v-btn" href={WHATSAPP.href}>WhatsApp {WHATSAPP.display}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Faq({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <div className="v-faq" style={{ marginTop: 36 }}>
+      {items.map((f) => (
+        <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  );
+}
+
+export const faqJsonLd = (items: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});
+
+/** Large statement that fills in word by word as it scrolls into view. */
+export function Statement({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const words = text.split(" ");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const spans = Array.from(el.querySelectorAll<HTMLElement>(".w"));
+    const run = () => {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.6 + r.height * 0.5)));
+      const n = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle("on", i < n));
+    };
+    run();
+    window.addEventListener("scroll", run, { passive: true });
+    window.addEventListener("resize", run);
+    return () => {
+      window.removeEventListener("scroll", run);
+      window.removeEventListener("resize", run);
+    };
+  }, []);
+  return (
+    <p ref={ref}>{words.map((w, i) => <span key={i} className="w">{w}{" "}</span>)}</p>
+  );
+}

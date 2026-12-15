@@ -80,3 +80,11 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 - Verified in the repository: positioning line, package names and prices (from `src/data/packages.ts`), the fact that work is done online and replies come by email.
 - Inferred from public knowledge, to be spot-checked before wide promotion: the local context lines (county, new-town dates for Hemel Hempstead 1947, Stevenage 1946, Milton Keynes 1967, Welwyn Garden City 1920, named landmarks and nearby towns).
 - Not claimed anywhere: local office or address, local clients, reviews, rankings, response times.
+
+## Rebuild: solutions positioning (added)
+- Footer company line (OneSimpleSite Ltd, England and Wales, company number 17552675, registered office 3f Foxhill, Watford WD24 6SX) was taken from the OneSimpleCommerce site. Legal entity row above remains BLOCKED until the owner confirms it.
+- Barber demo (`demos/barber`): fictional shop "Halden & Co.", stock Unsplash photos (credits in `public/img/CREDITS.md`), generated logo, seeded sample data. Deposits and SMS are simulated; sample no-show figures are invented and labelled in the demo. Not to be quoted as results.
+- Case studies PokePieceTCG (IONOS-hosted shop revamp) and Graceful Divine Melts (Shopify revamp) are descriptive only. No outcomes claimed.
+- "OneSimpleGarage" is a working name; the page says in development, grounded in the FixNow OS build.
+- Systems/CRM pricing is by quotation. OneSimpleCommerce £479 build + £39/month comes from the commerce site.
+- `DEMO_URL` (`src/data/site.ts`) points to barber.onesimplesite.co.uk, which is dead until the owner deploys it.

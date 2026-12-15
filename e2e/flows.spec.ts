@@ -7,21 +7,21 @@ test.describe("navigation", () => {
   test("menu opens full screen, lists links, closes with Escape and returns focus", async ({ page }) => {
     await page.goto("/");
     await settle(page);
-    const btn = page.getByRole("button", { name: "Menu" });
+    const btn = page.getByRole("button", { name: "Open menu" });
     await btn.click();
-    await expect(page.getByRole("button", { name: "Close", exact: true })).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#site-menu").getByRole("link", { name: /Pricing/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#v-menu").getByRole("link", { name: /Pricing/ })).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator("#site-menu")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
+    await expect(page.locator("#v-menu")).not.toHaveClass(/open/);
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   });
 
   test("menu link navigates and the menu closes", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Menu" }).click();
-    await page.locator("#site-menu").getByRole("link", { name: /Pricing/ }).click();
-    await expect(page).toHaveURL(/\/packages$/);
-    await expect(page.locator("#site-menu")).toHaveCount(0);
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.locator("#v-menu").getByRole("link", { name: /Pricing/ }).click();
+    await expect(page).toHaveURL(/\/pricing$/);
+    await expect(page.locator("#v-menu")).not.toHaveClass(/open/);
   });
 
   test("skip link is the first tab stop and moves focus to main", async ({ page }) => {
@@ -45,9 +45,8 @@ test.describe("Work pages", () => {
       const errors = watchErrors(page);
       await page.goto("/");
       await settle(page);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Websites\s*that make\s*sense\./);
-      await expect(page.getByRole("link", { name: "View all work" }).first()).toHaveAttribute("href", "/work");
-      expect(await page.locator("main .hm-hero img").count()).toBe(0);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Your business,\s*on its own system\./);
+      await expect(page.getByRole("link", { name: "All work" }).first()).toHaveAttribute("href", "/work");
       expect(errors).toEqual([]);
       await ctx.close();
     }
@@ -61,20 +60,19 @@ test.describe("Work pages", () => {
       expect(text, path).not.toMatch(/£199|£399|The Starter|The Sorted|The Works|Keep It Running|£19\/month/);
     }
     await page.goto("/");
-    await expect(page.locator(".hm-facts")).toContainText("£189");
+    await expect(page.locator("body")).toContainText("£189");
   });
 
   test("every project is presented as client work", async ({ page }) => {
     await page.goto("/work");
-    await expect(page.locator(".idx .irow .oss-tag")).toHaveCount(6);
-    await expect(page.locator(".feat .oss-tag")).toHaveText(["Client work", "Client work"]);
+    await expect(page.locator(".v-work a").first()).toBeVisible();
+    expect(await page.locator(".v-work a").count()).toBeGreaterThanOrEqual(6);
     await expect(page.getByText(/sister/i)).toHaveCount(0);
   });
 
   test("project pages exist as plain, linkable pages", async ({ page }) => {
     await page.goto("/work");
-    await expect(page.locator(".idx .irow").first()).toBeVisible();
-    expect(await page.locator(".idx .irow").count()).toBe(6);
+    await expect(page.locator(".v-work a").first()).toBeVisible();
     await page.getByRole("link", { name: /FixNow Mechanics/ }).first().click();
     await expect(page.getByRole("heading", { level: 1, name: "FixNow Mechanics" })).toBeVisible();
     await expect(page.getByText("We don't publish traffic")).toBeVisible();

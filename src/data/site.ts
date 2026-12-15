@@ -24,6 +24,13 @@ export const REPLY_COPY = "We'll reply to you by email.";
 /** Paying online is switched on server-side only; the UI reads this from /api/checkout-status. */
 export const PAGES_FOR_SITEMAP = [
   "/",
+  "/solutions",
+  "/solutions/barbers-salons",
+  "/solutions/garages",
+  "/solutions/custom",
+  "/demo",
+  "/integrations",
+  "/pricing",
   "/work",
   "/packages",
   "/how-it-works",
@@ -52,3 +59,9 @@ export const SOCIAL = [
   { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@onesimplesite" },
   { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/onesimplesite/" },
 ] as const;
+
+/**
+ * The live barber and salon demo (demos/barber in this repository, deployed as its own Vercel project).
+ * Update this one value if the subdomain changes. See docs/deployment.md.
+ */
+export const DEMO_URL = "https://barber.onesimplesite.co.uk";
