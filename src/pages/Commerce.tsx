@@ -46,11 +46,9 @@ export default function Commerce() {
       <section className="v-hero">
         <div className="v-wrap v-hero__grid">
           <div>
-            <span className="v-eyebrow">OneSimpleCommerce · by OneSimpleSite</span>
             <h1 className="v-h1" style={{ marginTop: 18 }}>A store built around <span className="v-grad">how you sell.</span></h1>
             <p className="v-lede">A bespoke online store, a calm dashboard, payments and delivery set up together, then hosting, security and updates looked after.</p>
             <div className="v-actions"><Link className="v-btn v-btn--pri" to={START}>Plan my store</Link><a className="v-btn" href="#inside">See what is inside</a></div>
-            <p className="v-trust"><span className="v-chip">{COMMERCE.build} one-time build</span><span className="v-chip">{COMMERCE.monthly} a month</span></p>
           </div>
           <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Live orders</span><b>Sample data</b></div><div className="h-win__body" style={{ gridTemplateColumns: "1fr" }}><Canvas /></div></div>
         </div>

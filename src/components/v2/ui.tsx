@@ -115,7 +115,6 @@ export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; 
   return (
     <section className="v-page-hero">
       <div className="v-wrap">
-        <span className="v-eyebrow">{eyebrow}</span>
         <h1 className="v-h1">{title}</h1>
         {lede && <p className="v-lede">{lede}</p>}
         {children}
@@ -183,5 +182,54 @@ export function Statement({ text }: { text: string }) {
   }, []);
   return (
     <p ref={ref}>{words.map((w, i) => <span key={i} className="w">{w}{" "}</span>)}</p>
+  );
+}
+
+/** Real-proportion phone (about 9:19). Content sits inside the screen; it never stretches to fill a frame. */
+export function Phone({ children, className = "", label }: { children: ReactNode; className?: string; label?: string }) {
+  return (
+    <div className={`v-ph ${className}`} role={label ? "img" : undefined} aria-label={label}>
+      <div className="v-ph__scr">
+        <div className="v-ph__st"><b>9:41</b><i aria-hidden="true" /><span aria-hidden="true">5G ▮▮▮</span></div>
+        {children}
+        <div className="v-ph__home" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Hero illustration: a website, a phone and live activity, set at different depths so they read as one connected system.
+ * Illustration only: names and figures are invented and labelled as such.
+ */
+export function DeviceScene() {
+  return (
+    <Stage3D height={560} rx={7} ry={-12} className="ds">
+      <div className="v3__layer ds__site" style={{ transform: "translateZ(0)" }}>
+        <div className="ds__bar"><i /><i /><i /><span>yourbusiness.co.uk</span></div>
+        <div className="ds__nav"><b>Your Business</b><span>Services</span><span>About</span><span>Contact</span><u>Book now</u></div>
+        <div className="ds__hero"><small>Local, trusted, easy to reach</small><b>Your headline goes here.</b><i>Get a quote</i></div>
+        <div className="ds__cards"><i /><i /><i /></div>
+      </div>
+      <div className="v3__layer ds__chart v3__float v3__float--c" style={{ transform: "translateZ(70px)" }}>
+        <small>Sales this week</small><b>£4,820</b>
+        <div className="ds__bars" aria-hidden="true">{[34, 52, 41, 66, 58, 82, 94].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
+      </div>
+      <div className="v3__layer v3__float" style={{ transform: "translateZ(110px)", right: "5%", top: 24 }}>
+        <Phone className="ds__phone" label="Illustration of a phone showing a booking confirmation">
+          <div className="ds__app">
+            <small>Booking confirmed</small>
+            <b>Thursday, 14:30</b>
+            <div className="ds__row"><span>Service</span><em>Consultation</em></div>
+            <div className="ds__row"><span>Deposit</span><em className="ok">Paid £10</em></div>
+            <div className="ds__row"><span>Reminder</span><em>24h before</em></div>
+            <div className="ds__btn">Add to calendar</div>
+            <div className="ds__bub">Reminder: see you tomorrow at 14:30.<small>Text message</small></div>
+          </div>
+        </Phone>
+      </div>
+      <div className="v3__layer ds__chip v3__float v3__float--b" style={{ transform: "translateZ(150px)", left: "1%", top: 8 }}><b>Order paid</b> £86.00 <small>just now</small></div>
+      <div className="v3__layer ds__chip v3__float" style={{ transform: "translateZ(130px)", left: "34%", bottom: 4 }}><b>New enquiry</b> website form <small>2 min ago</small></div>
+    </Stage3D>
   );
 }

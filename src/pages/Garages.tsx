@@ -28,9 +28,8 @@ export default function Garages() {
       <Seo path="/solutions/garages" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "Garages & mobile mechanics", path: "/solutions/garages" }]), faqJsonLd(FAQ)]} />
       <section className="v-page-hero">
         <div className="v-wrap">
-          <span className="v-chip v-chip--amber"><i aria-hidden="true" />In development · working name OneSimpleGarage</span>
           <h1 className="v-h1" style={{ marginTop: 18 }}>A back office for garages and <span className="v-grad">mobile mechanics.</span></h1>
-          <p className="v-lede">Jobs, estimates, invoices, payments and live tracking links for customers. Built from the system we made for a working mobile mechanic business, and shaped around yours.</p>
+          <p className="v-lede">Jobs, estimates, invoices, payments and live tracking links for customers. Built from the system we made for a working mobile mechanic business, and shaped around yours. OneSimpleGarage is a working name and the product is still in development.</p>
           <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact">Talk to us about your garage</Link><Link className="v-btn" to="/work/fixnow-mechanics">See the mechanic site we built</Link></div>
         </div>
       </section>

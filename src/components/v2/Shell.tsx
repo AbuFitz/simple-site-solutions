@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CalendarCheck, Moon, Sun, Menu, MessageCircle, ShoppingBag, Wrench, Globe, Boxes, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Moon, Sun, Menu, MessageCircle, ShoppingBag, Wrench, Globe, Boxes, X } from "lucide-react";
 import { SITE, SOCIAL } from "@/data/site";
 import { locationPath } from "@/lib/locationSeo.mjs";
 import locationData from "@/data/locations.json";
@@ -8,11 +8,11 @@ import locationData from "@/data/locations.json";
 export const WHATSAPP = { href: "https://wa.me/447732420976", display: "07732 420976" };
 
 export const SOLUTIONS = [
-  { to: "/solutions/barbers-salons", label: "Barbers & salons", blurb: "Booking, deposits, text reminders and a back office.", icon: CalendarCheck },
-  { to: "/solutions/commerce", label: "Online stores", blurb: "OneSimpleCommerce: your own store, your own catalogue.", icon: ShoppingBag },
-  { to: "/solutions/garages", label: "Garages & mobile mechanics", blurb: "Jobs, estimates, invoices and live customer tracking.", icon: Wrench, tag: "In development" },
-  { to: "/packages", label: "Websites", blurb: "Fixed-price sites for businesses that just need to be found.", icon: Globe },
-  { to: "/solutions/custom", label: "Custom systems", blurb: "Portals, CRMs and dashboards built around how you work.", icon: Boxes },
+  { to: "/solutions/barbers-salons", label: "Barbers & salons", blurb: "Bookings, deposits, reminders, back office", icon: CalendarCheck },
+  { to: "/solutions/commerce", label: "Online stores", blurb: "OneSimpleCommerce, your own store", icon: ShoppingBag },
+  { to: "/solutions/garages", label: "Garages & mechanics", blurb: "Jobs, invoices, live tracking", icon: Wrench, tag: "In development" },
+  { to: "/packages", label: "Websites", blurb: "Fixed-price sites from £189", icon: Globe },
+  { to: "/solutions/custom", label: "Custom systems", blurb: "Portals, CRMs, dashboards", icon: Boxes },
 ] as const;
 
 const TOP = [
@@ -32,7 +32,7 @@ function ThemeToggle() {
   };
   return (
     <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" className="v-theme" onClick={flip}>
-      <span aria-hidden="true">{dark ? <Moon size={15} /> : <Sun size={15} />}</span>
+      <span className="th" aria-hidden="true">{dark ? <Moon size={12} /> : <Sun size={12} />}</span>
     </button>
   );
 }
@@ -65,7 +65,7 @@ export function Nav() {
   return (
     <header className={`v-nav${open ? " is-open" : ""}`}>
       <div className="v-wrap v-nav__in">
-        <Link to="/" className="v-logo" aria-label="OneSimpleSite home"><i aria-hidden="true" /><span>One<b>Simple</b>Site</span></Link>
+        <Link to="/" className="v-logo" aria-label="OneSimpleSite home"><img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={114} height={22} /><img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={114} height={22} /></Link>
         {!focused && (
           <>
             <nav className="v-nav__links" aria-label="Main">
@@ -78,6 +78,7 @@ export function Nav() {
                       <span>{s.blurb}</span>
                     </Link>
                   ))}
+                  <Link className="v-dd__all" to="/solutions"><b>See all solutions <ArrowRight size={15} aria-hidden="true" /></b></Link>
                 </div>
               </div>
               {TOP.map((t) => <NavLink key={t.to} to={t.to}>{t.label}</NavLink>)}
@@ -85,7 +86,7 @@ export function Nav() {
             </nav>
             <span className="v-nav__sp" />
             <ThemeToggle />
-            <Link className="v-btn v-btn--pri v-btn--sm v-nav__cta" to="/contact">Talk to us</Link>
+            <Link className="v-btn v-btn--pri v-btn--sm v-nav__cta" to="/contact">Talk to us <ArrowRight size={15} aria-hidden="true" /></Link>
             <button ref={burger} className="v-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="v-menu" onClick={() => setOpen((v) => !v)}>
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -118,7 +119,7 @@ export function Foot() {
       <div className="v-wrap">
         <div className="v-foot__g">
           <div>
-            <Link to="/" className="v-logo"><i aria-hidden="true" /><span>One<b>Simple</b>Site</span></Link>
+            <Link to="/" className="v-logo"><img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={114} height={22} /><img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={114} height={22} /></Link>
             <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>Bespoke software and websites for small businesses. Booking, stores, back offices and the sites that sit in front of them.</p>
             <p style={{ marginTop: 14 }}><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
             <p style={{ marginTop: 6 }}><a href={WHATSAPP.href}>WhatsApp {WHATSAPP.display}</a></p>

@@ -34,14 +34,12 @@ export default function BarbersSalons() {
       <section className="v-hero">
         <div className="v-wrap v-hero__grid">
           <div>
-            <span className="v-eyebrow">Barbers and salons</span>
             <h1 className="v-h1">Booking, deposits and reminders. <span className="v-grad">Run from one back office.</span></h1>
             <p className="v-lede">Your website brings people in. This is what keeps the chairs full and the diary honest: online booking, deposits that stop no-shows hurting, texts that bring people back, and a back office your team will actually use.</p>
             <div className="v-actions">
               <Link className="v-btn v-btn--pri" to="/demo">Try the live demo</Link>
               <Link className="v-btn" to="/contact">Get a quote</Link>
             </div>
-            <div className="v-trust"><span className="v-chip">Barbershops</span><span className="v-chip">Hair salons</span><span className="v-chip">Multi-chair teams</span></div>
           </div>
           <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Back office</span><b>Sample data</b></div><div className="h-win__body"><DashPreview /><PhoneTexts variant="deposit" /></div></div>
         </div>
