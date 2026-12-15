@@ -405,3 +405,24 @@ html[data-theme="dark"] .v2 .h-b--tint p { color: #b4b4be; }
 .v2 .h-store__orders p b { color: var(--vink); font: 600 clamp(32px, 4vw, 46px) var(--f); letter-spacing: -.04em; }
 @media (max-width: 760px) { .v2 .h-store { grid-template-columns: 1fr; } }
 .v2 .v-menu { pointer-events: auto; }
+
+/* map the shared (Tailwind/shadcn) tokens onto the v2 theme so older pages follow light/dark too */
+.v2 {
+  --background: 240 20% 99%; --foreground: 240 10% 4%;
+  --card: 0 0% 100%; --card-foreground: 240 10% 4%; --popover: 0 0% 100%; --popover-foreground: 240 10% 4%;
+  --primary: 239 55% 58%; --primary-foreground: 0 0% 100%; --accent: 239 55% 58%; --accent-foreground: 0 0% 100%;
+  --secondary: 240 6% 95%; --secondary-foreground: 240 6% 20%; --muted: 240 6% 95%; --muted-foreground: 240 4% 40%;
+  --border: 240 6% 88%; --input: 240 6% 88%; --ring: 239 55% 58%; --success: 170 80% 33%; --success-foreground: 0 0% 100%;
+}
+html[data-theme="dark"] .v2 {
+  --background: 240 8% 2%; --foreground: 0 0% 98%;
+  --card: 240 6% 7%; --card-foreground: 0 0% 98%; --popover: 240 6% 7%; --popover-foreground: 0 0% 98%;
+  --primary: 232 100% 80%; --primary-foreground: 240 10% 4%; --accent: 232 100% 80%; --accent-foreground: 240 10% 4%;
+  --secondary: 240 5% 11%; --secondary-foreground: 0 0% 90%; --muted: 240 5% 12%; --muted-foreground: 240 5% 66%;
+  --border: 240 5% 18%; --input: 240 5% 18%; --ring: 232 100% 80%; --success: 170 70% 50%; --success-foreground: 240 10% 4%;
+}
+/* older pages: same big, tight headline voice as the rest */
+.v2 .text-headline { font-family: var(--f); font-weight: 600; font-size: clamp(40px, 6.4vw, 84px); line-height: 1; letter-spacing: -0.045em; }
+.v2 .text-title { font-family: var(--f); font-weight: 600; letter-spacing: -0.03em; }
+.v2 .text-primary { color: hsl(var(--primary)); }
+.v2 main p a:not(.v-btn):not(.v-card), .v2 main li a.text-primary { text-decoration: underline; text-underline-offset: 3px; }
