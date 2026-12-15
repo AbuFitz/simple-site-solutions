@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarCheck, ShoppingBag } from "lucide-react";
 import { PhoneStatus } from "./showcase";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 /** Hero artwork: a real studio screen in a browser frame, with a phone showing the store dashboard overlapping it and two alerts that belong to the frames. */
 export function HeroCollage({ desk, phone }: { desk: { src: string; alt: string; w: number; h: number }; phone: { src: string; alt: string; w: number; h: number } }) {
@@ -43,5 +43,22 @@ export function Story({ flip, eyebrow, title, lede, points, to, cta, children }:
       </div>
       <div className="hs__vis">{children}</div>
     </div>
+  );
+}
+
+/** Cycles through short identities, Shopify-style. The longest word sets the width so nothing jumps; reduced motion gets the first word only. */
+export function Rotator({ words }: { words: string[] }) {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setI((v) => (v + 1) % words.length), 2400);
+    return () => clearInterval(t);
+  }, [reduce, words.length]);
+  return (
+    <span className="rot">
+      <span className="rot__sizer">{words.reduce((a, b) => (b.length > a.length ? b : a), "")}</span>
+      {words.map((w, k) => <span key={w} className={`rot__w ${k === i ? "on" : ""}`}>{w}</span>)}
+    </span>
   );
 }

@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Bell, CalendarCheck, MessageSquare } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
-import { Faq, faqJsonLd, Marquee, Reveal, Statement } from "@/components/v2/ui";
+import { Faq, faqJsonLd, Reveal, Statement } from "@/components/v2/ui";
 import { projects } from "@/data/work";
 import { GENERAL_FAQ, COMMERCE } from "@/data/solutions";
 import { SITE, SOCIAL } from "@/data/site";
-import { HeroCollage, Story } from "@/components/v2/homeParts";
+import { HeroCollage, Rotator, Story } from "@/components/v2/homeParts";
 import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
 import { WidgetWall } from "@/components/v2/widgets";
 import { TrackingPhone } from "@/components/v2/trackingPhone";
@@ -18,7 +18,7 @@ import mOrders from "@/assets/commerce/m-orders.webp";
 import mProducts from "@/assets/commerce/m-products.webp";
 import mInventory from "@/assets/commerce/m-inventory.webp";
 
-const FEATURES = ["Websites", "Online stores", "Online booking", "Deposits and payments", "Text reminders", "Customer records", "Dashboards", "Job tracking", "Hosting and care", "Local SEO"];
+const ROTATE = ["a barber.", "a shop.", "a garage.", "a trade.", "you."];
 
 const BARBER_SHOTS: Shot[] = [
   { src: barberToday, label: "Today", alt: "The studio Today screen", w: 1920, h: 1161 },
@@ -60,7 +60,7 @@ export default function Index() {
       <section className="h-hero h-hero--collage">
         <div className="v-wrap h-hero__grid">
           <div>
-            <h1><span>Your business, online.</span> <span className="v-grad">Built for you.</span></h1>
+            <h1><span>Your business, online.</span> <span className="v-grad"><span className="sr-only">Built for you.</span><span aria-hidden="true">Built for <Rotator words={ROTATE} /></span></span></h1>
             <p className="v-lede">Websites, online stores and the booking and back-office systems behind them. Fixed prices where we can, quoted where we must, and looked after once you are live.</p>
             <div className="v-actions">
               <Link className="v-btn v-btn--pri" to="/contact">Talk to us <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -71,7 +71,16 @@ export default function Index() {
         </div>
       </section>
 
-      <section aria-label="What we cover" style={{ padding: "10px 0 34px" }}><Marquee items={FEATURES} /></section>
+      <section className="ps" aria-label="What we cover">
+        <div className="v-wrap">
+          <p className="ps__t">Sites and stores we have built.</p>
+          <div className="ps__row">
+            {projects.slice(0, 6).map((p) => (
+              <Link key={p.slug} to={`/work/${p.slug}`} className="ps__tile"><img src={p.img.d} alt={`${p.name} website`} width={1440} height={900} loading="lazy" /><span>{p.name}</span></Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="v-sec v-dark" aria-label="Barbers and salons">
         <div className="v-wrap">
@@ -152,10 +161,10 @@ export default function Index() {
       <section className="v-sec tone-sand">
         <div className="v-wrap">
           <h2 className="h-title">Clear where it can be. Quoted where it has to be.</h2>
-          <div className="v-grid v-grid--3">
-            <div className="h-b"><span className="v-chip">Websites</span><h3 style={{ marginTop: 14 }}>From £189</h3><p>Launch and Growth packages at fixed prices, with optional Hosting &amp; Care.</p><p><Link className="v-link" to="/packages">See packages</Link></p></div>
-            <div className="h-b h-b--tint"><span className="v-chip">Online stores</span><h3 style={{ marginTop: 14 }}>{COMMERCE.build} + {COMMERCE.monthly}/month</h3><p>OneSimpleCommerce: a store built around your brand, with a dashboard that makes running it simple.</p><p><Link className="v-link" to="/solutions/commerce">See OneSimpleCommerce</Link></p></div>
-            <div className="h-b h-b--dark"><span className="v-chip">Barbers and salons</span><h3 style={{ marginTop: 14 }}>By quotation</h3><p>The booking system and CRM depend on your chairs, staff and what you bring across, so we quote after we talk.</p><p><Link className="v-link" to="/solutions/barbers-salons">See the system</Link></p></div>
+          <div className="st">
+            <Link to="/packages" className="st__t"><small>Websites from</small><b>£189</b><span>Fixed-price Launch and Growth packages.</span></Link>
+            <Link to="/solutions/commerce" className="st__t st__t--g"><small>Platform fee on store sales</small><b>£0</b><span>{COMMERCE.build} to build, then {COMMERCE.monthly} a month. You pay Stripe's rate, nothing on top.</span></Link>
+            <Link to="/solutions/barbers-salons" className="st__t st__t--d"><small>Barbers and salons</small><b>Quote</b><span>Priced after we talk about your chairs, staff and what you bring across.</span></Link>
           </div>
         </div>
       </section>

@@ -810,3 +810,59 @@ html[data-theme="dark"] .v2 .wg-row { border-color: rgba(255,255,255,.1); }
 .v2 .h-hero--collage h1 { font-size: clamp(44px, 5.8vw, 84px); }
 .v2 .h-hero--collage h1 span { display: inline; }
 .v2 .h-hero--collage h1 .v-grad { display: block; }
+
+/* ===== Mobile: a leaner composition. Phones get the one strong visual per section, not the whole desktop set. ===== */
+@media (max-width: 700px) {
+  /* Hero: just the phone, centred, with its one alert. */
+  .v2 .hc { padding: 6px 0 30px; display: grid; justify-items: center; }
+  .v2 .hc__desk, .v2 .hc__a1 { display: none; }
+  .v2 .hc__phone { position: relative; right: auto; bottom: auto; width: min(64%, 250px); transform: rotate(2deg); }
+  .v2 .hc .hc__a2 { top: 22%; left: auto; right: -8%; bottom: auto; max-width: 200px; }
+  .v2 .h-hero--collage .v-actions .v-btn:not(.v-btn--pri) { display: none; }
+  /* Marquee of feature chips is desktop decoration. */
+  .v2 section[aria-label="What we cover"] { display: none; }
+  /* Product stories: headline, one line, the visual, the button. Bullets stay on desktop. */
+  .v2 .hs__txt .v-list { display: none; }
+  .v2 .hs { gap: 26px; }
+  .v2 .hs__vis .sc__rail { display: none; }
+  .v2 .hs__vis .sc { padding: 12px; border-radius: 22px; }
+  .v2 .hs__vis .sc__screen { aspect-ratio: 4 / 3.2; }
+  /* Widgets: three is plenty. */
+  .v2 .wg-bubble, .v2 .wg-eta { display: none; }
+  .v2 .wg-t { min-height: 170px; }
+  /* Timeline numerals and long supporting copy shrink. */
+  .v2 .h-tl .n { font-size: 44px; }
+}
+
+/* Rotating identity word in the hero. */
+.v2 .rot { position: relative; display: inline-block; vertical-align: bottom; }
+.v2 .rot__sizer { visibility: hidden; white-space: nowrap; }
+.v2 .rot__w { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(.35em); transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.v2 .rot__w.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .v2 .rot__w { transition: none; } }
+
+/* Proof strip: real sites, right after the hero. */
+.v2 .ps { padding: 6px 0 clamp(36px, 5vw, 64px); }
+.v2 .ps__t { font: 600 14px var(--fm); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); margin-bottom: 16px; }
+.v2 .ps__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.v2 .ps__tile { display: grid; gap: 8px; text-decoration: none; color: inherit; }
+.v2 .ps__tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--vline); box-shadow: 0 18px 36px -24px rgba(10,40,28,.4); transition: transform .3s; }
+.v2 .ps__tile:hover img { transform: translateY(-3px); }
+.v2 .ps__tile span { font-size: 13px; color: var(--mut2); }
+@media (max-width: 1000px) { .v2 .ps__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .v2 .ps { display: none; } }
+
+/* Plain stat tiles, number first. */
+.v2 .st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+.v2 .st__t { display: grid; align-content: end; gap: 8px; min-height: 280px; padding: 28px; border-radius: 28px; background: var(--glass); border: 1px solid var(--vline); box-shadow: var(--glass-sh); text-decoration: none; color: var(--vink); transition: transform .3s; }
+.v2 .st__t:hover { transform: translateY(-4px); }
+.v2 .st__t small { font: 600 12px var(--fm); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.v2 .st__t b { font: 600 clamp(64px, 8vw, 120px) / .9 var(--f); letter-spacing: -.06em; }
+.v2 .st__t span { font-size: 15.5px; color: var(--mut2); max-width: 32ch; }
+.v2 .st__t--g { background: #dff3e9; border-color: transparent; color: #09090b; } .v2 .st__t--g span { color: #3f3f46; }
+.v2 .st__t--d { background: #0a0a0d; border-color: transparent; color: #fafafa; } .v2 .st__t--d span { color: #b4b4be; }
+html[data-theme="dark"] .v2 .st__t--g { background: #0e2a1f; color: #fafafa; } html[data-theme="dark"] .v2 .st__t--g span { color: #b4b4be; }
+@media (max-width: 900px) { .v2 .st { grid-template-columns: 1fr; } .v2 .st__t { min-height: 200px; } }
+.v2 .h-hero--collage h1 .v-grad { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--acc); white-space: nowrap; }
+.v2 .h-hero--collage h1 .rot__w { color: var(--acc); }
+.v2 .h-hero--collage h1 .v-grad, .v2 .h-hero--collage h1 .rot, .v2 .h-hero--collage h1 .rot__w { font-weight: 500; letter-spacing: -0.05em; font-style: normal; }
