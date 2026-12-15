@@ -41,7 +41,7 @@ export default function BarbersSalons() {
               <Link className="v-btn" to="/contact">Get a quote</Link>
             </div>
           </div>
-          <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Back office</span><b>Sample data</b></div><div className="h-win__body"><DashPreview /><PhoneTexts variant="deposit" /></div></div>
+          <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Back office</span></div><div className="h-win__body"><DashPreview /><PhoneTexts variant="deposit" /></div></div>
         </div>
       </section>
 

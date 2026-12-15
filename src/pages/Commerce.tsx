@@ -50,7 +50,7 @@ export default function Commerce() {
             <p className="v-lede">A bespoke online store, a calm dashboard, payments and delivery set up together, then hosting, security and updates looked after.</p>
             <div className="v-actions"><Link className="v-btn v-btn--pri" to={START}>Plan my store</Link><a className="v-btn" href="#inside">See what is inside</a></div>
           </div>
-          <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Live orders</span><b>Sample data</b></div><div className="h-win__body" style={{ gridTemplateColumns: "1fr" }}><Canvas /></div></div>
+          <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Orders</span></div><div className="h-win__body" style={{ gridTemplateColumns: "1fr" }}><Canvas /></div></div>
         </div>
       </section>
 

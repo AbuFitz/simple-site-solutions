@@ -1,6 +1,7 @@
 import { ReactNode, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Foot, Nav, WhatsAppFloat } from "@/components/v2/Shell";
+import { Foot, WhatsAppFloat } from "@/components/v2/Shell";
+import { Header } from "@/components/v2/Header";
 import { CookieConsent } from "@/components/CookieConsent";
 
 interface LayoutProps {
@@ -20,7 +21,7 @@ export function Layout({ children, pageClass = "" }: LayoutProps) {
   return (
     <div className={`v2 page-container overflow-x-clip ${pageClass}`.trim()}>
       <a href="#main" className="skip-link">Skip to main content</a>
-      <Nav />
+      <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <CookieConsent />
       <Foot />

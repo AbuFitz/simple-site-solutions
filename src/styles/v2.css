@@ -17,7 +17,7 @@
 }
 
 /* dark theme: whole page via the toggle, or any single section with .v-dark */
-html[data-theme="dark"] .v2, .v2 .v-dark, .v2 .v-dash, .v2 .v-phone, .v2 .v-pay, .v2 .h-win {
+html[data-theme="dark"] .v2, .v2 .v-dark {
   --bg: #050506; --bg2: #0c0c0f; --vcard: #111114;
   --vink: #fafafa; --mut: #8d8d98; --mut2: #b4b4be;
   --acc: #3ccf94; --teal: #26b07d; --amber: #ffc24d; --rose: #ff6b72; --ok: #4ade80;
@@ -529,3 +529,56 @@ html[data-theme="dark"] .v2 .v-logo .wm--l, .v2 .v-dark .v-logo .wm--l { display
 /* logo is the wordmark alone */
 .v2 .v-logo { gap: 0; }
 .v2 .v-logo .wm { height: 24px; margin-left: 0; }
+
+
+/* ===== illustrations: follow the theme, carry real colour (no forced black) ===== */
+.v2 .h-win { background: linear-gradient(160deg, #eefaf4, #ffffff 58%, #e9f6ef); border: 1px solid var(--vline); color: var(--vink); box-shadow: 0 50px 100px -50px rgba(20, 90, 60, .45); }
+html[data-theme="dark"] .v2 .h-win { background: linear-gradient(160deg, #0f1c16, #08080b 60%); border-color: rgba(255,255,255,.1); box-shadow: 0 60px 120px -40px rgba(0,0,0,.7); }
+.v2 .h-win__bar { color: var(--mut); border-bottom-color: var(--vline); }
+.v2 .h-win__bar i { background: var(--line2); }
+.v2 .h-win__bar b { color: var(--teal); }
+.v2 .v-dash { background: var(--vcard); border: 1px solid var(--vline); box-shadow: 0 30px 60px -30px rgba(20, 90, 60, .3); }
+html[data-theme="dark"] .v2 .v-dash { background: linear-gradient(180deg, #14141a, #0b0b0f); }
+.v2 .v-dash__bar i { background: var(--line2); }
+.v2 .v-dash__body > div { background: var(--bg2); }
+html[data-theme="dark"] .v2 .v-dash__body > div { background: #0e0e13; }
+.v2 .v-dash__row + .v-dash__row { border-top-color: var(--hair); }
+.v2 .v-dash__row em.ok { background: rgba(38,176,125,.13); color: #14805a; border-color: transparent; }
+.v2 .v-dash__row em.warn { background: rgba(229,160,13,.15); color: #a86f00; border-color: transparent; }
+.v2 .v-dash__row em { background: var(--hov); border-color: transparent; }
+html[data-theme="dark"] .v2 .v-dash__row em.ok { color: var(--ok); }
+html[data-theme="dark"] .v2 .v-dash__row em.warn { color: var(--amber); }
+/* phones: dark bezel, screen follows the theme */
+.v2 .v-phone, .v2 .v-ph { background: #0b0b0e; box-shadow: 0 40px 70px -28px rgba(10, 40, 28, .55), 0 0 0 1px #000; }
+.v2 .v-phone__in, .v2 .v-ph__scr { background: var(--bg); color: var(--vink); }
+.v2 .v-ph__st { color: var(--vink); }
+.v2 .v-ph__home { background: var(--vink); opacity: .5; }
+.v2 .v-bub { background: var(--bg2); color: var(--vink); }
+.v2 .v-bub--me { background: var(--grad); color: #fff; }
+.v2 .v-bub--pay { background: var(--vcard); border: 1px solid var(--vline); }
+.v2 .v-bub--pay u { color: #fff; background: linear-gradient(110deg, #148a5e, #26b07d); }
+html[data-theme="dark"] .v2 .v-bub { background: #23232b; }
+html[data-theme="dark"] .v2 .v-bub--pay { background: #1a1a22; }
+html[data-theme="dark"] .v2 .v-bub--pay u { color: #04130c; background: var(--grad); }
+/* payment card: a real coloured card, not a black box */
+.v2 .v-pay { background: linear-gradient(150deg, #22b17e 0%, #12805a 70%); border: 0; color: #fff; box-shadow: 0 40px 70px -26px rgba(18, 128, 90, .6), inset 0 1px 0 rgba(255,255,255,.3); }
+.v2 .v-pay h4, .v2 .v-pay .row b { color: #fff; }
+.v2 .v-pay .row, .v2 .v-pay .card { color: rgba(255,255,255,.82); }
+.v2 .v-pay .card { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.12); }
+.v2 .v-pay .go { background: #fff; color: #0c5b40; }
+.v2 .v-pay .ok { color: #d6ffe9; }
+/* hero scene pieces */
+.v2 .ds__chart, .v2 .ds__chip { background: var(--vcard); border: 1px solid var(--vline); color: var(--vink); box-shadow: 0 30px 50px -24px rgba(20, 90, 60, .35); }
+.v2 .ds__chart small, .v2 .ds__chip small, .v2 .ds__row span { color: var(--mut); }
+.v2 .ds__chip b, .v2 .ds__app small, .v2 .ds__row .ok { color: var(--teal); }
+.v2 .ds__row { background: var(--hov); }
+.v2 .ds__bub { background: var(--bg2); }
+.v2 .ds__btn { color: #fff; background: linear-gradient(110deg, #148a5e, #26b07d); }
+html[data-theme="dark"] .v2 .ds__btn { color: #04130c; background: linear-gradient(110deg, #26b07d, #7ae8b8); }
+.v2 .ds__bars i { background: linear-gradient(180deg, #5fd7a3, #1e9a6c); }
+.v2 .h-offer a { background: var(--vcard); border: 1px solid var(--vline); color: var(--vink); box-shadow: var(--glass-sh); }
+.v2 .h-offer a:hover { background: var(--bg2); }
+.v2 .h-offer svg { color: var(--teal); }
+.v2 .h-offer span { color: var(--mut); }
+.v2 .h-mini div { background: var(--bg2); }
+.v2 .h-store__orders p b { color: var(--vink); }

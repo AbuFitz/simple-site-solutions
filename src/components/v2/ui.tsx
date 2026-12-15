@@ -64,7 +64,7 @@ export function DashPreview() {
   ];
   return (
     <div className="v-dash" role="img" aria-label="Sample back office showing today's appointments, takings and deposits">
-      <div className="v-dash__bar"><i /><i /><i /><span>SAMPLE DATA</span></div>
+      <div className="v-dash__bar"><i /><i /><i /></div>
       <div className="v-dash__body">
         <div><small>Today</small><b>20</b></div><div><small>Taken</small><b>£97</b></div><div><small>Deposits held</small><b>£521</b></div><div><small>No-shows</small><b>1</b></div>
       </div>

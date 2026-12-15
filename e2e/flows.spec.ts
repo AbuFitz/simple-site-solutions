@@ -12,7 +12,7 @@ test.describe("navigation", () => {
     await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#v-menu").getByRole("link", { name: /Pricing/ })).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator("#v-menu")).not.toHaveClass(/open/);
+    await expect(page.locator("#v-menu")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   });
 
@@ -21,7 +21,7 @@ test.describe("navigation", () => {
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.locator("#v-menu").getByRole("link", { name: /Pricing/ }).click();
     await expect(page).toHaveURL(/\/pricing$/);
-    await expect(page.locator("#v-menu")).not.toHaveClass(/open/);
+    await expect(page.locator("#v-menu")).toHaveCount(0);
   });
 
   test("skip link is the first tab stop and moves focus to main", async ({ page }) => {

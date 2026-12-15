@@ -47,7 +47,7 @@ export default function Index() {
           </div>
         </div>
         <div className="h-win">
-          <div className="h-win__bar"><i /><i /><i /><span>&nbsp;Everything in one place</span><b>Illustration</b></div>
+          <div className="h-win__bar"><i /><i /><i /><span>&nbsp;Everything in one place</span></div>
           <DeviceScene />
           <div className="h-offer">
             {SOLUTIONS.map((s) => (
