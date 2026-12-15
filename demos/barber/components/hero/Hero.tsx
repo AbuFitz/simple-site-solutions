@@ -13,12 +13,12 @@ export function Hero() {
       <figure className="cl cl-b"><img src="/assets/stock/shop-interior.jpg" alt="A barbershop with brick walls, mirrors and leather chairs" width={700} height={700} loading="eager" decoding="async" /></figure>
       <figure className="cl cl-c"><img src="/assets/stock/tools.jpg" alt="Clippers, scissors, comb and pomade laid out on a bench" width={700} height={700} loading="eager" decoding="async" /></figure>
       {/* eslint-enable @next/next/no-img-element */}
-      <p className="art-chip art-chip--sms" aria-hidden="true"><MessageSquare /> Reminder sent · £10 deposit paid</p>
+      <p className="art-chip art-chip--sms" aria-hidden="true"><MessageSquare /> Text reminder sent · see you tomorrow</p>
 
       <div className="cl-google art-next">
         <p className="art-next__k"><Clock /> Next free</p>
         <p className="art-next__t">Today, 11:30</p>
-        <p className="art-next__s">with Marcus · skin fade</p>
+        <p className="art-next__s">with Marcus · men’s haircut</p>
       </div>
       <p className="cl-cap"><span>Haircuts, beard trims, shaves</span><Link href="#menu-h">See prices</Link></p>
     </div>
@@ -31,7 +31,7 @@ export function Facts() {
       <li><Clock aria-hidden="true" /><span><strong>Open 6 days</strong>Tuesday closed</span></li>
       <li><CalendarCheck aria-hidden="true" /><span><strong>Book online</strong>Pick a barber and a time</span></li>
       <li><MessageSquare aria-hidden="true" /><span><strong>Text reminders</strong>So nobody forgets</span></li>
-      <li><Coffee aria-hidden="true" /><span><strong>Free drinks</strong>While you wait</span></li>
+      <li><Coffee aria-hidden="true" /><span><strong>Walk-ins welcome</strong>When there is a gap</span></li>
       <li><Phone aria-hidden="true" /><span><strong><a href={`tel:${business.phone.tel}`}>{business.phone.display}</a></strong>Call the shop</span></li>
     </ul>
   );

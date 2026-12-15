@@ -78,7 +78,7 @@ test('book Jonah’s haircut from the bio link: sign in by emailed link, confirm
   await expect(p).toHaveURL(/step=confirm/);
   await expect(p.getByText('Friday 4 December at 14:00')).toBeVisible(); // choices survived the sign-in round trip
   await p.getByRole('button', { name: /Confirm booking/ }).click();
-  await expect(p).toHaveURL(/booking\/confirmation\/MZ-/);
+  await expect(p).toHaveURL(/booking\/confirmation\/HC-/);
   reference = p.url().split('/').pop()!;
   await expect(p.getByRole('heading', { name: /You’re booked in/i })).toBeVisible();
   await expect(p.getByText(reference).first()).toBeVisible();

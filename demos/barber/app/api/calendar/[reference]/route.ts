@@ -6,7 +6,7 @@ import { addressFull, business } from '@/lib/business';
 // Calendar download. Runs as the signed-in visitor, so row-level security decides whether the booking is theirs.
 export async function GET(_req: NextRequest, ctx: { params: Promise<{ reference: string }> }) {
   const { reference } = await ctx.params;
-  if (!/^MZ-[A-Z0-9]{6}$/.test(reference)) return new NextResponse('Not found', { status: 404 });
+  if (!/^HC-[A-Z0-9]{6}$/.test(reference)) return new NextResponse('Not found', { status: 404 });
   const sb = await supabaseServer();
   const { data: a } = await sb.from('appointments').select('id, reference, service_name, starts_at, ends_at, barber_id, status').eq('reference', reference).maybeSingle();
   if (!a || a.status === 'cancelled') return new NextResponse('Not found', { status: 404 });

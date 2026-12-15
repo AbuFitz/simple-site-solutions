@@ -56,7 +56,7 @@ test.describe('studio operations', () => {
     await p.getByRole('button', { name: '14:30', exact: true }).click();
     await p.fill('#nb-name', 'Sam Walker'); await p.fill('#nb-phone', '07700 900123');
     await p.getByRole('button', { name: /^Book Friday 4 December at 14:30/ }).click();
-    await expect(p).toHaveURL(/appt=MZ-/);
+    await expect(p).toHaveURL(/appt=HC-/);
     await expect(p.locator('.detail')).toContainText('Sam Walker');
     await expect(p.locator('.detail')).toContainText('Phone booking');
     // 14:30 is no longer offered to anyone

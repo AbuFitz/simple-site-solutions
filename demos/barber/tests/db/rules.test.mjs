@@ -50,7 +50,7 @@ describe('booking, scope and idempotency', () => {
     await begin(c, U.casey);
     const key = idem();
     const r = await book(c, jackHaircut, `${FRI}T14:00:00Z`, key);
-    assert.match(r.reference, /^MZ-[A-Z2-9]{6}$/);
+    assert.match(r.reference, /^HC-[A-Z2-9]{6}$/);
 
     const again = await book(c, jackHaircut, `${FRI}T14:00:00Z`, key); // retry with the same key
     assert.equal(again.id, r.id, 'idempotent: same appointment back');

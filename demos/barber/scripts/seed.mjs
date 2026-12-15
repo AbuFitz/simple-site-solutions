@@ -79,7 +79,7 @@ const usedRefs = new Set();
 const ref = () => {
   const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   let r;
-  do { r = 'MZ-' + Array.from({ length: 6 }, () => a[Math.floor(rand() * a.length)]).join(''); } while (usedRefs.has(r));
+  do { r = 'HC-' + Array.from({ length: 6 }, () => a[Math.floor(rand() * a.length)]).join(''); } while (usedRefs.has(r));
   usedRefs.add(r);
   return r;
 };
@@ -263,8 +263,8 @@ const allPhone = phoneCust.slice(4);
 const satDay = 2; // Sat 5 Dec
 for (const b of BARBERS) {
   for (const [s, e] of workingPeriods(b, isoWeekday(satDay))) {
-    // Theo's 10:00 is Riley's own booking (40 min), so his greedy fill starts right after it
-    const from = b.slug === 'chair2' && s === hm(10) ? hm(10, 40) : s;
+    // Theo's 10:00 is Riley's own booking (30 min), so his greedy fill starts right after it
+    const from = b.slug === 'chair2' && s === hm(10) ? hm(10, 30) : s;
     for (const job of fillFull(b.slug, satDay, from, e, allPhone)) await addAppt(job);
   }
 }
