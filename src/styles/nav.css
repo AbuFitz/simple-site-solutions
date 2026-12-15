@@ -17,11 +17,11 @@ html[data-theme=dark] .vn .btn.pri{box-shadow:0 12px 30px -10px rgba(140,153,255
 .vn .nav-wrap{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
 .vn .nav{pointer-events:auto;position:relative;width:min(1120px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-sh);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);transition:padding .3s var(--ease),box-shadow .3s,background .3s}
 .vn .nav[data-scrolled=true]{padding-top:8px;padding-bottom:8px;box-shadow:var(--glass-sh),0 24px 60px -20px rgba(0,0,0,.28)}
-.vn .logo{display:inline-flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.03em;font-size:17px}
+.vn .logo{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.03em;font-size:17px}
 .vn .logo .mk{width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .vn .logo small{font-weight:500;color:var(--mut);margin-left:-2px}
 .vn .links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
-.vn .lk{position:relative;display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 14px;border-radius:99px;background:none;border:0;font-size:14.5px;font-weight:500;color:var(--ink2);cursor:pointer}
+.vn .lk{white-space:nowrap;flex:none;position:relative;display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 14px;border-radius:99px;background:none;border:0;font-size:14.5px;font-weight:500;color:var(--ink2);cursor:pointer}
 .vn .lk .hl{position:absolute;inset:0;border-radius:99px;background:var(--line2);z-index:0}
 .vn .lk>span,.vn .lk>svg{position:relative;z-index:1}
 .vn .lk[aria-current=page],.vn .lk:hover{color:var(--ink)}
@@ -52,7 +52,7 @@ html[data-theme=dark] .vn .mi:nth-child(3n) .ic{color:var(--amber)}
 .vn .sheet .grp{color:var(--mut);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;min-height:40px;margin-top:6px}
 .vn .sheet .cta{display:grid;gap:8px;margin-top:10px}
 .vn .sheet .cta .btn{height:52px;width:100%}
-@media(max-width:900px){.vn .links,.vn .nav-r .btn.hide-m,.vn .nav-r .toggle-wrap.hide-m{display:none}
+@media(max-width:1100px){.vn .links,.vn .nav-r .btn.hide-m,.vn .nav-r .toggle-wrap.hide-m{display:none}
 .vn .burger{display:grid}
 }
 .vn .tgl{position:relative;width:52px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;padding:0;flex:none}
@@ -62,3 +62,6 @@ html[data-theme=dark] .vn .mi:nth-child(3n) .ic{color:var(--amber)}
 .vn .nav-wrap{z-index:100}
 .vn{--pop:#ffffff}html[data-theme=dark] .vn{--pop:#101014}
 .v2 .h-hero{isolation:isolate}.vn .sheet{isolation:isolate}
+
+/* Tighter link spacing before the burger takes over, so the pill never overflows at laptop widths or high browser zoom. */
+@media(max-width:1260px) and (min-width:1101px){.vn .lk{padding:0 10px;font-size:14px}.vn .nav{padding-left:14px}.vn .nav-r .btn{padding:0 16px}}
