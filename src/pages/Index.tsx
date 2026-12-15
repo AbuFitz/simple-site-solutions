@@ -75,7 +75,7 @@ export default function Index() {
             <Reveal className="h-b h-b--wide"><h3>Websites that earn their place</h3><p>Fixed-price sites for trades, shops, clinics and services: clear, fast, found on Google and easy to act on. From £189.</p><Link className="v-link" to="/packages">Websites and packages</Link></Reveal>
             <Reveal className="h-b h-b--tint"><h3>Online stores</h3><p>OneSimpleCommerce: your own store, catalogue and checkout, with a dashboard that makes running it simple.</p><Link className="v-link" to="/solutions/commerce">OneSimpleCommerce</Link></Reveal>
             <Reveal className="h-b"><h3>Barbers and salons</h3><p>Our booking system and CRM for barbers and salons: online booking, deposits, text reminders, client records and a diary for every chair.</p><Link className="v-link" to="/solutions/barbers-salons">See how it works</Link></Reveal>
-            <Reveal className="h-b h-b--dark"><h3>Garages and mobile mechanics</h3><p>Jobs, estimates, invoices and live tracking links for customers. In development.</p><Link className="v-link" to="/solutions/garages">The garage platform</Link></Reveal>
+            <Reveal className="h-b h-b--dark h-b--wide"><h3>Garages and mobile mechanics</h3><p>Jobs, estimates, invoices and live tracking links for customers. In development.</p><Link className="v-link" to="/solutions/garages">The garage platform</Link></Reveal>
             <Reveal className="h-b h-b--wide"><h3>Hosting, care and local search</h3><p>We keep it online, backed up and up to date, and set it up so nearby customers can find you.</p><Link className="v-link" to="/how-it-works">How we look after it</Link></Reveal>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function Index() {
           <div className="bn-grid bn-grid--3">
             <Reveal><Link to="/solutions/barbers-salons" className="bn-link"><BentoCard badge="Barbers and salons" title="Every chair booked." sub="Online booking, reminders and a client list built for the shop."><img className="bn-img" src={barberToday} alt="The barber studio Today screen" width={1920} height={1161} loading="lazy" /></BentoCard></Link></Reveal>
             <Reveal><Link to="/solutions/commerce" className="bn-link"><BentoCard dark badge="Online stores" title="A shop you run from your phone." sub="OneSimpleCommerce: your store and a dashboard that stays out of the way."><img className="bn-img" src={shopOverview} alt="The store dashboard overview" width={1920} height={1200} loading="lazy" /></BentoCard></Link></Reveal>
-            <Reveal><Link to="/solutions/garages" className="bn-link"><BentoCard badge="Garages · in development" title="Customers see you coming." sub="Jobs, invoices and a live tracking link for every visit."><div style={{ transform: "scale(.62)", transformOrigin: "top center", height: 330 }}><TrackingPhone /></div></BentoCard></Link></Reveal>
+            <Reveal><Link to="/solutions/garages" className="bn-link"><BentoCard badge="Garages · in development" title="Customers see you coming." sub="Jobs, invoices and a live tracking link for every visit."><div style={{ transform: "scale(.6)", transformOrigin: "top center", height: 190, overflow: "visible" }}><TrackingPhone /></div></BentoCard></Link></Reveal>
           </div>
         </div>
       </section>
