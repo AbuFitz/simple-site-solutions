@@ -72,11 +72,11 @@ export default function BarbersSalons() {
           <div>
             <span className="v-eyebrow">On the go</span>
             <h2 className="v-h2">Run the shop from your pocket.</h2>
-            <p className="v-lede">The studio works on a phone as well as at the front desk. Check who is next between clients, add a walk-in in a few taps, block time for lunch.</p>
+            <p className="v-lede">You do not need to be at the shop to know how it is going. See today's bookings, what is taken and who is next, add a walk-in in a few taps, block time for lunch.</p>
             <ul className="v-list">
               <li><span><b>Walk-ins and phone bookings</b> go in the same diary as online ones.</span></li>
               <li><span><b>Block time</b> for lunch, holidays or a day off so nobody can book it.</span></li>
-              <li><span><b>Owner, barber and front desk</b> logins, each seeing what they should.</span></li>
+              <li><span><b>The whole shop at a glance:</b> every chair's day, no-shows and what the diary is worth.</span></li>
             </ul>
           </div>
           <PhoneShowcase shots={PHONE} push={{ app: "Studio", title: "New booking", sub: "Jamie Cole · Sat 13:00 · with Theo" }} />

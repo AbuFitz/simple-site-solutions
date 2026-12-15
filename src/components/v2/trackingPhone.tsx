@@ -1,3 +1,4 @@
+import { PhoneStatus } from "./showcase";
 import { motion, useReducedMotion } from "framer-motion";
 import { Navigation } from "lucide-react";
 
@@ -9,6 +10,7 @@ export function TrackingPhone() {
     <div className="tp" role="img" aria-label="A customer's live tracking page showing the engineer driving to the address">
       <div className="tp__body">
         <div className="tp__screen">
+          <PhoneStatus />
           <svg viewBox="0 0 360 520" className="tp__map" aria-hidden="true">
             <rect width="360" height="520" fill="#e9efe9" />
             {[60, 140, 220, 300, 380].map((y) => <path key={y} d={`M0 ${y} H360`} stroke="#fff" strokeWidth="14" />)}

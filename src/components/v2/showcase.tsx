@@ -56,6 +56,20 @@ export function BrowserShowcase({ shots, alerts, url }: { shots: Shot[]; alerts:
   );
 }
 
+/** Status bar inside the device frame: time, signal, battery. */
+export function PhoneStatus() {
+  return (
+    <div className="ph__st" aria-hidden="true">
+      <b>9:41</b>
+      <span>
+        <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M3.8 6.8a6.2 6.2 0 0 1 8.4 0M6.2 9.3a3 3 0 0 1 3.6 0"/></svg>
+        <svg viewBox="0 0 27 12" width="26" height="12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"/></svg>
+      </span>
+    </div>
+  );
+}
+
 /** A phone that moves through real screens, with a push notification dropping in from the top. */
 export function PhoneShowcase({ shots, push }: { shots: Shot[]; push: { app: string; title: string; sub: string } }) {
   const { ref, i, pick } = useCycle(shots.length, 4200);
@@ -65,6 +79,7 @@ export function PhoneShowcase({ shots, push }: { shots: Shot[]; push: { app: str
     <div className="ph" ref={ref}>
       <div className="ph__body">
         <div className="ph__screen">
+          <PhoneStatus />
           <AnimatePresence mode="wait" initial={false}>
             <motion.img key={s.src} src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async"
               initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.4 }} />

@@ -40,7 +40,7 @@ function ThemeToggle() {
   };
   return (
     <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" className="tgl" onClick={flip}>
-      <motion.span className="th" initial={false} animate={{ x: ready && dark ? 22 : 0 }} whileTap={{ scaleX: 1.3 }} transition={{ type: "spring", stiffness: 520, damping: 26 }}>
+      <motion.span className="th" key={dark ? "m" : "s"} initial={ready ? { rotate: -70, scale: 0.6, opacity: 0 } : false} animate={{ rotate: 0, scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 22 }}>
         {dark ? <MoonIcon /> : <SunIcon />}
       </motion.span>
     </button>

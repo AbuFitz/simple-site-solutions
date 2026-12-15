@@ -13,7 +13,7 @@ const TRY = [
   { t: "Block some time", d: "Block lunch or a day off and watch it disappear from the bookable times." },
   { t: "Open a client", d: "Customers holds visit history, the barber they prefer and any no-shows." },
   { t: "Read the messages", d: "Emails shows the confirmations and reminders the system has queued." },
-  { t: "Sign in as a barber", d: "A barber sees only their own diary. Roles decide who sees what." },
+  { t: "Look at the week", d: "Switch the diary to week view and see which chairs are full and where there are gaps to fill." },
 ];
 
 export default function Demo() {

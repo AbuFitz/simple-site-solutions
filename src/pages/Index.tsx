@@ -1,24 +1,41 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarCheck, Wrench, ShoppingBag, Globe, Boxes } from "lucide-react";
+import { ArrowRight, Bell, CalendarCheck, MessageSquare } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
 import { Faq, faqJsonLd, Marquee, Reveal, Statement } from "@/components/v2/ui";
 import { projects } from "@/data/work";
 import { GENERAL_FAQ, COMMERCE } from "@/data/solutions";
 import { SITE, SOCIAL } from "@/data/site";
-import { BentoCard } from "@/components/v2/bento";
+import { HeroCollage, Story } from "@/components/v2/homeParts";
+import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
+import { WidgetWall } from "@/components/v2/widgets";
 import { TrackingPhone } from "@/components/v2/trackingPhone";
 import barberToday from "@/assets/barber/today.webp";
-import shopOverview from "@/assets/commerce/d-overview.webp";
+import diary from "@/assets/barber/diary.webp";
+import emails from "@/assets/barber/emails.webp";
+import shopMobile from "@/assets/commerce/m-overview.webp";
+import mOrders from "@/assets/commerce/m-orders.webp";
+import mProducts from "@/assets/commerce/m-products.webp";
+import mInventory from "@/assets/commerce/m-inventory.webp";
 
 const FEATURES = ["Websites", "Online stores", "Online booking", "Deposits and payments", "Text reminders", "Customer records", "Dashboards", "Job tracking", "Hosting and care", "Local SEO"];
 
-const SOLUTIONS = [
-  { to: "/solutions/barbers-salons", icon: CalendarCheck, t: "Barbers and salons", short: "Booking and CRM", d: "A booking system and CRM built for barbers and salons: online booking, deposits, text reminders, a diary for every chair and client records." },
-  { to: "/solutions/commerce", icon: ShoppingBag, t: "Online stores", short: "OneSimpleCommerce", d: "OneSimpleCommerce: your own store and catalogue, built to your brand, from " + COMMERCE.build + " plus " + COMMERCE.monthly + " a month." },
-  { to: "/solutions/garages", icon: Wrench, t: "Garages & mobile mechanics", short: "Jobs, invoices, tracking", d: "Jobs, estimates, invoices and live tracking links for customers. In development." },
-  { to: "/packages", icon: Globe, t: "Websites", short: "From £189", d: "Fixed-price sites for businesses that need to be found and trusted, from £189." },
-] as const;
+const BARBER_SHOTS: Shot[] = [
+  { src: barberToday, label: "Today", alt: "The studio Today screen", w: 1920, h: 1161 },
+  { src: diary, label: "Diary", alt: "The studio diary with a column for each barber", w: 1920, h: 1161 },
+  { src: emails, label: "Messages", alt: "The studio message outbox", w: 1920, h: 1161 },
+];
+const BARBER_ALERTS = [
+  { icon: <CalendarCheck size={17} aria-hidden="true" />, title: "New booking", sub: "Jamie Cole · Sat 13:00 · with Theo" },
+  { icon: <Bell size={17} aria-hidden="true" />, title: "Slot closed", sub: "11:00 with Marcus was just taken" },
+  { icon: <MessageSquare size={17} aria-hidden="true" />, title: "Reminder sent", sub: "Callum Reid · tomorrow 11:30" },
+];
+const SHOP_PHONE: Shot[] = [
+  { src: shopMobile, label: "Overview", alt: "The store dashboard on a phone", w: 780, h: 1688 },
+  { src: mOrders, label: "Orders", alt: "Orders on a phone", w: 780, h: 1688 },
+  { src: mProducts, label: "Products", alt: "Products on a phone", w: 780, h: 1688 },
+  { src: mInventory, label: "Stock", alt: "Stock levels on a phone", w: 780, h: 1688 },
+];
 
 const SHOWN = ["pokepiece-tcg", "graceful-divine-melts", "fixnow-mechanics"];
 
@@ -40,56 +57,67 @@ export default function Index() {
     <Layout>
       <Seo path="/" jsonLd={[org, faqJsonLd([...GENERAL_FAQ])]} />
 
-      <section className="h-hero">
-        <div className="v-wrap">
-          <h1><span>Your business, online.</span><span className="v-grad">Built for you.</span></h1>
-          <p className="v-lede">OneSimpleSite designs and builds websites, online stores and the booking and back-office systems behind them. Bespoke, fixed where we can, quoted where we must, and looked after once you are live.</p>
-          <div className="v-actions">
-            <Link className="v-btn v-btn--pri" to="/contact">Talk to us <ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link className="v-btn" to="/pricing">See pricing</Link>
-          </div>
-        </div>
-        <div className="v-wrap">
-          <div className="h-offer h-offer--flat">
-            {SOLUTIONS.map((s) => (
-              <Link key={s.to} to={s.to}><s.icon size={22} aria-hidden="true" /><b>{s.t}</b><span>{s.short}</span></Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="h-state tone-bone" aria-label="About the agency">
-        <div className="v-wrap"><Statement text="You run the business. We take care of everything that keeps it online: the website, the store, the bookings, the payments and the people who answer when something needs fixing." /></div>
-      </section>
-
-      <section aria-label="What we cover" style={{ padding: "34px 0" }}><Marquee items={FEATURES} /></section>
-
-      <section className="v-sec">
-        <div className="v-wrap h-sticky">
+      <section className="h-hero h-hero--collage">
+        <div className="v-wrap h-hero__grid">
           <div>
-            <h2 className="h-title">What we offer.</h2>
-            <p className="v-lede">Four things, done properly: websites, online stores, a booking system for barbers and salons, and job software for mobile mechanics. One small team, plain English.</p>
-            <div className="v-actions"><Link className="v-btn" to="/solutions">All solutions <ArrowRight size={16} aria-hidden="true" /></Link></div>
+            <h1><span>Your business, online.</span> <span className="v-grad">Built for you.</span></h1>
+            <p className="v-lede">Websites, online stores and the booking and back-office systems behind them. Fixed prices where we can, quoted where we must, and looked after once you are live.</p>
+            <div className="v-actions">
+              <Link className="v-btn v-btn--pri" to="/contact">Talk to us <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="v-btn" to="/solutions/barbers-salons">See the booking system</Link>
+            </div>
           </div>
-          <div className="h-bento">
-            <Reveal className="h-b h-b--wide"><h3>Websites that earn their place</h3><p>Fixed-price sites for trades, shops, clinics and services: clear, fast, found on Google and easy to act on. From £189.</p><Link className="v-link" to="/packages">Websites and packages</Link></Reveal>
-            <Reveal className="h-b h-b--tint"><h3>Online stores</h3><p>OneSimpleCommerce: your own store, catalogue and checkout, with a dashboard that makes running it simple.</p><Link className="v-link" to="/solutions/commerce">OneSimpleCommerce</Link></Reveal>
-            <Reveal className="h-b"><h3>Barbers and salons</h3><p>Our booking system and CRM for barbers and salons: online booking, deposits, text reminders, client records and a diary for every chair.</p><Link className="v-link" to="/solutions/barbers-salons">See how it works</Link></Reveal>
-            <Reveal className="h-b h-b--dark h-b--wide"><h3>Garages and mobile mechanics</h3><p>Jobs, estimates, invoices and live tracking links for customers. In development.</p><Link className="v-link" to="/solutions/garages">The garage platform</Link></Reveal>
-            <Reveal className="h-b h-b--wide"><h3>Hosting, care and local search</h3><p>We keep it online, backed up and up to date, and set it up so nearby customers can find you.</p><Link className="v-link" to="/how-it-works">How we look after it</Link></Reveal>
-          </div>
+          <HeroCollage desk={{ src: barberToday, alt: "The studio Today screen for a barbershop: the next appointment, chair load and the day's bookings", w: 1920, h: 1161 }} phone={{ src: shopMobile, alt: "The online store dashboard on a phone showing the next order to pack", w: 780, h: 1688 }} />
         </div>
       </section>
 
-      <section className="v-sec tone-bone">
+      <section aria-label="What we cover" style={{ padding: "10px 0 34px" }}><Marquee items={FEATURES} /></section>
+
+      <section className="v-sec v-dark" aria-label="Barbers and salons">
         <div className="v-wrap">
-          <h2 className="h-title">The products, working.</h2>
-          <div className="bn-grid bn-grid--3">
-            <Reveal><Link to="/solutions/barbers-salons" className="bn-link"><BentoCard badge="Barbers and salons" title="Every chair booked." sub="Online booking, reminders and a client list built for the shop."><img className="bn-img" src={barberToday} alt="The barber studio Today screen" width={1920} height={1161} loading="lazy" /></BentoCard></Link></Reveal>
-            <Reveal><Link to="/solutions/commerce" className="bn-link"><BentoCard dark badge="Online stores" title="A shop you run from your phone." sub="OneSimpleCommerce: your store and a dashboard that stays out of the way."><img className="bn-img" src={shopOverview} alt="The store dashboard overview" width={1920} height={1200} loading="lazy" /></BentoCard></Link></Reveal>
-            <Reveal><Link to="/solutions/garages" className="bn-link"><BentoCard badge="Garages · in development" title="Customers see you coming." sub="Jobs, invoices and a live tracking link for every visit."><div style={{ transform: "scale(.6)", transformOrigin: "top center", height: 190, overflow: "visible" }}><TrackingPhone /></div></BentoCard></Link></Reveal>
-          </div>
+          <Story eyebrow="Barbers and salons" title={<>Every chair booked. <span className="v-grad">Every client yours.</span></>} lede="A booking system and client list built for the shop owner. It fills the diary, takes the deposit and sends the reminder, so you stop chasing."
+            points={["Online booking with deposits on the services you choose", "Text reminders that cut no-shows", "A diary for every chair and a record for every client"]} to="/solutions/barbers-salons" cta="See the booking system">
+            <BrowserShowcase shots={BARBER_SHOTS} alerts={BARBER_ALERTS} url="studio.yourshop.co.uk" />
+          </Story>
         </div>
+      </section>
+
+      <section className="v-sec tone-mint" aria-label="Online stores">
+        <div className="v-wrap">
+          <Story flip eyebrow="Online stores · OneSimpleCommerce" title={<>A shop you can run from <span className="v-grad">your phone.</span></>} lede="Your own store, built around your brand, with a dashboard that shows what needs doing today. No cut of your sales on top of card fees."
+            points={["Know the moment an order lands, pack it and mark it sent", "Stock warnings before you run out", "One plan: a one-off build and a monthly price"]} to="/solutions/commerce" cta="See OneSimpleCommerce">
+            <PhoneShowcase shots={SHOP_PHONE} push={{ app: "Dashboard", title: "New order · £21.15", sub: "Maya Okafor · 1 x Stoneware mug" }} />
+          </Story>
+        </div>
+      </section>
+
+      <section className="v-sec tone-moss" aria-label="Garages and mobile mechanics">
+        <div className="v-wrap">
+          <Story eyebrow="Garages and mobile mechanics · in development" title={<>Customers see you coming. <span className="v-grad">You see every job.</span></>} lede="Jobs, estimates and invoices in one place, plus a private tracking link so customers know when you are on the way."
+            points={["Estimates and invoices without the paperwork", "A live tracking link for every visit", "Built from the back office behind a working mobile mechanic business"]} to="/solutions/garages" cta="The garage platform">
+            <TrackingPhone />
+          </Story>
+        </div>
+      </section>
+
+      <section className="v-sec tone-sand" aria-label="Websites">
+        <div className="v-wrap">
+          <Story flip eyebrow="Websites · from £189" title={<>A site that gets you <span className="v-grad">found and trusted.</span></>} lede="Fixed-price websites for trades, shops, clinics and services: clear, fast, easy to act on and set up so nearby customers can find you."
+            points={["Launch and Growth packages at fixed prices", "Hosting, backups and fixes looked after", "Local search set up from day one"]} to="/packages" cta="Websites and packages">
+            <div className="hs__work"><img src={work[0].img.d} alt={`${work[0].name} website`} width={1440} height={900} loading="lazy" /></div>
+          </Story>
+        </div>
+      </section>
+
+      <section className="v-sec tone-bone" aria-label="Small things that do the work">
+        <div className="v-wrap">
+          <h2 className="h-title">Small things that <em className="ser">do the work.</em></h2>
+          <Reveal><WidgetWall /></Reveal>
+        </div>
+      </section>
+
+      <section className="h-state" aria-label="About the agency">
+        <div className="v-wrap"><Statement text="You run the business. We take care of everything that keeps it online: the website, the store, the bookings, the payments and the people who answer when something needs fixing." /></div>
       </section>
 
       <section className="v-sec tone-mint">
