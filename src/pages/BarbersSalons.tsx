@@ -39,7 +39,7 @@ const FAQ = [
 export default function BarbersSalons() {
   return (
     <Layout>
-      <Seo path="/solutions/barbers-salons" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "Barbers & salons", path: "/solutions/barbers-salons" }]), faqJsonLd(FAQ), {
+      <Seo path="/solutions/barbers-salons" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Barbers & salons", path: "/solutions/barbers-salons" }]), faqJsonLd(FAQ), {
         "@context": "https://schema.org", "@type": "Service", name: "Booking and back-office system for barbers and salons", provider: { "@type": "Organization", name: "OneSimpleSite", url: "https://onesimplesite.co.uk" }, areaServed: "GB", serviceType: "Bespoke booking software", description: "Online booking, deposits, SMS reminders, customer records and a back office for barbershops and hair salons.",
       }]} />
 

@@ -26,7 +26,7 @@ const FAQ = [
 export default function Garages() {
   return (
     <Layout>
-      <Seo path="/solutions/garages" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "Garages & mobile mechanics", path: "/solutions/garages" }]), faqJsonLd(FAQ)]} />
+      <Seo path="/solutions/garages" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Garages & mobile mechanics", path: "/solutions/garages" }]), faqJsonLd(FAQ)]} />
       <section className="v-hero tone-moss gr-hero">
         <div className="v-wrap gr-hero__grid">
           <div>

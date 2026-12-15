@@ -1,15 +1,22 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Bell, CalendarCheck, MessageSquare } from "lucide-react";
+import { ArrowRight, Bell, CalendarCheck, MessageSquare, ShoppingBag, Truck } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
 import { Faq, faqJsonLd, Reveal, Statement } from "@/components/v2/ui";
 import { projects } from "@/data/work";
 import { GENERAL_FAQ, COMMERCE } from "@/data/solutions";
 import { SITE, SOCIAL } from "@/data/site";
-import { HeroCollage, Rotator, Story } from "@/components/v2/homeParts";
+import { HeroCollage, PhotoStage, Rotator, Story } from "@/components/v2/homeParts";
 import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
 import { WidgetWall } from "@/components/v2/widgets";
 import { TrackingPhone } from "@/components/v2/trackingPhone";
+import imgBarbershop from "@/assets/photo/barbershop.webp";
+import imgCeramics from "@/assets/photo/ceramics.webp";
+import imgVan from "@/assets/photo/van.webp";
+import imgGarageDash from "@/assets/photo/garage-dashboard.webp";
+import imgGarageTrack from "@/assets/photo/garage-tracking.webp";
+import mToday from "@/assets/barber/m-today.webp";
+import dOverview from "@/assets/commerce/d-overview.webp";
 import barberToday from "@/assets/barber/today.webp";
 import diary from "@/assets/barber/diary.webp";
 import emails from "@/assets/barber/emails.webp";
@@ -86,7 +93,7 @@ export default function Index() {
         <div className="v-wrap">
           <Story eyebrow="Barbers and salons" title={<>Every chair booked. <span className="v-grad">Every client yours.</span></>} lede="A booking system and client list built for the shop owner. It fills the diary, takes the deposit and sends the reminder, so you stop chasing."
             points={["Online booking with deposits on the services you choose", "Text reminders that cut no-shows", "A diary for every chair and a record for every client"]} to="/solutions/barbers-salons" cta="See the booking system">
-            <BrowserShowcase shots={BARBER_SHOTS} alerts={BARBER_ALERTS} url="studio.yourshop.co.uk" />
+            <PhotoStage photo={{ src: imgBarbershop, alt: "A barbershop with three chairs under warm lights", w: 1400, h: 930 }} desk={{ src: barberToday, alt: "The studio Today screen", w: 1920, h: 1161 }} phone={{ src: mToday, alt: "The studio on a phone", w: 780, h: 1624 }} url="studio.yourshop.co.uk" chip={{ icon: <CalendarCheck size={17} aria-hidden="true" />, title: "New booking", sub: "Jamie Cole · Sat 13:00 · with Theo" }} />
           </Story>
         </div>
       </section>
@@ -95,7 +102,7 @@ export default function Index() {
         <div className="v-wrap">
           <Story flip eyebrow="Online stores · OneSimpleCommerce" title={<>A shop you can run from <span className="v-grad">your phone.</span></>} lede="Your own store, built around your brand, with a dashboard that shows what needs doing today. No cut of your sales on top of card fees."
             points={["Know the moment an order lands, pack it and mark it sent", "Stock warnings before you run out", "One plan: a one-off build and a monthly price"]} to="/solutions/commerce" cta="See OneSimpleCommerce">
-            <PhoneShowcase shots={SHOP_PHONE} push={{ app: "Dashboard", title: "New order · £21.15", sub: "Maya Okafor · 1 x Stoneware mug" }} />
+            <PhotoStage tone="light" photo={{ src: imgCeramics, alt: "Handmade ceramic plates and bowls on a wooden shelf", w: 1400, h: 933 }} desk={{ src: dOverview, alt: "The store dashboard overview", w: 1920, h: 1200 }} phone={{ src: shopMobile, alt: "The store dashboard on a phone", w: 780, h: 1688 }} url="dashboard.yourstore.co.uk" chip={{ icon: <ShoppingBag size={17} aria-hidden="true" />, title: "New order · £21.15", sub: "Paid. Ready to pack." }} />
           </Story>
         </div>
       </section>
@@ -104,7 +111,7 @@ export default function Index() {
         <div className="v-wrap">
           <Story eyebrow="Garages and mobile mechanics · in development" title={<>Customers see you coming. <span className="v-grad">You see every job.</span></>} lede="Jobs, estimates and invoices in one place, plus a private tracking link so customers know when you are on the way."
             points={["Estimates and invoices without the paperwork", "A live tracking link for every visit", "Built from the back office behind a working mobile mechanic business"]} to="/solutions/garages" cta="The garage platform">
-            <TrackingPhone />
+            <PhotoStage photo={{ src: imgVan, alt: "A mobile mechanic van driving down a country road", w: 1344, h: 768 }} desk={{ src: imgGarageDash, alt: "The garage back office dashboard", w: 1360, h: 820 }} phone={{ src: imgGarageTrack, alt: "A customer tracking page: your technician is on the way", w: 900, h: 1124 }} url="office.yourgarage.co.uk" chip={{ icon: <Truck size={17} aria-hidden="true" />, title: "On the way", sub: "Arriving about 14:20" }} />
           </Story>
         </div>
       </section>

@@ -24,11 +24,9 @@ export const REPLY_COPY = "We'll reply to you by email.";
 /** Paying online is switched on server-side only; the UI reads this from /api/checkout-status. */
 export const PAGES_FOR_SITEMAP = [
   "/",
-  "/solutions",
   "/solutions/barbers-salons",
   "/solutions/garages",
   "/demo",
-  "/integrations",
   "/pricing",
   "/work",
   "/packages",

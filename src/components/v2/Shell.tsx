@@ -77,7 +77,6 @@ export function Nav() {
                       <span>{s.blurb}</span>
                     </Link>
                   ))}
-                  <Link className="v-dd__all" to="/solutions"><b>See all solutions <ArrowRight size={15} aria-hidden="true" /></b></Link>
                 </div>
               </div>
               {TOP.map((t) => <NavLink key={t.to} to={t.to}>{t.label}</NavLink>)}
@@ -134,7 +133,6 @@ export function Foot() {
               <li><Link to="/work">Work</Link></li>
               <li><Link to="/how-it-works">How it works</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
-              <li><Link to="/integrations">Payments &amp; SMS</Link></li>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/guides">Guides</Link></li>
               <li><Link to="/faq">FAQ</Link></li>

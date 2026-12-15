@@ -1,23 +1,37 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2 } from "lucide-react";
-import { FlowGlow } from "@/components/oss/FlowGlow";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { team } from "@/data/team";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { DottedGrid } from "@/components/ui/DottedGrid";
 import { SITE } from "@/data/site";
+import imgDesk from "@/assets/photo/desk.webp";
+import imgBarbershop from "@/assets/photo/barbershop.webp";
+import imgCeramics from "@/assets/photo/ceramics.webp";
+import imgVan from "@/assets/photo/van.webp";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
+const TOPICS = [
+  { id: "website", label: "A website", icon: Globe, photo: imgDesk, alt: "A laptop on a desk", ask: { q: "Do you have a website now?", opts: ["No website yet", "Yes, it needs replacing", "Yes, it needs updating"] } },
+  { id: "store", label: "An online store", icon: ShoppingBag, photo: imgCeramics, alt: "Handmade plates on a shelf", ask: { q: "About how many products?", opts: ["Under 20", "20 to 100", "More than 100"] } },
+  { id: "booking", label: "Barber or salon booking", icon: CalendarCheck, photo: imgBarbershop, alt: "A barbershop with three chairs", ask: { q: "How many chairs or staff?", opts: ["Just me", "2 to 3", "4 or more"] } },
+  { id: "garage", label: "Garage software", icon: Wrench, photo: imgVan, alt: "A mobile mechanic van on the road", ask: { q: "How big is the team?", opts: ["Just me", "2 to 5", "6 or more"] } },
+  { id: "other", label: "Something else", icon: Sparkles, photo: imgDesk, alt: "A laptop on a desk", ask: { q: "", opts: [] as string[] } },
+] as const;
+
 export default function Contact() {
+  const reduce = useReducedMotion();
+  const [topic, setTopic] = useState<(typeof TOPICS)[number]["id"]>("website");
+  const [detail, setDetail] = useState("");
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [failure, setFailure] = useState("");
+  const t = TOPICS.find((x) => x.id === topic)!;
 
-  const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setValues((v) => ({ ...v, [k]: e.target.value }));
+  const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,17 +44,15 @@ export default function Contact() {
     if (Object.keys(next).length) return;
 
     setStatus("sending");
+    const prefix = `Interested in: ${t.label}${detail ? ` (${t.ask.q} ${detail})` : ""}\n\n`;
     try {
       const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, company_site: honeypot }),
+        body: JSON.stringify({ ...values, message: (prefix + values.message).slice(0, 2000), company_site: honeypot }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok) {
-        setStatus("sent");
-        return;
-      }
+      if (r.ok) { setStatus("sent"); return; }
       if (r.status === 400 && j.fields) setErrors(j.fields);
       setFailure(r.status === 429 ? "Too many attempts. Please wait a few minutes and try again." : j.error || "We couldn't send your message.");
       setStatus("failed");
@@ -50,130 +62,93 @@ export default function Contact() {
     }
   };
 
-  const input = (id: keyof typeof values, label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
-        {label} <span className="font-normal text-muted-foreground">(required)</span>
-      </label>
-      <input
-        id={id}
-        value={values[id]}
-        onChange={set(id)}
-        aria-invalid={Boolean(errors[id as keyof Errors])}
-        aria-describedby={errors[id as keyof Errors] ? `${id}-error` : undefined}
-        aria-required
-        className="input-base text-base"
-        {...extra}
-      />
-      {errors[id as keyof Errors] && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-destructive">
-          {errors[id as keyof Errors]}
-        </p>
-      )}
+  const field = (id: "name" | "email", label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <div className="cf-f">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} value={values[id]} onChange={set(id)} aria-invalid={Boolean(errors[id])} aria-describedby={errors[id] ? `${id}-error` : undefined} aria-required {...extra} />
+      {errors[id] && <p id={`${id}-error`} role="alert" className="cf-err">{errors[id]}</p>}
     </div>
   );
 
   return (
     <Layout>
-      <Seo path="/contact"
-        jsonLd={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])}
-      />
-      <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24">
-        <FlowGlow level={Object.values(values).filter((v) => typeof v === "string" && v.trim()).length * 2 + (status === "sent" ? 4 : 0)} />
-        <DottedGrid className="opacity-30" spacing={32} />
-        <div className="content-width relative z-10 grid gap-10 lg:grid-cols-[1fr_360px]">
-          <div>
-            <h1 className="text-headline">
-              Get in <span className="text-primary">touch</span>
-            </h1>
-            <p className="text-body-lg mt-4 max-w-xl">
-              Got a question? Send a message and we'll reply by email. Ready to start? <Link className="underline underline-offset-4 hover:text-foreground" to="/start">Send a project brief</Link> instead; it gets the details we need.
-            </p>
+      <Seo path="/contact" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
+      <section className="cf">
+        <div className="v-wrap cf__grid">
+          <div className="cf__side">
+            <div className="cf__photo">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img key={t.id} src={t.photo} alt={t.alt} initial={reduce ? false : { opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} />
+              </AnimatePresence>
+              <div className="cf__steps">
+                <b>What happens next</b>
+                <ol>
+                  <li><span>1</span>You tell us what you need.</li>
+                  <li><span>2</span>We reply by email.</li>
+                  <li><span>3</span>You see a written scope and price before anything is built or billed.</li>
+                </ol>
+              </div>
+            </div>
+            <ul className="cf__other">
+              <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+              {team.map((m) => (<li key={m.slug}><span>{m.name}, {m.role}</span><a href={`mailto:${m.email}`}>{m.email}</a></li>))}
+            </ul>
+          </div>
+
+          <div className="cf__card">
+            <h1 className="cf__h">Tell us what you are building.</h1>
+            <p className="v-lede">A few quick taps, then a message. Want to give the full website brief instead? <Link className="underline underline-offset-4" to="/start">Send a project brief</Link>.</p>
 
             {status === "sent" ? (
-              <div role="status" className="bordered-highlight mt-8 p-6">
-                <h2 className="text-title">Message sent</h2>
-                <p className="mt-2 text-muted-foreground">Thanks. We'll reply to {values.email} by email.</p>
+              <div role="status" className="cf__done">
+                <span><Check size={22} aria-hidden="true" /></span>
+                <h2>Message sent</h2>
+                <p>Thanks. We'll reply to {values.email} by email.</p>
+                <Link className="v-btn" to="/work">See our work <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             ) : (
-              <form onSubmit={submit} noValidate className="mt-8 max-w-xl space-y-4">
-                {input("name", "Your name", { autoComplete: "name" })}
-                {input("email", "Email address", { type: "email", autoComplete: "email" })}
-                <div>
-                  <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
-                    Message <span className="font-normal text-muted-foreground">(required)</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    value={values.message}
-                    onChange={set("message")}
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? "message-error" : undefined}
-                    aria-required
-                    className="input-base resize-none text-base"
-                  />
-                  {errors.message && (
-                    <p id="message-error" role="alert" className="mt-1.5 text-sm text-destructive">
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
-                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                  <label>
-                    Leave this empty
-                    <input type="text" name="company_site" tabIndex={-1} autoComplete="off" defaultValue="" />
-                  </label>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  We use your details only to reply. See our <Link className="underline underline-offset-2 hover:text-foreground" to="/privacy">privacy policy</Link>.
-                </p>
-                {status === "failed" && (
-                  <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
-                    {failure} You can also email <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-                  </div>
+              <form onSubmit={submit} noValidate>
+                <fieldset className="cf__chips">
+                  <legend>I am interested in</legend>
+                  {TOPICS.map((x) => (
+                    <label key={x.id} className={topic === x.id ? "on" : ""}>
+                      <input type="radio" name="topic" value={x.id} checked={topic === x.id} onChange={() => { setTopic(x.id); setDetail(""); }} />
+                      <x.icon size={17} aria-hidden="true" />{x.label}
+                    </label>
+                  ))}
+                </fieldset>
+                {t.ask.opts.length > 0 && (
+                  <fieldset className="cf__chips cf__chips--sub">
+                    <legend>{t.ask.q}</legend>
+                    {t.ask.opts.map((o) => (
+                      <label key={o} className={detail === o ? "on" : ""}>
+                        <input type="radio" name="detail" value={o} checked={detail === o} onChange={() => setDetail(o)} />{o}
+                      </label>
+                    ))}
+                  </fieldset>
                 )}
-                <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="btn-primary btn-lg min-h-[44px] justify-center disabled:opacity-70">
-                  {status === "sending" ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending…
-                    </>
-                  ) : (
-                    "Send message"
-                  )}
-                </button>
+                <div className="cf__row">
+                  {field("name", "Your name (required)", { autoComplete: "name" })}
+                  {field("email", "Email address (required)", { type: "email", autoComplete: "email" })}
+                </div>
+                <div className="cf-f">
+                  <label htmlFor="message">Message (required)</label>
+                  <textarea id="message" rows={5} value={values.message} onChange={set("message")} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} aria-required placeholder="What you do, what is getting in the way, and what you would like to change." />
+                  {errors.message && <p id="message-error" role="alert" className="cf-err">{errors.message}</p>}
+                </div>
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Leave this empty<input type="text" name="company_site" tabIndex={-1} autoComplete="off" defaultValue="" /></label></div>
+                {status === "failed" && (
+                  <div role="alert" className="cf-fail">{failure} You can also email <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</div>
+                )}
+                <div className="cf__foot">
+                  <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="v-btn v-btn--pri">
+                    {status === "sending" ? (<><Loader2 className="animate-spin" size={16} aria-hidden="true" /> Sending…</>) : "Send message"}
+                  </button>
+                  <p>We use your details only to reply. See our <Link className="underline underline-offset-2" to="/privacy">privacy policy</Link>.</p>
+                </div>
               </form>
             )}
           </div>
-
-          <aside className="bordered-section h-fit bg-card p-6">
-            <h2 className="text-lg font-semibold">Other ways</h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <span className="block text-muted-foreground">Email</span>
-                <a className="inline-flex min-h-[44px] items-center underline underline-offset-4" href={`mailto:${SITE.email}`}>
-                  {SITE.email}
-                </a>
-              </li>
-              {team.map((m) => (
-                <li key={m.slug}>
-                  <span className="block text-muted-foreground">{m.name}, {m.role}</span>
-                  <a className="inline-flex min-h-[44px] items-center underline underline-offset-4" href={`mailto:${m.email}`}>
-                    {m.email}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <span className="block text-muted-foreground">Starting a project</span>
-                <Link className="inline-flex min-h-[44px] items-center underline underline-offset-4" to="/start">
-                  Project brief
-                </Link>
-              </li>
-            </ul>
-          </aside>
         </div>
       </section>
     </Layout>

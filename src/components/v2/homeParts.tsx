@@ -62,3 +62,29 @@ export function Rotator({ words }: { words: string[] }) {
     </span>
   );
 }
+
+type Img = { src: string; alt: string; w: number; h: number };
+
+/** A real photograph with a framed product screen layered over it, cut off by the edges so it reads as a scene, not a screenshot. */
+export function PhotoStage({ photo, desk, phone, url, chip, tone = "dark" }: { photo: Img; desk: Img; phone?: Img; url: string; chip?: { icon: ReactNode; title: string; sub: string }; tone?: "dark" | "light" }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className={`pst pst--${tone}`}>
+      <img className="pst__bg" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" />
+      <div className="pst__desk">
+        <div className="sc__chrome"><i /><i /><i /><span>{url}</span></div>
+        <img src={desk.src} alt={desk.alt} width={desk.w} height={desk.h} loading="lazy" />
+      </div>
+      {phone && (
+        <div className="pst__phone ph__body">
+          <div className="ph__screen"><PhoneStatus /><img src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} loading="lazy" /></div>
+        </div>
+      )}
+      {chip && (
+        <motion.div className="sc__alert pst__chip" role="status" initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ type: "spring", bounce: 0.25, duration: 0.8, delay: 0.5 }}>
+          <span className="sc__alert-ic">{chip.icon}</span><span><b>{chip.title}</b><small>{chip.sub}</small></span>
+        </motion.div>
+      )}
+    </div>
+  );
+}

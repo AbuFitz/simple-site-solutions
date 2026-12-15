@@ -32,11 +32,9 @@ const Guide = lazy(() => import("./pages/Guide"));
 const WebDesignHub = lazy(() => import("./pages/WebDesignHub"));
 const WebDesignLocation = lazy(() => import("./pages/WebDesignLocation"));
 const Commerce = lazy(() => import("./pages/Commerce"));
-const Solutions = lazy(() => import("./pages/Solutions"));
 const BarbersSalons = lazy(() => import("./pages/BarbersSalons"));
 const Garages = lazy(() => import("./pages/Garages"));
 const Demo = lazy(() => import("./pages/Demo"));
-const Integrations = lazy(() => import("./pages/Integrations"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const DevTemplate = import.meta.env.DEV ? lazy(() => import("./pages/DevTemplate")) : null;
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -76,12 +74,12 @@ const App = () => {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/packages" element={<Packages />} />
           <Route path="/solutions/websites" element={<Navigate to="/packages" replace />} />
-          <Route path="/solutions" element={<Solutions />} />
+          <Route path="/solutions" element={<Navigate to="/" replace />} />
           <Route path="/solutions/barbers-salons" element={<BarbersSalons />} />
           <Route path="/solutions/garages" element={<Garages />} />
-          <Route path="/solutions/custom" element={<Navigate to="/solutions" replace />} />
+          <Route path="/solutions/custom" element={<Navigate to="/" replace />} />
           <Route path="/demo" element={<Demo />} />
-          <Route path="/integrations" element={<Integrations />} />
+          <Route path="/integrations" element={<Navigate to="/solutions/barbers-salons" replace />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/preview" element={<Preview />} />
@@ -96,7 +94,7 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/work" element={<Work />} />
           <Route path="/work/:slug" element={<WorkDetail />} />
-          <Route path="/services" element={<Navigate to="/solutions" replace />} />
+          <Route path="/services" element={<Navigate to="/" replace />} />
           <Route path="/accessibility" element={<Accessibility />} />
           <Route path="/checkout/success" element={<CheckoutSuccess />} />
           <Route path="/checkout/cancel" element={<CheckoutCancel />} />

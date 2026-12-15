@@ -51,7 +51,7 @@ const COMPARE = [
 export default function Commerce() {
   return (
     <Layout>
-      <Seo path="/solutions/commerce" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "OneSimpleCommerce", path: "/solutions/commerce" }])} />
+      <Seo path="/solutions/commerce" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "OneSimpleCommerce", path: "/solutions/commerce" }])} />
       <section className="v-dark bp-hero">
         <div className="v-wrap">
           <p className="bp-eyebrow">OneSimpleCommerce · online stores</p>
