@@ -49,7 +49,7 @@ export default function Terms() {
                 <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
                   <li><strong>Launch (£189):</strong> Up to 3 main website pages and 1 revision round before launch</li>
                   <li><strong>Growth (£489):</strong> Up to 10 main website pages (location pages count towards the allowance), content planning and navigation, one-off advanced on-page SEO, business email setup, basic analytics setup and 3 revision rounds before launch</li>
-                  <li><strong>Enterprise (tailored quotation):</strong> Online shops, customer accounts, portals, advanced booking, CRM connections, payment integrations and larger websites. We agree the functionality, deliverables, ongoing costs and support arrangements before work starts</li>
+                  <li><strong>Enterprise (tailored quotation):</strong> Larger websites, payment integrations and extra functionality on top of a package. We agree the functionality, deliverables, ongoing costs and support arrangements before work starts</li>
                 </ul>
               </section>
 

@@ -15,7 +15,7 @@ export default function Integrations() {
   return (
     <Layout>
       <Seo path="/integrations" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Payments & SMS", path: "/integrations" }]), faqJsonLd(FAQ)]} />
-      <PageHero eyebrow="Payments and SMS" title={<>Deposits and reminders, <span className="v-grad">the way you want them.</span></>} lede="Take payment when someone books. Text them before they are due. Both are designed to match your brand and your rules, not a default template." />
+      <PageHero variant="compact" eyebrow="Payments and SMS" title={<>Deposits and reminders, <span className="v-grad">the way you want them.</span></>} lede="Take payment when someone books. Text them before they are due. Both are designed to match your brand and your rules, not a default template." />
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap v-split">

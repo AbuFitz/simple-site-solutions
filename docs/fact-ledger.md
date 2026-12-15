@@ -29,7 +29,7 @@ Status of every business fact the site relies on. Accessed 2026-10-14. Research 
 |---|---|---|
 | OneSimpleCommerce is a standalone product with one plan: £479 one-time build and £39/month | VERIFIED as the accepted product decision | `osscommerce` ADR 0008 and contracts package, checked 23 November 2026. |
 | Bespoke storefront, merchant dashboard, payments setup, delivery configuration, hosting, security and platform updates | VERIFIED in the current product repository | Marketing app, portal and deployment documentation. Production integrations still have separate launch gates. |
-| 0.5% application fee | BLOCKED | Present in plan data but ADR 0008 says it is not commercially confirmed. Omitted from this site. |
+| No platform transaction fee; merchant pays Stripe processing only | VERIFIED as an accepted decision | `osscommerce` ADR 0012 (accepted 28 Nov 2026) supersedes the earlier 0.5% fee. The portal rejects payments carrying an application fee. Stripe rates are not quoted on the site. Commerce site is not yet live (DNS and Stripe production gates open), so no claim of live merchants. |
 | VAT treatment, exact Commerce build scope and delivery time | BLOCKED | Must be settled in the written order form before checkout or a public promise. |
 | Production customer outcomes, reviews and revenue claims | BLOCKED | No launch evidence; none are claimed. |
 

@@ -111,7 +111,29 @@ export function PayCard() {
   );
 }
 
-export function PageHero({ eyebrow, title, lede, children }: { eyebrow: string; title: ReactNode; lede?: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, lede, children, variant = "default", visual }: { eyebrow: string; title: ReactNode; lede?: string; children?: ReactNode; variant?: "default" | "compact" | "split"; visual?: ReactNode }) {
+  if (variant === "split" && visual) {
+    return (
+      <section className="v-hero">
+        <div className="v-wrap v-hero__grid" style={{ textAlign: "left" }}>
+          <div><p className="bp-eyebrow" style={{ color: "var(--acc)" }}>{eyebrow}</p><h1 className="bp-h1" style={{ maxWidth: "12em" }}>{title}</h1>{lede && <p className="v-lede" style={{ marginLeft: 0 }}>{lede}</p>}{children}</div>
+          <div className="ph-vis">{visual}</div>
+        </div>
+      </section>
+    );
+  }
+  if (variant === "compact") {
+    return (
+      <section className="v-page-hero pg-compact">
+        <div className="v-wrap">
+          <p className="bp-eyebrow" style={{ color: "var(--acc)" }}>{eyebrow}</p>
+          <h1 className="pg-compact__h1">{title}</h1>
+          {lede && <p className="v-lede">{lede}</p>}
+          {children}
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="v-page-hero">
       <div className="v-wrap">

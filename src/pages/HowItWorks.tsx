@@ -23,12 +23,12 @@ export default function HowItWorks() {
       <PageHero eyebrow="How it works" title={<>Talk first. <span className="v-grad">Build second.</span></>} lede="Two routes, both plain: a quoted system built with you, or a fixed-price website you can order from the page." />
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
-          <span className="v-eyebrow">Booking systems, stores and custom software</span>
+          <span className="v-eyebrow">Booking systems and online stores</span>
           <h2 className="v-h2">Quoted, built with you, looked after.</h2>
           <ol className="v-steps">{SYSTEMS.map((s) => <li key={s.t}><b>{s.t}</b><p>{s.d}</p></li>)}</ol>
         </div>
       </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}>
+      <section className="v-sec tone-mint">
         <div className="v-wrap">
           <span className="v-eyebrow">Websites</span>
           <h2 className="v-h2">Fixed price, short process.</h2>
@@ -37,7 +37,7 @@ export default function HowItWorks() {
           <p style={{ marginTop: 20 }}><Link className="v-btn" to="/packages">See packages</Link></p>
         </div>
       </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}>
+      <section className="v-sec tone-sand">
         <div className="v-wrap v-split" style={{ alignItems: "start" }}>
           <div><span className="v-eyebrow">What we need from you</span><h2 className="v-h2">The more you send, the sooner we start.</h2></div>
           <ul className="v-list"><li><span>Your business name and contact details</span></li><li><span>A list of your services and prices</span></li><li><span>Any images or logos you want to use</span></li><li><span>Rough notes on what you want to say. We turn them into clear wording.</span></li></ul>

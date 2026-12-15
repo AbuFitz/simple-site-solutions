@@ -116,7 +116,7 @@
   },
   "/solutions": {
     "title": "Solutions: Booking Systems, Online Stores, Websites | OneSimpleSite",
-    "description": "Bespoke software for small businesses: booking and back-office systems for barbers and salons, online stores, garage job management, custom portals and fixed-price websites."
+    "description": "Booking and client software for barbers and salons, online stores, garage job management and fixed-price websites."
   },
   "/solutions/barbers-salons": {
     "title": "Barber & Salon Booking System with Deposits & SMS Reminders | OneSimpleSite",
@@ -125,10 +125,6 @@
   "/solutions/garages": {
     "title": "Garage & Mobile Mechanic Job Management Software | OneSimpleSite",
     "description": "Jobs, estimates, invoices, payments and live customer tracking links for garages and mobile mechanics. In development, built with real workshops. Talk to us."
-  },
-  "/solutions/custom": {
-    "title": "Custom Business Software: Portals, CRMs, Dashboards | OneSimpleSite",
-    "description": "Bespoke customer portals, simple CRMs, booking systems and management dashboards for UK small businesses. Written scope and price before we build."
   },
   "/demo": {
     "title": "Live Demo: Barber & Salon Booking System | OneSimpleSite",
@@ -140,6 +136,6 @@
   },
   "/pricing": {
     "title": "Pricing: Websites from £189, Stores, Booking Systems | OneSimpleSite",
-    "description": "Fixed-price websites from £189, OneSimpleCommerce stores from £479 plus £39 a month, and booking systems and custom software by written quotation."
+    "description": "Fixed-price websites from £189, OneSimpleCommerce stores from £479 plus £39 a month, and the barber and salon booking system by written quotation."
   }
 }

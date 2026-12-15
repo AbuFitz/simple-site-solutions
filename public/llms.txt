@@ -1,9 +1,9 @@
 # OneSimpleSite
 
-> OneSimpleSite is a UK provider of bespoke software and digital systems for small businesses: booking platforms with deposits and SMS reminders, customer portals, CRMs and management dashboards (for barbers and salons first), plus fixed-price websites. OneSimpleCommerce is our dedicated online-store product. Fixed-price websites for local businesses such as plumbers, electricians, mechanics, cleaners, barbers, tutors, shops and builders. Work is done online.
+> OneSimpleSite is a small UK studio with four offers: a booking system and CRM built for barbers and salons, online stores (OneSimpleCommerce), job software for garages and mobile mechanics (in development), and fixed-price websites. It does not build one-off CRMs for other industries. OneSimpleCommerce is our dedicated online-store product. Fixed-price websites for local businesses such as plumbers, electricians, mechanics, cleaners, barbers, tutors, shops and builders. Work is done online.
 
 ## Key pages
-- [Solutions](https://onesimplesite.co.uk/solutions): booking and back-office systems, online stores, garages (in development), websites and custom systems. Systems are priced by quotation.
+- [Solutions](https://onesimplesite.co.uk/solutions): the barber and salon system (quoted), online stores, garages (in development) and websites.
 - [Barbers and salons](https://onesimplesite.co.uk/solutions/barbers-salons): online booking, deposits, SMS reminders, diary and customer CRM.
 - [Live demo](https://onesimplesite.co.uk/demo): a sandbox barber system with a fictional shop; deposits and SMS are simulated.
 - [Integrations](https://onesimplesite.co.uk/integrations): payments, SMS, calendars and more.

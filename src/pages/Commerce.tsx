@@ -3,7 +3,36 @@ import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
+import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
+import { ShoppingBag, PackageCheck, AlertTriangle } from "lucide-react";
+import dOverview from "@/assets/commerce/d-overview.webp";
+import dOrders from "@/assets/commerce/d-orders.webp";
+import dProducts from "@/assets/commerce/d-products.webp";
+import dInventory from "@/assets/commerce/d-inventory.webp";
+import mOverview from "@/assets/commerce/m-overview.webp";
+import mOrders from "@/assets/commerce/m-orders.webp";
+import mProducts from "@/assets/commerce/m-products.webp";
+import mInventory from "@/assets/commerce/m-inventory.webp";
+import { BentoCard, FitFlow, OrderFeed, StockBars, StoreWithNotice, TOGGLES, ToggleStack } from "@/components/v2/bento";
 
+const DESK: Shot[] = [
+  { src: dOverview, label: "Overview", alt: "The dashboard overview: the next order to ship, order status and sales", w: 1920, h: 1200 },
+  { src: dOrders, label: "Orders", alt: "The orders list with payment and fulfilment status", w: 1920, h: 1200 },
+  { src: dProducts, label: "Products", alt: "The products list", w: 1920, h: 1200 },
+  { src: dInventory, label: "Stock", alt: "Stock levels with low items flagged", w: 1920, h: 1200 },
+];
+const ALERTS = [
+  { icon: <ShoppingBag size={17} aria-hidden="true" />, title: "New order · £21.15", sub: "Paid. Ready to pack." },
+  { icon: <PackageCheck size={17} aria-hidden="true" />, title: "Order sent", sub: "Tracking added. Customer told." },
+  { icon: <ShoppingBag size={17} aria-hidden="true" />, title: "New order · £68.00", sub: "Paid with Apple Pay." },
+  { icon: <AlertTriangle size={17} aria-hidden="true" />, title: "Running low", sub: "Stoneware mug, small: 9 left" },
+];
+const PHONE: Shot[] = [
+  { src: mOverview, label: "Overview", alt: "The dashboard on a phone: the next order to ship", w: 780, h: 1688 },
+  { src: mOrders, label: "Orders", alt: "The orders list on a phone", w: 780, h: 1688 },
+  { src: mProducts, label: "Products", alt: "The products list on a phone", w: 780, h: 1688 },
+  { src: mInventory, label: "Stock", alt: "Stock levels on a phone", w: 780, h: 1688 },
+];
 const START = "/start?package=enterprise&type=Online%20shop";
 
 const LOOP = [
@@ -19,47 +48,80 @@ const COMPARE = [
   { name: "OneSimpleCommerce", lead: "We build it, then run the platform", points: ["A storefront shaped around the business", "Dashboard, payments and operations together", "Hosting, security and updates included"], ours: true },
 ] as const;
 
-function Canvas() {
-  return (
-    <div className="h-store" role="img" aria-label="Illustration of a customer storefront and merchant order dashboard">
-      <div className="h-store__shop" aria-hidden="true">
-        <div className="h-store__nav"><b>north/end</b><span>Shop · Journal · Bag (2)</span></div>
-        <div className="h-store__hero"><small>Small-batch essentials</small><b>Objects for slower days.</b><i>Shop the collection</i></div>
-        <div className="h-store__prods"><i /><i /><i /></div>
-      </div>
-      <div className="h-store__orders" aria-hidden="true">
-        <p><span>Sales today</span><b>£1,284.60</b></p>
-        <div className="h-mini">
-          <div>#1048 · A. Shah · £86.00<em>Paid</em></div>
-          <div>#1047 · J. Miles · £42.00<em className="w">Pack</em></div>
-          <div>#1046 · R. Khan · £116.00<em>Sent</em></div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Commerce() {
   return (
     <Layout>
       <Seo path="/solutions/commerce" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "OneSimpleCommerce", path: "/solutions/commerce" }])} />
-      <section className="v-hero">
-        <div className="v-wrap v-hero__grid">
-          <div>
-            <h1 className="v-h1" style={{ marginTop: 18 }}>A store built around <span className="v-grad">how you sell.</span></h1>
-            <p className="v-lede">A bespoke online store, a calm dashboard, payments and delivery set up together, then hosting, security and updates looked after.</p>
-            <div className="v-actions"><Link className="v-btn v-btn--pri" to={START}>Plan my store</Link><a className="v-btn" href="#inside">See what is inside</a></div>
+      <section className="v-dark bp-hero">
+        <div className="v-wrap">
+          <p className="bp-eyebrow">OneSimpleCommerce · online stores</p>
+          <h1 className="bp-h1">A store built around how you sell. <span className="v-grad">Run from your phone.</span></h1>
+          <div className="v-actions" style={{ marginBottom: 28 }}>
+            <Link className="v-btn v-btn--pri" to={START}>Plan my store</Link>
+            <a className="v-btn" href="#inside">See what is inside</a>
           </div>
-          <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Orders</span></div><div className="h-win__body" style={{ gridTemplateColumns: "1fr" }}><Canvas /></div></div>
+          <BrowserShowcase shots={DESK} alerts={ALERTS} url="dashboard.yourstore.co.uk" />
         </div>
       </section>
 
       <section className="v-sec" id="inside" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
-          <span className="v-eyebrow">One platform, four jobs</span>
-          <h2 className="v-h2">Good for the customer. Quiet for the merchant.</h2>
-          <div className="v-grid v-grid--4">
-            {[["Storefront", "Designed for the brand: products, collections, basket and checkout that follow the business."], ["Dashboard", "Orders, stock and customers in one operating view, on phone or desktop."], ["Payments", "Set up around Stripe, with delivery configured alongside."], ["Operations", "Hosting, security and platform updates looked after."]].map(([t, d]) => <Reveal key={t}><div className="v-card" style={{ height: "100%" }}><h3 className="v-h3">{t}</h3><p>{d}</p></div></Reveal>)}
+          <h2 className="v-h2" style={{ maxWidth: 760 }}>Everything a shop needs, built around yours.</h2>
+          <div className="bn-grid">
+            <Reveal><BentoCard badge="Your brand" title="A storefront that looks like you." sub="Designed around your products and your story, not a shared theme."><StoreWithNotice /></BentoCard></Reveal>
+            <Reveal><BentoCard dark badge="All-in-one" title="Getting the basics done? Done." sub="Payments set up around Stripe, delivery rules and discount codes, together from day one."><ToggleStack items={TOGGLES} /></BentoCard></Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="v-sec tone-mint">
+        <div className="v-wrap v-split">
+          <div>
+            <span className="v-eyebrow">On the go</span>
+            <h2 className="v-h2">Pack orders from the van, the market or the sofa.</h2>
+            <p className="v-lede">The dashboard rearranges itself for a phone. See what needs sending, add tracking and mark it sent in a couple of taps. The customer is told automatically.</p>
+            <ul className="v-list">
+              <li><span><b>Know when someone buys.</b> A paid order shows up the moment it lands.</span></li>
+              <li><span><b>Fix stock on the spot.</b> A low-stock warning before you run out, and a count mode for the shelf.</span></li>
+              <li><span><b>Switch a discount on or off</b> in a tap while a post is going out.</span></li>
+            </ul>
+          </div>
+          <PhoneShowcase shots={PHONE} push={{ app: "Dashboard", title: "New order · £21.15", sub: "Maya Okafor · 1 x Stoneware mug" }} />
+        </div>
+      </section>
+
+      <section className="v-sec">
+        <div className="v-wrap v-split v-split--flip">
+          <div className="bn__vis" style={{ minHeight: 360 }}>
+            <span className="bn__badge bn__badge--dark">Straight pricing</span>
+            <div className="bn-feed" role="img" aria-label="Example order breakdown with no platform fee">
+              <div className="bn-feed__kpi"><small>Customer pays</small><b>£50.00</b></div>
+              <div className="bn-feed__row"><span className="bn-feed__dot">£</span><span>Platform fee</span><em>£0.00</em></div>
+              <div className="bn-feed__row"><span className="bn-feed__dot">S</span><span>Stripe processing</span><em className="w">Stripe's standard rate</em></div>
+              <div className="bn-feed__row"><span className="bn-feed__dot">✓</span><span>Paid to your Stripe account</span><em>The rest</em></div>
+            </div>
+          </div>
+          <div>
+            <span className="v-eyebrow">What stays yours</span>
+            <h2 className="v-h2">No cut of your sales.</h2>
+            <p className="v-lede">You pay Stripe's own processing cost and nothing on top. Payments go straight to your own Stripe account, and your domain, products and customers are yours to take with you.</p>
+            <ul className="v-list">
+              <li><span><b>One plan:</b> {COMMERCE.build} to build and {COMMERCE.monthly} a month.</span></li>
+              <li><span><b>Customers can pay</b> by card, with Apple Pay and Google Pay on devices that support them.</span></li>
+              <li><span><b>Export or erase</b> customer data when you need to.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="v-sec tone-bone">
+        <div className="v-wrap">
+          <span className="v-eyebrow">Behind the counter</span>
+          <h2 className="v-h2" style={{ maxWidth: 760 }}>A dashboard that is quiet to run.</h2>
+          <div className="bn-grid bn-grid--3">
+            <Reveal><BentoCard badge="Orders" title="Every order in one queue." sub="Paid, packed, sent. Update the status and the customer is kept informed."><OrderFeed /></BentoCard></Reveal>
+            <Reveal><BentoCard dark badge="Stock" title="Know before it runs out." sub="Stock moves with every sale, with low items flagged."><StockBars /></BentoCard></Reveal>
+            <Reveal><BentoCard badge="Made for you" title="Sell a service, not just a product." sub="Check coverage by postcode, then supply or supply and fit, in one flow."><FitFlow /></BentoCard></Reveal>
           </div>
         </div>
       </section>
@@ -74,7 +136,7 @@ export default function Commerce() {
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap v-split">
-          <div><span className="v-eyebrow">Custom by default</span><h2 className="v-h2">If it is how the business works, it belongs in the store.</h2><p className="v-lede">The platform covers the dependable commerce work. The build can add the parts that make the business different.</p></div>
+          <div><span className="v-eyebrow">Built to your brand</span><h2 className="v-h2">Your catalogue, your look, your checkout.</h2><p className="v-lede">The platform covers the dependable commerce work. The build can add the parts that make the business different.</p></div>
           <ul className="v-list">
             <li><span><b>Sell a fitted service by postcode.</b> Check coverage, choose supply or fitting, and keep the purchase in one flow.</span></li>
             <li><span><b>Personalise before checkout.</b> Collect the options a maker needs without a form maze.</span></li>

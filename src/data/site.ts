@@ -27,7 +27,6 @@ export const PAGES_FOR_SITEMAP = [
   "/solutions",
   "/solutions/barbers-salons",
   "/solutions/garages",
-  "/solutions/custom",
   "/demo",
   "/integrations",
   "/pricing",

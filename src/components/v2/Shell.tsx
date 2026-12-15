@@ -8,11 +8,10 @@ import locationData from "@/data/locations.json";
 export const WHATSAPP = { href: "https://wa.me/447732420976", display: "07732 420976" };
 
 export const SOLUTIONS = [
-  { to: "/solutions/barbers-salons", label: "Barbers & salons", blurb: "Bookings, deposits, reminders, back office", icon: CalendarCheck },
+  { to: "/solutions/barbers-salons", label: "Barbers & salons", blurb: "Booking and CRM built for the chair", icon: CalendarCheck },
   { to: "/solutions/commerce", label: "Online stores", blurb: "OneSimpleCommerce, your own store", icon: ShoppingBag },
   { to: "/solutions/garages", label: "Garages & mechanics", blurb: "Jobs, invoices, live tracking", icon: Wrench, tag: "In development" },
   { to: "/packages", label: "Websites", blurb: "Fixed-price sites from £189", icon: Globe },
-  { to: "/solutions/custom", label: "Custom systems", blurb: "Portals, CRMs, dashboards", icon: Boxes },
 ] as const;
 
 const TOP = [
@@ -120,7 +119,7 @@ export function Foot() {
         <div className="v-foot__g">
           <div>
             <Link to="/" className="v-logo"><img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={114} height={22} /><img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={114} height={22} /></Link>
-            <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>Bespoke software and websites for small businesses. Booking, stores, back offices and the sites that sit in front of them.</p>
+            <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>A booking system for barbers and salons, online stores, job software for garages and fixed-price websites. Built by one small team.</p>
             <p style={{ marginTop: 14 }}><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
             <p style={{ marginTop: 6 }}><a href={WHATSAPP.href}>WhatsApp {WHATSAPP.display}</a></p>
           </div>

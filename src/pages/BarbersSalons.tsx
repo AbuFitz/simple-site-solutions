@@ -1,18 +1,30 @@
 import { Link } from "react-router-dom";
-import { CalendarClock, CreditCard, MessageSquare, Users, BarChart3, ShieldCheck, Smartphone, Repeat } from "lucide-react";
+import { CalendarCheck, Bell, MessageSquare } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, DashPreview, Faq, faqJsonLd, PayCard, PhoneTexts, Reveal, Stage3D } from "@/components/v2/ui";
+import { CtaBlock, Faq, faqJsonLd, Reveal } from "@/components/v2/ui";
+import { BentoCard } from "@/components/v2/bento";
+import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
+import { ChairLoad, ReminderFlow, SlotGuard } from "@/components/v2/barberVisuals";
+import today from "@/assets/barber/today.webp";
+import diary from "@/assets/barber/diary.webp";
+import emails from "@/assets/barber/emails.webp";
+import mToday from "@/assets/barber/m-today.webp";
+import mDiary from "@/assets/barber/m-diary.webp";
 
-const FEATURES = [
-  { i: CalendarClock, t: "Online booking", d: "Customers pick a service, a barber or stylist and a free time. Only genuinely free times are offered, so double bookings cannot happen." },
-  { i: CreditCard, t: "Deposits", d: "Take a deposit at booking on the services you choose. It comes off the price on the day and refunds by your own notice rules." },
-  { i: MessageSquare, t: "Text reminders", d: "A confirmation straight away, a reminder the day before and another on the day, in your tone of voice. Rebooking link after the visit." },
-  { i: Users, t: "Customer records", d: "Visit history, preferred barber, notes, no-show history and marketing consent, all on one record." },
-  { i: Smartphone, t: "A diary for every chair", d: "A day view with a column per barber or stylist, working hours, time off and walk-ins, on desktop, tablet or phone." },
-  { i: BarChart3, t: "Payments and reports", d: "What was taken, what is held in deposits, busiest days, top services and no-show rates." },
-  { i: Repeat, t: "Change and cancel", d: "Customers move or cancel their own booking from the text. Reminders move with it." },
-  { i: ShieldCheck, t: "Roles and access", d: "Owner, barber and front-desk logins that each see what they should." },
+const DESK: Shot[] = [
+  { src: today, label: "Today", alt: "The studio Today screen: the next appointment, chair load and the day's bookings", w: 1920, h: 1161 },
+  { src: diary, label: "Diary", alt: "The studio diary with a column for each barber", w: 1920, h: 1161 },
+  { src: emails, label: "Messages", alt: "The studio message outbox showing confirmations and reminders", w: 1920, h: 1161 },
+];
+const ALERTS = [
+  { icon: <CalendarCheck size={17} aria-hidden="true" />, title: "New booking", sub: "Jamie Cole · Sat 13:00 · with Theo" },
+  { icon: <Bell size={17} aria-hidden="true" />, title: "Slot closed", sub: "11:00 with Marcus was just taken" },
+  { icon: <MessageSquare size={17} aria-hidden="true" />, title: "Reminder sent", sub: "Callum Reid · tomorrow 11:30" },
+];
+const PHONE: Shot[] = [
+  { src: mToday, label: "Today", alt: "The studio on a phone: the next appointment and the day's numbers", w: 780, h: 1624 },
+  { src: mDiary, label: "Diary", alt: "The studio diary on a phone", w: 780, h: 1688 },
 ];
 
 const FAQ = [
@@ -31,64 +43,68 @@ export default function BarbersSalons() {
         "@context": "https://schema.org", "@type": "Service", name: "Booking and back-office system for barbers and salons", provider: { "@type": "Organization", name: "OneSimpleSite", url: "https://onesimplesite.co.uk" }, areaServed: "GB", serviceType: "Bespoke booking software", description: "Online booking, deposits, SMS reminders, customer records and a back office for barbershops and hair salons.",
       }]} />
 
-      <section className="v-hero">
-        <div className="v-wrap v-hero__grid">
-          <div>
-            <h1 className="v-h1">Booking, deposits and reminders. <span className="v-grad">Run from one back office.</span></h1>
-            <p className="v-lede">Your website brings people in. This is what keeps the chairs full and the diary honest: online booking, deposits that stop no-shows hurting, texts that bring people back, and a back office your team will actually use.</p>
-            <div className="v-actions">
-              <Link className="v-btn v-btn--pri" to="/demo">Try the live demo</Link>
-              <Link className="v-btn" to="/contact">Get a quote</Link>
-            </div>
+      <section className="v-dark bp-hero">
+        <div className="v-wrap">
+          <p className="bp-eyebrow">Booking system and CRM for barbers and salons</p>
+          <h1 className="bp-h1">Every chair booked. <span className="v-grad">Every client yours.</span></h1>
+          <div className="v-actions" style={{ marginBottom: 28 }}>
+            <Link className="v-btn v-btn--pri" to="/demo">Open the live studio</Link>
+            <Link className="v-btn" to="/contact">Get a quote</Link>
           </div>
-          <div className="h-win"><div className="h-win__bar"><i /><i /><i /><span>&nbsp;Back office</span></div><div className="h-win__body"><DashPreview /><PhoneTexts variant="deposit" /></div></div>
+          <BrowserShowcase shots={DESK} alerts={ALERTS} url="studio.yourshop.co.uk" />
         </div>
       </section>
 
       <section className="v-sec">
         <div className="v-wrap">
-          <span className="v-eyebrow">What is in it</span>
-          <h2 className="v-h2">Everything the day needs, nothing it doesn't.</h2>
-          <div className="v-grid v-grid--4">
-            {FEATURES.map((f) => <Reveal key={f.t}><div className="v-card" style={{ height: "100%" }}><div className="v-ico"><f.i size={20} aria-hidden="true" /></div><h3 className="v-h3">{f.t}</h3><p>{f.d}</p></div></Reveal>)}
+          <span className="v-eyebrow">What it fixes</span>
+          <h2 className="v-h2" style={{ maxWidth: 760 }}>The three things that cost a shop money.</h2>
+          <div className="bn-grid bn-grid--3">
+            <Reveal><BentoCard badge="No-shows" title="Clients turn up." sub="Confirmation, reminder and a one-tap change. Empty chairs get refilled, not wasted."><ReminderFlow /></BentoCard></Reveal>
+            <Reveal><BentoCard dark badge="Double bookings" title="The diary is never wrong." sub="A slot that is taken is closed for everyone, even if two people tap it at once."><SlotGuard /></BentoCard></Reveal>
+            <Reveal><BentoCard badge="Busy chairs" title="See the day at a glance." sub="Who is up next, how full each chair is, what is still open."><ChairLoad /></BentoCard></Reveal>
           </div>
         </div>
       </section>
 
-      <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap v-split v-split--flip">
-          <Stage3D height={560} rx={6} ry={16}>
-            <div className="v3__layer v3__float" style={{ left: "2%", top: 0 }}><PayCard /></div>
-            <div className="v3__layer v3__float v3__float--b" style={{ right: "0%", top: 80, transform: "translateZ(100px)" }}><PhoneTexts variant="reminders" /></div>
-          </Stage3D>
+      <section className="v-sec tone-sand">
+        <div className="v-wrap v-split">
           <div>
-            <span className="v-eyebrow">The booking journey</span>
-            <h2 className="v-h2">From search to chair, with the awkward bits handled.</h2>
-            <ol className="v-list" style={{ counterReset: "n" }}>
-              <li><span><b>Pick.</b> Service, barber or "first available", then a time that is genuinely free.</span></li>
-              <li><span><b>Secure.</b> A deposit on the services you choose, taken by card at booking.</span></li>
-              <li><span><b>Remind.</b> Texts at the times you set. A reply or a tap moves or cancels the booking.</span></li>
-              <li><span><b>Serve.</b> Your team marks arrived, in the chair, complete. The balance is taken, a thank-you goes out.</span></li>
-            </ol>
-            <div className="v-actions"><Link className="v-btn" to="/integrations">Payments and SMS in detail</Link></div>
+            <span className="v-eyebrow">On the go</span>
+            <h2 className="v-h2">Run the shop from your pocket.</h2>
+            <p className="v-lede">The studio works on a phone as well as at the front desk. Check who is next between clients, add a walk-in in a few taps, block time for lunch.</p>
+            <ul className="v-list">
+              <li><span><b>Walk-ins and phone bookings</b> go in the same diary as online ones.</span></li>
+              <li><span><b>Block time</b> for lunch, holidays or a day off so nobody can book it.</span></li>
+              <li><span><b>Owner, barber and front desk</b> logins, each seeing what they should.</span></li>
+            </ul>
           </div>
+          <PhoneShowcase shots={PHONE} push={{ app: "Studio", title: "New booking", sub: "Jamie Cole · Sat 13:00 · with Theo" }} />
         </div>
       </section>
 
-      <section className="v-sec" style={{ paddingTop: 0 }}>
+      <section className="v-sec">
         <div className="v-wrap">
-          <div className="v-card v-split" style={{ padding: "clamp(24px,4vw,56px)" }}>
-            <div>
-              <span className="v-eyebrow">Built to be trusted</span>
-              <h2 className="v-h2">The rules live in the database, not just the screen.</h2>
-              <p className="v-lede">A booking system earns trust by never getting the diary wrong. Our barber platform is built on a proper database that refuses overlapping appointments outright, handles UK time (including the clocks changing), and keeps staff, owner and customer access separate. The demo on this site is a browser sandbox that follows the same rules; client builds run on a hosted database.</p>
-            </div>
-            <ul className="v-list">
-              <li><span><b>No double bookings</b> even when two customers tap the same slot at once.</span></li>
-              <li><span><b>UK time done properly,</b> including summer and winter changes.</span></li>
-              <li><span><b>Separate logins</b> for owners, team members and customers.</span></li>
-              <li><span><b>Confirmations and calendar links</b> by email, as well as texts.</span></li>
-            </ul>
+          <span className="v-eyebrow">Your own, not a marketplace</span>
+          <h2 className="v-h2" style={{ maxWidth: 760 }}>Your name on the booking page. Your clients in your list.</h2>
+          <p className="v-lede">Marketplace apps put your shop in a consumer app next to nearby rivals and charge for the clients they send. Booking apps charge by the seat. This is a booking system and client list that belong to your shop.</p>
+          <div className="bp-table" role="table" aria-label="How the options differ">
+            <div role="row" className="bp-table__h"><span role="columnheader" /><span role="columnheader">Marketplace apps</span><span role="columnheader">Subscription booking apps</span><span role="columnheader" className="ours">OneSimpleSite</span></div>
+            <div role="row"><span role="rowheader">Where clients book</span><span data-l="Marketplace apps: ">In the marketplace app, among competitors</span><span data-l="Subscription apps: ">On a page hosted by the app</span><span className="ours" data-l="OneSimpleSite: ">On a page built for your shop</span></div>
+            <div role="row"><span role="rowheader">How it is paid for</span><span data-l="Marketplace apps: ">Commission on clients the marketplace finds, plus a subscription</span><span data-l="Subscription apps: ">A monthly fee, often per team member</span><span className="ours" data-l="OneSimpleSite: ">A quote once, then agreed hosting and support</span></div>
+            <div role="row"><span role="rowheader">Your client list</span><span data-l="Marketplace apps: ">On their platform</span><span data-l="Subscription apps: ">On their platform</span><span className="ours" data-l="OneSimpleSite: ">Yours, with export</span></div>
+            <div role="row"><span role="rowheader">Look and rules</span><span data-l="Marketplace apps: ">Their layout and policies</span><span data-l="Subscription apps: ">Their layout, some settings</span><span className="ours" data-l="OneSimpleSite: ">Your services, deposits and notice rules</span></div>
+          </div>
+          <p className="bp-foot">Based on providers' public pricing pages, checked 15 December 2026. Rates and plans change, so check theirs. Card processing fees apply with any provider.</p>
+        </div>
+      </section>
+
+      <section className="v-sec tone-bone">
+        <div className="v-wrap">
+          <span className="v-eyebrow">Everything in the studio</span>
+          <h2 className="v-h2">One place for the day.</h2>
+          <div className="v-grid v-grid--4">
+            {[["Online booking", "Service, barber or first available, then a time that is genuinely free."], ["Deposits", "On the services you choose. Notice rules decide what is refunded."], ["Messages", "Confirmations and reminders at the times you set, with a link to change."], ["Client records", "Visit history, preferred barber, notes and no-show history on one record."], ["A diary per chair", "Day and week views with a column for every barber, on desktop or phone."], ["Time off and walk-ins", "Block time, add walk-ins, and keep the online diary honest."], ["Calendar links", "Clients add the appointment to their own calendar from the email."], ["Roles", "Owner, barber and front-desk access that matches the job."]].map(([t, d]) => <Reveal key={t}><div className="v-card" style={{ height: "100%" }}><h3 className="v-h3">{t}</h3><p>{d}</p></div></Reveal>)}
           </div>
         </div>
       </section>

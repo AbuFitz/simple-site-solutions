@@ -3,6 +3,7 @@ import { Wrench, FileText, Receipt, MapPin, Users, ClipboardList, Car, Lock } fr
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Faq, faqJsonLd, Reveal } from "@/components/v2/ui";
+import { TrackingPhone } from "@/components/v2/trackingPhone";
 
 const FEATURES = [
   { i: ClipboardList, t: "Requests and jobs", d: "Every enquiry becomes a job with a customer, a vehicle, a date and a status. Nothing lives in a notebook." },
@@ -26,11 +27,15 @@ export default function Garages() {
   return (
     <Layout>
       <Seo path="/solutions/garages" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "Garages & mobile mechanics", path: "/solutions/garages" }]), faqJsonLd(FAQ)]} />
-      <section className="v-page-hero">
-        <div className="v-wrap">
-          <h1 className="v-h1" style={{ marginTop: 18 }}>A back office for garages and <span className="v-grad">mobile mechanics.</span></h1>
-          <p className="v-lede">Jobs, estimates, invoices, payments and live tracking links for customers. Built from the system we made for a working mobile mechanic business, and shaped around yours. OneSimpleGarage is a working name and the product is still in development.</p>
-          <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact">Talk to us about your garage</Link><Link className="v-btn" to="/work/fixnow-mechanics">See the mechanic site we built</Link></div>
+      <section className="v-hero tone-moss" style={{ color: "#f3f7f4" }}>
+        <div className="v-wrap v-hero__grid">
+          <div>
+            <p className="bp-eyebrow" style={{ color: "#bfe0d0" }}>For garages and mobile mechanics · in development</p>
+            <h1 className="bp-h1">Customers see you coming. <span style={{ color: "#4fd9a0" }}>You see every job.</span></h1>
+            <p className="v-lede" style={{ color: "#cfe6da" }}>Jobs, estimates, invoices, payments and a live tracking link for every customer. Built from the back office behind a working mobile mechanic business.</p>
+            <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact" style={{ background: "#efebe3", color: "#0e1311" }}>Talk to us about your garage</Link><Link className="v-btn" to="/work/fixnow-mechanics">See the mechanic site we built</Link></div>
+          </div>
+          <TrackingPhone />
         </div>
       </section>
       <section className="v-sec">

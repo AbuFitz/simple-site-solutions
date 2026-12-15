@@ -4,7 +4,7 @@ export const faqs: Faq[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "We have two fixed packages: Launch at £189 (previously £249) for a straightforward website, and Growth at £489 (previously £649) for a fuller website with individual service pages. Enterprise projects such as online shops and portals get a tailored quotation. Each package lists exactly what is included on the packages page. Optional extras and the optional £29/month Hosting & Care plan are priced separately and shown there.",
+      "We have two fixed packages: Launch at £189 (previously £249) for a straightforward website, and Growth at £489 (previously £649) for a fuller website with individual service pages. Larger projects get a tailored quotation, and online stores are sold separately as OneSimpleCommerce. Each package lists exactly what is included on the packages page. Optional extras and the optional £29/month Hosting & Care plan are priced separately and shown there.",
   },
   {
     question: "How long does it take to build my website?",
@@ -39,7 +39,7 @@ export const faqs: Faq[] = [
   {
     question: "Can I choose my own design?",
     answer:
-      "Yes, within the package. We agree the colours, typography and layout with you, using your supplied branding and images, and you get revision rounds to refine it (1 for Launch, 3 for Growth). For a fully bespoke build, such as a shop or customer portal, ask us about Enterprise.",
+      "Yes, within the package. We agree the colours, typography and layout with you, using your supplied branding and images, and you get revision rounds to refine it (1 for Launch, 3 for Growth). For anything larger, ask us about Enterprise.",
   },
   {
     question: "What if I need changes after we launch?",
@@ -74,7 +74,7 @@ export const faqs: Faq[] = [
   {
     question: "What industries do you work with?",
     answer:
-      "Mostly local UK businesses: plumbers, electricians, mechanics, cleaners, barbers and salons, tutors, small shops and builders. If you are somewhere else, such as a shop or a customer portal, ask us about Enterprise.",
+      "Mostly local UK businesses: plumbers, electricians, mechanics, cleaners, barbers and salons, tutors, small shops and builders. If you are somewhere else or need something larger, ask us about Enterprise.",
   },
   {
     question: "Can I see examples of your work?",

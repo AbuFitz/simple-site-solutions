@@ -1,21 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Boxes, CalendarCheck, ChevronDown, Globe, ShoppingBag, Wrench } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Globe, LayoutGrid, Package, Wrench } from "lucide-react";
 
 /**
  * Navigation copied from the OneSimpleCommerce site (Header.tsx): a floating glass pill, a highlight that glides between links,
  * a menu that rises out of the bar on a spring, and on phones a sheet that drops from the bar. Styles live in styles/nav.css.
  */
-const ICON = { cal: CalendarCheck, bag: ShoppingBag, wrench: Wrench, globe: Globe, boxes: Boxes } as const;
+const ICON = { cal: CalendarDays, bag: Package, wrench: Wrench, globe: Globe, boxes: LayoutGrid } as const;
 const spring = { type: "spring", bounce: 0.15, duration: 0.3 } as const;
 
 export const PRODUCT = [
-  { href: "/solutions/barbers-salons", label: "Booking and back office", note: "Bookings, deposits, reminders and a diary your team uses", icon: "cal" },
+  { href: "/solutions/barbers-salons", label: "Barbers and salons", note: "Booking, deposits, reminders and a CRM built for the chair", icon: "cal" },
   { href: "/solutions/commerce", label: "Online stores", note: "OneSimpleCommerce: your own store and dashboard", icon: "bag" },
   { href: "/packages", label: "Websites", note: "Fixed-price sites from £189", icon: "globe" },
   { href: "/solutions/garages", label: "Garages and mechanics", note: "Jobs, invoices and live tracking. In development", icon: "wrench" },
-  { href: "/solutions/custom", label: "Custom systems", note: "Portals, CRMs and dashboards shaped around you", icon: "boxes" },
 ] as const;
 const LINKS = [{ href: "/demo", label: "Live demo" }, { href: "/work", label: "Work" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/contact", label: "Contact" }] as const;
 const MORE = [{ href: "/about", label: "About" }, { href: "/guides", label: "Guides" }] as const;
@@ -23,8 +22,8 @@ const MORE = [{ href: "/about", label: "About" }, { href: "/guides", label: "Gui
 function Wordmark() {
   return (
     <span className="logo">
-      <img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={125} height={24} />
-      <img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={125} height={24} />
+      <img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={118} height={24} />
+      <img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={118} height={24} />
     </span>
   );
 }
@@ -89,12 +88,12 @@ export function Header() {
                 <ul className="links">
                   <li onPointerEnter={(e) => { setHover("product"); if (e.pointerType === "mouse") { byHover.current = true; openMenu(); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") { byHover.current = false; closeMenu(); } }}>
                     <button type="button" className="lk" aria-expanded={menu} aria-haspopup="true" aria-current={productActive ? "page" : undefined} onClick={() => { if (byHover.current) { byHover.current = false; openMenu(); } else setMenu((m) => !m); }} onFocus={() => setHover("product")}>
-                      {hover === "product" && <motion.i layoutId="hl" className="hl" transition={spring} />}<span>Solutions</span><ChevronDown className="chev" size={15} aria-hidden="true" />
+                      <span>Solutions</span><ChevronDown className="chev" size={15} aria-hidden="true" />
                     </button>
                   </li>
                   {LINKS.map((l) => (
                     <li key={l.href} onPointerEnter={() => { setHover(l.href); closeMenu(60); }}>
-                      <Link to={l.href} className="lk" aria-current={here(l.href) ? "page" : undefined} onFocus={() => setHover(l.href)}>{hover === l.href && <motion.i layoutId="hl" className="hl" transition={spring} />}<span>{l.label}</span></Link>
+                      <Link to={l.href} className="lk" aria-current={here(l.href) ? "page" : undefined} onFocus={() => setHover(l.href)}><span>{l.label}</span></Link>
                     </li>
                   ))}
                 </ul>

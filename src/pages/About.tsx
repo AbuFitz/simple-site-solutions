@@ -24,7 +24,7 @@ export default function About() {
           </div>
         </div>
       </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}>
+      <section className="v-sec tone-bone">
         <div className="v-wrap">
           <span className="v-eyebrow">How we work</span>
           <h2 className="v-h2">Four rules we keep.</h2>
