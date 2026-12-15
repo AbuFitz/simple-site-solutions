@@ -83,8 +83,8 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 
 ## Rebuild: solutions positioning (added)
 - Footer company line (OneSimpleSite Ltd, England and Wales, company number 17552675, registered office 3f Foxhill, Watford WD24 6SX) was taken from the OneSimpleCommerce site. Legal entity row above remains BLOCKED until the owner confirms it.
-- Barber demo (`demos/barber`): fictional shop "Halden & Co.", stock Unsplash photos (credits in `public/img/CREDITS.md`), generated logo, seeded sample data. Deposits and SMS are simulated; sample no-show figures are invented and labelled in the demo. Not to be quoted as results.
+- Barber demo (`demos/barber`): fictional shop "Halden & Co.", stock Unsplash photos (credits in `demos/barber/public/assets/stock/CREDITS.md`), type-only wordmark, seeded synthetic data in its own Supabase project. Deposits and SMS are simulated; sample no-show figures are invented and labelled in the demo. Not to be quoted as results.
 - Case studies PokePieceTCG (IONOS-hosted shop revamp) and Graceful Divine Melts (Shopify revamp) are descriptive only. No outcomes claimed.
 - "OneSimpleGarage" is a working name; the page says in development, grounded in the FixNow OS build.
 - Systems/CRM pricing is by quotation. OneSimpleCommerce £479 build + £39/month comes from the commerce site.
-- `DEMO_URL` (`src/data/site.ts`) points to barber.onesimplesite.co.uk, which is dead until the owner deploys it.
+- `DEMO_URL` (`src/data/site.ts`) points to barber.onesimplesite.co.uk, which is live once the DNS CNAME is added (see docs/deployment.md).

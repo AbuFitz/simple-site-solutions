@@ -51,6 +51,9 @@ How it fails closed: checkout is enabled only if `CHECKOUT_ENABLED`, `PRICING_AP
 - Run `npm run build && npx playwright test` (set `PW_CHROMIUM` if needed) and `npm test`.
 
 ## Barber demo subdomain (owner action)
-1. Create a new Vercel project from this repo with Root Directory `demos/barber` (no env vars).
-2. Add domain `barber.onesimplesite.co.uk` (or `demo-barber...`); create the DNS record Vercel shows.
+1. Vercel project `oss-barber-demo` (Next.js), repo `AbuFitz/simple-site-solutions`, Root Directory `demos/barber`, production branch `Main`.
+2. Env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the `halden-barber-demo` Supabase project, own database, not shared with any other demo), `SITE_URL=https://barber.onesimplesite.co.uk`, `DEMO_MODE=1`. `SUPABASE_SERVICE_ROLE_KEY` is optional: without it persona sign-in still works, but queued emails are not rendered, the contact form does not save and the demo clock cannot be changed.
+3. Database: apply `demos/barber/supabase/migrations/*.sql` in order, then `demos/barber/supabase/seed.sql` (regenerate with `node scripts/seed-sql.mjs`). Re-run the seed to reset the demo.
+4. Domain `barber.onesimplesite.co.uk` is attached to the project. DNS is at GoDaddy: add `CNAME barber -> 697dad017713b65c.vercel-dns-016.com`.
+5. The app sends `frame-ancestors` allowing only onesimplesite.co.uk, so the main site's `/demo` page can embed it.
 3. If the hostname differs, change `DEMO_URL` in `src/data/site.ts`. The `/demo` page loads it in an iframe on click.
