@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, Sparkles, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { team } from "@/data/team";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
@@ -21,28 +21,57 @@ const TOPICS = [
   { id: "other", label: "Something else", icon: Sparkles, photo: imgDesk, alt: "A finished house extension at dusk", ask: { q: "", opts: [] as string[] } },
 ] as const;
 
+type TopicId = (typeof TOPICS)[number]["id"];
+type StepId = "topic" | "detail" | "who" | "message";
+const STEP_TITLE: Record<StepId, string> = { topic: "What do you need?", detail: "", who: "Where should we reply?", message: "Anything we should know?" };
+
 export default function Contact() {
   const reduce = useReducedMotion();
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]["id"]>("website");
+  const [params] = useSearchParams();
+  const initial = TOPICS.find((x) => x.id === params.get("topic"))?.id ?? null;
+  const [topic, setTopic] = useState<TopicId | null>(initial);
+  const [stepNo, setStepNo] = useState(0);
   const [detail, setDetail] = useState("");
   const [values, setValues] = useState({ name: "", email: "", message: "" });
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<Errors & { topic?: string }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [failure, setFailure] = useState("");
-  const t = TOPICS.find((x) => x.id === topic)!;
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
+  const t = TOPICS.find((x) => x.id === topic) ?? TOPICS[0];
+
+  const steps: StepId[] = topic && t.ask.opts.length === 0 ? ["topic", "who", "message"] : ["topic", "detail", "who", "message"];
+  const step = steps[Math.min(stepNo, steps.length - 1)];
+  const last = stepNo === steps.length - 1;
+
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    headRef.current?.focus();
+  }, [stepNo]);
 
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const honeypot = (e.currentTarget.elements.namedItem("company_site") as HTMLInputElement).value;
-    const next: Errors = {};
-    if (values.name.trim().length < 2) next.name = "Your name is required";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Enter an email address like name@example.com";
-    if (values.message.trim().length < 10) next.message = "Tell us a little more (at least 10 characters)";
+  const validate = (which: StepId): boolean => {
+    const next: Errors & { topic?: string } = {};
+    if (which === "topic" && !topic) next.topic = "Choose the one that fits best";
+    if (which === "who") {
+      if (values.name.trim().length < 2) next.name = "Your name is required";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Enter an email address like name@example.com";
+    }
+    if (which === "message" && values.message.trim().length < 10) next.message = "Tell us a little more (at least 10 characters)";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    return Object.keys(next).length === 0;
+  };
 
+  const go = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!validate(step)) return;
+    if (!last) { setStepNo((n) => n + 1); return; }
+    void send(e.currentTarget);
+  };
+
+  const send = async (form: HTMLFormElement) => {
+    const honeypot = (form.elements.namedItem("company_site") as HTMLInputElement).value;
     setStatus("sending");
     const prefix = `Interested in: ${t.label}${detail ? ` (${t.ask.q} ${detail})` : ""}\n\n`;
     try {
@@ -53,7 +82,10 @@ export default function Contact() {
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok) { setStatus("sent"); return; }
-      if (r.status === 400 && j.fields) setErrors(j.fields);
+      if (r.status === 400 && j.fields) {
+        setErrors(j.fields);
+        setStepNo(steps.indexOf(j.fields.message ? "message" : "who"));
+      }
       setFailure(r.status === 429 ? "Too many attempts. Please wait a few minutes and try again." : j.error || "We couldn't send your message.");
       setStatus("failed");
     } catch {
@@ -69,6 +101,8 @@ export default function Contact() {
       {errors[id] && <p id={`${id}-error`} role="alert" className="cf-err">{errors[id]}</p>}
     </div>
   );
+
+  const title = step === "detail" ? t.ask.q : STEP_TITLE[step];
 
   return (
     <Layout>
@@ -97,7 +131,6 @@ export default function Contact() {
 
           <div className="cf__card">
             <h1 className="cf__h">Tell us what you are building.</h1>
-            <p className="v-lede">A few quick taps, then a message. Want to give the full website brief instead? <Link className="underline underline-offset-4" to="/start">Send a project brief</Link>.</p>
 
             {status === "sent" ? (
               <div role="status" className="cf__done">
@@ -107,45 +140,69 @@ export default function Contact() {
                 <Link className="v-btn" to="/work">See our work <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             ) : (
-              <form onSubmit={submit} noValidate>
-                <fieldset className="cf__chips">
-                  <legend>I am interested in</legend>
-                  {TOPICS.map((x) => (
-                    <label key={x.id} className={topic === x.id ? "on" : ""}>
-                      <input type="radio" name="topic" value={x.id} checked={topic === x.id} onChange={() => { setTopic(x.id); setDetail(""); }} />
-                      <x.icon size={17} aria-hidden="true" />{x.label}
-                    </label>
-                  ))}
-                </fieldset>
-                {t.ask.opts.length > 0 && (
-                  <fieldset className="cf__chips cf__chips--sub">
-                    <legend>{t.ask.q}</legend>
-                    {t.ask.opts.map((o) => (
-                      <label key={o} className={detail === o ? "on" : ""}>
-                        <input type="radio" name="detail" value={o} checked={detail === o} onChange={() => setDetail(o)} />{o}
-                      </label>
-                    ))}
-                  </fieldset>
-                )}
-                <div className="cf__row">
-                  {field("name", "Your name (required)", { autoComplete: "name" })}
-                  {field("email", "Email address (required)", { type: "email", autoComplete: "email" })}
+              <form onSubmit={go} noValidate className="cw">
+                <div className="cw__meta">
+                  <span>Step {stepNo + 1} of {steps.length}</span>
+                  <div className="cw__bar" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={stepNo + 1} aria-label="Form progress"><i style={{ width: `${((stepNo + 1) / steps.length) * 100}%` }} /></div>
                 </div>
-                <div className="cf-f">
-                  <label htmlFor="message">Message (required)</label>
-                  <textarea id="message" rows={5} value={values.message} onChange={set("message")} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} aria-required placeholder="What you do, what is getting in the way, and what you would like to change." />
-                  {errors.message && <p id="message-error" role="alert" className="cf-err">{errors.message}</p>}
+
+                <h2 className="cw__q" ref={headRef} tabIndex={-1}>{title}</h2>
+
+                <div className="cw__body" key={step}>
+                  {step === "topic" && (
+                    <fieldset className="cw__opts cw__opts--grid">
+                      <legend className="sr-only">I am interested in</legend>
+                      {TOPICS.map((x) => (
+                        <label key={x.id} className={topic === x.id ? "on" : ""}>
+                          <input type="radio" name="topic" value={x.id} checked={topic === x.id} onChange={() => { setTopic(x.id); setDetail(""); setErrors({}); }} />
+                          <x.icon size={22} aria-hidden="true" /><b>{x.label}</b>
+                        </label>
+                      ))}
+                      {errors.topic && <p role="alert" className="cf-err">{errors.topic}</p>}
+                    </fieldset>
+                  )}
+
+                  {step === "detail" && (
+                    <fieldset className="cw__opts">
+                      <legend className="sr-only">{t.ask.q}</legend>
+                      {t.ask.opts.map((o) => (
+                        <label key={o} className={detail === o ? "on" : ""}>
+                          <input type="radio" name="detail" value={o} checked={detail === o} onChange={() => setDetail(o)} /><b>{o}</b>
+                        </label>
+                      ))}
+                      <p className="cw__hint">Optional. It helps us give you a sensible first answer.</p>
+                    </fieldset>
+                  )}
+
+                  {step === "who" && (
+                    <div className="cw__fields">
+                      {field("name", "Your name", { autoComplete: "name" })}
+                      {field("email", "Email address", { type: "email", autoComplete: "email" })}
+                      <p className="cw__hint">We reply by email. We use your details only to reply.</p>
+                    </div>
+                  )}
+
+                  {step === "message" && (
+                    <div className="cf-f">
+                      <label htmlFor="message" className="sr-only">Message</label>
+                      <textarea id="message" rows={6} value={values.message} onChange={set("message")} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} aria-required placeholder="What you do, what is getting in the way, and what you would like to change." />
+                      {errors.message && <p id="message-error" role="alert" className="cf-err">{errors.message}</p>}
+                    </div>
+                  )}
                 </div>
+
                 <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Leave this empty<input type="text" name="company_site" tabIndex={-1} autoComplete="off" defaultValue="" /></label></div>
                 {status === "failed" && (
                   <div role="alert" className="cf-fail">{failure} You can also email <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</div>
                 )}
-                <div className="cf__foot">
+
+                <div className="cw__nav">
+                  {stepNo > 0 && <button type="button" className="v-btn" onClick={() => { setErrors({}); setStatus("idle"); setStepNo((n) => n - 1); }}><ArrowLeft size={16} aria-hidden="true" /> Back</button>}
                   <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="v-btn v-btn--pri">
-                    {status === "sending" ? (<><Loader2 className="animate-spin" size={16} aria-hidden="true" /> Sending…</>) : "Send message"}
+                    {status === "sending" ? (<><Loader2 className="animate-spin" size={16} aria-hidden="true" /> Sending…</>) : last ? "Send message" : (<>Continue <ArrowRight size={16} aria-hidden="true" /></>)}
                   </button>
-                  <p>We use your details only to reply. See our <Link className="underline underline-offset-2" to="/privacy">privacy policy</Link>.</p>
                 </div>
+                {last && <p className="cw__fine">See our <Link className="underline underline-offset-2" to="/privacy">privacy policy</Link>.</p>}
               </form>
             )}
           </div>

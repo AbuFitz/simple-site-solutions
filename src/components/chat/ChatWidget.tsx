@@ -53,7 +53,7 @@ export function ChatWidget() {
           type="button"
           aria-expanded={false}
           aria-controls="sid-chat"
-          aria-label="Open chat with Sid, our website assistant"
+          aria-label="Open chat with Sid, our assistant"
           onMouseEnter={loadPanel}
           onFocus={loadPanel}
           onClick={() => {

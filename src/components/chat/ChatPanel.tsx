@@ -7,7 +7,7 @@ interface Msg { id: string; role: "user" | "assistant"; content: string; actions
 
 const STORE = "oss-sid-chat-v1";
 const MAX_CHARS = 500;
-const WELCOME: Msg = { id: "welcome", role: "assistant", content: "Hi, I'm Sid. Ask me about packages, prices or timings." };
+const WELCOME: Msg = { id: "welcome", role: "assistant", content: "Hi, I'm Sid. Ask me about websites, online stores, booking systems or garage software, and what they cost." };
 const PROMPTS = ["What do packages cost?", "How long does it take?", "What is included?"];
 
 const uid = () => Math.random().toString(36).slice(2, 10);

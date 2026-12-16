@@ -6,7 +6,7 @@ import { faqJsonLd, Reveal } from "@/components/v2/ui";
 import { projects } from "@/data/work";
 import { GENERAL_FAQ } from "@/data/solutions";
 import { SITE, SOCIAL } from "@/data/site";
-import { HeroCollage } from "@/components/v2/homeParts";
+import { HeroCollage, Rotator } from "@/components/v2/homeParts";
 import { WidgetBoard } from "@/components/v2/widgets";
 import imgBarber from "@/assets/photo/barber-client.webp";
 import imgCeramics from "@/assets/photo/ceramics.webp";
@@ -17,7 +17,12 @@ import shopMobile from "@/assets/commerce/m-overview.webp";
 
 
 
-const SHOWN = ["pokepiece-tcg", "graceful-divine-melts", "fixnow-mechanics"];
+const ROTATE = ["barbers.", "salons.", "mechanics.", "shops.", "trades."];
+const STORIES = [
+  { slug: "pokepiece-tcg", job: "An existing shop that needed to feel like a proper collector's store.", built: "A new storefront on their own IONOS shop, with shopping by game and delivery clear before checkout." },
+  { slug: "graceful-divine-melts", job: "A small maker who needed a shop as considered as the product.", built: "A Shopify storefront with help choosing a scent by mood, bundles and custom scent requests." },
+  { slug: "fixnow-mechanics", job: "A mobile mechanic who needed quote requests, fast, from people searching from the roadside.", built: "A multi-step quote form, a page for every area covered and a call button on every page." },
+] as const;
 
 const org = {
   "@context": "https://schema.org",
@@ -39,7 +44,6 @@ const OFFERS = [
 ];
 
 export default function Index() {
-  const work = SHOWN.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean);
   return (
     <Layout>
       <Seo path="/" jsonLd={[org, faqJsonLd([...GENERAL_FAQ])]} />
@@ -47,8 +51,8 @@ export default function Index() {
       <section className="h-hero h-hero--collage">
         <div className="v-wrap h-hero__grid">
           <div>
-            <h1 className="gt"><span>Get found.</span> <span className="gt__m">Get booked.</span> <span>Get paid.</span></h1>
-            <p className="v-lede">Websites, online stores and booking systems for UK small businesses. Priced up front, and looked after once you are live.</p>
+            <h1 className="gt"><span>More customers</span> <span className="gt__m"><span>for </span><span className="sr-only">your business.</span><span aria-hidden="true"><Rotator words={ROTATE} /></span></span></h1>
+            <p className="v-lede">Websites, online stores and booking systems for UK small businesses. Priced up front, built around how you work, and looked after once you are live.</p>
             <div className="v-actions">
               <Link className="v-btn v-btn--pri" to="/contact">Tell us about your business <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="v-btn" to="/pricing">See pricing</Link>
@@ -61,13 +65,13 @@ export default function Index() {
       <section className="v-sec" aria-label="What we build" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
           <h2 className="h-title">Pick the problem you have.</h2>
-          <div className="oc">
+          <div className="ofr">
             {OFFERS.map((o) => (
               <Reveal key={o.to}>
-                <Link to={o.to} className="oc__c">
+                <Link to={o.to} className="ofr__c">
                   <img src={o.img} alt={o.alt} width={1400} height={930} loading="lazy" />
-                  <span className="oc__s" />
-                  <div className="oc__t"><small>{o.tag}</small><h3>{o.title}</h3><p>{o.line}</p><span className="oc__go">{o.cta} <ArrowRight size={15} aria-hidden="true" /></span></div>
+                  <span className="ofr__s" />
+                  <div className="ofr__t"><small>{o.tag}</small><h3>{o.title}</h3><p>{o.line}</p><span className="ofr__go">{o.cta} <ArrowRight size={15} aria-hidden="true" /></span></div>
                 </Link>
               </Reveal>
             ))}
@@ -77,8 +81,8 @@ export default function Index() {
 
       <section className="v-sec tone-bone" aria-label="Small things that do the work">
         <div className="v-wrap">
-          <h2 className="h-title">The small stuff, <em className="ser">handled.</em></h2>
-          <p className="v-lede" style={{ marginBottom: 6 }}>The details we sweat so you do not have to.</p>
+          <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
+          <p className="v-lede" style={{ marginBottom: 6 }}>Deposits, reminders, stock and fees. The things that eat your week, done quietly.</p>
           <Reveal><WidgetBoard /></Reveal>
         </div>
       </section>
@@ -87,27 +91,31 @@ export default function Index() {
         <div className="v-wrap">
           <h2 className="h-title">Start the way that suits you.</h2>
           <div className="ws">
-            <Reveal><Link to="/packages" className="ws__c"><small>Websites</small><h3>Order it online.</h3><p>Pick a package, send your details and we build it. No call needed.</p><span>See the packages <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
-            <Reveal><Link to="/start?package=enterprise&type=Online%20shop" className="ws__c"><small>Online stores</small><h3>Fill in a short brief.</h3><p>Tell us what you sell. You get a written scope and price before anything is built.</p><span>Plan my store <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
-            <Reveal><Link to="/contact" className="ws__c"><small>Barbers, salons and garages</small><h3>Ask for a quote.</h3><p>Send a message about how you work and we reply in writing, at your pace.</p><span>Get a quote <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
+            <Reveal><Link to="/packages" className="ws__c"><h3>Websites</h3><p>Pick a package and order it online.</p><span>See packages <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
+            <Reveal><Link to="/start?package=enterprise&type=Online%20shop" className="ws__c"><h3>Online stores</h3><p>Send a short brief. Get a written price.</p><span>Plan my store <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
+            <Reveal><Link to="/contact" className="ws__c"><h3>Barbers, salons and garages</h3><p>Tell us how you work. Get a quote.</p><span>Get a quote <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
           </div>
         </div>
       </section>
 
       <section className="v-sec">
         <div className="v-wrap">
-          <h2 className="h-title">Proof, not promises.</h2>
-          <div className="v-work">
-            {work.map((p) => (
-              <Reveal key={p.slug}>
-                <Link to={`/work/${p.slug}`}>
-                  <img src={p.img.d} alt={`${p.name} website`} loading="lazy" width={1440} height={900} />
-                  <div><small>{p.sector}</small><h3 className="v-h3">{p.name}</h3><p>{p.line[1]}</p></div>
-                </Link>
-              </Reveal>
-            ))}
+          <h2 className="h-title">Most people arrive without a brief.</h2>
+          <p className="v-lede" style={{ marginBottom: 6 }}>That is fine. We ask the questions, you point at what feels right, and we turn it into a site that works.</p>
+          <div className="stx">
+            {STORIES.map((x) => {
+              const p = projects.find((q) => q.slug === x.slug)!;
+              return (
+                <Reveal key={x.slug}>
+                  <Link to={`/work/${p.slug}`} className="stx__c">
+                    <img src={p.img.d} alt={`${p.name} website`} loading="lazy" width={1440} height={900} />
+                    <div><h3>{p.name}</h3><p><b>The job.</b> {x.job}</p><p><b>What we built.</b> {x.built}</p></div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
-          <p style={{ marginTop: 24 }}><Link className="v-btn" to="/work">All work</Link></p>
+          <p style={{ marginTop: 24 }}><Link className="v-btn" to="/work">See all work</Link></p>
         </div>
       </section>
 

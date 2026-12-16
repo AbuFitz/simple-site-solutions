@@ -15,7 +15,7 @@ export default function About() {
   return (
     <Layout>
       <Seo path="/about" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
-      <PageHero eyebrow="About" title={<>Software that works <span className="v-grad">as hard as you do.</span></>} lede="We build websites, online stores and booking systems for small UK businesses. We started with websites and grew into the systems behind them." />
+      <PageHero eyebrow="About" title={<>Built around the way <span className="v-grad">you actually work.</span></>} lede="We make websites, online stores and booking systems for UK small businesses. Tell us what you need in plain English and we turn it into something that works." />
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
           <span className="v-eyebrow">The team</span>

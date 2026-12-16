@@ -45,8 +45,8 @@ test.describe("Work pages", () => {
       const errors = watchErrors(page);
       await page.goto("/");
       await settle(page);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Get found\.\s*Get booked\.\s*Get paid\./);
-      await expect(page.getByRole("link", { name: "All work" }).first()).toHaveAttribute("href", "/work");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/More customers for your business\./);
+      await expect(page.getByRole("link", { name: "See all work" }).first()).toHaveAttribute("href", "/work");
       expect(errors).toEqual([]);
       await ctx.close();
     }
@@ -235,12 +235,23 @@ test.describe("package selection and brief form", () => {
 
 test.describe("contact", () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  test("validates, sends and shows failure honestly", async ({ page }) => {
+  test("walks step by step, validates, sends and shows failure honestly", async ({ page }) => {
     await page.goto("/contact");
-    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("Step 1 of 4")).toBeVisible();
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await expect(page.getByText("Choose the one that fits best")).toBeVisible();
+    await page.getByLabel("A website").check();
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await expect(page.getByText("Step 2 of 4")).toBeVisible();
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await expect(page.getByRole("heading", { name: "Where should we reply?" })).toBeVisible();
+    await page.getByRole("button", { name: /Continue/ }).click();
     await expect(page.getByText("Your name is required")).toBeVisible();
     await page.getByLabel(/Your name/).fill("Sam");
     await page.getByLabel(/Email address/).fill("sam@example.co.uk");
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText(/at least 10 characters/)).toBeVisible();
     await page.getByLabel(/Message/).fill("A question about the Growth package");
     await page.route("**/api/contact", (r) => r.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ error: "We couldn't send your message. Please email us directly." }) }));
     await page.getByRole("button", { name: "Send message" }).click();

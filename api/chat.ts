@@ -23,9 +23,10 @@ const A = (label: string, href: string): ChatAction => ({ label, href });
 export function directAnswer(question: string): { reply: string; actions: ChatAction[] } | null {
   switch (classify(question)) {
     case "chitchat":
-      return { reply: "Hi, I'm Sid, OneSimpleSite's assistant. I can help with packages, prices, how long things take and whether we cover your area. What would you like to know?", actions: [] };
+      return { reply: "Hi, I'm Sid, OneSimpleSite's assistant. I can help with websites, online stores, booking systems for barbers and salons, and garage software: what they are, what they cost and how to start. What would you like to know?", actions: [] };
     case "price":
-      return { reply: "Our fixed-price packages are Launch at £189 (up to 3 pages) and Growth at £489 (up to 10 pages, with advanced on-page SEO, business email and analytics setup). Enterprise projects such as shops and portals get a tailored quotation. Everything each one includes is listed on the packages page.", actions: [A("See packages and prices", "/packages"), A("Start your project", "/start")] };
+      if (/\b(barber|salon|booking|bookings|shop|store|commerce|garage|mechanic|crm|ecommerce)\b/i.test(question)) return null;
+      return { reply: "Our fixed-price packages are Launch at £189 (up to 3 pages) and Growth at £489 (up to 10 pages, with advanced on-page SEO, business email and analytics setup). Online stores through OneSimpleCommerce are £479 to build plus £39 a month, with no platform fee on sales. Booking systems for barbers and salons, and garage software, are quoted after we hear how you work. Enterprise website projects get a tailored quotation.", actions: [A("See packages and prices", "/packages"), A("See all pricing", "/pricing")] };
     case "time":
       return { reply: "We estimate 5 to 7 working days for Launch and 10 to 14 for Growth. That counts from when we have the agreed information, assets and first payment, so late content moves the date. They're estimates, not promises.", actions: [A("How it works", "/how-it-works"), A("Start your project", "/start")] };
     case "human":

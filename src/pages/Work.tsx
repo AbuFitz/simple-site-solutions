@@ -22,12 +22,12 @@ export default function Work() {
   return (
     <Layout>
       <Seo path="/work" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Our work", path: "/work" }])} />
-      <PageHero variant="compact" eyebrow="Work" title={<>Stores, systems and sites <span className="v-grad">we have built.</span></>} lede="Real businesses and our own platforms. What we built, and what it is for. No invented results." />
+      <PageHero variant="compact" eyebrow="Work" title={<>Real businesses. <span className="v-grad">Real sites.</span></>} lede="What each business needed, and what we built for it. No invented results." />
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
           <span className="v-eyebrow">Platforms</span>
-          <h2 className="v-h2">Systems you can use.</h2>
+          <h2 className="v-h2">Try the booking system.</h2>
           <div className="v-card v-split" style={{ marginTop: 36, padding: "clamp(24px,4vw,48px)" }}>
             <div>
               <span className="v-chip">Live demo · fictional business</span>

@@ -13,27 +13,55 @@ export interface KnowledgeDoc {
   link?: { label: string; href: string };
 }
 
-export const ALLOWED_PRICES = ["£189", "£249", "£489", "£649", "£244.50", "£49", "£39", "£29", "£59", "£19", "£29/month"];
+export const ALLOWED_PRICES = ["£479", "£189", "£249", "£489", "£649", "£244.50", "£49", "£39", "£29", "£59", "£19", "£29/month", "£39/month"];
 
 export const KNOWLEDGE: KnowledgeDoc[] = [
   {
     id: "about",
     title: "What OneSimpleSite does",
-    text: "OneSimpleSite provides web design and development for businesses across the UK. It builds fixed-price websites for local businesses such as plumbers, electricians, mechanics, cleaners, barbers and salons, tutors, small shops and builders. Work is done online. Each fixed-price site is designed around the business using the customer's details, branding and images.",
-    keywords: ["who", "what", "do", "about", "company", "services", "website", "design", "build", "uk", "nationwide"],
+    text: "OneSimpleSite builds websites, online stores and booking systems for UK small businesses. There are four offers: a booking system and customer CRM for barbers and salons; online stores through OneSimpleCommerce; job software for garages and mobile mechanics, which is in development; and fixed-price websites for local businesses such as plumbers, builders, cleaners, tutors and shops. It does not build one-off CRMs for other industries. Work is done online and prices are stated up front.",
+    keywords: ["who", "what", "do", "about", "company", "services", "offer", "offers", "build", "uk", "nationwide", "products"],
     link: { label: "About us", href: "/about" },
+  },
+  {
+    id: "barber",
+    title: "Booking system for barbers and salons",
+    text: "A booking system and customer CRM for barbers and salons, built around the shop owner: online booking, deposits to cut no-shows, text reminders, a diary for every chair or stylist, and a customer list with visit history. It is quoted rather than fixed-price, because scope varies with locations, staff, deposits and what needs importing from the app used today. Moving customers and upcoming bookings across from another booking app is usually possible, and we check what can be exported first. The owner owns their customer data. A working sandbox demo with a fictional shop is available; in it deposits and texts are simulated and no card is charged. No price is published for this system, so never give one.",
+    keywords: ["barber", "barbers", "barbershop", "salon", "salons", "hair", "hairdresser", "booking", "bookings", "appointment", "appointments", "diary", "crm", "chair", "stylist", "no-show", "reminder", "reminders", "sms", "text", "deposit", "deposits", "demo", "treatwell", "fresha", "switch", "move"],
+    link: { label: "Barbers and salons", href: "/solutions/barbers-salons" },
+  },
+  {
+    id: "commerce",
+    title: "OneSimpleCommerce online stores",
+    text: "OneSimpleCommerce is our online store product: your own storefront and a dashboard for products, orders, stock, customers and delivery rules, with payments through Stripe. One plan: £479 one-time build and £39 per month. There is no platform fee on sales, so the merchant pays Stripe's processing charges and nothing on top. Hosting and updates are looked after. The exact build scope, delivery time and VAT treatment are confirmed in writing before anything is ordered, so do not state them. To start, fill in the short store brief and we reply with a written scope and price.",
+    keywords: ["shop", "store", "stores", "ecommerce", "e-commerce", "commerce", "sell", "selling", "products", "orders", "stock", "inventory", "stripe", "shopify", "fees", "fee", "transaction", "onesimplecommerce", "online"],
+    link: { label: "OneSimpleCommerce", href: "/solutions/commerce" },
+  },
+  {
+    id: "garage",
+    title: "Job software for garages and mobile mechanics",
+    text: "OneSimpleGarage is job software for garages and mobile mechanics: jobs, estimates, invoices and a live tracking link customers get for each visit. It is built from a working mobile mechanic business and is still in development, so it is not on the shelf yet. There is no public price. We are looking for a few garages to build with: they get a written scope and price first, and a say in what comes next. It is not a finished product and must not be described as one.",
+    keywords: ["garage", "garages", "mechanic", "mechanics", "mobile", "jobs", "job", "estimate", "estimates", "invoice", "invoices", "tracking", "workshop", "engineer", "onesimplegarage", "car", "vehicle"],
+    link: { label: "Garages and mechanics", href: "/solutions/garages" },
+  },
+  {
+    id: "quoted",
+    title: "How quoted systems work",
+    text: "Booking systems and garage software are quoted. The steps are: talk to us about how the business runs, receive a written scope and price before anything is built, see it working early with the business's own content, then launch with existing data moved across and the system looked after. Use the contact form to start. Fixed-price websites and OneSimpleCommerce stores have published prices.",
+    keywords: ["quote", "quoted", "quotation", "scope", "talk", "custom", "bespoke", "system", "software", "build", "built", "how", "works", "process"],
+    link: { label: "Contact us", href: "/contact" },
   },
   {
     id: "prices",
     title: "Package prices",
-    text: "Two fixed-price packages plus tailored quotations. Launch is £189 (previously £249): up to 3 main website pages, 1 revision round, estimated delivery 5 to 7 working days, £189 paid before work begins. Growth is £489 (previously £649): up to 10 main pages, content planning and navigation, one-off advanced on-page SEO, business email setup, basic analytics setup, 3 revision rounds, estimated delivery 10 to 14 working days, £244.50 to begin and £244.50 before launch. Both include design around the business, mobile-friendly layouts, website copywriting, an enquiry form, contact links, essential SEO, speed optimisation and cookie controls. Enterprise is a tailored quotation for online shops, customer accounts, portals, advanced booking, CRM connections, payment integrations and larger websites.",
+    text: "Two fixed-price packages plus tailored quotations. Launch is £189 (previously £249): up to 3 main website pages, 1 revision round, estimated delivery 5 to 7 working days, £189 paid before work begins. Growth is £489 (previously £649): up to 10 main pages, content planning and navigation, one-off advanced on-page SEO, business email setup, basic analytics setup, 3 revision rounds, estimated delivery 10 to 14 working days, £244.50 to begin and £244.50 before launch. Both include design around the business, mobile-friendly layouts, website copywriting, an enquiry form, contact links, essential SEO, speed optimisation and cookie controls. Enterprise is a tailored quotation for customer accounts, portals, advanced booking, CRM connections, payment integrations and larger websites. Other offers: OneSimpleCommerce online stores are £479 one-time plus £39/month with no platform fee on sales; the barber and salon booking system and the garage software are quoted, with no published price.",
     keywords: ["price", "prices", "cost", "costs", "how", "much", "pricing", "package", "packages", "cheap", "afford", "budget", "launch", "growth", "enterprise", "£"],
     link: { label: "See packages and prices", href: "/packages" },
   },
   {
     id: "which",
     title: "Which package to choose",
-    text: "Launch suits a business that needs a clear website explaining what it does and how to get in touch. Growth suits a business with several services or locations that wants a page for each and a stronger search setup. Enterprise is for online shops, customer portals, integrations and other bespoke projects.",
+    text: "Launch suits a business that needs a clear website explaining what it does and how to get in touch. Growth suits a business with several services or locations that wants a page for each and a stronger search setup. Enterprise is for customer portals, integrations and other bespoke websites. If the need is an online store, point to OneSimpleCommerce; for booking software for a barber or salon, point to the booking system.",
     keywords: ["which", "choose", "recommend", "best", "right", "suit", "difference", "compare", "between"],
     link: { label: "Compare packages", href: "/packages" },
   },
@@ -47,7 +75,7 @@ export const KNOWLEDGE: KnowledgeDoc[] = [
   {
     id: "process",
     title: "How it works",
-    text: "Fill in the project brief with what the business does, where it works and what customers should do. We reply by email to confirm scope, then design and build the pages around the trade and the area. The customer reviews the site, requests the changes the package includes, and it goes live. We do not promise a reply time.",
+    text: "For a fixed-price website, fill in the project brief with what the business does, where it works and what customers should do. We reply by email to confirm scope, then design and build the pages around the trade and the area. The customer reviews the site, requests the changes the package includes, and it goes live. We do not promise a reply time.",
     keywords: ["process", "steps", "start", "begin", "work", "works", "brief", "form", "happens", "next", "order", "get", "started"],
     link: { label: "Start your project", href: "/start" },
   },
@@ -103,7 +131,7 @@ export const KNOWLEDGE: KnowledgeDoc[] = [
   {
     id: "contact",
     title: "Talking to a person",
-    text: "Questions before ordering can be sent through the contact form or by email to hello@onesimplesite.co.uk. To start a project use the project brief. Replies come by email and no reply time is promised. Social accounts are @onesimplesite on Instagram, Facebook, TikTok and LinkedIn.",
+    text: "Questions before ordering can be sent through the contact form, which asks a few quick questions one step at a time, or by email to hello@onesimplesite.co.uk. To start a project use the project brief. Replies come by email and no reply time is promised. Social accounts are @onesimplesite on Instagram, Facebook, TikTok and LinkedIn.",
     keywords: ["contact", "speak", "talk", "person", "human", "call", "phone", "email", "message", "ring", "someone", "team", "help", "support", "instagram", "facebook", "tiktok", "linkedin"],
     link: { label: "Contact us", href: "/contact" },
   },
