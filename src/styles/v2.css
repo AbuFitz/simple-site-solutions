@@ -2180,3 +2180,12 @@ html[data-theme="dark"] .v2 .cstage { background: radial-gradient(70% 80% at 30%
 .v2 .jt .jwx.bleed-r { margin-right: -64px; } .v2 .jt .jwx.bleed-l { margin-left: -64px; } .v2 .jt .jwx.bleed-b { margin-bottom: -56px; }
 @media (max-width: 760px) { .v2 .jt .jwx.bleed-r { margin-right: -34px; } .v2 .jt .jwx.bleed-l { margin-left: -34px; } .v2 .jt .jwx.bleed-b { margin-bottom: -40px; } }
 .v2 .jt .jwx.bleed-l { margin-left: -40px; } .v2 .jt .jwx.bleed-r { margin-right: -52px; }
+
+/* iOS Safari drops animated children under a mask-image, so the phone fade is two gradient overlays instead. */
+@media (max-width: 760px) {
+  .v2 .mq { -webkit-mask-image: none; mask-image: none; position: relative; padding-block: 0; }
+  .v2 .mq::before, .v2 .mq::after { content: ""; position: absolute; left: 0; right: 0; height: 64px; z-index: 2; pointer-events: none; }
+  .v2 .mq::before { top: 0; background: linear-gradient(180deg, #050506, rgba(5,5,6,0)); }
+  .v2 .mq::after { bottom: 0; background: linear-gradient(0deg, #050506, rgba(5,5,6,0)); }
+  .v2 .mq__row { transform: translateZ(0); }
+}

@@ -37,7 +37,7 @@ function Row({ items, dir }: { items: Item[]; dir: "left" | "right" }) {
       <ul className="mq__track">
         {loop.map((it, i) => (
           <li key={`${it.key}-${i}`} className={`mq__c mq__c--${it.kind}`} style={{ ["--tint" as string]: it.tint }}>
-            <img src={src(it.key)} alt="" width={it.kind === "d" ? 1600 : 780} height={it.kind === "d" ? 1000 : 1688} loading="lazy" decoding="async" draggable={false} />
+            <img src={src(it.key)} alt="" width={it.kind === "d" ? 1600 : 780} height={it.kind === "d" ? 1000 : 1688} loading="eager" decoding="async" draggable={false} />
           </li>
         ))}
       </ul>
