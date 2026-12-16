@@ -2142,3 +2142,11 @@ html[data-theme="dark"] .v2 .cstage { background: radial-gradient(70% 80% at 30%
 }
 @media (min-width: 761px) { .v2 .mq__track { animation-duration: 150s; } }
 @media (max-width: 760px) { .v2 .mq__card { left: 5%; bottom: 6%; padding: 6px 10px; border-radius: 11px; } .v2 .mq__card b { font-size: 11px; } .v2 .mq__card small { font-size: 10px; } }
+
+/* Final marquee: plain screenshots, no tinted frames or cards. The strip itself runs edge to edge. */
+.v2 .mq { width: 100%; margin-inline: 0; }
+.v2 .mq__c { background: #111; }
+.v2 .mq__c::after { display: none; }
+.v2 .mq__c--d { aspect-ratio: 16 / 10; } .v2 .mq__c--m { aspect-ratio: 390 / 844; }
+.v2 .mq__c img, .v2 .mq__c--d img, .v2 .mq__c--m img { position: static; left: auto; top: auto; transform: none; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; box-shadow: none; }
+.v2 .mq__card { display: none; }
