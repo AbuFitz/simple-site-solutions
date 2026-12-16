@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { PhoneStatus } from "./showcase";
+import { PhoneFrame } from "./showcase";
 import { useEffect, useState, type ReactNode } from "react";
 
 /** Hero artwork: a real studio screen in a browser frame, with a phone showing the store dashboard overlapping it and two alerts that belong to the frames. */
@@ -12,12 +12,7 @@ export function HeroCollage({ desk, phone }: { desk: { src: string; alt: string;
         <div className="sc__chrome"><i /><i /><i /><span>studio.yourshop.co.uk</span></div>
         <img src={desk.src} alt={desk.alt} width={desk.w} height={desk.h} fetchPriority="high" />
       </div>
-      <div className="hc__phone ph__body">
-        <div className="ph__screen">
-          <PhoneStatus />
-          <img src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} />
-        </div>
-      </div>
+      <PhoneFrame className="hc__pf"><img src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} /></PhoneFrame>
     </div>
   );
 }
@@ -68,9 +63,7 @@ export function PhotoStage({ photo, desk, phone, url, tone = "dark" }: { photo: 
         <img src={desk.src} alt={desk.alt} width={desk.w} height={desk.h} loading="lazy" />
       </div>
       {phone && (
-        <div className="pst__phone ph__body">
-          <div className="ph__screen"><PhoneStatus /><img src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} loading="lazy" /></div>
-        </div>
+        <PhoneFrame className="pst__pf"><img src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} loading="lazy" /></PhoneFrame>
       )}
     </div>
   );

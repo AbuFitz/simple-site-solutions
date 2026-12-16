@@ -3,7 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
-import { BrowserShowcase, PhoneStatus, type Shot } from "@/components/v2/showcase";
+import { BrowserShowcase, PhoneFrame, type Shot } from "@/components/v2/showcase";
 import { ShoppingBag, PackageCheck, AlertTriangle } from "lucide-react";
 import dOverview from "@/assets/commerce/d-overview.webp";
 import dOrders from "@/assets/commerce/d-orders.webp";
@@ -70,10 +70,10 @@ export default function Commerce() {
         <div className="v-wrap">
           <h2 className="v-h2">Run the day from one screen.</h2>
           <div className="cm">
-            {[[mOverview, "See what to ship.", "The dashboard on a phone: the next order to ship"], [mOrders, "Every order, one queue.", "The orders list on a phone"], [mInventory, "Stock before it runs out.", "Stock levels on a phone"]].map(([src, cap, alt]) => (
+            {([[mOverview, "See what to ship.", "The dashboard on a phone: the next order to ship", "full"], [mOrders, "Every order, one queue.", "The orders list on a phone", "crop"], [mInventory, "Stock before it runs out.", "Stock levels on a phone", "tilt"]] as const).map(([src, cap, alt, mode]) => (
               <Reveal key={cap}>
-                <figure className="cm__f">
-                  <div className="ph__body"><div className="ph__screen"><PhoneStatus /><img src={src} alt={alt} width={780} height={1688} loading="lazy" /></div></div>
+                <figure className={`cm__f cm__f--${mode}`}>
+                  <div className="cm__stage"><PhoneFrame className={mode === "tilt" ? "pf--tilt" : ""}><img src={src} alt={alt} width={780} height={1688} loading="lazy" /></PhoneFrame></div>
                   <figcaption>{cap}</figcaption>
                 </figure>
               </Reveal>

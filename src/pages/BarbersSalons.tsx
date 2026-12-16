@@ -23,8 +23,8 @@ const ALERTS = [
   { icon: <MessageSquare size={17} aria-hidden="true" />, title: "Reminder sent", sub: "Callum Reid · tomorrow 11:30" },
 ];
 const PHONE: Shot[] = [
-  { src: mToday, label: "Today", alt: "The studio on a phone: the next appointment and the day's numbers", w: 780, h: 1624 },
-  { src: mDiary, label: "Diary", alt: "The studio diary on a phone", w: 780, h: 1688 },
+  { src: mToday, label: "Today", alt: "The studio on a phone: the next appointment and the day's numbers", w: 780, h: 1734 },
+  { src: mDiary, label: "Diary", alt: "The studio diary on a phone", w: 780, h: 1734 },
 ];
 
 const FAQ = [

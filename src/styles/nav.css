@@ -98,3 +98,7 @@ html[data-theme=dark] .vn{--glass:linear-gradient(180deg,rgba(26,26,32,.9),rgba(
 .vn .sheet{position:fixed;top:calc(env(safe-area-inset-top,0px) + 88px);left:12px;right:12px;max-height:calc(100dvh - 104px);background:color-mix(in srgb,var(--pop) 86%,transparent);z-index:60}
 .vn .sheet-bk{position:fixed;inset:0;z-index:55}
 .vn .menu .mi > span { color: var(--ink); margin-top: 0; }
+/* centre logo, toggle and button on the same line */
+.vn .logo img{transform:translateY(3.5px)}
+.vn .toggle-wrap{display:flex;align-items:center;height:38px}
+.vn .tgl{display:block}
