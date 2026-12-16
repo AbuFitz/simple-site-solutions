@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, Monitor, Pencil, RefreshCw, Smartphone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Monitor, Pencil, RefreshCw, Smartphone } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
 import { DottedGrid } from "@/components/ui/DottedGrid";

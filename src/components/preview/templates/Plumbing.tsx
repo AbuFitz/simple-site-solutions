@@ -1,5 +1,5 @@
 import "@fontsource-variable/manrope";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { AreaMap, AreasList, Btn, Chip, ContactList, FooterCols, Header, Kicker, TopBar, ctaHeading, patterns, tokens, type TProps } from "./kit";
 
 /** Plumbers & heating: a "what's the problem?" triage hero, big service rows and a pipe-line process. Phone first. */

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight, Check, Minus } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Reveal } from "@/components/v2/ui";
@@ -12,7 +12,7 @@ import imgVan from "@/assets/photo/garage-work.webp";
 const PLANS = [
   { photo: imgDesk, alt: "Client websites shown in browser windows", name: "Websites", price: "£189", unit: "from", line: "Launch £189 or Growth £489.", points: ["3 or 10 pages", "Design, copy and an enquiry form", "Live in 5 to 14 working days"], to: "/packages", cta: "Compare packages" },
   { photo: imgCeramics, alt: "A FixNow online store on desktop and mobile", name: "Online stores", price: COMMERCE.build, unit: `then ${COMMERCE.monthly} a month`, line: "Your own store and dashboard.", points: ["£0 platform fee", "Payments and delivery set up", "Hosting and updates looked after"], to: "/solutions/commerce", cta: "See OneSimpleCommerce" },
-  { photo: imgBarbershop, alt: "A barbershop with three chairs", name: "Barbers and salons", price: "£29", unit: "a month", line: "Everything for the shop owner, one price.", points: ["Booking, deposits and reminders", "Client list and diary per chair", "We move your customers across"], to: "/solutions/barbers-salons", cta: "See the booking system" },
+  { photo: imgBarbershop, alt: "A barbershop with three chairs", name: "Barbers and salons", price: "£29", unit: "a month", line: "Everything for the shop owner, one price.", points: ["Online booking and a diary for every chair", "Client list and booking emails", "We move your customers across"], to: "/solutions/barbers-salons", cta: "See the booking system" },
   { photo: imgVan, alt: "A mechanic working under a vehicle bonnet", tag: "In development", name: "Garages", price: "Coming soon", unit: "no public price yet", line: "Jobs, invoices and live tracking.", points: ["Estimates and invoices", "A tracking link for every visit", "Talk to us to be among the first"], to: "/contact", cta: "Talk to us" },
 ] as const;
 

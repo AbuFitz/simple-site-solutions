@@ -89,3 +89,12 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 - Systems/CRM pricing is by quotation. OneSimpleCommerce £479 build + £39/month comes from the commerce site.
 - `DEMO_URL` (`src/data/site.ts`) points to barber.onesimplesite.co.uk, which is live once the DNS CNAME is added (see docs/deployment.md).
 - Barber and salon booking system: £29 a month (stated by the owner, 16 Dec 2026). Whether there is any set-up fee is not stated, so none is claimed.
+
+## Reviews and platform support (added 16 December 2026)
+
+| Fact | Status | Source / note |
+|---|---|---|
+| Google review from Tamara for the Graceful Divine Melts store, quoted on `/solutions/shopify` | PROVISIONAL | Text supplied by the owner from a screenshot of the Google listing (review marked "not verified" by Google). Shown as a quote only; no star rating or review count is claimed. Confirm the reviewer is happy to be quoted. |
+| We back up before changes and show a demo before launch (Shopify and IONOS pages) | PROVISIONAL | Process supplied by the owner on 16 December 2026. |
+| Deposits and text reminders are optional extras, not part of the £29 a month | PROVISIONAL | Owner instruction, 16 December 2026. SMS is charged per message by the provider. |
+| Business phone number | BLOCKED | Not yet supplied. `SITE.phone` in `src/data/site.ts` is empty, so the contact page shows no phone row until it is filled in. |

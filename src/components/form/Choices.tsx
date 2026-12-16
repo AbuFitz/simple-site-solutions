@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "@/components/icons";
 import { sharedFeatures, type Addon, type PackageTier, hosting } from "@/data/packages";
 
 /** Round tick used by single choice cards. */

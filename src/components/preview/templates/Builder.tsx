@@ -1,6 +1,6 @@
 import "@fontsource/dm-serif-display/400.css";
 import "@fontsource-variable/dm-sans";
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/icons";
 import { AreaMap, AreasList, Btn, Chip, ContactList, FooterCols, Kicker, ctaHeading, patterns, tokens, type TProps } from "./kit";
 
 /** Builders & renovation: architectural and calm. A big serif over drawing-paper lines, a ruled index of work, a project-stage rail and a scoped enquiry. */

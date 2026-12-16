@@ -10,7 +10,7 @@ import { Seo } from "@/components/seo/Seo";
 import { PayOnline } from "@/components/PayOnline";
 import { DottedGrid } from "@/components/ui/DottedGrid";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, ArrowRight, ArrowLeft, Send, Loader2 } from "lucide-react";
+import { Check, ArrowRight, ArrowLeft, Send, Loader2 } from "@/components/icons";
 import { Progress } from "@/components/ui/progress";
 import { addons as addonData, hosting, packages as packageData, getPackage, getAddon } from "@/data/packages";
 import { AddonChoice, MonthlyChoice, PackageChoice } from "@/components/form/Choices";

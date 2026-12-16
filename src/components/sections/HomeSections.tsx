@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, MapPin } from "@/components/icons";
 import { packages } from "@/data/packages";
 import { categories } from "@/lib/preview/categories";
 import { faqs } from "@/data/faqs";

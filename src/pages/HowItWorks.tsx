@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Activity, FileSignature, CreditCard, LifeBuoy, Users, ShieldCheck, Globe, ShoppingBag, CalendarCheck, Wrench, MessageSquare, FileText, Hammer, Rocket, MousePointerClick, ClipboardList, Eye, Check } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, Activity, FileSignature, CreditCard, LifeBuoy, Users, ShieldCheck, Globe, ShoppingBag, CalendarCheck, Wrench, MessageSquare, FileText, Hammer, Rocket, MousePointerClick, ClipboardList, Eye, Check } from "@/components/icons";
+import type { LucideIcon } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock } from "@/components/v2/ui";
@@ -41,7 +41,7 @@ const ROUTES: Route[] = [
   },
   {
     id: "booking", label: "Barbers and salons", icon: CalendarCheck,
-    lede: "Online booking, deposits, reminders and a diary for every chair, set up around your shop.",
+    lede: "Online booking and a diary for every chair, set up around your shop. Deposits and text reminders are optional extras.",
     time: "We confirm the plan and timing with you in writing.",
     steps: [
       { icon: MessageSquare, t: "Talk", d: "One conversation about your chairs, services and how bookings work now." },
@@ -49,8 +49,8 @@ const ROUTES: Route[] = [
       { icon: Hammer, t: "Set up", d: "Your services, prices and team added, with customers moved across." },
       { icon: Rocket, t: "Go live", d: "Your booking link replaces the old one, and old bookings are honoured." },
     ],
-    you: ["Your services, prices and staff", "An export from your current booking app, if you have one", "Your deposit rules"],
-    we: ["Booking page and diary", "Deposits and text reminders", "Moving your customers across"],
+    you: ["Your services, prices and staff", "An export from your current booking app, if you have one", "Your deposit rules, if you add deposits"],
+    we: ["Booking page and diary", "Deposits and text reminders, if you add them", "Moving your customers across"],
     cta: { to: "/contact?topic=booking", label: "Talk to us" },
   },
   {

@@ -10,7 +10,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/bebas-neue/400.css";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
-import { ArrowLeft, ExternalLink, ArrowRight } from "lucide-react";
+import { ArrowLeft, ExternalLink, ArrowRight } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock } from "@/components/v2/ui";

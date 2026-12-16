@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CalendarCheck, Bell, MessageSquare } from "lucide-react";
+import { CalendarCheck, Bell, MessageSquare } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Faq, faqJsonLd, PricePanel, Reveal } from "@/components/v2/ui";
@@ -28,12 +28,12 @@ const PHONE: Shot[] = [
 ];
 
 const FAQ = [
-  { q: "Can I take deposits only for some services?", a: "Yes. Deposits are set per service. Many shops take one for longer or high-value appointments such as colour or a full grooming package, and none for a quick trim. You can also switch deposits off completely." },
+  { q: "Can I take deposits only for some services?", a: "Deposits are an optional extra, not part of the £29 a month. If you add them, they are set per service. Many shops take one for longer or high-value appointments such as colour or a full grooming package, and none for a quick trim. Many shops run without them." },
   { q: "What happens when someone cancels or doesn't turn up?", a: "You set a notice window, for example 24 hours. Cancel outside it and the deposit is refunded automatically. Cancel inside it, or miss the appointment, and the deposit is kept. The rule is yours to set and the system applies it the same way every time." },
-  { q: "How do the text reminders work?", a: "When someone books, the system schedules their messages: confirmation, a reminder before the appointment and a thank-you after. If they move or cancel, the scheduled messages move or stop. In a live build the texts go through an SMS provider, which charges per message. We agree the provider and tell you the rate before you commit." },
+  { q: "How do the text reminders work?", a: "Text reminders are an optional extra, not part of the £29 a month. If you add them, the system schedules messages when someone books: confirmation, a reminder before the appointment and a thank-you after. If they move or cancel, the scheduled messages move or stop. The texts go through an SMS provider, which charges per message. We agree the provider and tell you the rate before you commit." },
   { q: "We already use a booking app. Can you move us across?", a: "Usually. We check what your current provider lets you export, such as customers, services and upcoming bookings, plan the switch so there is no gap, and keep your old setup running until the new one is live." },
   { q: "Does it work for hair salons as well as barbers?", a: "Yes. The same platform runs both. Services, team, wording and rules change; the system underneath does not. The demo lets you switch between a barbershop and a hair studio." },
-  { q: "How much does it cost?", a: "The booking system is £29 a month. It covers online booking, deposits, text reminders, the diary for every chair and your customer list. Tell us about your shop and we will confirm everything in writing before you start." },
+  { q: "How much does it cost?", a: "The booking system is £29 a month. It covers online booking, the diary for every chair and your customer list. Deposits and text reminders can be added as optional extras. Tell us about your shop and we will confirm everything in writing before you start." },
 ];
 
 export default function BarbersSalons() {
@@ -60,7 +60,7 @@ export default function BarbersSalons() {
           <span className="v-eyebrow">What it fixes</span>
           <h2 className="v-h2" style={{ maxWidth: 760 }}>The three things that cost a shop money.</h2>
           <div className="bn-grid bn-grid--3">
-            <Reveal><BentoCard badge="No-shows" title="Clients turn up." sub="Confirmation, reminder and a one-tap change. Empty chairs get refilled, not wasted."><ReminderFlow /></BentoCard></Reveal>
+            <Reveal><BentoCard badge="No-shows" title="Clients turn up." sub="Booking confirmations and a one-tap change, with optional reminder texts. Empty chairs get refilled, not wasted."><ReminderFlow /></BentoCard></Reveal>
             <Reveal><BentoCard dark badge="Double bookings" title="The diary is never wrong." sub="A slot that is taken is closed for everyone, even if two people tap it at once."><SlotGuard /></BentoCard></Reveal>
             <Reveal><BentoCard badge="Busy chairs" title="See the day at a glance." sub="Who is up next, how full each chair is, what is still open."><ChairLoad /></BentoCard></Reveal>
           </div>
@@ -100,7 +100,6 @@ export default function BarbersSalons() {
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap sdl">
           <div className="sdl__h">
-            <span className="v-eyebrow">Already on another booking app?</span>
             <h2 className="h-title">Switching without a gap in your diary.</h2>
           </div>
           <ol className="hiw__steps">
@@ -114,7 +113,6 @@ export default function BarbersSalons() {
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap sdl">
           <div className="sdl__h">
-            <span className="v-eyebrow">Questions</span>
             <h2 className="h-title">Barbers and salons ask.</h2>
             <p><Link className="v-btn" to="/contact?topic=booking">Ask something else</Link></p>
           </div>
@@ -122,7 +120,7 @@ export default function BarbersSalons() {
         </div>
       </section>
 
-      <PricePanel eyebrow="One price" title="£29 a month for the whole shop." lede="Online booking, deposits, reminders and your customer list in one system. Your name on the booking page." cta={{ to: "/contact?topic=booking", label: "Talk to us" }} plan="Booking system" prices={[{ amount: "£29", per: "per month" }]} points={["Online booking for every chair", "Deposits and a cancellation window you set", "Text reminders and confirmations", "Diary, customers and emails in one place"]} foot="Text messages are charged per message by the SMS provider. We agree the rate with you first." />
+      <PricePanel eyebrow="One price" title="£29 a month for the whole shop." lede="Online booking, the diary for every chair and your customer list in one system. Your name on the booking page. Deposits and text reminders are optional extras." cta={{ to: "/contact?topic=booking", label: "Talk to us" }} plan="Booking system" prices={[{ amount: "£29", per: "per month" }]} points={["Online booking for every chair", "Diary, customers and booking emails in one place", "Optional extra: deposits and a cancellation window", "Optional extra: text reminders"]} foot="Deposits and text reminders are optional extras. Texts are charged per message by the SMS provider, and we agree the rate with you first." />
       <CtaBlock primary={{ to: "/contact?topic=booking", label: "Talk to us" }} title="See your shop in it." lede="Tell us about your chairs and how you take bookings now." secondary={{ to: "/demo", label: "Try the barbers and salons demo" }} />
     </Layout>
   );

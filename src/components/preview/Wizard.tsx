@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Briefcase, CalendarCheck, Car, Check, Droplets, FileText, GraduationCap, HardHat, MapPin, Pencil, Phone, Scissors, Sparkles, Store, Zap, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, CalendarCheck, Car, Check, Droplets, FileText, GraduationCap, HardHat, MapPin, Pencil, Phone, Scissors, Sparkles, Store, Zap, type LucideIcon } from "@/components/icons";
 import { Progress } from "@/components/ui/progress";
 import { categories, categoryById } from "@/lib/preview/categories";
 import { buildPreview, cleanName, cleanTown, inferCategory, normaliseUkPhone } from "@/lib/preview/generate";

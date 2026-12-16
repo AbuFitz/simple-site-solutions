@@ -2,7 +2,7 @@ import { addons as addonCatalogue, hosting as hostingCare, pricedPackages } from
 import { Seo } from "@/components/seo/Seo";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, ArrowRight, ArrowLeft, Send, Loader2 } from "lucide-react";
+import { Check, ArrowRight, ArrowLeft, Send, Loader2 } from "@/components/icons";
 
 interface FormData {
   // Step 1: Your Details

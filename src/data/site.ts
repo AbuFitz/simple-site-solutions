@@ -8,6 +8,8 @@ export const SITE = {
   url: "https://onesimplesite.co.uk",
   /** PROVISIONAL: the address used by the existing forms and footer. Confirm the mailbox is monitored. */
   email: "hello@onesimplesite.co.uk",
+  /** Business phone number. Leave empty until the real number is confirmed; the contact page hides the row while empty. */
+  phone: "" as string,
   country: "United Kingdom",
 } as const;
 
@@ -26,6 +28,16 @@ export const PAGES_FOR_SITEMAP = [
   "/",
   "/solutions/barbers-salons",
   "/solutions/garages",
+  "/solutions/shopify",
+  "/solutions/ionos",
+  "/small-jobs/takings",
+  "/small-jobs/diary",
+  "/small-jobs/next-up",
+  "/small-jobs/fees",
+  "/small-jobs/stock",
+  "/small-jobs/rules",
+  "/small-jobs/messages",
+  "/small-jobs/tracking",
   "/demo",
   "/pricing",
   "/work",

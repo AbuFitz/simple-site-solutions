@@ -1,5 +1,5 @@
 import "@fontsource-variable/dm-sans";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "@/components/icons";
 import { AreaMap, AreasList, Btn, ContactList, FooterCols, Kicker, Soft, ctaHeading, patterns, tokens, type TProps } from "./kit";
 
 /** Independent shops: a storefront. Announcement bar, search header, a colour-block hero and department tiles in big type, then a map-led "visit us". */

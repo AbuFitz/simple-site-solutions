@@ -104,3 +104,5 @@ html[data-theme=dark] .vn{--glass:linear-gradient(180deg,rgba(26,26,32,.9),rgba(
 .vn .tgl{display:block}
 /* minimal nav (logo + back link): link sits at the right edge */
 @media(min-width:1101px){.vn .nav>.nav-r{grid-column:3;justify-self:end}}
+.vn .menu .mi > span.ic{display:grid;margin-top:0;color:var(--ac-ink)}
+.vn .mi:nth-child(3n+2) > span.ic{color:var(--teal)}

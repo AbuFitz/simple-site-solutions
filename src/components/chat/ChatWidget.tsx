@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle } from "@/components/icons";
 
 const ChatPanel = lazy(() => import("./ChatPanel"));
 const loadPanel = () => import("./ChatPanel");
@@ -31,6 +31,12 @@ export function ChatWidget() {
     const on = () => setConsented(true);
     window.addEventListener("oss-cookie-consent", on);
     return () => window.removeEventListener("oss-cookie-consent", on);
+  }, []);
+
+  useEffect(() => {
+    const o = () => { setOpen(true); setEverOpened(true); };
+    window.addEventListener("oss-open-chat", o);
+    return () => window.removeEventListener("oss-open-chat", o);
   }, []);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { PhoneStatus } from "./showcase";
 import { motion, useReducedMotion } from "framer-motion";
-import { Navigation } from "lucide-react";
+import { Navigation } from "@/components/icons";
 
 /** The customer's tracking page: a van follows the route to the address while the status updates. Drawn in SVG, not a screenshot. */
 export function TrackingPhone() {

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, MessageCircle, Wrench } from "lucide-react";
-import { team } from "@/data/team";
+import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, MessageCircle, Wrench } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { SITE } from "@/data/site";
@@ -125,7 +124,7 @@ export default function Contact() {
             </div>
             <ul className="cf__other">
               <li><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-              {team.map((m) => (<li key={m.slug}><span>{m.name}, {m.role}</span><a href={`mailto:${m.email}`}>{m.email}</a></li>))}
+              {SITE.phone && <li><span>Phone</span><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></li>}
             </ul>
           </div>
 

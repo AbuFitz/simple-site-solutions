@@ -28,7 +28,7 @@ export default function Work() {
             <div>
               <span className="v-chip">Barbers and salons demo</span>
               <h3 className="v-h3" style={{ marginTop: 14, fontSize: 28 }}>Booking platform for barbers and salons</h3>
-              <p className="v-lede" style={{ marginTop: 10 }}>Online booking, deposits, reminder texts, customer records and a back office, so you can try every part yourself.</p>
+              <p className="v-lede" style={{ marginTop: 10 }}>Online booking, customer records and a back office, plus the optional deposits and reminder texts, so you can try every part yourself.</p>
               <div className="v-actions"><Link className="v-btn v-btn--pri" to="/demo">Open the barbers and salons demo</Link><Link className="v-btn" to="/solutions/barbers-salons">How it works</Link></div>
             </div>
             <DashPreview />

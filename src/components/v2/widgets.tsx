@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Check, Truck } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, Truck } from "@/components/icons";
 
 /** Eight small widgets. None of them loops: each one either runs once when it scrolls into view, follows the scroll, or waits for a tap. */
 
@@ -170,4 +171,29 @@ export function WidgetBoard() {
       <Revenue /><Diary /><Next /><Fee /><Stock /><Rules /><Message /><Route />
     </div>
   );
+}
+
+/** The small jobs as a hairline grid: a floating widget over a dark tile, a caption underneath, each one a page of its own. */
+export function JobsGrid() {
+  const tiles: [string, string, React.ReactNode, string][] = [
+    ["takings", "Takings", <Revenue key="r" />, "t-wide"], ["diary", "Diary", <Diary key="d" />, "t-wide"],
+    ["next-up", "Next up", <Next key="n" />, ""], ["fees", "Fees", <Fee key="f" />, ""], ["stock", "Stock", <Stock key="s" />, ""],
+    ["rules", "Rules", <Rules key="u" />, ""], ["messages", "Messages", <Message key="m" />, ""], ["tracking", "Tracking", <Route key="t" />, ""],
+  ];
+  return (
+    <div className="jgrid">
+      {tiles.map(([slug, label, w, cls]) => (
+        <Link key={slug} to={`/small-jobs/${slug}`} className={`jt ${cls}`}>
+          <div className="jt__v">{w}</div>
+          <span className="jt__c">{label} <ArrowRight size={16} aria-hidden="true" /></span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** The widget that belongs to a small-job page, shown floating beside its headline. */
+export function JobVisual({ slug }: { slug: string }) {
+  const map: Record<string, React.ReactNode> = { takings: <Revenue />, diary: <Diary />, "next-up": <Next />, fees: <Fee />, stock: <Stock />, rules: <Rules />, messages: <Message />, tracking: <Route /> };
+  return <div className="jt__v jt__v--hero">{map[slug] ?? null}</div>;
 }

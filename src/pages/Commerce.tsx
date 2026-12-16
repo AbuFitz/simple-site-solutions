@@ -4,13 +4,12 @@ import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, PricePanel, Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
 import { BrowserShowcase, PhoneFrame, type Shot } from "@/components/v2/showcase";
-import { ShoppingBag, PackageCheck, AlertTriangle } from "lucide-react";
+import { ShoppingBag, PackageCheck, AlertTriangle } from "@/components/icons";
 import dOverview from "@/assets/commerce/d-overview.webp";
 import dOrders from "@/assets/commerce/d-orders.webp";
 import dProducts from "@/assets/commerce/d-products.webp";
 import dInventory from "@/assets/commerce/d-inventory.webp";
-import imgCeramics from "@/assets/photo/store-collage.webp";
-import { PhotoStage } from "@/components/v2/homeParts";
+import { HeroCollage } from "@/components/v2/homeParts";
 import mOverview from "@/assets/commerce/m-overview.webp";
 import mOrders from "@/assets/commerce/m-orders.webp";
 import mProducts from "@/assets/commerce/m-products.webp";
@@ -90,7 +89,7 @@ export default function Commerce() {
       </section>
 
       <section className="v-sec" aria-label="Your catalogue">
-        <div className="v-wrap v-split">
+        <div className="v-wrap v-split cs-split">
           <div>
             <span className="v-eyebrow">Your catalogue</span>
             <h2 className="v-h2">Products, photos and prices in one place.</h2>
@@ -100,11 +99,19 @@ export default function Commerce() {
               <li><span>Delivery rules and discount codes</span></li>
             </ul>
           </div>
-          <PhotoStage tone="light" photo={{ src: imgCeramics, alt: "A FixNow online store on desktop and mobile", w: 1400, h: 900 }} desk={{ src: dProducts, alt: "The products screen of the store dashboard", w: 1920, h: 1200 }} url="dashboard.yourstore.co.uk" />
+          <div className="cstage"><HeroCollage url="dashboard.yourstore.co.uk" desk={{ src: dOverview, alt: "The store dashboard on a desktop: the next order to ship, order status and sales", w: 1920, h: 1200 }} phone={{ src: mProducts, alt: "The products list on a phone", w: 780, h: 1688 }} /></div>
         </div>
       </section>
 
-      <PricePanel eyebrow="One plan" title="One build. One monthly price." lede="We build the store once, then look after it every month. You keep the sales." cta={{ to: START, label: "Plan my store" }} plan="OneSimpleCommerce" prices={[{ amount: COMMERCE.build, per: "one time" }, { amount: COMMERCE.monthly, per: "per month" }]} points={["Storefront and dashboard", "Payments and delivery set up", "Hosting and updates looked after", "£0 platform fee on your sales"]} foot="Card processing is charged by Stripe." />
+      <section className="v-sec" aria-label="Already on another platform" style={{ paddingTop: 0 }}>
+        <div className="v-wrap">
+          <h2 className="h-title">Already on Shopify or IONOS?</h2>
+          <p className="v-lede">You do not have to move. We also build, fix and improve stores and sites on other platforms. We back up first and show you the result before it goes live.</p>
+          <div className="v-actions"><Link className="v-btn" to="/solutions/shopify">Shopify support</Link><Link className="v-btn" to="/solutions/ionos">IONOS support</Link></div>
+        </div>
+      </section>
+
+      <PricePanel eyebrow="Pricing" title="Pay once to build. Then £39 a month." lede="£479 builds your store. £39 a month keeps it hosted, updated and running. There is no platform fee on your sales." cta={{ to: START, label: "Plan my store" }} plan="OneSimpleCommerce" prices={[{ amount: COMMERCE.build, per: "one time", label: "Build", note: "Your store, designed and set up" }, { amount: COMMERCE.monthly, per: "per month", label: "Running it", note: "Hosting, updates and care" }]} points={["Storefront and dashboard", "Payments and delivery set up", "Hosting and updates looked after", "£0 platform fee on your sales"]} foot="Card processing is charged by Stripe." />
       <CtaBlock title="Bring the business. We will build the shop around it." primary={{ to: START, label: "Start with the store brief" }} />
     </Layout>
   );

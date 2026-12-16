@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "@/components/icons";
 import type { PreviewModel, ResolvedPalette } from "@/lib/preview/types";
 import { embedUrl, lookupPlace, normalisePostcode, type Place } from "@/lib/preview/geo";
 

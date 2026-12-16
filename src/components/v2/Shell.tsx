@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowRight, CalendarCheck, Moon, Sun, Menu, ShoppingBag, Wrench, Globe, Boxes, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Moon, Sun, Menu, ShoppingBag, Wrench, Globe, Boxes, X } from "@/components/icons";
 import { SITE, SOCIAL } from "@/data/site";
 import { locationPath } from "@/lib/locationSeo.mjs";
 import locationData from "@/data/locations.json";
@@ -9,7 +9,7 @@ import locationData from "@/data/locations.json";
 export const SOLUTIONS = [
   { to: "/solutions/barbers-salons", label: "Barbers & salons", blurb: "Booking and CRM built for the chair", icon: CalendarCheck },
   { to: "/solutions/commerce", label: "Online stores", blurb: "OneSimpleCommerce, your own store", icon: ShoppingBag },
-  { to: "/solutions/garages", label: "Garages & mechanics", blurb: "Jobs, invoices, live tracking", icon: Wrench, tag: "In development" },
+  { to: "/solutions/garages", label: "Garages & mechanics", blurb: "Jobs, invoices, live tracking", icon: Wrench, tag: "Coming soon" },
   { to: "/packages", label: "Websites", blurb: "Fixed-price sites from £189", icon: Globe },
 ] as const;
 

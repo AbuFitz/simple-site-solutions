@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView, useReducedMotion, AnimatePresence } from "framer-motion";
-import { MessageSquare, CalendarX2, Check } from "lucide-react";
+import { MessageSquare, CalendarX2, Check } from "@/components/icons";
 
 /** Reminder messages that arrive in sequence, ending with a customer moving their own booking. */
 export function ReminderFlow() {

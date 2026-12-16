@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CalendarDays, ChevronDown, Globe, LayoutGrid, Package, Wrench } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Globe, LayoutGrid, Package, Wrench } from "@/components/icons";
 
 /**
  * Navigation copied from the OneSimpleCommerce site (Header.tsx): a floating glass pill, a highlight that glides between links,
@@ -11,10 +11,10 @@ const ICON = { cal: CalendarDays, bag: Package, wrench: Wrench, globe: Globe, bo
 const spring = { type: "spring", bounce: 0.15, duration: 0.3 } as const;
 
 export const PRODUCT = [
-  { href: "/solutions/barbers-salons", label: "Barbers and salons", note: "Booking, deposits, reminders and a CRM built for the chair", icon: "cal" },
+  { href: "/solutions/barbers-salons", label: "Barbers and salons", note: "Online booking, diary and customer list built for the chair", icon: "cal" },
   { href: "/solutions/commerce", label: "Online stores", note: "OneSimpleCommerce: your own store and dashboard", icon: "bag" },
   { href: "/packages", label: "Websites", note: "Fixed-price sites from £189", icon: "globe" },
-  { href: "/solutions/garages", label: "Garages and mechanics", note: "Jobs, invoices and live tracking. In development", icon: "wrench" },
+  { href: "/solutions/garages", label: "Garages and mechanics", note: "Jobs, invoices and live tracking. Coming soon", icon: "wrench" },
 ] as const;
 const LINKS = [{ href: "/work", label: "Work" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/contact", label: "Contact" }] as const;
 const MORE = [{ href: "/about", label: "About" }, { href: "/guides", label: "Guides" }] as const;
@@ -107,9 +107,9 @@ export function Header() {
               </div>
               <AnimatePresence>{menu && (
                 <motion.div className="menu" initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }} transition={spring} onPointerEnter={openMenu} onPointerLeave={(e) => { if (e.pointerType === "mouse") closeMenu(); }}>
-                  <ul>{PRODUCT.map((p, i) => { return (
+                  <ul>{PRODUCT.map((p, i) => { const I = ICON[p.icon]; return (
                     <motion.li key={p.href} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.03 * i }}>
-                      <Link to={p.href} className="mi"><span><b>{p.label}</b><span>{p.note}</span></span></Link>
+                      <Link to={p.href} className="mi"><span className="ic" aria-hidden="true"><I size={24} /></span><span><b>{p.label}</b><span>{p.note}</span></span></Link>
                     </motion.li>); })}</ul>
                 </motion.div>)}</AnimatePresence>
               

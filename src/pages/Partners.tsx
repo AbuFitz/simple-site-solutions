@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Handshake, Link2, Wallet, Loader2 } from "lucide-react";
+import { ArrowRight, Check, Handshake, Link2, Wallet, Loader2 } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { SITE } from "@/data/site";

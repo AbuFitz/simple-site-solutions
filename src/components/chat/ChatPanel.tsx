@@ -1,6 +1,6 @@
 import { FormEvent, Fragment, KeyboardEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUp, RotateCcw, X } from "lucide-react";
+import { ArrowUp, RotateCcw, X } from "@/components/icons";
 
 interface Action { label: string; href: string }
 interface Msg { id: string; role: "user" | "assistant"; content: string; actions?: Action[]; error?: boolean }

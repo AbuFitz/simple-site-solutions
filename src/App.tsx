@@ -34,6 +34,9 @@ const WebDesignLocation = lazy(() => import("./pages/WebDesignLocation"));
 const Commerce = lazy(() => import("./pages/Commerce"));
 const BarbersSalons = lazy(() => import("./pages/BarbersSalons"));
 const Garages = lazy(() => import("./pages/Garages"));
+const SmallJob = lazy(() => import("./pages/SmallJob"));
+const ShopifySupport = lazy(() => import("./pages/PlatformSupport").then((m) => ({ default: m.ShopifySupport })));
+const IonosSupport = lazy(() => import("./pages/PlatformSupport").then((m) => ({ default: m.IonosSupport })));
 const Demo = lazy(() => import("./pages/Demo"));
 const Partners = lazy(() => import("./pages/Partners"));
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -78,6 +81,9 @@ const App = () => {
           <Route path="/solutions" element={<Navigate to="/" replace />} />
           <Route path="/solutions/barbers-salons" element={<BarbersSalons />} />
           <Route path="/solutions/garages" element={<Garages />} />
+          <Route path="/small-jobs/:slug" element={<SmallJob />} />
+          <Route path="/solutions/shopify" element={<ShopifySupport />} />
+          <Route path="/solutions/ionos" element={<IonosSupport />} />
           <Route path="/solutions/custom" element={<Navigate to="/" replace />} />
           <Route path="/demo" element={<Demo />} />
           <Route path="/partners" element={<Partners />} />

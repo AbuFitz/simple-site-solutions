@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { fetchCheckoutStatus, startCheckout } from "@/lib/checkout";
 import { getPackage } from "@/data/packages";
 

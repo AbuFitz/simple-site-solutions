@@ -255,7 +255,7 @@ export function DeviceScene() {
 }
 
 /** One price, shown properly: a dark panel with the pitch on the left and a single white price card on the right. */
-export function PricePanel({ eyebrow, title, lede, cta, plan, prices, points, foot }: { eyebrow: string; title: string; lede: string; cta: { to: string; label: string }; plan: string; prices: { amount: string; per: string }[]; points: string[]; foot?: string }) {
+export function PricePanel({ eyebrow, title, lede, cta, plan, prices, points, foot }: { eyebrow: string; title: string; lede: string; cta: { to: string; label: string }; plan: string; prices: { amount: string; per: string; label?: string; note?: string }[]; points: string[]; foot?: string }) {
   return (
     <section className="v-sec" aria-label="Pricing">
       <div className="v-wrap">
@@ -269,7 +269,11 @@ export function PricePanel({ eyebrow, title, lede, cta, plan, prices, points, fo
           <div className="pnl__c">
             <div className="pnl__in">
               <span className="pnl__tag">{plan}</span>
-              <div className="pnl__prices">{prices.map((x) => <div key={x.per}><b>{x.amount}</b><small>{x.per}</small></div>)}</div>
+              {prices.some((x) => x.label) ? (
+                <div className="pnl__rows">{prices.map((x) => <div key={x.per}><span><strong>{x.label}</strong>{x.note && <em>{x.note}</em>}</span><span><b>{x.amount}</b><small>{x.per}</small></span></div>)}</div>
+              ) : (
+                <div className="pnl__prices">{prices.map((x) => <div key={x.per}><b>{x.amount}</b><small>{x.per}</small></div>)}</div>
+              )}
               <ul>{points.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
             {foot && <p className="pnl__f">{foot}</p>}

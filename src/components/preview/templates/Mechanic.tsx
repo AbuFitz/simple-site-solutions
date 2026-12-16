@@ -2,7 +2,7 @@ import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/barlow/400.css";
 import "@fontsource/barlow/600.css";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 import { AreaMap, AreasList, Btn, ContactList, EnquiryForm, FooterCols, Header, Kicker, TopBar, ctaHeading, patterns, tokens, type TProps } from "./kit";
 
 /** Garages and mechanics: workshop poster style. Hazard-stripe bands, an uppercase condensed headline, a "job sheet" checklist and service tickets. */

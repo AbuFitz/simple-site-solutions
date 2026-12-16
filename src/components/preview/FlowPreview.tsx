@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, Monitor, Smartphone } from "lucide-react";
+import { ChevronDown, Monitor, Smartphone } from "@/components/icons";
 import { buildPreview, encodeInput } from "@/lib/preview/generate";
 import type { PreviewInput } from "@/lib/preview/types";
 import { DeviceFrame } from "./DeviceFrame";

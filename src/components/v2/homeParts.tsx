@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { PhoneFrame } from "./showcase";
 import { useEffect, useState, type ReactNode } from "react";
 
 /** Hero artwork: a real studio screen in a browser frame, with a phone showing the store dashboard overlapping it and two alerts that belong to the frames. */
-export function HeroCollage({ desk, phone }: { desk: { src: string; alt: string; w: number; h: number }; phone: { src: string; alt: string; w: number; h: number } }) {
+export function HeroCollage({ desk, phone, url = "studio.yourshop.co.uk" }: { url?: string; desk: { src: string; alt: string; w: number; h: number }; phone: { src: string; alt: string; w: number; h: number } }) {
   return (
     <div className="hc">
       <div className="hc__desk">
-        <div className="sc__chrome"><i /><i /><i /><span>studio.yourshop.co.uk</span></div>
+        <div className="sc__chrome"><i /><i /><i /><span>{url}</span></div>
         <img src={desk.src} alt={desk.alt} width={desk.w} height={desk.h} fetchPriority="high" />
       </div>
       <PhoneFrame className="hc__pf"><img src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} /></PhoneFrame>

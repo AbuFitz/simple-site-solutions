@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "@/components/icons";
 import { faqs, FAQ_TOPICS, type FaqTopic } from "@/data/faqs";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";

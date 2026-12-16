@@ -2,7 +2,7 @@ import { VisaMark, StripeMark, RoyalMailMark } from "./brandMarks";
 import { ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import { Check, ShoppingBag, MapPin, Package, Percent, CreditCard, Truck, Banknote } from "lucide-react";
+import { Check, ShoppingBag, MapPin, Package, Percent, CreditCard, Truck, Banknote } from "@/components/icons";
 
 /** Shopify-style feature card: pill badge, soft visual panel, black headline, grey subline. */
 export function BentoCard({ badge, dark, title, sub, children, className = "" }: { badge: string; dark?: boolean; title: string; sub: string; children: ReactNode; className?: string }) {

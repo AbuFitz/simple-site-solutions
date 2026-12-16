@@ -126,7 +126,7 @@ export const faqs: Faq[] = [
   {
     topic: "Barbers and salons",
     question: "What does the booking system do?",
-    answer: "Clients book online, pay a deposit if you want one, and get text reminders. You see the day's chairs, each customer's history and what is coming up. You can try every part of it on the live demo, which uses a made-up shop.",
+    answer: "Clients book online. Deposits and text reminders are optional extras you can add. You see the day's chairs, each customer's history and what is coming up. You can try every part of it on the live demo, which uses a made-up shop.",
   },
   {
     topic: "Barbers and salons",

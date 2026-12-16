@@ -1,5 +1,5 @@
 import "@fontsource-variable/nunito";
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 import { AreaMap, AreasList, Btn, Chip, ContactList, EnquiryForm, FooterCols, Header, Kicker, ctaHeading, swipe, tokens, type TProps } from "./kit";
 
 /** Cleaners: soft, round and friendly. Bubble hero, a "choose your clean" picker, a room-by-room checklist and pill-shaped services. */
