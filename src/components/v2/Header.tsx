@@ -56,6 +56,7 @@ export function Header() {
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const bar = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const byHover = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -67,7 +68,7 @@ export function Header() {
   useEffect(() => {
     if (!menu && !mobile) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenu(false); if (mobile) { setMobile(false); burger.current?.focus(); } } };
-    const down = (e: PointerEvent) => { if (!bar.current?.contains(e.target as Node)) { setMenu(false); setMobile(false); } };
+    const down = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) { setMenu(false); setMobile(false); } };
     document.addEventListener("keydown", key); document.addEventListener("pointerdown", down);
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down); };
   }, [menu, mobile]);
@@ -76,7 +77,7 @@ export function Header() {
   const productActive = PRODUCT.some((p) => here(p.href));
 
   return (
-    <div className="vn">
+    <div className="vn" ref={root}>
       <div className="nav-wrap">
         <header className="nav" ref={bar} data-scrolled={scrolled} onPointerLeave={() => setHover(null)}>
           <Link to="/" aria-label="OneSimpleSite home"><Wordmark /></Link>
@@ -101,6 +102,7 @@ export function Header() {
               <div className="nav-r">
                 <div className="toggle-wrap hide-m"><ThemeToggle /></div>
                 <Link className="btn sml pri hide-m" to="/contact">Talk to us <ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link className="btn sml pri mob-cta" to="/contact">Get started</Link>
                 <button ref={burger} type="button" className="burger" aria-expanded={mobile} aria-controls="v-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile((m) => !m)}><i /></button>
               </div>
               <AnimatePresence>{menu && (
@@ -110,18 +112,26 @@ export function Header() {
                       <Link to={p.href} className="mi"><span className="ic"><I size={19} aria-hidden="true" /></span><span><b>{p.label}</b><span>{p.note}</span></span></Link>
                     </motion.li>); })}</ul>
                 </motion.div>)}</AnimatePresence>
-              <AnimatePresence>{mobile && (
-                <motion.div id="v-menu" className="sheet" initial={{ opacity: 0, y: -10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}>
-                  <p className="grp">Solutions</p>
-                  {PRODUCT.map((p, i) => (<motion.div key={p.href} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i, ...spring }}><Link className="row" to={p.href}>{p.label}<ArrowRight size={17} aria-hidden="true" /></Link></motion.div>))}
-                  <p className="grp">Company</p>
-                  {[...LINKS, ...MORE].map((l) => (<Link key={l.href} className="row" to={l.href}>{l.label}<ArrowRight size={17} aria-hidden="true" /></Link>))}
-                  <div className="cta"><Link className="btn pri" to="/contact">Talk to us</Link><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 6px 0" }}><span className="muted">Dark mode</span><ThemeToggle /></div></div>
-                </motion.div>)}</AnimatePresence>
+              
             </>
           )}
         </header>
       </div>
+      {!focused && <AnimatePresence>{mobile && (
+                <>
+                  <motion.div className="sheet-bk" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} />
+                  <motion.div id="v-menu" className="sheet" initial={{ opacity: 0, y: -12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }} transition={{ type: "spring", bounce: 0.18, duration: 0.45 }}>
+                    <Link className="btn pri sheet__cta" to="/start">Tell us about your business <ArrowRight size={17} aria-hidden="true" /></Link>
+                    <p className="grp">What we build</p>
+                    <ul className="sheet__tiles">{PRODUCT.map((p, i) => { const I = ICON[p.icon]; return (
+                      <motion.li key={p.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, ...spring }}>
+                        <Link to={p.href} className="tile"><span className="ic"><I size={20} aria-hidden="true" /></span><b>{p.label}</b></Link>
+                      </motion.li>); })}</ul>
+                    <p className="grp">Explore</p>
+                    <div className="sheet__links">{[...LINKS, ...MORE].map((l) => (<Link key={l.href} className="row" to={l.href} aria-current={here(l.href) ? "page" : undefined}>{l.label}<ArrowRight size={16} aria-hidden="true" /></Link>))}</div>
+                    <div className="sheet__foot"><span className="muted">Dark mode</span><ThemeToggle /></div>
+                  </motion.div>
+                </>)}</AnimatePresence>}
     </div>
   );
 }

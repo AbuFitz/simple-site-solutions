@@ -76,7 +76,7 @@ export function PhoneTexts({ variant = "reminders" }: { variant?: "reminders" | 
   return (
     <div className="v-phone">
       <div className="v-phone__in">
-        <div className="v-phone__hd"><b>Your barber</b>Text message</div>
+        <div className="v-phone__hd"><i aria-hidden="true">B</i><b>Your barber</b><span>Text Message · Today 09:41</span></div>
         {variant === "reminders" ? (
           <>
             <div className="v-bub">Hi Sam, you're booked: Skin fade, Sat 12 at 13:00. Deposit of £5 received. Change or cancel: link<small>Sent straight away</small></div>

@@ -76,3 +76,20 @@ html[data-theme=dark] .vn .mi:nth-child(3n) .ic{color:var(--amber)}
 /* Wordmark artwork carries descender space, so nudge it down to sit on the optical centre line. */
 .vn .logo img{height:30px;width:auto;transform:translateY(4px)}
 .vn .nav-r{align-items:center}
+
+/* Mobile: compact always-visible CTA, blurred page behind the sheet, tiled solutions */
+.vn .mob-cta{display:none}
+@media(max-width:1100px){.vn .mob-cta{display:inline-flex}}
+@media(max-width:380px){.vn .mob-cta{display:none}}
+.vn .sheet-bk{position:fixed;inset:0;z-index:-1;background:rgba(8,12,10,.28);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.vn .sheet{background:color-mix(in srgb,var(--pop) 78%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);padding:14px;display:grid;gap:4px}
+.vn .sheet .sheet__cta{height:56px;width:100%;justify-content:center;gap:10px;font-size:16.5px}
+.vn .sheet .grp{margin:10px 0 0;padding:0 6px;min-height:0;font-size:11.5px;display:block}
+.vn .sheet__tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vn .sheet .tile{display:grid;gap:12px;align-content:space-between;min-height:104px;padding:14px;border-radius:20px;background:var(--line2);border:1px solid var(--line);font-size:15px;line-height:1.15;letter-spacing:-.01em}
+.vn .sheet .tile .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--pop);border:1px solid var(--line)}
+.vn .sheet__links{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.vn .sheet .sheet__links a.row{min-height:46px;padding:0 12px;font-size:15.5px}
+.vn .sheet__foot{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 2px;margin-top:6px;border-top:1px solid var(--line)}
+.vn .sheet{position:fixed;top:calc(env(safe-area-inset-top,0px) + 88px);left:12px;right:12px;max-height:calc(100dvh - 104px);background:color-mix(in srgb,var(--pop) 86%,transparent);z-index:60}
+.vn .sheet-bk{position:fixed;inset:0;z-index:55}

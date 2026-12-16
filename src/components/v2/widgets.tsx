@@ -126,9 +126,11 @@ function Message() {
   }, [inView, reduce]);
   return (
     <Card cls="wb wb-msg" span="half" innerRef={ref}>
-      <small>Text message</small>
-      <p aria-label={full}>{full.slice(0, n)}<i aria-hidden="true" className={n >= full.length ? "done" : ""} /></p>
-      <span style={{ opacity: n >= full.length ? 0.8 : 0 }}><Check size={14} aria-hidden="true" /> Delivered</span>
+      <div className="im-who"><i aria-hidden="true">H</i><b>Halden &amp; Co.</b></div>
+      <small className="im-ts"><b>Text Message</b> · Today 09:41</small>
+      <p className="im-b" aria-label={full}>{full.slice(0, n) || "\u00a0"}<i aria-hidden="true" className={n >= full.length ? "done" : ""} /></p>
+      <p className="im-b im-b--me" style={{ opacity: n >= full.length ? 1 : 0 }}>Can I move it to 14:00?</p>
+      <p className="im-b" style={{ opacity: n >= full.length ? 1 : 0 }}>Done. New time 14:00, and your reminder has moved too.</p>
     </Card>
   );
 }

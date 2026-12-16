@@ -1411,3 +1411,63 @@ html[data-theme="dark"] .v2 .cs__toggle button[aria-pressed="true"] { background
 .v2 .h-hero--collage { overflow-x: clip; overflow-y: visible; }
 .v2 .fq__list summary { grid-template-columns: 120px minmax(0, 1fr) auto; }
 @media (max-width: 640px) { .v2 .fq__list summary { grid-template-columns: minmax(0, 1fr) auto; } .v2 .fq__tag { grid-column: 1 / -1; } }
+
+/* phones: upright, tall enough that the whole app screen shows (no cut tab bar, no tilt) */
+.v2 .hc__phone, .v2 .pst__phone { transform: none !important; aspect-ratio: 9 / 20.2 !important; }
+.v2 .ph__body { aspect-ratio: 9 / 20.2; }
+.v2 .hc__phone .ph__screen img, .v2 .pst__phone .ph__screen img, .v2 .ph__screen img { object-fit: cover; object-position: top center; }
+.v2 .hc__phone { right: 1%; width: min(28%, 232px); box-shadow: 0 50px 80px -30px rgba(0,0,0,.55), 0 14px 30px -12px rgba(0,0,0,.35); }
+
+/* iMessage-style texts: grey received bubbles left, blue sent bubbles right, tails, timestamps */
+.v2 .v-phone__in { gap: 14px; align-content: start; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+.v2 .v-phone__hd { display: grid; justify-items: center; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--vline); margin-bottom: 4px; }
+.v2 .v-phone__hd i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(#a5acb8, #7c8391); color: #fff; font: 600 15px var(--f); font-style: normal; }
+.v2 .v-phone__hd b { font-size: 11.5px; font-weight: 500; }
+.v2 .v-phone__hd span { font-size: 9.5px; color: var(--mut); }
+.v2 .v-bub { position: relative; justify-self: start; max-width: 80%; padding: 8px 13px; border-radius: 18px; background: #e9e9eb !important; color: #000 !important; font: 400 13.5px/1.28 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; margin-bottom: 14px; }
+.v2 .v-bub::before { content: ""; position: absolute; left: -6px; bottom: 0; width: 16px; height: 16px; background: #e9e9eb; border-bottom-right-radius: 14px; z-index: -1; }
+.v2 .v-bub::after { content: ""; position: absolute; left: -9px; bottom: 0; width: 9px; height: 16px; background: var(--bg, #fff); border-bottom-right-radius: 10px; }
+.v2 .v-bub small { position: absolute; left: 6px; top: 100%; margin: 2px 0 0; font-size: 9.5px; color: #8e8e93 !important; white-space: nowrap; }
+.v2 .v-bub--me { justify-self: end; background: #0b84ff !important; color: #fff !important; }
+.v2 .v-bub--me::before { left: auto; right: -6px; background: #0b84ff; border-bottom-right-radius: 0; border-bottom-left-radius: 14px; }
+.v2 .v-bub--me::after { left: auto; right: -9px; border-bottom-right-radius: 0; border-bottom-left-radius: 10px; }
+.v2 .v-bub--pay { background: #e9e9eb !important; border: 0; }
+.v2 .v-bub--pay b { font-size: 20px; }
+.v2 .v-bub--pay u { background: #0b84ff; color: #fff; }
+html[data-theme="dark"] .v2 .v-bub { background: #26252a !important; color: #fff !important; }
+html[data-theme="dark"] .v2 .v-bub::before { background: #26252a; }
+html[data-theme="dark"] .v2 .v-bub--me { background: #0b84ff !important; }
+html[data-theme="dark"] .v2 .v-bub--me::before { background: #0b84ff; }
+html[data-theme="dark"] .v2 .v-bub--pay { background: #26252a !important; }
+html[data-theme="dark"] .v2 .v-phone__in { --bg: #000; }
+/* the text widget */
+.v2 .wb-msg { align-content: start; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+.v2 .wb-msg .im-who { display: flex; align-items: center; gap: 10px; }
+.v2 .wb-msg .im-who i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(#a5acb8, #7c8391); color: #fff; font: 600 15px var(--f); font-style: normal; }
+.v2 .wb-msg .im-who b { font-size: 15px; font-weight: 600; }
+.v2 .wb-msg .im-ts { text-align: center; font-size: 11.5px; color: #8e8e93 !important; text-transform: none; letter-spacing: 0; font-family: inherit; }
+.v2 .wb-msg .im-b { position: relative; justify-self: start; max-width: 82%; margin: 6px 0 4px 8px; padding: 10px 15px; min-height: 0; border-radius: 20px; background: #e9e9eb !important; color: #000 !important; font: 400 16px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+.v2 .wb-msg .im-b { border-bottom-left-radius: 6px; }
+.v2 .wb-msg .im-ts { font: 500 11.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; }
+.v2 .wb-msg .im-b { transition: opacity .5s .35s; margin-block: 3px; }
+.v2 .wb-msg .im-b--me { justify-self: end; margin: 3px 8px 3px 0; background: #0b84ff !important; color: #fff !important; border-radius: 20px 20px 6px 20px; }
+
+/* project showcase: swipe sideways */
+.v2 .stx__top { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.v2 .stx__nav { display: flex; gap: 8px; flex: none; }
+.v2 .stx__nav button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--vline); background: var(--card, transparent); color: inherit; cursor: pointer; transition: background .2s, transform .2s; }
+.v2 .stx__nav button:hover { background: var(--hov); transform: scale(1.06); }
+.v2 .stx { display: flex !important; grid-template-columns: none; gap: 16px; margin-top: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, calc((100vw - 1180px) / 2)); padding: 4px max(20px, calc((100vw - 1180px) / 2)) 22px; margin-inline: calc(50% - 50vw); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.v2 .stx::-webkit-scrollbar { display: none; }
+.v2 .stx__c { flex: 0 0 min(420px, 80vw); scroll-snap-align: start; height: auto; }
+.v2 .stx__c small { display: block; font: 500 11.5px var(--fm); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); margin-bottom: 6px; }
+@media (max-width: 700px) { .v2 .stx__nav { display: none; } .v2 .stx__top { display: block; } }
+
+/* no scroll fade-ins: content is simply there */
+.v2 .v-rev, .v2 .v-rev.in { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* phones: no hero image, the headline and buttons are the hero */
+@media (max-width: 760px) {
+  .v2 .h-hero--collage .hc, .v2 .h-hero--collage [class^="hc"], .v2 .h-hero__grid > :last-child:not(:first-child) { display: none !important; }
+  .v2 .h-hero--collage { padding-bottom: 32px; }
+}
+@media (max-width: 900px) { .v2 .cf__photo { display: none; } .v2 .cf__side { order: 2; } }

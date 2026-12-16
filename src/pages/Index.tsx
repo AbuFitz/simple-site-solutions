@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
 import { faqJsonLd, Reveal } from "@/components/v2/ui";
@@ -69,7 +69,7 @@ export default function Index() {
 
       <section className="v-sec" aria-label="What we build" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
-          <h2 className="h-title">Pick the problem you have.</h2>
+          <h2 className="h-title">What we build for you.</h2>
           <div className="ofr">
             {OFFERS.map((o) => (
               <Reveal key={o.to}>
@@ -120,18 +120,24 @@ export default function Index() {
 
       <section className="v-sec">
         <div className="v-wrap">
-          <h2 className="h-title">Most people arrive without a brief.</h2>
-          <p className="v-lede" style={{ marginBottom: 6 }}>That is fine. We ask the questions, you point at what feels right, and we turn it into a site that works.</p>
-          <div className="stx">
-            {STORIES.map((x) => {
-              const p = projects.find((q) => q.slug === x.slug)!;
+          <div className="stx__top">
+            <div>
+              <h2 className="h-title">Come with an idea. We will do the rest.</h2>
+              <p className="v-lede" style={{ marginBottom: 0 }}>No brief, no logo pack, no plan. Tell us what you do and who you want to reach, and we build the site, shop or booking system around it.</p>
+            </div>
+            <div className="stx__nav">
+              <button type="button" aria-label="Previous project" onClick={() => document.getElementById("stx")?.scrollBy({ left: -440, behavior: "smooth" })}><ArrowLeft size={18} aria-hidden="true" /></button>
+              <button type="button" aria-label="Next project" onClick={() => document.getElementById("stx")?.scrollBy({ left: 440, behavior: "smooth" })}><ArrowRight size={18} aria-hidden="true" /></button>
+            </div>
+          </div>
+          <div className="stx" id="stx" tabIndex={0} role="region" aria-label="Projects, scroll sideways">
+            {projects.filter((p) => p.domain !== "In build").map((p) => {
+              const x = STORIES.find((q) => q.slug === p.slug);
               return (
-                <Reveal key={x.slug}>
-                  <Link to={`/work/${p.slug}`} className="stx__c">
-                    <img src={p.img.d} alt={`${p.name} website`} loading="lazy" width={1440} height={900} />
-                    <div><h3>{p.name}</h3><p><b>The job.</b> {x.job}</p><p><b>What we built.</b> {x.built}</p></div>
-                  </Link>
-                </Reveal>
+                <Link key={p.slug} to={`/work/${p.slug}`} className="stx__c">
+                  <img src={p.img.d} alt={`${p.name} website`} loading="lazy" width={1440} height={900} />
+                  <div><small>{p.sector}</small><h3>{p.name}</h3><p>{x ? x.job : p.line[0]}</p></div>
+                </Link>
               );
             })}
           </div>
