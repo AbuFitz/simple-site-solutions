@@ -8,8 +8,8 @@
     "description": "Stores, platforms and websites we have built for UK businesses, including PokePieceTCG and Graceful Divine Melts. What we built and the stack, with no invented results."
   },
   "/contact": {
-    "title": "Contact OneSimpleSite | Questions Before You Order",
-    "description": "Ask us a question. Send a message or email us. To start a project, use the project brief."
+    "title": "Contact OneSimpleSite | Ask Before You Order",
+    "description": "Ask a question or request a quote by email or the contact form. To start a project, use the short start form."
   },
   "/checkout/cancel": {
     "title": "Payment cancelled | OneSimpleSite",
@@ -25,8 +25,8 @@
     "description": "Fixed-price websites for UK businesses: Launch £189 and Growth £489, plus tailored quotations for Enterprise projects. See exactly what each includes and what costs extra."
   },
   "/solutions/commerce": {
-    "title": "OneSimpleCommerce | Bespoke Online Stores for UK Businesses",
-    "description": "A bespoke online store, merchant dashboard, payments and delivery setup, with hosting, security and updates looked after by OneSimpleSite."
+    "title": "OneSimpleCommerce | Online Stores for UK Businesses | £479 + £39/month",
+    "description": "An online store built for you: products, orders, stock and delivery in one place. £479 build, £39/month, £0 platform fee. You pay Stripe's processing only."
   },
   "/checkout/success": {
     "title": "Payment status | OneSimpleSite",
@@ -34,12 +34,12 @@
     "noindex": true
   },
   "/about": {
-    "title": "About OneSimpleSite | Fixed-Price Websites for UK Businesses",
-    "description": "OneSimpleSite builds fixed-price websites for UK businesses, designed around your business."
+    "title": "About OneSimpleSite | Websites, Stores & Booking Systems",
+    "description": "We build websites, online stores and booking systems for UK small businesses, priced up front and looked after once you are live."
   },
   "/": {
-    "title": "Bespoke Booking Software & Websites for UK Small Businesses | OneSimpleSite",
-    "description": "OneSimpleSite builds booking platforms with deposits and SMS reminders, online stores, back offices and websites for UK small businesses. Try the live barber and salon demo."
+    "title": "Websites, Online Stores & Booking Systems for UK Small Businesses | OneSimpleSite",
+    "description": "Get found, get booked, get paid. Fixed-price websites from £189, online stores with a £0 platform fee, and booking systems for barbers and salons. Priced up front."
   },
   "/how-it-works": {
     "title": "How It Works | From Brief to Live Site | OneSimpleSite",

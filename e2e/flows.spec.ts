@@ -45,7 +45,7 @@ test.describe("Work pages", () => {
       const errors = watchErrors(page);
       await page.goto("/");
       await settle(page);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Your business, online\.\s*Built for you\./);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Get found\.\s*Get booked\.\s*Get paid\./);
       await expect(page.getByRole("link", { name: "All work" }).first()).toHaveAttribute("href", "/work");
       expect(errors).toEqual([]);
       await ctx.close();

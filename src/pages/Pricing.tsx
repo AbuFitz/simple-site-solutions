@@ -4,16 +4,16 @@ import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
-import imgDesk from "@/assets/photo/desk.webp";
+import imgDesk from "@/assets/photo/trade-site.webp";
 import imgBarbershop from "@/assets/photo/barbershop.webp";
 import imgCeramics from "@/assets/photo/ceramics.webp";
-import imgVan from "@/assets/photo/van.webp";
+import imgVan from "@/assets/photo/garage-work.webp";
 
 const PLANS = [
-  { photo: imgDesk, alt: "A laptop on a desk", tag: "Fixed price", name: "Websites", price: "£189", unit: "from", line: "Launch £189 or Growth £489.", points: ["3 or 10 pages", "Design, copy and an enquiry form", "Live in 5 to 14 working days"], to: "/packages", cta: "Compare packages" },
+  { photo: imgDesk, alt: "A finished house extension at dusk", tag: "Fixed price", name: "Websites", price: "£189", unit: "from", line: "Launch £189 or Growth £489.", points: ["3 or 10 pages", "Design, copy and an enquiry form", "Live in 5 to 14 working days"], to: "/packages", cta: "Compare packages" },
   { photo: imgCeramics, alt: "Handmade plates on a shelf", tag: "One plan", name: "Online stores", price: COMMERCE.build, unit: `then ${COMMERCE.monthly} a month`, line: "Your own store and dashboard.", points: ["£0 platform fee", "Payments and delivery set up", "Hosting and updates looked after"], to: "/solutions/commerce", cta: "See OneSimpleCommerce" },
   { photo: imgBarbershop, alt: "A barbershop with three chairs", tag: "By quotation", name: "Barbers and salons", price: "Quote", unit: "in writing", line: "Priced after we talk about your shop.", points: ["Booking, deposits and reminders", "Client list and diary per chair", "We move your customers across"], to: "/solutions/barbers-salons", cta: "See the booking system" },
-  { photo: imgVan, alt: "A mobile mechanic van", tag: "In development", name: "Garages", price: "Soon", unit: "no public price yet", line: "Jobs, invoices and live tracking.", points: ["Estimates and invoices", "A tracking link for every visit", "Talk to us to be among the first"], to: "/contact", cta: "Talk to us" },
+  { photo: imgVan, alt: "A mobile mechanic working under a van bonnet", tag: "In development", name: "Garages", price: "Soon", unit: "no public price yet", line: "Jobs, invoices and live tracking.", points: ["Estimates and invoices", "A tracking link for every visit", "Talk to us to be among the first"], to: "/contact", cta: "Talk to us" },
 ] as const;
 
 type Cell = string | boolean;

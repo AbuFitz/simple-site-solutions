@@ -6,16 +6,15 @@ import { faqJsonLd, Reveal } from "@/components/v2/ui";
 import { projects } from "@/data/work";
 import { GENERAL_FAQ } from "@/data/solutions";
 import { SITE, SOCIAL } from "@/data/site";
-import { HeroCollage, Rotator } from "@/components/v2/homeParts";
+import { HeroCollage } from "@/components/v2/homeParts";
 import { WidgetBoard } from "@/components/v2/widgets";
-import imgBarbershop from "@/assets/photo/barbershop.webp";
+import imgBarber from "@/assets/photo/barber-client.webp";
 import imgCeramics from "@/assets/photo/ceramics.webp";
-import imgVan from "@/assets/photo/van.webp";
-import imgDesk from "@/assets/photo/desk.webp";
+import imgVan from "@/assets/photo/garage-roadside.webp";
+import imgDesk from "@/assets/photo/trade-site.webp";
 import barberToday from "@/assets/barber/today.webp";
 import shopMobile from "@/assets/commerce/m-overview.webp";
 
-const ROTATE = ["a barber.", "a shop.", "a garage.", "a trade.", "you."];
 
 
 const SHOWN = ["pokepiece-tcg", "graceful-divine-melts", "fixnow-mechanics"];
@@ -33,10 +32,10 @@ const org = {
 };
 
 const OFFERS = [
-  { to: "/solutions/barbers-salons", img: imgBarbershop, alt: "A barbershop with three chairs under warm lights", tag: "Barbers and salons", title: "Booking and client list", line: "Fills the diary, takes the deposit, sends the reminder.", cta: "See the booking system" },
-  { to: "/solutions/commerce", img: imgCeramics, alt: "Handmade ceramics on a wooden shelf", tag: "Online stores", title: "OneSimpleCommerce", line: "Your own store and a dashboard you run from your phone.", cta: "See OneSimpleCommerce" },
-  { to: "/solutions/garages", img: imgVan, alt: "A mobile mechanic van on a country road", tag: "Garages · in development", title: "Jobs, invoices, live tracking", line: "Back office plus a tracking link for every visit.", cta: "The garage platform" },
-  { to: "/packages", img: imgDesk, alt: "A desk with a laptop and notebook", tag: "Websites · from £189", title: "Fixed-price websites", line: "Clear, fast and set up to be found locally.", cta: "Packages" },
+  { to: "/solutions/barbers-salons", img: imgBarber, alt: "A barber finishing a client's haircut", tag: "Barbers and salons", title: "Fill every chair.", line: "Online booking, deposits and text reminders that cut no-shows.", cta: "See the booking system" },
+  { to: "/solutions/commerce", img: imgCeramics, alt: "Handmade ceramics on a wooden shelf", tag: "Online stores", title: "Sell it your way.", line: "Your own store, your own customers, and a £0 platform fee.", cta: "See OneSimpleCommerce" },
+  { to: "/solutions/garages", img: imgVan, alt: "A mobile mechanic replacing a brake disc at the roadside", tag: "Garages · in development", title: "Know every job.", line: "Estimates, invoices and a live tracking link for each visit.", cta: "The garage platform" },
+  { to: "/packages", img: imgDesk, alt: "A finished house extension at dusk, the kind of business we build sites for", tag: "Websites · from £189", title: "Be the one they find.", line: "Fixed-price sites that explain you clearly and rank locally.", cta: "See the packages" },
 ];
 
 export default function Index() {
@@ -48,10 +47,10 @@ export default function Index() {
       <section className="h-hero h-hero--collage">
         <div className="v-wrap h-hero__grid">
           <div>
-            <h1><span>Your business, online.</span> <span className="v-grad"><span className="sr-only">Built for you.</span><span aria-hidden="true">Built for <Rotator words={ROTATE} /></span></span></h1>
-            <p className="v-lede">Websites, online stores and the booking and back-office systems behind them. Fixed prices where we can, quoted where we must, and looked after once you are live.</p>
+            <h1 className="gt"><span>Get found.</span> <span className="gt__m">Get booked.</span> <span>Get paid.</span></h1>
+            <p className="v-lede">Websites, online stores and booking systems for UK small businesses. Priced up front, and looked after once you are live.</p>
             <div className="v-actions">
-              <Link className="v-btn v-btn--pri" to="/contact">Talk to us <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="v-btn v-btn--pri" to="/contact">Tell us about your business <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="v-btn" to="/pricing">See pricing</Link>
             </div>
           </div>
@@ -61,7 +60,7 @@ export default function Index() {
 
       <section className="v-sec" aria-label="What we build" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
-          <h2 className="h-title">Four things we build.</h2>
+          <h2 className="h-title">Pick the problem you have.</h2>
           <div className="oc">
             {OFFERS.map((o) => (
               <Reveal key={o.to}>
@@ -78,27 +77,26 @@ export default function Index() {
 
       <section className="v-sec tone-bone" aria-label="Small things that do the work">
         <div className="v-wrap">
-          <h2 className="h-title">Small things that <em className="ser">do the work.</em></h2>
-          <p className="v-lede" style={{ marginBottom: 6 }}>A few of the details inside the systems.</p>
+          <h2 className="h-title">The small stuff, <em className="ser">handled.</em></h2>
+          <p className="v-lede" style={{ marginBottom: 6 }}>The details we sweat so you do not have to.</p>
           <Reveal><WidgetBoard /></Reveal>
         </div>
       </section>
 
-      <section className="v-sec tone-mint">
+      <section className="v-sec tone-mint" aria-label="Ways to start">
         <div className="v-wrap">
-          <h2 className="h-title">From first call to launch.</h2>
-          <ol className="h-tl">
-            <li><span className="n" aria-hidden="true">01</span><div><h3>A short call</h3><p>We learn how the business runs and what is getting in the way. Message, call or WhatsApp.</p></div></li>
-            <li><span className="n" aria-hidden="true">02</span><div><h3>Scope and quote</h3><p>You see a written scope and price before anything is built or billed.</p></div></li>
-            <li><span className="n" aria-hidden="true">03</span><div><h3>Build and preview</h3><p>You see it working early, with your own content and prices.</p></div></li>
-            <li><span className="n" aria-hidden="true">04</span><div><h3>Launch and look after</h3><p>We go live, then stay around for hosting, fixes and the next idea.</p></div></li>
-          </ol>
+          <h2 className="h-title">Start the way that suits you.</h2>
+          <div className="ws">
+            <Reveal><Link to="/packages" className="ws__c"><small>Websites</small><h3>Order it online.</h3><p>Pick a package, send your details and we build it. No call needed.</p><span>See the packages <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
+            <Reveal><Link to="/start?package=enterprise&type=Online%20shop" className="ws__c"><small>Online stores</small><h3>Fill in a short brief.</h3><p>Tell us what you sell. You get a written scope and price before anything is built.</p><span>Plan my store <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
+            <Reveal><Link to="/contact" className="ws__c"><small>Barbers, salons and garages</small><h3>Ask for a quote.</h3><p>Send a message about how you work and we reply in writing, at your pace.</p><span>Get a quote <ArrowRight size={15} aria-hidden="true" /></span></Link></Reveal>
+          </div>
         </div>
       </section>
 
       <section className="v-sec">
         <div className="v-wrap">
-          <h2 className="h-title">Recent work.</h2>
+          <h2 className="h-title">Proof, not promises.</h2>
           <div className="v-work">
             {work.map((p) => (
               <Reveal key={p.slug}>
@@ -115,8 +113,8 @@ export default function Index() {
 
       <section className="h-cta tone-moss">
         <div className="v-wrap">
-          <h2>Let's build yours.</h2>
-          <p className="v-lede">Tell us how your business runs. We'll say honestly whether we are the right people, and what it would take.</p>
+          <h2>Tell us what is eating your time.</h2>
+          <p className="v-lede">We will say honestly whether we can help, and what it would cost. No jargon, no pressure.</p>
           <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact">Talk to us</Link><Link className="v-btn" to="/work">See our work</Link></div>
         </div>
       </section>

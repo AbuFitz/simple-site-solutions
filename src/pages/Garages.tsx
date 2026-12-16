@@ -1,20 +1,9 @@
+import imgWork from "@/assets/photo/garage-work.webp";
 import { Link } from "react-router-dom";
-import { Wrench, FileText, Receipt, MapPin, Users, ClipboardList, Car, Lock } from "lucide-react";
+import { Check, ClipboardList, FileText, Inbox, MapPin, Receipt, Users } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, Faq, faqJsonLd, Reveal } from "@/components/v2/ui";
-import { TrackingPhone } from "@/components/v2/trackingPhone";
-
-const FEATURES = [
-  { i: ClipboardList, t: "Requests and jobs", d: "Every enquiry becomes a job with a customer, a vehicle, a date and a status. Nothing lives in a notebook." },
-  { i: Car, t: "Customers and vehicles", d: "Registration, notes and history on one record, so a returning customer is a thirty-second job." },
-  { i: FileText, t: "Estimates", d: "Quote a job, send it, record the answer. Accepted estimates become booked work." },
-  { i: Receipt, t: "Invoices and payments", d: "Invoice from the job, take payment, see what is owed and what has been paid." },
-  { i: MapPin, t: "Live tracking links", d: "Send customers a link that shows when the engineer is on the way, like a delivery." },
-  { i: Users, t: "Engineer portal", d: "Engineers see their own jobs on their phone and nothing else, behind their own login." },
-  { i: Lock, t: "Roles and an audit trail", d: "Owner, office and engineer permissions, with a record of who changed what." },
-  { i: Wrench, t: "Finance view", d: "Takings, outstanding invoices and jobs by engineer, without exporting to a spreadsheet." },
-];
+import { CtaBlock, Faq, faqJsonLd } from "@/components/v2/ui";
 
 const FAQ = [
   { q: "Is OneSimpleGarage available now?", a: "Not as a packaged product. OneSimpleGarage is a working name for what we are building next. It grows out of the back office we built for a mobile mechanic business. If you run a garage or mobile mechanic business and want a system built around your jobs, talk to us: we build it with you, in writing, with the scope and price agreed first." },
@@ -27,35 +16,36 @@ export default function Garages() {
   return (
     <Layout>
       <Seo path="/solutions/garages" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Garages & mobile mechanics", path: "/solutions/garages" }]), faqJsonLd(FAQ)]} />
-      <section className="v-hero tone-moss gr-hero">
-        <div className="v-wrap gr-hero__grid">
-          <div>
-            <p className="bp-eyebrow" style={{ color: "#bfe0d0" }}>For garages and mobile mechanics · in development</p>
-            <h1 className="bp-h1">Customers see you coming. <span style={{ color: "#4fd9a0" }}>You see every job.</span></h1>
-            <p className="v-lede" style={{ color: "#cfe6da" }}>Jobs, estimates, invoices, payments and a live tracking link for every customer. Built from the back office behind a working mobile mechanic business.</p>
-            <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact" style={{ background: "#efebe3", color: "#0e1311" }}>Talk to us about your garage</Link><Link className="v-btn gr-ghost" to="/work/fixnow-mechanics">See the mechanic site we built</Link></div>
+      <section className="gh">
+        <div className="gs gh__stage">
+          <img className="gs__bg" src={imgWork} alt="A mobile mechanic working under a vehicle bonnet" width={800} height={450} />
+          <div className="gh__txt">
+            <p className="bp-eyebrow" style={{ color: "#bfe9d4" }}>For garages and mobile mechanics · in development</p>
+            <h1 className="bp-h1">Customers see you coming. <span style={{ color: "#7ee2b8" }}>You see every job.</span></h1>
+            <p className="gh__lede">Jobs, estimates, invoices and live tracking. Built from a working mobile mechanic business.</p>
+            <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact" style={{ background: "#fff", color: "#0a1a12" }}>Talk to us about your garage</Link></div>
           </div>
-          <TrackingPhone />
+          <div className="gg">
+            <div className="gl"><span className="gl-ic"><Inbox size={20} aria-hidden="true" /></span><small>New request</small><h3>Brake noise, Watford</h3><p>From your website or a phone call.</p><span className="gl-btn">Quote this</span></div>
+            <div className="gl"><span className="gl-ic"><FileText size={20} aria-hidden="true" /></span><small>Estimate</small><h3>Quote in one step.</h3><div><div className="gl-row"><span>Work</span><span>Front brake pads</span></div><div className="gl-row"><span>Parts</span><span>Pad set</span></div><div className="gl-row"><span>Travel</span><span>Once per visit</span></div></div><span className="gl-btn">Send quote</span></div>
+            <div className="gl"><span className="gl-ic"><MapPin size={20} aria-hidden="true" /></span><small>Live tracking</small><span className="gl-pill ok">On the way</span><div className="gl-big">14:20</div><div className="gl-steps" aria-hidden="true"><i className="on" /><i className="on" /><i /></div><p>A private link, like a delivery.</p></div>
+            <div className="gl"><span className="gl-ic"><Users size={20} aria-hidden="true" /></span><small>Engineer link</small><h3>Their jobs, on their phone.</h3><div className="gl-dots" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div><p>A 6-digit passcode. Signed in for 30 days.</p></div>
+            <div className="gl"><span className="gl-ic"><ClipboardList size={20} aria-hidden="true" /></span><small>Job report</small><h3>Done properly.</h3><ul className="gl-chk"><li><Check size={16} aria-hidden="true" />Work and parts</li><li><Check size={16} aria-hidden="true" />Photos</li><li><Check size={16} aria-hidden="true" />Customer signature</li></ul></div>
+            <div className="gl"><span className="gl-ic"><Receipt size={20} aria-hidden="true" /></span><small>Paperwork</small><h3>Drafted for you.</h3><div className="gl-steps" aria-hidden="true"><i className="on" /><i /><i /></div><p>Draft, sent, paid. You approve every invoice.</p></div>
+          </div>
         </div>
       </section>
-      <section className="v-sec">
-        <div className="v-wrap">
-          <span className="v-eyebrow">What it covers</span>
-          <h2 className="v-h2">From the first call to the paid invoice.</h2>
-          <div className="v-grid v-grid--4">{FEATURES.map((f) => <Reveal key={f.t}><div className="v-card" style={{ height: "100%" }}><div className="v-ico"><f.i size={20} aria-hidden="true" /></div><h3 className="v-h3">{f.t}</h3><p>{f.d}</p></div></Reveal>)}</div>
-        </div>
-      </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}>
+      <section className="v-sec" style={{ paddingTop: 0 }} aria-label="Status">
         <div className="v-wrap">
           <span className="v-eyebrow">Honest status</span>
           <h2 className="v-h2">Not on the shelf yet. That is the point.</h2>
-          <p className="v-lede">We are not selling you a finished product we have not built. We are looking for a few garages and mobile mechanics to build with, so the system fits real workshops rather than an imagined one. You get a written scope and price first, and a say in what comes next.</p>
+          <p className="v-lede">We are looking for a few garages and mobile mechanics to build with. You get a written scope and price first, and a say in what comes next.</p>
         </div>
       </section>
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap"><span className="v-eyebrow">Questions</span><h2 className="v-h2">Garages ask.</h2><Faq items={FAQ} /></div>
       </section>
-      <CtaBlock title="Tell us how your jobs run." lede="Five minutes on how a job gets from phone call to paid invoice tells us what to build." />
+      <CtaBlock title="Tell us how your jobs run." lede="How a job goes from phone call to paid invoice tells us what to build." />
     </Layout>
   );
 }

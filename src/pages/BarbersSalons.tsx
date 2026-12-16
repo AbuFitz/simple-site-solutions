@@ -51,7 +51,7 @@ export default function BarbersSalons() {
             <Link className="v-btn v-btn--pri" to="/demo">Open the live studio</Link>
             <Link className="v-btn" to="/contact">Get a quote</Link>
           </div>
-          <BrowserShowcase shots={DESK} alerts={ALERTS} url="studio.yourshop.co.uk" />
+          <BrowserShowcase shots={DESK} url="studio.yourshop.co.uk" />
         </div>
       </section>
 
@@ -72,14 +72,13 @@ export default function BarbersSalons() {
           <div>
             <span className="v-eyebrow">On the go</span>
             <h2 className="v-h2">Run the shop from your pocket.</h2>
-            <p className="v-lede">You do not need to be at the shop to know how it is going. See today's bookings, what is taken and who is next, add a walk-in in a few taps, block time for lunch.</p>
             <ul className="v-list">
-              <li><span><b>Walk-ins and phone bookings</b> go in the same diary as online ones.</span></li>
-              <li><span><b>Block time</b> for lunch, holidays or a day off so nobody can book it.</span></li>
-              <li><span><b>The whole shop at a glance:</b> every chair's day, no-shows and what the diary is worth.</span></li>
+              <li><span><b>Walk-ins</b> go in the same diary.</span></li>
+              <li><span><b>Block time</b> for lunch or a day off.</span></li>
+              <li><span><b>Every chair's day</b> at a glance.</span></li>
             </ul>
           </div>
-          <PhoneShowcase shots={PHONE} push={{ app: "Studio", title: "New booking", sub: "Jamie Cole · Sat 13:00 · with Theo" }} />
+          <PhoneShowcase shots={PHONE} />
         </div>
       </section>
 
@@ -87,7 +86,6 @@ export default function BarbersSalons() {
         <div className="v-wrap">
           <span className="v-eyebrow">Your own, not a marketplace</span>
           <h2 className="v-h2" style={{ maxWidth: 760 }}>Your name on the booking page. Your clients in your list.</h2>
-          <p className="v-lede">Marketplace apps put your shop in a consumer app next to nearby rivals and charge for the clients they send. Booking apps charge by the seat. This is a booking system and client list that belong to your shop.</p>
           <div className="bp-table" role="table" aria-label="How the options differ">
             <div role="row" className="bp-table__h"><span role="columnheader" /><span role="columnheader">Marketplace apps</span><span role="columnheader">Subscription booking apps</span><span role="columnheader" className="ours">OneSimpleSite</span></div>
             <div role="row"><span role="rowheader">Where clients book</span><span data-l="Marketplace apps: ">In the marketplace app, among competitors</span><span data-l="Subscription apps: ">On a page hosted by the app</span><span className="ours" data-l="OneSimpleSite: ">On a page built for your shop</span></div>
@@ -103,11 +101,10 @@ export default function BarbersSalons() {
         <div className="v-wrap">
           <span className="v-eyebrow">Already on another booking app?</span>
           <h2 className="v-h2">Switching without a gap in your diary.</h2>
-          <p className="v-lede">We start by finding out what your current provider lets you export. Then we plan the move around your quietest days, load your customers, services and upcoming bookings into the new system, and only switch the booking link over once it is ready.</p>
           <div className="v-grid v-grid--3">
-            <div className="v-card"><h3 className="v-h3">1. Check what exports</h3><p>Customers, services and future bookings. What is available depends on your provider, so we check first.</p></div>
-            <div className="v-card"><h3 className="v-h3">2. Build and import</h3><p>Your services, prices, hours and team set up. Your customers brought across.</p></div>
-            <div className="v-card"><h3 className="v-h3">3. Switch the link</h3><p>Your website and social bio point to the new booking page. Old bookings are honoured.</p></div>
+            <div className="v-card"><h3 className="v-h3">1. Check what exports</h3><p>Customers, services and future bookings.</p></div>
+            <div className="v-card"><h3 className="v-h3">2. Build and import</h3><p>Your services, prices and team, with customers brought across.</p></div>
+            <div className="v-card"><h3 className="v-h3">3. Switch the link</h3><p>Your bio points to the new page. Old bookings are honoured.</p></div>
           </div>
         </div>
       </section>
@@ -120,7 +117,7 @@ export default function BarbersSalons() {
         </div>
       </section>
 
-      <CtaBlock title="See your shop in it." lede="Tell us about your chairs, your services and how you take bookings now. We will show you what it would look like with your own details." secondary={{ to: "/demo", label: "Open the demo" }} />
+      <CtaBlock title="See your shop in it." lede="Tell us about your chairs and how you take bookings now." secondary={{ to: "/demo", label: "Open the demo" }} />
     </Layout>
   );
 }

@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
   {
     question: "What's included in every package?",
     answer:
-      "Both fixed packages include a design around your business, mobile-friendly layouts, website copywriting, an enquiry form tested with your inbox, phone, email and WhatsApp links where needed, essential SEO, speed optimisation and cookie controls configured around the services your site actually uses.",
+      "Both fixed packages include a design around your business, mobile-friendly layouts, website copywriting, an enquiry form tested with your inbox, phone and email links where needed, essential SEO, speed optimisation and cookie controls configured around the services your site actually uses.",
   },
   {
     question: "What's the difference between the packages?",

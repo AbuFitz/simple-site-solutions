@@ -183,10 +183,10 @@ export default function Preview() {
               <p className="text-xs font-medium uppercase tracking-widest text-primary">Suggested package</p>
               <div className="mt-2 flex items-baseline justify-between gap-3">
                 <h2 className="text-lg font-bold">{pkg.name}</h2>
-                <p className="text-2xl font-bold text-primary">£{pkg.price}</p>
+                <p className="text-2xl font-bold text-primary">{pkg.price ? `£${pkg.price}` : "Quote"}</p>
               </div>
               <p className="text-sm text-muted-foreground">
-                Up to {pkg.pages} pages · {pkg.delivery}
+                {pkg.pages ? `Up to ${pkg.pages} pages · ${pkg.delivery}` : "Scoped and priced in writing before any work starts"}
               </p>
               <ul className="mt-3 space-y-2 text-sm">
                 {rec.reasons.map((r) => (

@@ -1,6 +1,5 @@
 import { ReactNode, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { WHATSAPP } from "./Shell";
 
 /** Fades a block in once as it scrolls into view. Content stays visible without JavaScript or with reduced motion. */
 export function Reveal({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "li" }) {
@@ -155,7 +154,6 @@ export function CtaBlock({ title = "Let's build yours.", lede = "Tell us how you
           <div className="v-actions">
             <Link className="v-btn v-btn--pri" to={primary.to}>{primary.label}</Link>
             {secondary && <Link className="v-btn" to={secondary.to}>{secondary.label}</Link>}
-            <a className="v-btn" href={WHATSAPP.href}>WhatsApp {WHATSAPP.display}</a>
           </div>
         </div>
       </div>

@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowRight, CalendarCheck, Moon, Sun, Menu, MessageCircle, ShoppingBag, Wrench, Globe, Boxes, X } from "lucide-react";
+import { ArrowRight, CalendarCheck, Moon, Sun, Menu, ShoppingBag, Wrench, Globe, Boxes, X } from "lucide-react";
 import { SITE, SOCIAL } from "@/data/site";
 import { locationPath } from "@/lib/locationSeo.mjs";
 import locationData from "@/data/locations.json";
 
-export const WHATSAPP = { href: "https://wa.me/447732420976", display: "07732 420976" };
 
 export const SOLUTIONS = [
   { to: "/solutions/barbers-salons", label: "Barbers & salons", blurb: "Booking and CRM built for the chair", icon: CalendarCheck },
@@ -102,14 +101,6 @@ export function Nav() {
   );
 }
 
-export function WhatsAppFloat() {
-  return (
-    <a className="v-wa" href={WHATSAPP.href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-      <MessageCircle size={20} aria-hidden="true" /><span>Message us</span>
-    </a>
-  );
-}
-
 export function Foot() {
   return (
     <footer className="v-foot">
@@ -117,9 +108,8 @@ export function Foot() {
         <div className="v-foot__g">
           <div>
             <Link to="/" className="v-logo"><img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={114} height={22} /><img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={114} height={22} /></Link>
-            <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>A booking system for barbers and salons, online stores, job software for garages and fixed-price websites. Built by one small team.</p>
+            <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>A booking system for barbers and salons, online stores, job software for garages and fixed-price websites.</p>
             <p style={{ marginTop: 14 }}><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-            <p style={{ marginTop: 6 }}><a href={WHATSAPP.href}>WhatsApp {WHATSAPP.display}</a></p>
           </div>
           <nav aria-label="Solutions">
             <h2>Solutions</h2>

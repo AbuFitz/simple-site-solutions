@@ -106,7 +106,7 @@ export const projects: WorkProject[] = [
     built: [
       "Multi-step quote request with address validation",
       "A page for every area covered",
-      "WhatsApp contact route on every page",
+      "Click-to-call contact route on every page",
       "Mobile-first layout for people searching from the roadside",
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind"],

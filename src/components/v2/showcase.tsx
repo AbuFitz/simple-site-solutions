@@ -19,12 +19,11 @@ function useCycle(n: number, ms: number) {
   return { ref, i, pick: (k: number) => { setManual(true); setI(k); } };
 }
 
-/** A framed product screenshot with a thumbnail rail. A notification slides in over the screen when something "happens" on it. */
-export function BrowserShowcase({ shots, alerts, url }: { shots: Shot[]; alerts: Alert[]; url: string }) {
+/** A framed product screenshot with a thumbnail rail.  */
+export function BrowserShowcase({ shots, alerts, url }: { shots: Shot[]; alerts?: Alert[]; url: string }) {
   const { ref, i, pick } = useCycle(shots.length, 6500);
   const reduce = useReducedMotion();
   const s = shots[i];
-  const a = alerts[i % alerts.length];
   return (
     <div className="sc" ref={ref}>
       <div className="sc__main">
@@ -34,13 +33,6 @@ export function BrowserShowcase({ shots, alerts, url }: { shots: Shot[]; alerts:
             <AnimatePresence mode="wait" initial={false}>
               <motion.img key={s.src} src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async"
                 initial={reduce ? false : { opacity: 0, scale: 1.015 }} animate={{ opacity: 1, scale: 1 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }} />
-            </AnimatePresence>
-            <AnimatePresence>
-              <motion.div key={`${i}-alert`} className="sc__alert" role="status"
-                initial={reduce ? { opacity: 1 } : { opacity: 0, x: 40, y: -8 }} animate={{ opacity: 1, x: 0, y: 0 }} exit={{ opacity: 0, x: 30 }}
-                transition={{ type: "spring", bounce: 0.22, duration: 0.7, delay: reduce ? 0 : 0.9 }}>
-                <span className="sc__alert-ic">{a.icon}</span><span><b>{a.title}</b><small>{a.sub}</small></span>
-              </motion.div>
             </AnimatePresence>
           </div>
         </div>
@@ -71,7 +63,7 @@ export function PhoneStatus() {
 }
 
 /** A phone that moves through real screens, with a push notification dropping in from the top. */
-export function PhoneShowcase({ shots, push }: { shots: Shot[]; push: { app: string; title: string; sub: string } }) {
+export function PhoneShowcase({ shots, push }: { shots: Shot[]; push?: { app: string; title: string; sub: string } }) {
   const { ref, i, pick } = useCycle(shots.length, 4200);
   const reduce = useReducedMotion();
   const s = shots[i];
@@ -83,13 +75,6 @@ export function PhoneShowcase({ shots, push }: { shots: Shot[]; push: { app: str
           <AnimatePresence mode="wait" initial={false}>
             <motion.img key={s.src} src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async"
               initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.4 }} />
-          </AnimatePresence>
-          <AnimatePresence>
-            {i === 0 && (
-              <motion.div key="push" className="ph__push" role="status" initial={reduce ? { y: 0 } : { y: -110, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -110, opacity: 0 }} transition={{ type: "spring", bounce: 0.25, duration: 0.8, delay: reduce ? 0 : 1.1 }}>
-                <small>{push.app} · now</small><b>{push.title}</b><span>{push.sub}</span>
-              </motion.div>
-            )}
           </AnimatePresence>
         </div>
       </div>

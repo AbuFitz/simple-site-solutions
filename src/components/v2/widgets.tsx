@@ -139,8 +139,10 @@ function Route() {
 
 export function WidgetBoard() {
   return (
-    <div className="wbd">
-      <Revenue /><Diary /><Next /><Fee /><Stock /><Rules /><Message /><Route />
+    <div className="gs gs--mesh">
+      <div className="wbd">
+        <Revenue /><Diary /><Next /><Fee /><Stock /><Rules /><Message /><Route />
+      </div>
     </div>
   );
 }

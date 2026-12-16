@@ -17,6 +17,7 @@ import { AddonChoice, MonthlyChoice, PackageChoice } from "@/components/form/Cho
 import { briefFieldsSchema } from "@/lib/brief-schema";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft";
 import { REPLY_COPY } from "@/data/site";
+import asideImg from "@/assets/photo/trade-site.webp";
 
 const formSchema = briefFieldsSchema;
 type FormData = z.infer<typeof formSchema>;
@@ -26,26 +27,22 @@ function StepHeader({
   description,
   progress,
   headingRef,
+  n,
+  of,
 }: {
   title: React.ReactNode;
   description: string;
   progress: number;
   headingRef?: React.Ref<HTMLHeadingElement>;
+  n?: number;
+  of?: number;
 }) {
   return (
-    <div className="mb-5 sm:mb-7">
-      <h1 ref={headingRef} tabIndex={-1} className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-2 sm:mb-3 focus:outline-none">
-        {title}
-      </h1>
-      {description ? <p className="text-sm sm:text-base md:text-lg text-muted-foreground">{description}</p> : null}
-
-      <div className="mt-4">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs text-muted-foreground uppercase tracking-widest">Progress</span>
-          <span className="text-xs font-semibold text-foreground">{progress}%</span>
-        </div>
-        <Progress value={progress} aria-label="Project brief progress" className="h-1.5" />
-      </div>
+    <div className="sf__head">
+      <p className="sf__step" aria-hidden="true">{progress > 0 && n && of ? `Step ${n} of ${of}` : "Start here"}</p>
+      <h1 ref={headingRef} tabIndex={-1} className="sf__h focus:outline-none">{title}</h1>
+      {description ? <p className="sf__d">{description}</p> : null}
+      <Progress value={progress} aria-label="Project brief progress" className="sf__bar" />
     </div>
   );
 }
@@ -226,10 +223,16 @@ export default function Start() {
   return (
     <Layout>
       <Seo path="/start" />
-      <section className="pt-20 pb-4 sm:pt-20 sm:pb-8 md:pt-20 md:pb-10 lg:pt-24 lg:pb-12 relative min-h-[calc(100dvh-3.5rem)] flex flex-col justify-start">
-        <FlowGlow level={glowLevel} />
-        <DottedGrid className="opacity-30" spacing={32} />
-        <div className={`content-width relative z-10 flex-1 flex flex-col mx-auto w-full sm:w-[620px] sm:!px-0 !max-w-full`}>
+      <section className="sf">
+        <div className="v-wrap sf__grid">
+          <aside className="sf__aside" aria-label="About this form">
+            <img src={asideImg} alt="A finished house extension at dusk" width={1400} height={793} />
+            <div>
+              <b>Tell us about your business.</b>
+              <p>It takes about three minutes. We reply by email with the next steps.</p>
+            </div>
+          </aside>
+        <div className="sf__card">
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
               <motion.div
@@ -247,6 +250,8 @@ export default function Start() {
                       title={<>Pick a <span className="text-primary">package</span></>}
                       description="Pick a fixed package, or tell us about a bigger project and we will quote for it."
                       progress={getProgressValue()}
+                      n={stepIndex + 1}
+                      of={steps.length}
                       headingRef={headingRef}
                     />
 
@@ -284,6 +289,8 @@ export default function Start() {
                       title={<>Any <span className="text-primary">add-ons?</span></>}
                       description="Optional extras, priced separately."
                       progress={getProgressValue()}
+                      n={stepIndex + 1}
+                      of={steps.length}
                       headingRef={headingRef}
                     />
 
@@ -325,6 +332,8 @@ export default function Start() {
                       title={<>Monthly <span className="text-primary">plan</span></>}
                       description="Want us to look after the website once it is live? It runs month to month."
                       progress={getProgressValue()}
+                      n={stepIndex + 1}
+                      of={steps.length}
                       headingRef={headingRef}
                     />
 
@@ -355,6 +364,8 @@ export default function Start() {
                           title={<>Your <span className="text-primary">details</span></>}
                           description="Last step. Tell us how to reach you."
                           progress={getProgressValue()}
+                      n={stepIndex + 1}
+                      of={steps.length}
                           headingRef={headingRef}
                         />
 
@@ -525,6 +536,7 @@ export default function Start() {
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
         </div>
       </section>
     </Layout>

@@ -4,7 +4,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock } from "@/components/v2/ui";
 import imgBarbershop from "@/assets/photo/barbershop.webp";
-import imgDesk from "@/assets/photo/desk.webp";
+import imgDesk from "@/assets/photo/trade-site.webp";
 
 const SYSTEMS = [
   ["Talk", "One conversation about how the business runs."],
@@ -48,7 +48,7 @@ export default function HowItWorks() {
         </div>
       </section>
       <Lane photo={imgBarbershop} alt="A barbershop with three chairs" eyebrow="Booking systems and online stores" title="Quoted, built with you, looked after." steps={SYSTEMS} cta={{ to: "/contact", label: "Talk to us" }} />
-      <Lane photo={imgDesk} alt="A laptop on a desk" eyebrow="Websites" title="Fixed price, short process." steps={SITES} cta={{ to: "/packages", label: "See packages" }} />
+      <Lane photo={imgDesk} alt="A finished house extension at dusk" eyebrow="Websites" title="Fixed price, short process." steps={SITES} cta={{ to: "/packages", label: "See packages" }} />
       <section className="v-sec" style={{ paddingTop: 36, paddingBottom: 0 }}>
         <div className="v-wrap"><p className="v-mut" style={{ maxWidth: "62ch" }}>Estimated 5 to 7 working days for Launch and 10 to 14 for Growth, from when we have everything we need. Have your business name, services and prices, and any images or logos ready, and we will help with the wording.</p></div>
       </section>

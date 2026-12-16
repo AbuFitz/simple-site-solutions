@@ -42,7 +42,7 @@ export const sharedFeatures: { title: string; text: string }[] = [
   { title: "Mobile-friendly layouts", text: "Your website checked on mobile, tablet and desktop." },
   { title: "Website copywriting", text: "We turn your business information and rough notes into clear wording for the agreed pages." },
   { title: "An enquiry form", text: "One standard contact form, connected and tested with your chosen email inbox." },
-  { title: "Contact links", text: "Phone, email and WhatsApp links where required, plus location or service-area information." },
+  { title: "Contact links", text: "Phone and email links where required, plus location or service-area information." },
   { title: "Essential SEO", text: "Clear page titles, search descriptions, heading structure, image descriptions and a sitemap." },
   { title: "Speed optimisation", text: "Appropriately sized images and an efficient page build." },
   { title: "Appropriate cookie controls", text: "Configured around the services actually used on your website." },
