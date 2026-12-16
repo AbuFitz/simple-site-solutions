@@ -180,7 +180,8 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
   };
 
   const fresh = msgs.length === 1 && msgs[0].id === "welcome";
-  const style = mobile && box ? { top: box.top, height: box.height } : undefined;
+  // On phones the panel fills the visual viewport and its shadow paints the rest of the screen solid, so no page shows through around the keyboard.
+  const style = mobile && box ? { top: box.top, height: box.height, boxShadow: "0 0 0 100vmax hsl(var(--background))" } : undefined;
 
   return (
     <div
