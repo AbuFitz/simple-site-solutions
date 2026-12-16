@@ -2211,3 +2211,4 @@ html[data-theme="dark"] .v2 .cstage { background: radial-gradient(70% 80% at 30%
   .v2 .mq__row { overflow: visible; }
   .v2 .mq__c--d { aspect-ratio: 3 / 2; }
 }
+@media (min-width: 761px) { .v2 .mq { border-radius: 28px; } }
