@@ -1751,3 +1751,13 @@ html[data-theme="dark"] .v2 .v-btn--pri { background-color: #3ccf94; }
   .v2 .h-hero--collage h1.gt .rot__w { opacity: 0 !important; transform: none !important; transition: opacity .35s ease !important; }
   .v2 .h-hero--collage h1.gt .rot__w.on { opacity: 1 !important; }
 }
+/* websites offer: the collage fills the whole art area */
+.v2 .ofr__art--sites > img { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 78% 50% !important; transform: none !important; border-radius: 0 !important; box-shadow: none !important; }
+/* desktop hero: give the product visuals more of the row */
+@media (min-width: 961px) {
+  .v2 .h-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 3vw, 48px); }
+  .v2 .h-hero--collage .v-wrap.h-hero__grid { max-width: min(1480px, 96vw); }
+  .v2 .hc .hc__pf { width: min(30%, 290px); right: 0; bottom: -8%; }
+}
+/* phone hero title */
+@media (max-width: 700px) { .v2 .h-hero--collage h1.gt { font-size: clamp(44px, 13.4cqw, 64px); } }
