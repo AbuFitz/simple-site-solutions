@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
@@ -63,7 +64,7 @@ export default function WebDesignLocation() {
               <div key={p.id} className="v-card"><h3 className="v-h3">{p.name}</h3><p>Up to {p.pages} pages</p><p className="v-big">£{p.price}</p></div>
             ))}
           </div>
-          <p style={{ marginTop: 20 }}><Link className="v-link" to="/packages">Everything included →</Link></p>
+          <p style={{ marginTop: 20 }}><Link className="v-link" to="/packages">Everything included<ArrowRight size={14} aria-hidden="true" /></Link></p>
           <p className="v-note">Need more than a website — bookings, deposits, a CRM? See <Link className="v-link" to="/solutions/barbers-salons">our booking and back-office systems</Link>.</p>
         </div>
       </section>
@@ -89,7 +90,7 @@ export default function WebDesignLocation() {
           <div className="v-wrap">
             <span className="v-eyebrow">Nearby</span>
             <ul className="v-chips" aria-label="Nearby areas">
-              {near.map((n) => <li key={n.slug}><Link className="v-chip" to={locationPath(n.slug)}>{n.name} →</Link></li>)}
+              {near.map((n) => <li key={n.slug}><Link className="v-chip" to={locationPath(n.slug)}>{n.name}<ArrowRight size={14} aria-hidden="true" /></Link></li>)}
             </ul>
           </div>
         </section>

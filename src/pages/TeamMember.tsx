@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
@@ -15,7 +16,7 @@ export default function TeamMember() {
       <Seo path={`/about/${m.slug}`} title={`${m.name}, ${m.role} | OneSimpleSite`} description={`${m.name} is ${m.role} at OneSimpleSite. ${m.does}`} jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "About", path: "/about" }, { name: m.name, path: `/about/${m.slug}` }])} />
       <section className="v-page-hero">
         <div className="v-wrap">
-          <Link to="/about" className="v-mut" style={{ textDecoration: "none", fontSize: 14 }}>← The team</Link>
+          <Link to="/about" className="v-back"><ArrowLeft size={16} aria-hidden="true" /> The team</Link>
           <p style={{ marginTop: 18 }}><span className="v-eyebrow">{m.role}</span></p>
           <h1 className="v-h1" style={{ marginTop: 14 }}>{m.name}</h1>
           <p className="v-lede">{m.does}</p>
@@ -30,7 +31,7 @@ export default function TeamMember() {
           </dl>
         </div>
       </section>
-      <section className="v-sec--tight"><div className="v-wrap" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>{others.map((o) => <Link key={o.slug} to={`/about/${o.slug}`} className="v-btn">{o.name} · {o.role} →</Link>)}</div></section>
+      <section className="v-sec--tight"><div className="v-wrap" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>{others.map((o) => <Link key={o.slug} to={`/about/${o.slug}`} className="v-btn">{o.name} · {o.role}<ArrowRight size={14} aria-hidden="true" /></Link>)}</div></section>
       <CtaBlock />
     </Layout>
   );

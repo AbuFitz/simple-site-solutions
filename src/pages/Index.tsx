@@ -13,11 +13,16 @@ import imgCeramics from "@/assets/photo/ceramics.webp";
 import imgVan from "@/assets/photo/garage-roadside.webp";
 import imgDesk from "@/assets/photo/trade-site.webp";
 import barberToday from "@/assets/barber/today.webp";
+import dOverview from "@/assets/commerce/d-overview.webp";
+import mOrders from "@/assets/commerce/m-orders.webp";
+import wkPoke from "@/assets/work/pokepiece-tcg-t.webp";
+import wkGrace from "@/assets/work/graceful-divine-melts-t.webp";
+import wkFix from "@/assets/work/fixnow-mechanics-t.webp";
 import shopMobile from "@/assets/commerce/m-overview.webp";
 
 
 
-const ROTATE = ["barbers.", "salons.", "mechanics.", "shops.", "trades."];
+const ROTATE = ["barbers.", "salons.", "mechanics.", "shopkeepers.", "tradespeople."];
 const STORIES = [
   { slug: "pokepiece-tcg", job: "An existing shop that needed to feel like a proper collector's store.", built: "A new storefront on their own IONOS shop, with shopping by game and delivery clear before checkout." },
   { slug: "graceful-divine-melts", job: "A small maker who needed a shop as considered as the product.", built: "A Shopify storefront with help choosing a scent by mood, bundles and custom scent requests." },
@@ -38,9 +43,9 @@ const org = {
 
 const OFFERS = [
   { to: "/solutions/barbers-salons", img: imgBarber, alt: "A barber finishing a client's haircut", tag: "Barbers and salons", title: "Fill every chair.", line: "Online booking, deposits and text reminders that cut no-shows.", cta: "See the booking system" },
-  { to: "/solutions/commerce", img: imgCeramics, alt: "Handmade ceramics on a wooden shelf", tag: "Online stores", title: "Sell it your way.", line: "Your own store, your own customers, and a £0 platform fee.", cta: "See OneSimpleCommerce" },
+  { to: "/solutions/commerce", art: "store", img: imgCeramics, alt: "Handmade ceramics on a wooden shelf", tag: "Online stores", title: "Sell it your way.", line: "Your own store, your own customers, and a £0 platform fee.", cta: "See OneSimpleCommerce" },
   { to: "/solutions/garages", img: imgVan, alt: "A mobile mechanic replacing a brake disc at the roadside", tag: "Garages · in development", title: "Know every job.", line: "Estimates, invoices and a live tracking link for each visit.", cta: "The garage platform" },
-  { to: "/packages", img: imgDesk, alt: "A finished house extension at dusk, the kind of business we build sites for", tag: "Websites · from £189", title: "Be the one they find.", line: "Fixed-price sites that explain you clearly and rank locally.", cta: "See the packages" },
+  { to: "/packages", art: "sites", img: imgDesk, alt: "A finished house extension at dusk, the kind of business we build sites for", tag: "Websites · from £189", title: "Be the one they find.", line: "Fixed-price sites that explain you clearly and rank locally.", cta: "See the packages" },
 ];
 
 export default function Index() {
@@ -51,7 +56,7 @@ export default function Index() {
       <section className="h-hero h-hero--collage">
         <div className="v-wrap h-hero__grid">
           <div>
-            <h1 className="gt"><span>More customers</span> <span className="gt__m"><span>for </span><span className="sr-only">your business.</span><span aria-hidden="true"><Rotator words={ROTATE} /></span></span></h1>
+            <h1 className="gt"><span>Everything online,</span> <span className="gt__m"><span>built for </span><span className="sr-only">your business.</span><span aria-hidden="true"><Rotator words={ROTATE} /></span></span></h1>
             <p className="v-lede">Websites, online stores and booking systems for UK small businesses. Priced up front, built around how you work, and looked after once you are live.</p>
             <div className="v-actions">
               <Link className="v-btn v-btn--pri" to="/contact">Tell us about your business <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -69,7 +74,20 @@ export default function Index() {
             {OFFERS.map((o) => (
               <Reveal key={o.to}>
                 <Link to={o.to} className="ofr__c">
-                  <img src={o.img} alt={o.alt} width={1400} height={930} loading="lazy" />
+                  {o.art === "store" ? (
+                    <span className="ofr__art ofr__art--store" aria-hidden="true">
+                      <img className="a-d" src={dOverview} alt="" width={1200} height={760} loading="lazy" />
+                      <img className="a-m" src={mOrders} alt="" width={390} height={844} loading="lazy" />
+                    </span>
+                  ) : o.art === "sites" ? (
+                    <span className="ofr__art ofr__art--sites" aria-hidden="true">
+                      <span className="a-w a-w1"><i /><img src={wkPoke} alt="" width={800} height={500} loading="lazy" /></span>
+                      <span className="a-w a-w2"><i /><img src={wkGrace} alt="" width={800} height={500} loading="lazy" /></span>
+                      <span className="a-w a-w3"><i /><img src={wkFix} alt="" width={800} height={500} loading="lazy" /></span>
+                    </span>
+                  ) : (
+                    <img src={o.img} alt={o.alt} width={1400} height={930} loading="lazy" />
+                  )}
                   <span className="ofr__s" />
                   <div className="ofr__t"><small>{o.tag}</small><h3>{o.title}</h3><p>{o.line}</p><span className="ofr__go">{o.cta} <ArrowRight size={15} aria-hidden="true" /></span></div>
                 </Link>
@@ -80,10 +98,12 @@ export default function Index() {
       </section>
 
       <section className="v-sec tone-bone" aria-label="Small things that do the work">
-        <div className="v-wrap">
-          <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
-          <p className="v-lede" style={{ marginBottom: 6 }}>Deposits, reminders, stock and fees. The things that eat your week, done quietly.</p>
-          <Reveal><WidgetBoard /></Reveal>
+        <div className="v-wrap sdl sdl--board">
+          <div className="sdl__h">
+            <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
+            <p className="v-lede">Deposits, reminders, stock and fees. The things that eat your week, done quietly.</p>
+          </div>
+          <WidgetBoard />
         </div>
       </section>
 

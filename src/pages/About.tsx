@@ -17,18 +17,17 @@ export default function About() {
       <Seo path="/about" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
       <PageHero eyebrow="About" title={<>Built around the way <span className="v-grad">you actually work.</span></>} lede="We make websites, online stores and booking systems for UK small businesses. Tell us what you need in plain English and we turn it into something that works." />
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap">
-          <span className="v-eyebrow">The team</span>
-          <div className="v-grid v-grid--3">
-            {team.map((m) => <Reveal key={m.slug}><Link to={`/about/${m.slug}`} className="v-card v-card--link" style={{ height: "100%" }}><span className="v-chip">{m.role}</span><h2 className="v-h3" style={{ marginTop: 16 }}>{m.name}</h2><p>{m.does}</p></Link></Reveal>)}
+        <div className="v-wrap sdl">
+          <div className="sdl__h"><span className="v-eyebrow">The team</span><h2 className="v-h2">The people you will deal with.</h2></div>
+          <div className="ab__team">
+            {team.map((m) => <Reveal key={m.slug}><Link to={`/about/${m.slug}`} className="ab__p"><span className="v-chip">{m.role}</span><h3>{m.name}</h3><p>{m.does}</p></Link></Reveal>)}
           </div>
         </div>
       </section>
       <section className="v-sec tone-bone">
-        <div className="v-wrap">
-          <span className="v-eyebrow">How we work</span>
-          <h2 className="v-h2">Four rules we keep.</h2>
-          <div className="v-grid v-grid--4">{PRINCIPLES.map((p) => <div className="v-card" key={p.t}><h3 className="v-h3">{p.t}</h3><p>{p.d}</p></div>)}</div>
+        <div className="v-wrap sdl">
+          <div className="sdl__h"><span className="v-eyebrow">How we work</span><h2 className="v-h2">Four rules we keep.</h2></div>
+          <ol className="ab__rules">{PRINCIPLES.map((p, i) => <li key={p.t}><b>{String(i + 1).padStart(2, "0")}</b><div><h3>{p.t}</h3><p>{p.d}</p></div></li>)}</ol>
         </div>
       </section>
       <CtaBlock />

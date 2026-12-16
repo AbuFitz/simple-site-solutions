@@ -5,15 +5,13 @@ import { CtaBlock, DashPreview, PageHero, Reveal } from "@/components/v2/ui";
 import { projects } from "@/data/work";
 
 export default function Work() {
-  const stores = projects.filter((p) => p.kind === "Ecommerce");
-  const others = projects.filter((p) => p.kind !== "Ecommerce");
   const Grid = ({ list }: { list: typeof projects }) => (
-    <div className="v-work">
+    <div className="v-work wk">
       {list.map((p) => (
         <Reveal key={p.slug}>
           <Link to={`/work/${p.slug}`}>
             <img src={p.img.d} alt={`${p.name} website`} loading="lazy" width={1440} height={900} />
-            <div><small>{p.sector} · {p.kind}</small><h3 className="v-h3">{p.name}</h3><p>{p.line[1]}</p></div>
+            <div><h3 className="v-h3">{p.name}</h3><p>{p.line[1]}</p><small>{p.kind === "Ecommerce" ? "Online store" : "Website"}</small></div>
           </Link>
         </Reveal>
       ))}
@@ -26,9 +24,7 @@ export default function Work() {
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
-          <span className="v-eyebrow">Platforms</span>
-          <h2 className="v-h2">Try the booking system.</h2>
-          <div className="v-card v-split" style={{ marginTop: 36, padding: "clamp(24px,4vw,48px)" }}>
+          <div className="v-card v-split" style={{ padding: "clamp(24px,4vw,48px)" }}>
             <div>
               <span className="v-chip">Live demo · fictional business</span>
               <h3 className="v-h3" style={{ marginTop: 14, fontSize: 28 }}>Booking platform for barbers and salons</h3>
@@ -41,10 +37,10 @@ export default function Work() {
       </section>
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap"><span className="v-eyebrow">Online stores</span><h2 className="v-h2">Storefront revamps and new builds.</h2><Grid list={stores} /></div>
-      </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap"><span className="v-eyebrow">Service businesses and sites</span><h2 className="v-h2">Websites that earn their place.</h2><Grid list={others} /></div>
+        <div className="v-wrap sdl">
+          <div className="sdl__h"><span className="v-eyebrow">Client work</span><h2 className="v-h2">The businesses we have built for.</h2><p className="v-lede">Stores and websites, each built around what that business sells.</p></div>
+          <Grid list={projects} />
+        </div>
       </section>
       <CtaBlock title="Next, yours." />
     </Layout>

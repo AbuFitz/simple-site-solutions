@@ -23,7 +23,7 @@ export default function Packages() {
                   <div style={{ display: "flex", gap: 10, alignItems: "center" }}><h2 className="v-h3">{p.name}</h2>{p.recommended && <span className="v-chip">Suggested starting point</span>}</div>
                   <div className="v-price"><div className="n">£{p.price} {p.was && <small><s>£{p.was}</s> {p.saving}</small>}</div></div>
                   <p style={{ marginTop: 0 }}>{p.summary}</p>
-                  <ul className="v-list">{p.features.map((f) => <li key={f.title}><span><b>{f.title}.</b> {f.text}</span></li>)}</ul>
+                  <ul className="v-list">{p.features.map((f) => <li key={f.title}><span>{f.title}</span></li>)}</ul>
                   <p className="v-mono" style={{ fontSize: 13, marginTop: 14 }}>{p.delivery} · {p.revisions}<br />{p.paymentText}</p>
                   <p style={{ marginTop: 14 }}><Link className="v-btn v-btn--pri" to={`/start?package=${p.id}`}>Get started with {p.name}</Link></p>
                 </article>
@@ -40,19 +40,21 @@ export default function Packages() {
         </div>
       </section>
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap v-split" style={{ alignItems: "start" }}>
-          <div><span className="v-eyebrow">Included with both</span><h2 className="v-h2">The same care in every site.</h2>
-            <ul className="v-list">{sharedFeatures.map((f) => <li key={f.title}><span><b>{f.title}.</b> {f.text}</span></li>)}</ul></div>
-          <div className="v-card"><span className="v-eyebrow">Monthly</span><h2 className="v-h3" style={{ marginTop: 10 }}>{hosting.name} · £{hosting.price} a month</h2><p>{hosting.intro} Month to month, cancel with 30 days&apos; notice.</p>
-            <ul className="v-list">{hosting.features.map((f) => <li key={f}><span>{f}</span></li>)}</ul>
-            <p className="v-mut" style={{ fontSize: 13.5, marginTop: 16 }}>{hosting.terms[0]} {hosting.terms[2]}</p></div>
+        <div className="v-wrap sdl">
+          <div className="sdl__h"><span className="v-eyebrow">Included with both</span><h2 className="v-h2">The same care in every site.</h2></div>
+          <div className="pk">
+            <ul className="v-list">{sharedFeatures.map((f) => <li key={f.title}><span><b>{f.title}.</b> {f.text}</span></li>)}</ul>
+            <div className="v-card"><span className="v-eyebrow">Monthly</span><h3 className="v-h3" style={{ marginTop: 10 }}>{hosting.name} · £{hosting.price} a month</h3><p>{hosting.intro} Month to month, cancel with 30 days&apos; notice.</p>
+              <ul className="v-list">{hosting.features.map((f) => <li key={f}><span>{f}</span></li>)}</ul></div>
+          </div>
         </div>
       </section>
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap"><span className="v-eyebrow">Optional extras</span><h2 className="v-h2">Add what you need.</h2>
-          <div className="v-grid v-grid--3">{addons.map((a) => <div className="v-card" key={a.id}><div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}><h3 className="v-h3">{a.name}</h3><b className="v-mono">£{a.price}</b></div><p>{a.explain}</p></div>)}</div>
-          <h2 className="v-h3" style={{ marginTop: 56, display: "flex", gap: 10, alignItems: "center" }}><Check size={18} aria-hidden="true" /> How the scope works</h2>
-          <ul className="v-list">{scopeNotes.map((t) => <li key={t}><span>{t}</span></li>)}</ul></div>
+        <div className="v-wrap sdl">
+          <div className="sdl__h"><span className="v-eyebrow">Optional extras</span><h2 className="v-h2">Add what you need.</h2>
+            <p className="v-mut" style={{ fontSize: 14.5 }}>{scopeNotes[0]}</p></div>
+          <ul className="pk__add">{addons.map((a) => <li key={a.id}><div><b>{a.name}</b><span>{a.explain}</span></div><em>£{a.price}</em></li>)}</ul>
+        </div>
       </section>
       <CtaBlock title="Ready when you are." lede="Choose a package and send your brief, or ask us a question first." primary={{ to: "/start", label: "Start your project" }} secondary={{ to: "/contact", label: "Ask a question" }} />
     </Layout>

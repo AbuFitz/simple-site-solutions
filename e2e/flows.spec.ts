@@ -45,7 +45,7 @@ test.describe("Work pages", () => {
       const errors = watchErrors(page);
       await page.goto("/");
       await settle(page);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/More customers for your business\./);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Everything online, built for your business\./);
       await expect(page.getByRole("link", { name: "See all work" }).first()).toHaveAttribute("href", "/work");
       expect(errors).toEqual([]);
       await ctx.close();
@@ -75,7 +75,7 @@ test.describe("Work pages", () => {
     await expect(page.locator(".v-work a").first()).toBeVisible();
     await page.getByRole("link", { name: /FixNow Mechanics/ }).first().click();
     await expect(page.getByRole("heading", { level: 1, name: "FixNow Mechanics" })).toBeVisible();
-    await expect(page.getByText("We don't publish traffic")).toBeVisible();
+    await expect(page.getByText("We do not publish results")).toBeVisible();
   });
 });
 
