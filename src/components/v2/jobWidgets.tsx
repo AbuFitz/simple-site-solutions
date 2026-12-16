@@ -144,7 +144,8 @@ export function JobWidget({ slug, bleed = "" }: { slug: string; bleed?: Bleed })
   const fromX = bleed === "r" ? 120 : bleed === "l" ? -120 : 0;
   const x = useTransform(p, [0, 1], [reduce ? 0 : fromX, 0]);
   const y = useTransform(p, [0, 1], [reduce ? 0 : bleed === "b" ? 140 : 60, 0]);
-  const o = useTransform(p, [0, 0.35, 1], [reduce ? 1 : 0, 1, 1]);
+  // Opacity only dips slightly: a widget must never be invisible, even if a phone is slow to report scroll.
+  const o = useTransform(p, [0, 0.35, 1], [reduce ? 1 : 0.55, 1, 1]);
   const w: Record<string, React.ReactNode> = { takings: <Takings on={on} />, diary: <Diary />, "next-up": <NextUp />, fees: <Fees />, stock: <Stock on={on} />, rules: <Rules />, messages: <Messages />, tracking: <Tracking on={on} /> };
   return (
     <div ref={ref} className={`jwx ${TILT[slug] ?? "tf"} ${slug === "tracking" ? "trkx" : ""} ${bleed ? `bleed-${bleed}` : ""} ${on ? "is-on" : ""}`}>

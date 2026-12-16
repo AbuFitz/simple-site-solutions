@@ -1764,7 +1764,7 @@ html[data-theme="dark"] .v2 .v-btn--pri { background-color: #3ccf94; }
 
 /* phones: three-line headline so the rotating word never clips */
 @media (max-width: 700px) {
-  .v2 .h-hero--collage h1.gt { font-size: clamp(36px, 11.2cqw, 56px); line-height: 1.04; }
+  .v2 .h-hero--collage h1.gt { font-size: clamp(42px, 13.2cqw, 66px); line-height: 1.04; }
   .v2 .h-hero--collage h1.gt .gt__m > span:first-child { display: block; }
   .v2 .h-hero--collage h1.gt .rot, .v2 .h-hero--collage h1.gt .rot__w { max-width: 100%; }
 }
