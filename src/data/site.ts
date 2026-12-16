@@ -60,8 +60,7 @@ export const PAGES_FOR_SITEMAP = [
 ] as const;
 
 /**
- * Facebook is confirmed (owner-supplied profile link). Instagram, TikTok and LinkedIn assume the @onesimplesite handle and
- * are PROVISIONAL: confirm each URL (LinkedIn may use a different company slug). These also feed the Organization sameAs.
+ * Social profile links, confirmed correct by the owner (16 December 2026). These also feed the Organization sameAs.
  */
 export const SOCIAL = [
   { id: "instagram", label: "Instagram", url: "https://www.instagram.com/onesimplesite/" },

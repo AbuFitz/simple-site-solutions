@@ -94,7 +94,8 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 
 | Fact | Status | Source / note |
 |---|---|---|
-| Google review from Tamara for the Graceful Divine Melts store, quoted on `/solutions/shopify` | PROVISIONAL | Text supplied by the owner from a screenshot of the Google listing (review marked "not verified" by Google). Shown as a quote only; no star rating or review count is claimed. Confirm the reviewer is happy to be quoted. |
+| Google review from Tamara for the Graceful Divine Melts store, quoted on `/solutions/shopify` | VERIFIED | Text supplied by the owner from a screenshot of the Google listing (review marked "not verified" by Google). Shown as a quote only; no star rating or review count is claimed. Reviewer confirmed happy to be quoted (owner, 16 December 2026). |
 | We back up before changes and show a demo before launch (Shopify and IONOS pages) | PROVISIONAL | Process supplied by the owner on 16 December 2026. |
 | Deposits and text reminders are optional extras, not part of the £29 a month | PROVISIONAL | Owner instruction, 16 December 2026. SMS is charged per message by the provider. |
 | Business phone number | BLOCKED | Not yet supplied. `SITE.phone` in `src/data/site.ts` is empty, so the contact page shows no phone row until it is filled in. |
+| Social profile links (Instagram, Facebook, TikTok, LinkedIn) in `src/data/site.ts` | VERIFIED | Confirmed correct by the owner, 16 December 2026. Supersedes earlier "provisional" notes. |

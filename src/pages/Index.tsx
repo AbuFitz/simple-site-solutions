@@ -89,7 +89,7 @@ export default function Index() {
           <div className="stx__top">
             <div className="wbsec__h">
               <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
-              <p className="v-lede">Bookings, stock and fees. The things that eat your week, done quietly. Open one to see how it works.</p>
+              <p className="v-lede">Bookings, stock and fees, each one a page of its own.</p>
             </div>
             
           </div>
