@@ -1147,3 +1147,9 @@ html:not([data-theme="dark"]) .v2 :is(.v-dark, .tone-moss, .gs, .hw, .sf__aside)
 .v2 .gs--mesh { background: radial-gradient(45% 55% at 8% 12%, #25b07c 0, transparent 62%), radial-gradient(40% 50% at 96% 8%, #4d83ff 0, transparent 62%), radial-gradient(40% 50% at 52% 48%, #7a5cff 0, transparent 65%), radial-gradient(45% 55% at 90% 100%, #c7ef4a 0, transparent 60%), radial-gradient(45% 55% at 4% 100%, #12a37a 0, transparent 62%), #0a1a14; }
 .v2 .gs--mesh::before { background: linear-gradient(180deg, rgba(5,12,9,.18), rgba(5,12,9,.34)); }
 .v2 .gs .wb, .v2 .gl { background: linear-gradient(140deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.08) 55%, rgba(255,255,255,.14) 100%), rgba(6,16,11,.34); }
+
+/* dark-mode polish: footer legal row alignment, contact steps card */
+.v2 .v-foot__co ul { align-items: baseline; margin: 0; padding: 0; list-style: none; }
+.v2 .v-foot__co li { margin: 0 !important; padding: 0 !important; line-height: 1.4; }
+html[data-theme="dark"] .v2 .cf__steps { background: rgba(12, 18, 15, .78); color: #f1efe8; border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+html[data-theme="dark"] .v2 .cf__steps li { color: #e8e6df; }
