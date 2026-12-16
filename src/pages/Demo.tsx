@@ -20,10 +20,10 @@ export default function Demo() {
   const [live, setLive] = useState(false);
   return (
     <Layout>
-      <Seo path="/demo" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Live demo", path: "/demo" }])} />
+      <Seo path="/demo" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Barbers and salons demo", path: "/demo" }])} />
       <section className="v-dark bp-hero">
         <div className="v-wrap">
-          <p className="bp-eyebrow">Live demo · barbers and salons</p>
+          <p className="bp-eyebrow">Barbers and salons demo</p>
           <div className="dm-top">
             <h1 className="bp-h1" style={{ marginBottom: 0 }}>Run a barbershop from the back office.</h1>
             <div className="v-actions" style={{ margin: 0 }}>
@@ -43,7 +43,7 @@ export default function Demo() {
               )}
             </div>
           </div>
-          <p className="bp-foot" style={{ color: "#8d9792" }}>Halden & Co. is a fictional shop. Nothing is charged and no text is sent, so try anything. On a phone, open it in its own tab.</p>
+          <p className="bp-foot" style={{ color: "#8d9792" }}>Nothing is charged and no text is sent, so try anything. On a phone, open it in its own tab.</p>
         </div>
       </section>
 

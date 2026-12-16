@@ -125,6 +125,8 @@ export function Foot() {
               <li><Link to="/guides">Guides</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/partners">Become a partner</Link></li>
+              <li><a href="https://portal.onesimplesite.co.uk/login">Client portal</a></li>
             </ul>
           </nav>
           <nav aria-label="Areas and social">
@@ -138,7 +140,7 @@ export function Foot() {
           </nav>
         </div>
         <div className="v-foot__co">
-          <span>&copy; {new Date().getFullYear()} OneSimpleSite Ltd, registered in England and Wales, company number 17552675. Registered office: 3f Foxhill, Watford, United Kingdom, WD24 6SX.</span>
+          <span>&copy; {new Date().getFullYear()} OneSimpleSite Ltd, registered in England and Wales, company number 17552675.</span>
           <ul>
             <li><Link to="/privacy">Privacy</Link></li>
             <li><Link to="/terms">Terms</Link></li>

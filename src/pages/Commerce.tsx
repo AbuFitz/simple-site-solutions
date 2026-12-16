@@ -9,7 +9,7 @@ import dOverview from "@/assets/commerce/d-overview.webp";
 import dOrders from "@/assets/commerce/d-orders.webp";
 import dProducts from "@/assets/commerce/d-products.webp";
 import dInventory from "@/assets/commerce/d-inventory.webp";
-import imgCeramics from "@/assets/photo/ceramics.webp";
+import imgCeramics from "@/assets/photo/store-collage.webp";
 import { PhotoStage } from "@/components/v2/homeParts";
 import mOverview from "@/assets/commerce/m-overview.webp";
 import mOrders from "@/assets/commerce/m-orders.webp";
@@ -100,7 +100,7 @@ export default function Commerce() {
               <li><span>Delivery rules and discount codes</span></li>
             </ul>
           </div>
-          <PhotoStage tone="light" photo={{ src: imgCeramics, alt: "Handmade ceramics on a wooden shelf", w: 1400, h: 933 }} desk={{ src: dProducts, alt: "The products screen of the store dashboard", w: 1920, h: 1200 }} url="dashboard.yourstore.co.uk" />
+          <PhotoStage tone="light" photo={{ src: imgCeramics, alt: "A FixNow online store on desktop and mobile", w: 1400, h: 900 }} desk={{ src: dProducts, alt: "The products screen of the store dashboard", w: 1920, h: 1200 }} url="dashboard.yourstore.co.uk" />
         </div>
       </section>
 

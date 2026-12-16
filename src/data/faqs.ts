@@ -131,7 +131,7 @@ export const faqs: Faq[] = [
   {
     topic: "Barbers and salons",
     question: "How much is the booking system?",
-    answer: "It is quoted per shop, because a one-chair barber and a six-chair salon need different things. Tell us how you work and we will send a price in writing. There is nothing to pay to ask.",
+    answer: "It is £29 a month. Tell us how your shop works and we will confirm what you get in writing before anything starts. There is nothing to pay to ask.",
   },
   {
     topic: "Barbers and salons",

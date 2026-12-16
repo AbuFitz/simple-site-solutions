@@ -166,10 +166,8 @@ function Route() {
 
 export function WidgetBoard() {
   return (
-    <div className="gs gs--mesh wbstage">
-      <div className="wbd">
-        <Revenue /><Diary /><Next /><Fee /><Stock /><Rules /><Message /><Route />
-      </div>
+    <div className="wbrow" id="wbrow" tabIndex={0} role="region" aria-label="Small jobs the system does, scroll sideways">
+      <Revenue /><Diary /><Next /><Fee /><Stock /><Rules /><Message /><Route />
     </div>
   );
 }

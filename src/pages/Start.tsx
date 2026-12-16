@@ -17,7 +17,7 @@ import { AddonChoice, MonthlyChoice, PackageChoice } from "@/components/form/Cho
 import { briefFieldsSchema } from "@/lib/brief-schema";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft";
 import { REPLY_COPY } from "@/data/site";
-import asideImg from "@/assets/photo/trade-site.webp";
+import asideImg from "@/assets/photo/sites-collage.webp";
 
 const formSchema = briefFieldsSchema;
 type FormData = z.infer<typeof formSchema>;
@@ -226,7 +226,7 @@ export default function Start() {
       <section className="sf">
         <div className="v-wrap sf__grid">
           <aside className="sf__aside" aria-label="About this form">
-            <img src={asideImg} alt="A finished house extension at dusk" width={1400} height={793} />
+            <img src={asideImg} alt="Client websites shown in browser windows" width={1400} height={900} />
             <div>
               <b>Tell us about your business.</b>
               <p>It takes about three minutes. We reply by email with the next steps.</p>

@@ -9,12 +9,12 @@ import { SITE, SOCIAL } from "@/data/site";
 import { HeroCollage, Rotator } from "@/components/v2/homeParts";
 import { WidgetBoard } from "@/components/v2/widgets";
 import imgBarber from "@/assets/photo/barber-client.webp";
-import imgCeramics from "@/assets/photo/ceramics.webp";
-import imgVan from "@/assets/photo/garage-roadside.webp";
-import imgDesk from "@/assets/photo/trade-site.webp";
+import imgCeramics from "@/assets/photo/store-collage.webp";
+import imgVan from "@/assets/photo/garage-work.webp";
+import imgDesk from "@/assets/photo/sites-collage.webp";
 import barberToday from "@/assets/barber/today.webp";
-import dOverview from "@/assets/commerce/d-overview.webp";
-import mOrders from "@/assets/commerce/m-orders.webp";
+import shopA from "@/assets/work/fixnow-shop-listing-1-m.webp";
+import shopB from "@/assets/work/fixnow-shop-listing-2-m.webp";
 import wkPoke from "@/assets/work/pokepiece-tcg-t.webp";
 import wkGrace from "@/assets/work/graceful-divine-melts-t.webp";
 import wkFix from "@/assets/work/fixnow-mechanics-t.webp";
@@ -43,9 +43,9 @@ const org = {
 
 const OFFERS = [
   { to: "/solutions/barbers-salons", img: imgBarber, alt: "A barber finishing a client's haircut", tag: "Barbers and salons", title: "Fill every chair.", line: "Online booking, deposits and text reminders that cut no-shows.", cta: "See the booking system" },
-  { to: "/solutions/commerce", art: "store", img: imgCeramics, alt: "Handmade ceramics on a wooden shelf", tag: "Online stores", title: "Sell it your way.", line: "Your own store, your own customers, and a £0 platform fee.", cta: "See OneSimpleCommerce" },
-  { to: "/solutions/garages", img: imgVan, alt: "A mobile mechanic replacing a brake disc at the roadside", tag: "Garages · in development", title: "Know every job.", line: "Estimates, invoices and a live tracking link for each visit.", cta: "The garage platform" },
-  { to: "/packages", art: "sites", img: imgDesk, alt: "A finished house extension at dusk, the kind of business we build sites for", tag: "Websites · from £189", title: "Be the one they find.", line: "Fixed-price sites that explain you clearly and rank locally.", cta: "See the packages" },
+  { to: "/solutions/commerce", art: "store", img: imgCeramics, alt: "A FixNow online store on desktop and mobile", tag: "Online stores", title: "Sell it your way.", line: "Your own store, your own customers, and a £0 platform fee.", cta: "See OneSimpleCommerce" },
+  { to: "/solutions/garages", img: imgVan, alt: "A mechanic working under a vehicle bonnet", tag: "Garages · in development", title: "Know every job.", line: "Estimates, invoices and a live tracking link for each visit.", cta: "The garage platform" },
+  { to: "/packages", art: "sites", img: imgDesk, alt: "Client websites shown in browser windows, the kind of business we build sites for", tag: "Websites · from £189", title: "Be the one they find.", line: "Fixed-price sites that explain you clearly and rank locally.", cta: "See the packages" },
 ];
 
 export default function Index() {
@@ -76,8 +76,8 @@ export default function Index() {
                 <Link to={o.to} className="ofr__c">
                   {o.art === "store" ? (
                     <span className="ofr__art ofr__art--store" aria-hidden="true">
-                      <img className="a-d" src={dOverview} alt="" width={1200} height={760} loading="lazy" />
-                      <img className="a-m" src={mOrders} alt="" width={390} height={844} loading="lazy" />
+                      <span className="a-p a-p1"><img src={shopA} alt="" width={780} height={1688} loading="lazy" /></span>
+                      <span className="a-p a-p2"><img src={shopB} alt="" width={780} height={1688} loading="lazy" /></span>
                     </span>
                   ) : o.art === "sites" ? (
                     <span className="ofr__art ofr__art--sites" aria-hidden="true">
@@ -98,10 +98,16 @@ export default function Index() {
       </section>
 
       <section className="v-sec tone-bone" aria-label="Small things that do the work">
-        <div className="v-wrap sdl sdl--board">
-          <div className="sdl__h">
-            <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
-            <p className="v-lede">Deposits, reminders, stock and fees. The things that eat your week, done quietly.</p>
+        <div className="v-wrap wbsec">
+          <div className="stx__top">
+            <div className="wbsec__h">
+              <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
+              <p className="v-lede">Deposits, reminders, stock and fees. The things that eat your week, done quietly.</p>
+            </div>
+            <div className="stx__nav">
+              <button type="button" aria-label="Previous" onClick={() => document.getElementById("wbrow")?.scrollBy({ left: -360, behavior: "smooth" })}><ArrowRight size={18} style={{ transform: "rotate(180deg)" }} aria-hidden="true" /></button>
+              <button type="button" aria-label="Next" onClick={() => document.getElementById("wbrow")?.scrollBy({ left: 360, behavior: "smooth" })}><ArrowRight size={18} aria-hidden="true" /></button>
+            </div>
           </div>
           <WidgetBoard />
         </div>
@@ -123,7 +129,7 @@ export default function Index() {
           <div className="stx__top">
             <div>
               <h2 className="h-title">Come with an idea. We will do the rest.</h2>
-              <p className="v-lede" style={{ marginBottom: 0 }}>No brief, no logo pack, no plan. Tell us what you do and who you want to reach, and we build the site, shop or booking system around it.</p>
+              <p className="v-lede" style={{ marginBottom: 0 }}>No brief, no logo pack, no plan? No problem. Tell us what you do and who you want to reach, and we build the site, shop or booking system around it.</p>
             </div>
             <div className="stx__nav">
               <button type="button" aria-label="Previous project" onClick={() => document.getElementById("stx")?.scrollBy({ left: -440, behavior: "smooth" })}><ArrowLeft size={18} aria-hidden="true" /></button>

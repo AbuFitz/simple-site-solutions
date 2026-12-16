@@ -58,7 +58,7 @@ export default async function Links() {
 
         <footer className="links-foot">
           <SocialIcons />
-          <p className="links-note">OneSimpleSite demo · fictional business · <Link href="/terms">Terms</Link>{env.demoMode() ? <> · <Link href="/demo">Walkthrough</Link></> : null}</p>
+          <p className="links-note"><Link href="/terms">Terms</Link>{env.demoMode() ? <> · <Link href="/demo">Walkthrough</Link></> : null}</p>
         </footer>
       </main>
     </div>

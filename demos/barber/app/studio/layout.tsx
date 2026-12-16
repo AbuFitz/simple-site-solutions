@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import './studio.css';
 import { Wordmark } from '@/components/Wordmark';
 import { StudioNav } from '@/components/studio/StudioNav';
@@ -15,7 +14,6 @@ export default async function StudioLayout({ children }: { children: React.React
   const initials = (v?.name ?? v?.email ?? '?').split(/\s+/).map((s) => s[0]).slice(0, 2).join('').toUpperCase();
   return (
     <div className={`studio theme-paper${staff ? ' studio-app' : ''}`}>
-      <div className="preview-bar" role="note">OneSimpleSite demo · fictional business · <Link href="/terms">Terms</Link></div>
       {staff && (
         <aside className="studio-side">
           <div className="studio-side-top"><Wordmark onLight /><span className="studio-tag">Studio</span></div>

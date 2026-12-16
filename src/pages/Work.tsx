@@ -26,10 +26,10 @@ export default function Work() {
         <div className="v-wrap">
           <div className="v-card v-split" style={{ padding: "clamp(24px,4vw,48px)" }}>
             <div>
-              <span className="v-chip">Live demo · fictional business</span>
+              <span className="v-chip">Barbers and salons demo</span>
               <h3 className="v-h3" style={{ marginTop: 14, fontSize: 28 }}>Booking platform for barbers and salons</h3>
-              <p className="v-lede" style={{ marginTop: 10 }}>Online booking, deposits, reminder texts, customer records and a back office, shown with a fictional shop so you can try every part.</p>
-              <div className="v-actions"><Link className="v-btn v-btn--pri" to="/demo">Open the demo</Link><Link className="v-btn" to="/solutions/barbers-salons">How it works</Link></div>
+              <p className="v-lede" style={{ marginTop: 10 }}>Online booking, deposits, reminder texts, customer records and a back office, so you can try every part yourself.</p>
+              <div className="v-actions"><Link className="v-btn v-btn--pri" to="/demo">Open the barbers and salons demo</Link><Link className="v-btn" to="/solutions/barbers-salons">How it works</Link></div>
             </div>
             <DashPreview />
           </div>

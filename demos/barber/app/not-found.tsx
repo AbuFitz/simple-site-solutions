@@ -6,7 +6,6 @@ import { SiteFooter } from '@/components/SiteFooter';
 export default function NotFound() {
   return (
     <>
-      <div className="preview-bar" role="note">OneSimpleSite demo · fictional business</div>
       <SiteHeader />
       <main id="main" className="container lost">
         <p className="eyebrow">404</p>

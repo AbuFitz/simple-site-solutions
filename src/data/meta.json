@@ -59,7 +59,7 @@
   },
   "/terms": {
     "title": "Terms of Service | OneSimpleSite",
-    "description": "The terms for OneSimpleSite website packages: scope, timeline, payment, hosting, changes and cancellation."
+    "description": "The terms for OneSimpleSite websites, online stores, booking systems and monthly plans: scope, payment, timing, ownership, cancellation and liability."
   },
   "/cookies": {
     "title": "Cookie Policy | OneSimpleSite",
@@ -122,12 +122,16 @@
     "title": "Garage & Mobile Mechanic Job Management Software | OneSimpleSite",
     "description": "Jobs, estimates, invoices, payments and live customer tracking links for garages and mobile mechanics. In development, built with real workshops. Talk to us."
   },
+  "/partners": {
+    "title": "Become a Partner | OneSimpleSite",
+    "description": "Introduce businesses that need a website, online store or booking system to OneSimpleSite. Tell us about you and how you would like to work together."
+  },
   "/demo": {
-    "title": "Live Demo: Barber & Salon Booking System | OneSimpleSite",
-    "description": "Try a working booking system and back office for a fictional barbershop. Book, pay a sample deposit, watch the SMS reminders send and run the day from the diary."
+    "title": "Barbers and Salons Demo: Booking System and Back Office | OneSimpleSite",
+    "description": "Try a working booking system and back office for a barbershop. Book, pay a sample deposit, watch the SMS reminders send and run the day from the diary."
   },
   "/pricing": {
     "title": "Pricing: Websites from £189, Stores, Booking Systems | OneSimpleSite",
-    "description": "Fixed-price websites from £189, OneSimpleCommerce stores from £479 plus £39 a month, and the barber and salon booking system by written quotation."
+    "description": "Fixed-price websites from £189, OneSimpleCommerce stores from £479 plus £39 a month, and the barber and salon booking system at £29 a month."
   }
 }

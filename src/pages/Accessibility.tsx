@@ -1,37 +1,37 @@
-import { Layout } from "@/components/layout/Layout";
-import { Seo, breadcrumb } from "@/components/seo/Seo";
+import { LegalPage, type LegalSection } from "@/components/v2/LegalPage";
 import { SITE } from "@/data/site";
 
+const SECTIONS: LegalSection[] = [
+  { id: "commitment", title: "Our commitment", body: (
+    <p>We want everyone to be able to use onesimplesite.co.uk. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we build the sites we make for customers to the same standard.</p>
+  ) },
+  { id: "how", title: "What we do", body: (
+    <ul>
+      <li>Full keyboard use with a visible focus indicator and a skip link.</li>
+      <li>Clear headings and landmarks, and labelled form fields with plain error messages.</li>
+      <li>Text and controls that meet colour contrast requirements, in light and dark mode.</li>
+      <li>Text that resizes to 200% without losing content, and layouts that work on a phone.</li>
+      <li>Reduced motion respected: if your device asks for it, movement is switched off.</li>
+      <li>Images have text alternatives, and important content is never only inside an image or a canvas.</li>
+    </ul>
+  ) },
+  { id: "testing", title: "How we check", body: (
+    <p>We run automated checks with axe on our pages before each release, and test by hand with a keyboard, at phone and desktop widths and with reduced motion on. Automated tools do not catch everything, so please tell us when something gets in your way.</p>
+  ) },
+  { id: "limits", title: "Known limitations", body: (
+    <ul>
+      <li>Screenshots of customer websites show those sites as they were when captured. They are decorative previews, and each project has a text description.</li>
+      <li>The barbers and salons demo and some third-party content, such as embedded maps, are not fully within our control and may fall short in places.</li>
+    </ul>
+  ) },
+  { id: "feedback", title: "Tell us about a problem", body: (
+    <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page and what happened, and say if you would like the information in another format. We will reply by email and work to put it right.</p>
+  ) },
+  { id: "enforcement", title: "If you are not satisfied", body: (
+    <p>You can contact the Equality Advisory and Support Service (<a href="https://www.equalityadvisoryservice.com" rel="noopener noreferrer">equalityadvisoryservice.com</a>) if you are unhappy with our response. This statement was last reviewed on 16 December 2026.</p>
+  ) },
+];
+
 export default function Accessibility() {
-  return (
-    <Layout>
-      <Seo path="/accessibility"
-        jsonLd={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "Accessibility", path: "/accessibility" },
-        ])}
-      />
-      <section className="content-width max-w-3xl pt-24 pb-16 sm:pt-32 sm:pb-24">
-        <h1 className="text-headline">Accessibility statement</h1>
-        <p className="text-body-lg mt-4">We want everyone to be able to use this website. This statement is a working draft and has not been through a formal audit.</p>
-
-        <h2 className="text-title mt-10">What we aim for</h2>
-        <p className="text-body mt-3">We aim to meet WCAG 2.2 level AA. We design for keyboard use, visible focus, clear headings and landmarks, labelled form fields with error messages, readable colour contrast, text that resizes to 200%, and reduced motion.</p>
-
-        <h2 className="text-title mt-10">What we test</h2>
-        <p className="text-body mt-3">We run automated checks (axe) on each page, and check by hand with a keyboard, at phone and desktop widths, with reduced motion turned on, and with 3D turned off. Automated checks don't catch everything.</p>
-
-        <h2 className="text-title mt-10">3D and motion</h2>
-        <p className="text-body mt-3">The Our Work section on the home page uses an optional 3D view. Every project in it is also reachable as plain pages under Our Work. If your device asks for reduced motion, or 3D isn't available, you get a still version. Add <code>?3d=0</code> to the address to switch 3D off.</p>
-
-        <h2 className="text-title mt-10">Known limits</h2>
-        <p className="text-body mt-3">The 3D view can't be read by screen readers, so the same information is provided as text on the page and on each project's page. Some screenshots of other sites show those sites as they were when captured.</p>
-
-        <h2 className="text-title mt-10">Report a problem</h2>
-        <p className="text-body mt-3">
-          If something is hard to use, email <a className="underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a> and tell us the page and what happened. We'll reply by email.
-        </p>
-      </section>
-    </Layout>
-  );
+  return <LegalPage path="/accessibility" name="Accessibility" title="Accessibility statement" intro="How we make this site usable by everyone, how we check, and how to tell us when we miss." updated="16 December 2026" sections={SECTIONS} />;
 }

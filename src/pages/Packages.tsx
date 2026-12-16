@@ -33,7 +33,7 @@ export default function Packages() {
           {bespoke && (
             <div className="v-card" style={{ marginTop: 16, display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ maxWidth: "62ch" }}><h2 className="v-h3">{bespoke.name} · {bespoke.priceLabel}</h2><p>{bespoke.summary}</p></div>
-              <Link className="v-btn" to="/contact">Talk to us</Link>
+              <Link className="v-btn" to="/contact?topic=website">Talk to us</Link>
             </div>
           )}
           <p className="v-mut" style={{ marginTop: 18, fontSize: 14 }}>{DELIVERY_NOTE}</p>

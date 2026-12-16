@@ -1,149 +1,75 @@
-import { Layout } from "@/components/layout/Layout";
-import { Seo } from "@/components/seo/Seo";
-import { DottedGrid } from "@/components/ui/DottedGrid";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { LegalPage, type LegalSection } from "@/components/v2/LegalPage";
+import { SITE } from "@/data/site";
+
+const mail = <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
+
+const SECTIONS: LegalSection[] = [
+  { id: "who", title: "Who we are", body: (<>
+    <p>OneSimpleSite Ltd (company number 17552675, registered in England and Wales) is the controller of the personal data described here. We build websites, online stores and booking systems for businesses, and run a client portal for our customers.</p>
+    <p>Questions about your data: {mail}.</p>
+  </>) },
+  { id: "collect", title: "What we collect", body: (<>
+    <ul>
+      <li><b>Enquiries and briefs:</b> name, email, phone, business name, trade, location, existing website and what you want built.</li>
+      <li><b>Customers:</b> the details above plus agreements, quotes, invoices, payment status, project files, content and images you send us, and support messages.</li>
+      <li><b>Client portal:</b> login email, password (stored hashed, never readable by us), optional two-step sign-in, and a record of actions such as signing or downloading a document.</li>
+      <li><b>Chat and tools:</b> messages you type into our chat, and the town or postcode you enter in the website preview.</li>
+      <li><b>Technical data:</b> IP address, browser and pages requested, kept in our hosting provider's logs for security and fault-finding.</li>
+    </ul>
+    <p>We do not collect card numbers. Payments are taken by Stripe on its own pages.</p>
+    <p>For barber, salon and online store customers we build, we handle your shoppers' or clients' data only on your behalf. See section 8.</p>
+  </>) },
+  { id: "why", title: "Why we use it", body: (
+    <table><thead><tr><th>Purpose</th><th>Lawful basis</th></tr></thead><tbody>
+      <tr><td>Reply to enquiries, quote, and take steps before a contract</td><td>Contract (pre-contract steps)</td></tr>
+      <tr><td>Build, host and support your project; run the portal; invoice and take payment</td><td>Contract</td></tr>
+      <tr><td>Keep accounts and tax records</td><td>Legal obligation</td></tr>
+      <tr><td>Security, fraud prevention, improving the site and service</td><td>Legitimate interests</td></tr>
+      <tr><td>Marketing emails, if you ask for them</td><td>Consent, which you can withdraw at any time</td></tr>
+    </tbody></table>
+  ) },
+  { id: "share", title: "Who we share it with", body: (<>
+    <p>We do not sell personal data. We use a small number of providers to run the service, each only for its job:</p>
+    <ul>
+      <li>Stripe, to take payments.</li>
+      <li>Resend, to deliver email.</li>
+      <li>Our hosting, database and file storage providers.</li>
+      <li>Google Gemini or xAI Grok, which write chat replies. Your chat messages are sent to them to produce an answer.</li>
+      <li>OpenStreetMap and postcodes.io, which show maps and look up postcodes. They receive your IP address and the place you typed.</li>
+      <li>Professional advisers, accountants and the authorities where the law requires it.</li>
+    </ul>
+    <p>Some providers process data outside the UK. Where they do, we rely on the UK adequacy regulations, the UK International Data Transfer Agreement or the UK Addendum to the EU standard contractual clauses.</p>
+  </>) },
+  { id: "chat", title: "Chat and saved drafts", body: (<>
+    <p>We do not store chat messages on our servers and the chat sets no cookies. The conversation lives in your browser tab and disappears when you close it or start a new chat.</p>
+    <p>The project brief keeps a draft in your browser's local storage for up to 7 days so a refresh does not lose it. It is not sent to us until you submit, and it is deleted when you submit or choose "Start again".</p>
+  </>) },
+  { id: "keep", title: "How long we keep it", body: (<>
+    <ul>
+      <li>Enquiries that do not go ahead: up to 12 months.</li>
+      <li>Customer, contract, invoice and payment records: 6 years after the project or plan ends.</li>
+      <li>Project files: until delivery and for a reasonable period after, then deleted or returned on request unless we must keep them.</li>
+      <li>Server logs: a short rolling period set by our hosting provider.</li>
+    </ul>
+  </>) },
+  { id: "rights", title: "Your rights", body: (<>
+    <p>Under UK GDPR you can ask to see your data, correct it, delete it, restrict or object to its use, receive it in a portable format, and withdraw consent. Email {mail} and we will respond within one month. We may ask you to confirm who you are.</p>
+    <p>If you are unhappy with how we handle your data, tell us first so we can put it right. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener noreferrer">ico.org.uk</a> or on 0303 123 1113.</p>
+  </>) },
+  { id: "controller", title: "When we are your processor", body: (
+    <p>If we build a store, booking system or website that collects data from your own customers, you are the controller and we process that data on your instructions, under the data processing terms in your order. You are responsible for your own privacy notice. We keep that data secure, use it only to provide the service, tell you promptly of any breach affecting it, and delete or return it when the service ends.</p>
+  ) },
+  { id: "security", title: "Security", body: (
+    <p>Connections use HTTPS, passwords are hashed, access to customer data is limited to people who need it, and portal actions are logged. No system is perfectly secure, so if you suspect a problem with your account, email us straight away.</p>
+  ) },
+  { id: "children", title: "Children", body: (<p>Our services are for businesses and are not aimed at under-18s. We do not knowingly collect their data.</p>) },
+  { id: "cookies", title: "Cookies and changes", body: (<>
+    <p>We use no tracking or advertising cookies. See the <Link to="/cookies">cookie policy</Link> for the detail.</p>
+    <p>If we change this notice in a meaningful way we will update the date above and, where it affects you, tell you directly.</p>
+  </>) },
+];
 
 export default function Privacy() {
-  return (
-    <Layout>
-      <Seo path="/privacy" />
-      <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20 relative">
-        <DottedGrid className="opacity-30" spacing={32} />
-        <div className="content-width relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <h1 className="text-headline mb-6 sm:mb-8">
-              Privacy <span className="text-primary">Policy</span>
-            </h1>
-            <p className="text-body-lg mb-8 sm:mb-12 max-w-2xl">
-              How we collect, use, and protect your personal information.
-            </p>
-          </motion.div>
-
-
-          <motion.div
-            className="bordered-section p-5 sm:p-8 md:p-10 space-y-6 sm:space-y-8"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-          >
-            <DottedGrid className="opacity-10" spacing={24} />
-            <div className="relative z-10 space-y-6 sm:space-y-8">
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">1. Who We Are</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  OneSimpleSite ("we", "our", "us") is a UK-based web design service for local businesses. 
-                  We are committed to protecting your privacy and handling your data in an open and transparent manner.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">2. Information We Collect</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  We collect information you provide directly to us, including:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li>Name and contact details (email, phone number)</li>
-                  <li>Business name and industry</li>
-                  <li>Existing website URL (if applicable)</li>
-                  <li>Project requirements and preferences</li>
-                  <li>Payment information (processed securely via third-party providers)</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">3. How We Use Your Information</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  We use the information we collect to:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li>Provide, maintain, and improve our services</li>
-                  <li>Communicate with you about your project</li>
-                  <li>Process payments and send invoices</li>
-                  <li>Send you updates about our services (with your consent)</li>
-                  <li>Comply with legal obligations</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">4. Data Sharing</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  We do not sell, trade, or rent your personal information to third parties. 
-                  We may share information with trusted service providers who assist us in operating our business 
-                  (for example Stripe if you pay online, Resend to deliver email, OpenStreetMap to show the map on our local area pages and, if you use the website preview, postcodes.io to look up a postcode, and our hosting provider), subject to confidentiality agreements. The project brief you send us is emailed to us and, as a courtesy, a copy is emailed to you.
-                </p>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-3">
-                  <strong>Chat assistant (Sid).</strong> If you use the chat, your messages are sent from our server to an AI provider (Google Gemini and/or xAI Grok) so it can write a reply. We do not store chat messages on our servers and set no cookies for the chat; the conversation is kept in your own browser tab (session storage) and disappears when you close the tab or choose "Start a new chat". Our hosting provider may log technical request details such as IP address and time. Free AI tiers may allow the provider to use submitted text to improve its products, so please do not type passwords, card numbers or other sensitive details into the chat. Sid can make mistakes: check prices and terms on the packages page.
-                </p>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-3">
-                  While you fill in the project brief we keep a draft of your answers in your own browser (local storage) for up to 7 days so a refresh doesn't lose them. It isn't sent to us until you submit, and it is deleted when you submit or choose "Start again".
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">5. Data Retention</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  We retain your personal information for as long as necessary to fulfil the purposes for which 
-                  it was collected, including to satisfy legal, accounting, or reporting requirements. 
-                  Typically, we retain project data for 6 years after the completion of a project.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">6. Your Rights</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  Under UK GDPR, you have the right to:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li>Access the personal data we hold about you</li>
-                  <li>Request correction of inaccurate data</li>
-                  <li>Request deletion of your data</li>
-                  <li>Object to processing of your data</li>
-                  <li>Request restriction of processing</li>
-                  <li>Data portability</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">7. Cookies</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  Our website uses essential cookies to ensure proper functionality.
-                  We do not use tracking or advertising cookies.
-                </p>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  For detailed information about the cookies we use and how to manage them,
-                  please see our{" "}
-                  <Link to="/cookies" className="text-primary hover:underline">
-                    Cookie Policy
-                  </Link>
-                  .
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">8. Contact Us</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  If you have any questions about this Privacy Policy or wish to exercise your rights,
-                  please contact us at{" "}
-                  <a href="mailto:hello@onesimplesite.co.uk" className="text-primary hover:underline">
-                    hello@onesimplesite.co.uk
-                  </a>
-                </p>
-              </section>
-
-              <section className="pt-4 border-t border-border">
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Last updated: January 2026
-                </p>
-              </section>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </Layout>
-  );
+  return <LegalPage path="/privacy" name="Privacy" title="Privacy policy" intro="What we collect, why, who sees it, how long we keep it and how to exercise your rights." updated="16 December 2026" sections={SECTIONS} />;
 }

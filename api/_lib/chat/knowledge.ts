@@ -26,7 +26,7 @@ export const KNOWLEDGE: KnowledgeDoc[] = [
   {
     id: "barber",
     title: "Booking system for barbers and salons",
-    text: "A booking system and customer CRM for barbers and salons, built around the shop owner: online booking, deposits to cut no-shows, text reminders, a diary for every chair or stylist, and a customer list with visit history. It is quoted rather than fixed-price, because scope varies with locations, staff, deposits and what needs importing from the app used today. Moving customers and upcoming bookings across from another booking app is usually possible, and we check what can be exported first. The owner owns their customer data. A working sandbox demo with a fictional shop is available; in it deposits and texts are simulated and no card is charged. No price is published for this system, so never give one.",
+    text: "A booking system and customer CRM for barbers and salons, built around the shop owner: online booking, deposits to cut no-shows, text reminders, a diary for every chair or stylist, and a customer list with visit history. The price is £29 a month. Moving customers and upcoming bookings across from another booking app is usually possible, and we check what can be exported first. The owner owns their customer data. A working demo is available; in it deposits and texts are simulated and no card is charged. The only price to quote for it is £29 a month.",
     keywords: ["barber", "barbers", "barbershop", "salon", "salons", "hair", "hairdresser", "booking", "bookings", "appointment", "appointments", "diary", "crm", "chair", "stylist", "no-show", "reminder", "reminders", "sms", "text", "deposit", "deposits", "demo", "treatwell", "fresha", "switch", "move"],
     link: { label: "Barbers and salons", href: "/solutions/barbers-salons" },
   },
@@ -47,7 +47,7 @@ export const KNOWLEDGE: KnowledgeDoc[] = [
   {
     id: "quoted",
     title: "How quoted systems work",
-    text: "Booking systems and garage software are quoted. The steps are: talk to us about how the business runs, receive a written scope and price before anything is built, see it working early with the business's own content, then launch with existing data moved across and the system looked after. Use the contact form to start. Fixed-price websites and OneSimpleCommerce stores have published prices.",
+    text: "The barber and salon booking system is £29 a month. Garage software is in development and has no price. The steps are: talk to us about how the business runs, receive a written scope and price before anything is built, see it working early with the business's own content, then launch with existing data moved across and the system looked after. Use the contact form to start. Fixed-price websites and OneSimpleCommerce stores have published prices.",
     keywords: ["quote", "quoted", "quotation", "scope", "talk", "custom", "bespoke", "system", "software", "build", "built", "how", "works", "process"],
     link: { label: "Contact us", href: "/contact" },
   },

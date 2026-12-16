@@ -1,201 +1,75 @@
-import { Layout } from "@/components/layout/Layout";
-import { Seo } from "@/components/seo/Seo";
-import { DottedGrid } from "@/components/ui/DottedGrid";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { LegalPage, type LegalSection } from "@/components/v2/LegalPage";
+import { SITE } from "@/data/site";
+
+const SECTIONS: LegalSection[] = [
+  { id: "about", title: "About these terms", body: (<>
+    <p>These terms apply to all work and services supplied by OneSimpleSite Ltd (company number 17552675, registered in England and Wales), "we" or "us", to you, the customer. They form the contract together with your quote or order, which prevails if the two differ.</p>
+    <p>By accepting a quote, ordering online or paying an invoice, you agree to these terms. If you are acting for a business, you confirm you have authority to do so.</p>
+  </>) },
+  { id: "services", title: "What we provide", body: (<>
+    <ul>
+      <li><b>Websites:</b> Launch (up to 3 main pages, 1 revision round) and Growth (up to 10 main pages, extra on-page SEO, business email setup, basic analytics and 3 revision rounds). Both include design for your business, mobile layouts, copywriting, an enquiry form and essential SEO and speed work. Larger or custom sites are scoped in a written quotation.</li>
+      <li><b>OneSimpleCommerce:</b> a built online store with a merchant dashboard, payments and delivery set up, hosting and updates, for the build fee and monthly price stated in your order. Card processing fees charged by Stripe are paid by you.</li>
+      <li><b>Barber and salon booking system:</b> online booking, deposits, text reminders, diaries and a customer list for the monthly price stated in your order.</li>
+      <li><b>Hosting & Care:</b> the optional monthly plan for websites, described in section 8.</li>
+      <li><b>Client portal:</b> a login to follow your project, sign agreements, pay, download documents and raise requests.</li>
+    </ul>
+    <p>Garage software is in development and is not supplied under these terms until it is launched and offered to you in writing.</p>
+  </>) },
+  { id: "orders", title: "Quotes and orders", body: (
+    <p>A quote is valid for 30 days unless it says otherwise. A contract starts when you accept the quote, sign the agreement, or pay the first payment, whichever is first. We may decline an order, and will refund anything you paid for it if we do. Anything not listed in your quote or package is outside the scope and can be quoted separately.</p>
+  ) },
+  { id: "prices", title: "Prices and payment", body: (<>
+    <p>Prices are in pounds sterling and include VAT where it applies. Launch is paid in full before work begins. Growth is paid in two equal parts of £244.50: one to begin and one before launch. Larger projects follow the payment plan in the quotation. Monthly services are billed in advance by card through Stripe.</p>
+    <p>Invoices are due on receipt unless stated. If a payment is late we may pause work, and we may suspend a monthly service after notice. We may charge statutory interest and reasonable recovery costs on overdue business invoices.</p>
+  </>) },
+  { id: "you", title: "What we need from you", body: (<>
+    <p>You agree to:</p>
+    <ul>
+      <li>give us accurate information, content, images and access promptly, and respond to questions and feedback in reasonable time;</li>
+      <li>make sure you own or have permission to use everything you supply, including images, logos, text and music, and that it is lawful;</li>
+      <li>keep your login details safe and tell us if you suspect misuse.</li>
+    </ul>
+    <p>You are responsible for the claims, prices, products and legal notices on your own site or shop, and for complying with the rules for your trade.</p>
+  </>) },
+  { id: "timing", title: "Timing and changes", body: (<>
+    <p>We estimate 5 to 7 working days for Launch and 10 to 14 for Growth, counted from receiving everything we need and the first payment. These are estimates, not guarantees. Delays on your side, such as late content or feedback, move the dates.</p>
+    <p>Your package includes the stated number of revision rounds. A round is one consolidated set of changes. Complete redesigns, new pages or features beyond the scope are quoted separately.</p>
+  </>) },
+  { id: "ownership", title: "Ownership and our portfolio", body: (<>
+    <p>When you have paid in full, you own the final design and code we created for you. Third-party items such as fonts, stock images, plugins and platforms stay under their own licences. You keep ownership of everything you supply.</p>
+    <p>We may show the work, and say that we made it, in our portfolio and marketing unless you ask us in writing not to.</p>
+  </>) },
+  { id: "care", title: "Hosting & Care and monthly services", body: (<>
+    <p>Hosting & Care is £29 a month. It covers hosting, SSL and one standard-priced domain, weekly backups, security monitoring, up to 3 small content changes a month (up to 30 minutes combined, from text, images and details you supply), support for the existing site, and Google Search Console setup. New pages, redesigns and added features are quoted separately.</p>
+    <p>You can cancel Hosting & Care with 30 days' notice. Notice terms for OneSimpleCommerce and the booking system are set out in your order. After cancellation we may keep your site live until the end of the paid period, and will help you hand over your content on request.</p>
+  </>) },
+  { id: "cancel", title: "Cancelling and refunds", body: (<>
+    <p>If you cancel before work starts we will refund what you have paid for that work. Once work has started, deposits and payments for work already done are not refundable, but we will not charge for work we have not begun.</p>
+    <p>If you are a consumer (not buying for your business), you have 14 days from the contract to cancel under the Consumer Contracts Regulations. If you ask us to start within that time, you pay for the work done up to the point you cancel. Email {" "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a> to cancel. Nothing here limits your statutory rights.</p>
+  </>) },
+  { id: "data", title: "Data protection", body: (
+    <p>We handle personal data as set out in our <Link to="/privacy">privacy policy</Link>. Where we process your customers' data for you, we do so only on your instructions, keep it secure, and use only providers that meet UK data protection requirements.</p>
+  ) },
+  { id: "use", title: "Acceptable use", body: (
+    <p>You must not use what we supply for anything unlawful, harmful or deceptive, to infringe others' rights, to send spam, or to attack or overload any system. We may suspend a service that breaks this, with notice where we can.</p>
+  ) },
+  { id: "liability", title: "Liability", body: (<>
+    <p>Nothing in these terms limits liability for death or personal injury caused by negligence, fraud, or anything else the law does not allow us to limit.</p>
+    <p>Otherwise, to the extent the law permits, we are not liable for indirect or consequential loss, loss of profit, revenue, goodwill or data, or for problems caused by third-party services outside our control such as payment, hosting or SMS providers. Our total liability for any claim is limited to the amount you paid us for the service in the 12 months before the claim.</p>
+    <p>We do not promise that a service will be uninterrupted or error-free, or that it will produce a particular number of enquiries, bookings or sales.</p>
+  </>) },
+  { id: "ending", title: "Ending the contract", body: (
+    <p>Either of us may end the contract if the other materially breaches it and does not fix the problem within 14 days of written notice, or becomes insolvent. When it ends, payments for work done and any sums due remain payable.</p>
+  ) },
+  { id: "general", title: "General", body: (<>
+    <p>We are not responsible for delay caused by events beyond our reasonable control. If any part of these terms is unenforceable, the rest still applies. These terms and your order are the whole agreement. We may update these terms for future orders; changes do not affect work already ordered. You may not transfer the contract without our consent.</p>
+    <p>These terms are governed by the law of England and Wales, and its courts have exclusive jurisdiction, except that consumers may also bring claims in the courts of the part of the UK where they live.</p>
+    <p>Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </>) },
+];
 
 export default function Terms() {
-  return (
-    <Layout>
-      <Seo path="/terms" />
-      <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20 relative">
-        <DottedGrid className="opacity-30" spacing={32} />
-        <div className="content-width relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <h1 className="text-headline mb-6 sm:mb-8">
-              Terms of <span className="text-primary">Service</span>
-            </h1>
-            <p className="text-body-lg mb-8 sm:mb-12 max-w-2xl">
-              The terms and conditions governing our web design services.
-            </p>
-          </motion.div>
-
-
-          <motion.div
-            className="bordered-section p-5 sm:p-8 md:p-10 space-y-6 sm:space-y-8"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-          >
-            <DottedGrid className="opacity-10" spacing={24} />
-            <div className="relative z-10 space-y-6 sm:space-y-8">
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">1. Agreement to Terms</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  By engaging OneSimpleSite for web design services, you agree to these Terms of Service. 
-                  These terms constitute a legally binding agreement between you ("Client") and OneSimpleSite ("we", "us", "our").
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">2. Services</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  We provide web design and development services as outlined in your selected package. Both fixed packages include design around your business, mobile-friendly layouts, website copywriting, an enquiry form, contact links, essential SEO, speed optimisation and cookie controls:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li><strong>Launch (£189):</strong> Up to 3 main website pages and 1 revision round before launch</li>
-                  <li><strong>Growth (£489):</strong> Up to 10 main website pages (location pages count towards the allowance), content planning and navigation, one-off advanced on-page SEO, business email setup, basic analytics setup and 3 revision rounds before launch</li>
-                  <li><strong>Enterprise (tailored quotation):</strong> Larger websites, payment integrations and extra functionality on top of a package. We agree the functionality, deliverables, ongoing costs and support arrangements before work starts</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">3. Payment Terms</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  Payment terms vary by package:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li><strong>Launch:</strong> £189 before work begins</li>
-                  <li><strong>Growth:</strong> £244.50 to begin and £244.50 before launch</li>
-                  <li><strong>Enterprise:</strong> As set out in the quotation</li>
-                </ul>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-3">
-                  All prices are in GBP and inclusive of VAT where applicable.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">4. Changes & Support</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  We're committed to making sure you're happy with your website. During the project, we welcome feedback and will work with you on:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li>Text changes and updates</li>
-                  <li>Image adjustments</li>
-                  <li>Layout tweaks</li>
-                </ul>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-3">
-                  Major changes such as complete redesigns or adding significant new features may be quoted separately.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">5. Timeline</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  We estimate delivery at 5 to 7 working days (Launch) and 10 to 14 working days (Growth), counted from receiving the agreed information, assets, account access and initial payment. Enterprise timings are agreed in the quotation. These are estimates, not guarantees. 
-                  Delays caused by the Client (e.g., late content delivery, delayed feedback) may extend this timeline.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">6. Client Responsibilities</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  The Client agrees to:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li>Provide accurate business information and content</li>
-                  <li>Respond to queries and provide feedback within reasonable timeframes</li>
-                  <li>Ensure they have rights to any images, logos, or content provided</li>
-                  <li>Complete payment as agreed</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">7. Intellectual Property</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Upon full payment, the Client receives ownership of the final website design and code. 
-                  We retain the right to display the work in our portfolio unless otherwise agreed in writing.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">8. Hosting Plans (Optional)</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  We offer one optional monthly plan alongside Launch and Growth:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li><strong>Hosting & Care (£29/month):</strong> Website hosting, SSL and one standard-priced domain; weekly backups and security monitoring; up to 3 small content changes a month (supplied text, images and contact details) within 30 minutes combined; support for the existing website; and Google Search Console setup, ownership verification and sitemap submission</li>
-                </ul>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-3">
-                  Either party may cancel with 30 days' notice. New pages, redesigns and additional functionality are quoted separately. Enterprise hosting and support are scoped with the quotation.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">9. Updates & Changes</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3">
-                  Post-launch support:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-sm sm:text-base text-muted-foreground">
-                  <li><strong>With Hosting & Care:</strong> Up to 3 small content changes a month (up to 30 minutes combined), security monitoring and support</li>
-                  <li><strong>One-off changes:</strong> Quoted individually based on scope</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">10. Limitation of Liability</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  To the maximum extent permitted by law, OneSimpleSite shall not be liable for any indirect, 
-                  incidental, or consequential damages arising from the use of our services. 
-                  Our total liability shall not exceed the amount paid for the services.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">11. Cancellation</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Deposits are non-refundable once work has commenced. 
-                  If you need to cancel, please contact us as soon as possible. 
-                  Refunds for work not yet started may be considered at our discretion.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">12. Governing Law</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  These Terms shall be governed by and construed in accordance with the laws of England and Wales. 
-                  Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">13. Privacy & Cookies</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Your use of our website and services is also governed by our{" "}
-                  <Link to="/privacy" className="text-primary hover:underline">
-                    Privacy Policy
-                  </Link>{" "}
-                  and{" "}
-                  <Link to="/cookies" className="text-primary hover:underline">
-                    Cookie Policy
-                  </Link>
-                  , which explain how we collect, use, and protect your personal information.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">14. Contact</h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  For any questions regarding these Terms, please contact us at{" "}
-                  <a href="mailto:hello@onesimplesite.co.uk" className="text-primary hover:underline">
-                    hello@onesimplesite.co.uk
-                  </a>
-                </p>
-              </section>
-
-              <section className="pt-4 border-t border-border">
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Last updated: January 2026
-                </p>
-              </section>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </Layout>
-  );
+  return <LegalPage path="/terms" name="Terms" title="Terms of service" intro="The terms for our websites, online stores, booking systems and monthly plans, in plain English." updated="16 December 2026" sections={SECTIONS} />;
 }

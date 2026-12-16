@@ -68,14 +68,18 @@ html[data-theme=dark] .vn .mi:nth-child(3n) .ic{color:var(--amber)}
 /* Desktop: logo left, links truly centred in the pill, actions right. */
 @media(min-width:1101px){.vn .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}.vn .nav>a:first-child{justify-self:start}.vn .nav .nav-r{justify-self:end}}
 
-/* Theme toggle: a round icon button the same size as the burger, centred with the other actions. */
-.vn .tgl{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--glass)}
-.vn .tgl .th{position:static;width:auto;height:auto;background:none;color:var(--ink);display:grid;place-items:center}
-.vn .tgl svg{width:18px;height:18px}
-.vn .tgl:hover{background:var(--line2)}
 /* Wordmark artwork carries descender space, so nudge it down to sit on the optical centre line. */
-.vn .logo img{height:30px;width:auto;transform:translateY(4px)}
+.vn .logo img{height:22px;width:auto;transform:translateY(2px)}
 .vn .nav-r{align-items:center}
+/* Same crystal glass as the OneSimpleCommerce bar */
+.vn{--glass:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,247,250,.74));--glass-sh:0 1px 0 rgba(255,255,255,.95) inset,0 14px 44px -14px rgba(10,10,20,.22)}
+html[data-theme=dark] .vn{--glass:linear-gradient(180deg,rgba(26,26,32,.9),rgba(14,14,18,.78));--glass-sh:0 1px 0 rgba(255,255,255,.07) inset,0 18px 50px -14px rgba(0,0,0,.7)}
+.vn .lk .hl{display:block;position:absolute;inset:0;border-radius:99px;background:var(--line2);z-index:0}
+/* Solutions menu: plain list, no icon tiles */
+.vn .menu{width:min(380px,calc(100vw - 24px));left:auto;right:auto;translate:0 0;padding:8px;border-radius:24px}
+.vn .menu ul{grid-template-columns:1fr;gap:2px}
+.vn .menu .mi{padding:12px 14px;border-radius:16px}
+.vn .menu .mi:hover{background:var(--line2)}
 
 /* Mobile: compact always-visible CTA, blurred page behind the sheet, tiled solutions */
 .vn .mob-cta{display:none}
@@ -93,3 +97,4 @@ html[data-theme=dark] .vn .mi:nth-child(3n) .ic{color:var(--amber)}
 .vn .sheet__foot{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 2px;margin-top:6px;border-top:1px solid var(--line)}
 .vn .sheet{position:fixed;top:calc(env(safe-area-inset-top,0px) + 88px);left:12px;right:12px;max-height:calc(100dvh - 104px);background:color-mix(in srgb,var(--pop) 86%,transparent);z-index:60}
 .vn .sheet-bk{position:fixed;inset:0;z-index:55}
+.vn .menu .mi > span { color: var(--ink); margin-top: 0; }

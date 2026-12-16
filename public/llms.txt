@@ -4,7 +4,7 @@
 
 ## Key pages
 - [Barbers and salons](https://onesimplesite.co.uk/solutions/barbers-salons): online booking, deposits, SMS reminders, diary and customer CRM.
-- [Barber demo](https://barber.onesimplesite.co.uk): a sandbox barber system with a fictional shop; deposits and SMS are simulated.
+- [Barber demo](https://barber.onesimplesite.co.uk): a working barber and salon system you can try; deposits and SMS are simulated.
 - [Our work](https://onesimplesite.co.uk/work): client projects including PokePieceTCG and Graceful Divine Melts.
 - [Packages and prices](https://onesimplesite.co.uk/packages): Launch £189 and Growth £489, plus tailored quotations for Enterprise projects, with what each includes. Optional Hosting & Care at £29/month.
 - [How it works](https://onesimplesite.co.uk/how-it-works): the process from brief to launch.

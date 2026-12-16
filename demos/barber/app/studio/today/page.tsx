@@ -47,7 +47,7 @@ export default async function Today() {
         <div>
           <p className="eyebrow">{viewer.role === 'owner' ? 'Whole studio' : 'Your day'}</p>
           <h1 className="display h-lg">Today</h1>
-          <p className="small muted">{dayLabel(now)} · {h?.opens ? `Open ${h.opens.slice(0, 5)}–${h.closes!.slice(0, 5)}` : 'Closed'}{process.env.DEMO_MODE === '1' ? ' · preview clock' : ''}</p>
+          <p className="small muted">{dayLabel(now)} · {h?.opens ? `Open ${h.opens.slice(0, 5)}–${h.closes!.slice(0, 5)}` : 'Closed'}</p>
         </div>
         <div className="quick">
           <Link className="btn btn-sm btn-primary" href="/studio?panel=new"><CalendarPlus size={16} aria-hidden="true" /> New booking</Link>

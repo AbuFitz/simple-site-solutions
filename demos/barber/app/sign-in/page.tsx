@@ -23,7 +23,6 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
   if (await getViewer()) redirect(safe);
   return (
     <div className="signin">
-      <div className="preview-bar" role="note">OneSimpleSite demo · fictional business · <Link href="/terms">Terms</Link></div>
       <main id="main" className="signin-main">
         <div className="signin-hero">
           <Wordmark />

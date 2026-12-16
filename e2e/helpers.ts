@@ -31,6 +31,7 @@ export const ROUTES = [
   "/faq",
   "/start",
   "/contact",
+  "/partners",
   "/about",
   "/privacy",
   "/terms",

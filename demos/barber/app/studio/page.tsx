@@ -113,7 +113,7 @@ export default async function Diary({ searchParams }: { searchParams: Promise<SP
         <div>
           <p className="eyebrow">{scopeLabel}</p>
           <h1 className="display h-lg">{periodLabel}</h1>
-          <p className="small muted">Studio time now: {dateTimeLabel(now)}{process.env.DEMO_MODE === '1' ? ' (preview clock)' : ''}</p>
+          <p className="small muted">Studio time now: {dateTimeLabel(now)}</p>
         </div>
         <nav className="date-nav" aria-label="Change date">
           <Link className="btn btn-sm btn-ghost" href={q({ date: addDays(day, view === 'week' ? -7 : -1), appt: undefined })}>Previous</Link>

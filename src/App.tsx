@@ -35,6 +35,7 @@ const Commerce = lazy(() => import("./pages/Commerce"));
 const BarbersSalons = lazy(() => import("./pages/BarbersSalons"));
 const Garages = lazy(() => import("./pages/Garages"));
 const Demo = lazy(() => import("./pages/Demo"));
+const Partners = lazy(() => import("./pages/Partners"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const DevTemplate = import.meta.env.DEV ? lazy(() => import("./pages/DevTemplate")) : null;
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -79,6 +80,7 @@ const App = () => {
           <Route path="/solutions/garages" element={<Garages />} />
           <Route path="/solutions/custom" element={<Navigate to="/" replace />} />
           <Route path="/demo" element={<Demo />} />
+          <Route path="/partners" element={<Partners />} />
           <Route path="/integrations" element={<Navigate to="/solutions/barbers-salons" replace />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/faq" element={<FAQ />} />

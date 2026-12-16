@@ -1,24 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, Sparkles, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, MessageCircle, Wrench } from "lucide-react";
 import { team } from "@/data/team";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { SITE } from "@/data/site";
-import imgDesk from "@/assets/photo/trade-site.webp";
+import imgDesk from "@/assets/photo/sites-collage.webp";
 import imgBarbershop from "@/assets/photo/barbershop.webp";
-import imgCeramics from "@/assets/photo/ceramics.webp";
+import imgCeramics from "@/assets/photo/store-collage.webp";
 import imgVan from "@/assets/photo/garage-work.webp";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 const TOPICS = [
-  { id: "website", label: "A website", icon: Globe, photo: imgDesk, alt: "A finished house extension at dusk", ask: { q: "Do you have a website now?", opts: ["No website yet", "Yes, it needs replacing", "Yes, it needs updating"] } },
-  { id: "store", label: "An online store", icon: ShoppingBag, photo: imgCeramics, alt: "Handmade plates on a shelf", ask: { q: "About how many products?", opts: ["Under 20", "20 to 100", "More than 100"] } },
+  { id: "website", label: "A website", icon: Globe, photo: imgDesk, alt: "Client websites shown in browser windows", ask: { q: "Do you have a website now?", opts: ["No website yet", "Yes, it needs replacing", "Yes, it needs updating"] } },
+  { id: "store", label: "An online store", icon: ShoppingBag, photo: imgCeramics, alt: "A FixNow online store on desktop and mobile", ask: { q: "About how many products?", opts: ["Under 20", "20 to 100", "More than 100"] } },
   { id: "booking", label: "Barber or salon booking", icon: CalendarCheck, photo: imgBarbershop, alt: "A barbershop with three chairs", ask: { q: "How many chairs or staff?", opts: ["Just me", "2 to 3", "4 or more"] } },
-  { id: "garage", label: "Garage software", icon: Wrench, photo: imgVan, alt: "A mobile mechanic working under a bonnet", ask: { q: "How big is the team?", opts: ["Just me", "2 to 5", "6 or more"] } },
-  { id: "other", label: "Something else", icon: Sparkles, photo: imgDesk, alt: "A finished house extension at dusk", ask: { q: "", opts: [] as string[] } },
+  { id: "garage", label: "Garage software", icon: Wrench, photo: imgVan, alt: "A mechanic working under a vehicle bonnet", ask: { q: "How big is the team?", opts: ["Just me", "2 to 5", "6 or more"] } },
+  { id: "other", label: "Something else", icon: MessageCircle, photo: imgDesk, alt: "Client websites shown in browser windows", ask: { q: "", opts: [] as string[] } },
 ] as const;
 
 type TopicId = (typeof TOPICS)[number]["id"];
@@ -30,7 +30,7 @@ export default function Contact() {
   const [params] = useSearchParams();
   const initial = TOPICS.find((x) => x.id === params.get("topic"))?.id ?? null;
   const [topic, setTopic] = useState<TopicId | null>(initial);
-  const [stepNo, setStepNo] = useState(0);
+  const [stepNo, setStepNo] = useState(initial && initial !== "other" ? 1 : 0);
   const [detail, setDetail] = useState("");
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors & { topic?: string }>({});

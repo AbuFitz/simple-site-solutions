@@ -33,7 +33,7 @@ export default async function About() {
           <div>
             <h2 id="story-h" className="display h-xl">The shop</h2>
             <div className="prose" style={{ marginTop: 22 }}>
-              <p>Halden & Co. Barbers is a fictional barber and grooming studio used to demonstrate OneSimpleSite’s booking and back-office system: three chairs, free parking behind the building and free drinks while you wait. Open six days a week, with Tuesday closed.</p>
+              <p>Halden & Co. Barbers is a barber and grooming studio with three chairs, free parking behind the building and free drinks while you wait. Open six days a week, with Tuesday closed.</p>
               <p>{business.walkIns}</p>
               <p className="small muted">Halden & Co. and its barbers (Marcus, Theo and Jonah) are invented for this demonstration. A real shop would tell its own story here.</p>
             </div>

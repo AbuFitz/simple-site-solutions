@@ -31,7 +31,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="footer-meta">
-          <span>© {business.name}. Concept preview built by OneSimpleSite.</span>
+          <span>© {business.name}. Booking by OneSimpleSite.</span>
           <span>Sample customers and appointments. No payments are taken.</span>
         </div>
       </div>

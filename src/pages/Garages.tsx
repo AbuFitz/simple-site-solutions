@@ -18,12 +18,12 @@ export default function Garages() {
       <Seo path="/solutions/garages" jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: "Garages & mobile mechanics", path: "/solutions/garages" }]), faqJsonLd(FAQ)]} />
       <section className="gh">
         <div className="gs gh__stage">
-          <img className="gs__bg" src={imgWork} alt="A mobile mechanic working under a vehicle bonnet" width={800} height={450} />
+          <img className="gs__bg" src={imgWork} alt="A mechanic working under a vehicle bonnet" width={800} height={450} />
           <div className="gh__txt">
             <p className="bp-eyebrow" style={{ color: "#bfe9d4" }}>For garages and mobile mechanics · in development</p>
             <h1 className="bp-h1">Customers see you coming. <span style={{ color: "#7ee2b8" }}>You see every job.</span></h1>
             <p className="gh__lede">Jobs, estimates, invoices and live tracking. Built from a working mobile mechanic business.</p>
-            <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact" style={{ background: "#fff", color: "#0a1a12" }}>Talk to us about your garage</Link></div>
+            <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact?topic=garage" style={{ background: "#fff", color: "#0a1a12" }}>Talk to us about your garage</Link></div>
           </div>
           <div className="gg">
             <div className="gl"><span className="gl-ic"><Inbox size={20} aria-hidden="true" /></span><small>New request</small><h3>Brake noise, Watford</h3><p>From your website or a phone call.</p><span className="gl-btn">Quote this</span></div>
@@ -35,17 +35,18 @@ export default function Garages() {
           </div>
         </div>
       </section>
-      <section className="v-sec" style={{ paddingTop: 0 }} aria-label="Status">
-        <div className="v-wrap">
-          <span className="v-eyebrow">Honest status</span>
-          <h2 className="v-h2">Not on the shelf yet. That is the point.</h2>
-          <p className="v-lede">We are looking for a few garages and mobile mechanics to build with. You get a written scope and price first, and a say in what comes next.</p>
+      <section className="v-sec" style={{ paddingTop: 0 }} aria-label="Status and questions">
+        <div className="v-wrap sdl">
+          <div className="sdl__h">
+            <span className="v-eyebrow">Honest status</span>
+            <h2 className="h-title">Not on the shelf yet. That is the point.</h2>
+            <p className="v-lede">We are looking for a few garages and mobile mechanics to build with. You get a written scope and price first, and a say in what comes next.</p>
+            <p><Link className="v-btn v-btn--pri" to="/contact?topic=garage">Talk to us</Link></p>
+          </div>
+          <Faq items={FAQ} />
         </div>
       </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap"><span className="v-eyebrow">Questions</span><h2 className="v-h2">Garages ask.</h2><Faq items={FAQ} /></div>
-      </section>
-      <CtaBlock title="Tell us how your jobs run." lede="How a job goes from phone call to paid invoice tells us what to build." />
+      <CtaBlock primary={{ to: "/contact?topic=garage", label: "Talk to us" }} title="Tell us how your jobs run." lede="How a job goes from phone call to paid invoice tells us what to build." />
     </Layout>
   );
 }

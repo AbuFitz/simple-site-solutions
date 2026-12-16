@@ -42,15 +42,16 @@ export function Story({ flip, eyebrow, title, lede, points, to, cta, children }:
 export function Rotator({ words }: { words: string[] }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
+  const [prev, setPrev] = useState(-1);
   useEffect(() => {
     if (reduce) return;
-    const t = setInterval(() => setI((v) => (v + 1) % words.length), 2400);
+    const t = setInterval(() => setI((v) => { setPrev(v); return (v + 1) % words.length; }), 2600);
     return () => clearInterval(t);
   }, [reduce, words.length]);
   return (
     <span className="rot">
       <span className="rot__sizer">{words.reduce((a, b) => (b.length > a.length ? b : a), "")}</span>
-      {words.map((w, k) => <span key={w} className={`rot__w ${k === i ? "on" : ""}`}>{w}</span>)}
+      {words.map((w, k) => <span key={w} className={`rot__w ${k === i ? "on" : k === prev ? "out" : ""}`}>{w}</span>)}
     </span>
   );
 }

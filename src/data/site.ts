@@ -36,6 +36,7 @@ export const PAGES_FOR_SITEMAP = [
   "/faq",
   "/start",
   "/contact",
+  "/partners",
   "/about",
   "/about/farhan-m",
   "/about/matthew-r",

@@ -26,7 +26,7 @@ export default async function Services() {
         <div className="container">
           <PriceList menu={menu} next={next} now={now} full />
           {pending.length > 0 && <p className="small muted" style={{ marginTop: 32, maxWidth: '62ch' }}>{pending.map(({ b, o }) => `${o.name} with ${b.name.split(' ')[0]} is listed but can’t be booked online yet: its appointment length hasn’t been confirmed.`).join(' ')}</p>}
-          <p className="small muted" style={{ marginTop: 16 }}>Prices and lengths are demonstration values for a fictional shop.</p>
+          
         </div>
       </section>
     </>

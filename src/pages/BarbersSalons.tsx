@@ -33,7 +33,7 @@ const FAQ = [
   { q: "How do the text reminders work?", a: "When someone books, the system schedules their messages: confirmation, a reminder before the appointment and a thank-you after. If they move or cancel, the scheduled messages move or stop. In a live build the texts go through an SMS provider, which charges per message. We agree the provider and tell you the rate before you commit." },
   { q: "We already use a booking app. Can you move us across?", a: "Usually. We check what your current provider lets you export, such as customers, services and upcoming bookings, plan the switch so there is no gap, and keep your old setup running until the new one is live." },
   { q: "Does it work for hair salons as well as barbers?", a: "Yes. The same platform runs both. Services, team, wording and rules change; the system underneath does not. The demo lets you switch between a barbershop and a hair studio." },
-  { q: "How much does it cost?", a: "Booking and back-office systems are quoted, because they depend on the number of staff and locations, the deposit rules and what we are moving across. Tell us about your shop and we will quote in writing." },
+  { q: "How much does it cost?", a: "The booking system is £29 a month. It covers online booking, deposits, text reminders, the diary for every chair and your customer list. Tell us about your shop and we will confirm everything in writing before you start." },
 ];
 
 export default function BarbersSalons() {
@@ -48,8 +48,8 @@ export default function BarbersSalons() {
           <p className="bp-eyebrow">Booking system and CRM for barbers and salons</p>
           <h1 className="bp-h1">Every chair booked. <span className="v-grad">Every client yours.</span></h1>
           <div className="v-actions" style={{ marginBottom: 28 }}>
-            <Link className="v-btn v-btn--pri" to="/demo">Open the live studio</Link>
-            <Link className="v-btn" to="/contact">Get a quote</Link>
+            <Link className="v-btn v-btn--pri" to="/demo">Open the barbers and salons demo</Link>
+            <Link className="v-btn" to="/contact?topic=booking">Talk to us</Link>
           </div>
           <BrowserShowcase shots={DESK} url="studio.yourshop.co.uk" />
         </div>
@@ -78,7 +78,7 @@ export default function BarbersSalons() {
               <li><span><b>Every chair's day</b> at a glance.</span></li>
             </ul>
           </div>
-          <PhoneShowcase shots={PHONE} />
+          <div className="ph-crop"><PhoneShowcase shots={PHONE} /></div>
         </div>
       </section>
 
@@ -98,26 +98,31 @@ export default function BarbersSalons() {
       </section>
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap">
-          <span className="v-eyebrow">Already on another booking app?</span>
-          <h2 className="v-h2">Switching without a gap in your diary.</h2>
-          <div className="v-grid v-grid--3">
-            <div className="v-card"><h3 className="v-h3">1. Check what exports</h3><p>Customers, services and future bookings.</p></div>
-            <div className="v-card"><h3 className="v-h3">2. Build and import</h3><p>Your services, prices and team, with customers brought across.</p></div>
-            <div className="v-card"><h3 className="v-h3">3. Switch the link</h3><p>Your bio points to the new page. Old bookings are honoured.</p></div>
+        <div className="v-wrap sdl">
+          <div className="sdl__h">
+            <span className="v-eyebrow">Already on another booking app?</span>
+            <h2 className="h-title">Switching without a gap in your diary.</h2>
           </div>
+          <ol className="hiw__steps">
+            {[["Check what exports", "Customers, services and future bookings."], ["Build and import", "Your services, prices and team, with customers brought across."], ["Switch the link", "Your bio points to the new page. Old bookings are honoured."]].map(([t, d], i) => (
+              <li key={t}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap">
-          <span className="v-eyebrow">Questions</span>
-          <h2 className="v-h2">Barbers and salons ask.</h2>
+        <div className="v-wrap sdl">
+          <div className="sdl__h">
+            <span className="v-eyebrow">Questions</span>
+            <h2 className="h-title">Barbers and salons ask.</h2>
+            <p><Link className="v-btn" to="/contact?topic=booking">Ask something else</Link></p>
+          </div>
           <Faq items={FAQ} />
         </div>
       </section>
 
-      <CtaBlock title="See your shop in it." lede="Tell us about your chairs and how you take bookings now." secondary={{ to: "/demo", label: "Open the demo" }} />
+      <CtaBlock primary={{ to: "/contact?topic=booking", label: "Talk to us" }} title="See your shop in it." lede="Tell us about your chairs and how you take bookings now." secondary={{ to: "/demo", label: "Try the barbers and salons demo" }} />
     </Layout>
   );
 }

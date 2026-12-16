@@ -40,7 +40,7 @@ function ThemeToggle() {
   };
   return (
     <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" className="tgl" onClick={flip}>
-      <motion.span className="th" key={dark ? "m" : "s"} initial={ready ? { rotate: -70, scale: 0.6, opacity: 0 } : false} animate={{ rotate: 0, scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 22 }}>
+      <motion.span className="th" initial={false} animate={{ x: ready && dark ? 22 : 0 }} whileTap={{ scaleX: 1.3 }} transition={{ type: "spring", stiffness: 520, damping: 26 }}>
         {dark ? <MoonIcon /> : <SunIcon />}
       </motion.span>
     </button>
@@ -89,12 +89,12 @@ export function Header() {
                 <ul className="links">
                   <li onPointerEnter={(e) => { setHover("product"); if (e.pointerType === "mouse") { byHover.current = true; openMenu(); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") { byHover.current = false; closeMenu(); } }}>
                     <button type="button" className="lk" aria-expanded={menu} aria-haspopup="true" aria-current={productActive ? "page" : undefined} onClick={() => { if (byHover.current) { byHover.current = false; openMenu(); } else setMenu((m) => !m); }} onFocus={() => setHover("product")}>
-                      <span>Solutions</span><ChevronDown className="chev" size={15} aria-hidden="true" />
+                      {hover === "product" && <motion.i layoutId="hl" className="hl" transition={spring} />}<span>Solutions</span><ChevronDown className="chev" size={15} aria-hidden="true" />
                     </button>
                   </li>
                   {LINKS.map((l) => (
                     <li key={l.href} onPointerEnter={() => { setHover(l.href); closeMenu(60); }}>
-                      <Link to={l.href} className="lk" aria-current={here(l.href) ? "page" : undefined} onFocus={() => setHover(l.href)}><span>{l.label}</span></Link>
+                      <Link to={l.href} className="lk" aria-current={here(l.href) ? "page" : undefined} onFocus={() => setHover(l.href)}>{hover === l.href && <motion.i layoutId="hl" className="hl" transition={spring} />}<span>{l.label}</span></Link>
                     </li>
                   ))}
                 </ul>
@@ -107,9 +107,9 @@ export function Header() {
               </div>
               <AnimatePresence>{menu && (
                 <motion.div className="menu" initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }} transition={spring} onPointerEnter={openMenu} onPointerLeave={(e) => { if (e.pointerType === "mouse") closeMenu(); }}>
-                  <ul>{PRODUCT.map((p, i) => { const I = ICON[p.icon]; return (
+                  <ul>{PRODUCT.map((p, i) => { return (
                     <motion.li key={p.href} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.03 * i }}>
-                      <Link to={p.href} className="mi"><span className="ic"><I size={19} aria-hidden="true" /></span><span><b>{p.label}</b><span>{p.note}</span></span></Link>
+                      <Link to={p.href} className="mi"><span><b>{p.label}</b><span>{p.note}</span></span></Link>
                     </motion.li>); })}</ul>
                 </motion.div>)}</AnimatePresence>
               
