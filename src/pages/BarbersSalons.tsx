@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { CalendarCheck, Bell, MessageSquare } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, Faq, faqJsonLd, Reveal } from "@/components/v2/ui";
+import { CtaBlock, Faq, faqJsonLd, PricePanel, Reveal } from "@/components/v2/ui";
 import { BentoCard } from "@/components/v2/bento";
 import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
 import { ChairLoad, ReminderFlow, SlotGuard } from "@/components/v2/barberVisuals";
@@ -122,6 +122,7 @@ export default function BarbersSalons() {
         </div>
       </section>
 
+      <PricePanel eyebrow="One price" title="£29 a month for the whole shop." lede="Online booking, deposits, reminders and your customer list in one system. Your name on the booking page." cta={{ to: "/contact?topic=booking", label: "Talk to us" }} plan="Booking system" prices={[{ amount: "£29", per: "per month" }]} points={["Online booking for every chair", "Deposits and a cancellation window you set", "Text reminders and confirmations", "Diary, customers and emails in one place"]} foot="Text messages are charged per message by the SMS provider. We agree the rate with you first." />
       <CtaBlock primary={{ to: "/contact?topic=booking", label: "Talk to us" }} title="See your shop in it." lede="Tell us about your chairs and how you take bookings now." secondary={{ to: "/demo", label: "Try the barbers and salons demo" }} />
     </Layout>
   );

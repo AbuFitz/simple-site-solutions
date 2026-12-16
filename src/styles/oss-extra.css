@@ -171,3 +171,6 @@ body[data-menu-open="true"] .scroll-glow { display: none; }
 
 /* Keep the page width steady when a long panel opens and the scrollbar appears. */
 html { scrollbar-gutter: stable; }
+/* the scroll light sits behind page content, so tables, cards and panels are never washed out */
+.scroll-glow { z-index: 1; }
+.v2 main, .v2 .v-foot { position: relative; z-index: 2; }

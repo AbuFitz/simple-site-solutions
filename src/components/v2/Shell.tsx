@@ -34,6 +34,16 @@ function ThemeToggle() {
   );
 }
 
+const SOC: Record<string, string> = {
+  instagram: "M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10.1a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z",
+  facebook: "M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22h3.3z",
+  tiktok: "M16.6 2h-3.1v13.4a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.5a6 6 0 1 0 5.1 5.9V8.7a7.4 7.4 0 0 0 4.3 1.4V7a4.3 4.3 0 0 1-4.3-5z",
+  linkedin: "M4.9 8.5H1.6V21h3.3V8.5zM3.3 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM21.9 21v-6.9c0-3.4-1.8-5-4.3-5-2 0-2.9 1.1-3.4 1.9V8.5H11c0 1 0 12.5 0 12.5h3.3v-7c0-.4 0-.7.1-1 .3-.7 1-1.5 2.1-1.5 1.500 0 2.100 1.100 2.100 2.800V21h3.300z",
+};
+function SocialIcon({ id }: { id: string }) {
+  return <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={SOC[id]} /></svg>;
+}
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -110,6 +120,7 @@ export function Foot() {
             <Link to="/" className="v-logo"><img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={114} height={22} /><img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={114} height={22} /></Link>
             <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>A booking system for barbers and salons, online stores, job software for garages and fixed-price websites.</p>
             <p style={{ marginTop: 14 }}><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <ul className="v-soc" aria-label="Social">{SOCIAL.map((n) => <li key={n.id}><a href={n.url} target="_blank" rel="noopener noreferrer me" aria-label={n.label}><SocialIcon id={n.id} /><span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
           </div>
           <nav aria-label="Solutions">
             <h2>Solutions</h2>
@@ -135,8 +146,6 @@ export function Foot() {
               {locationData.locations.map((l) => <li key={l.slug}><Link to={locationPath(l.slug)}>{l.name}</Link></li>)}
               <li><Link to="/web-design">Web design near you</Link></li>
             </ul>
-            <h2 style={{ marginTop: 22 }}>Social</h2>
-            <ul>{SOCIAL.map((n) => <li key={n.id}><a href={n.url} target="_blank" rel="noopener noreferrer me">{n.label}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
           </nav>
         </div>
         <div className="v-foot__co">

@@ -166,7 +166,7 @@ function Route() {
 
 export function WidgetBoard() {
   return (
-    <div className="wbrow" id="wbrow" tabIndex={0} role="region" aria-label="Small jobs the system does, scroll sideways">
+    <div className="wbrow" id="wbrow">
       <Revenue /><Diary /><Next /><Fee /><Stock /><Rules /><Message /><Route />
     </div>
   );

@@ -96,10 +96,7 @@ export default function Index() {
               <h2 className="h-title">The small jobs, <em className="ser">handled.</em></h2>
               <p className="v-lede">Deposits, reminders, stock and fees. The things that eat your week, done quietly.</p>
             </div>
-            <div className="stx__nav">
-              <button type="button" aria-label="Previous" onClick={() => document.getElementById("wbrow")?.scrollBy({ left: -360, behavior: "smooth" })}><ArrowRight size={18} style={{ transform: "rotate(180deg)" }} aria-hidden="true" /></button>
-              <button type="button" aria-label="Next" onClick={() => document.getElementById("wbrow")?.scrollBy({ left: 360, behavior: "smooth" })}><ArrowRight size={18} aria-hidden="true" /></button>
-            </div>
+            
           </div>
           <WidgetBoard />
         </div>

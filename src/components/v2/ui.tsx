@@ -253,3 +253,29 @@ export function DeviceScene() {
     </Stage3D>
   );
 }
+
+/** One price, shown properly: a dark panel with the pitch on the left and a single white price card on the right. */
+export function PricePanel({ eyebrow, title, lede, cta, plan, prices, points, foot }: { eyebrow: string; title: string; lede: string; cta: { to: string; label: string }; plan: string; prices: { amount: string; per: string }[]; points: string[]; foot?: string }) {
+  return (
+    <section className="v-sec" aria-label="Pricing">
+      <div className="v-wrap">
+        <div className="pnl">
+          <div className="pnl__t">
+            <span className="v-eyebrow">{eyebrow}</span>
+            <h2>{title}</h2>
+            <p>{lede}</p>
+            <Link className="v-btn" to={cta.to}>{cta.label}</Link>
+          </div>
+          <div className="pnl__c">
+            <div className="pnl__in">
+              <span className="pnl__tag">{plan}</span>
+              <div className="pnl__prices">{prices.map((x) => <div key={x.per}><b>{x.amount}</b><small>{x.per}</small></div>)}</div>
+              <ul>{points.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            {foot && <p className="pnl__f">{foot}</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

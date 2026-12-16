@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, Reveal } from "@/components/v2/ui";
+import { CtaBlock, PricePanel, Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
 import { BrowserShowcase, PhoneFrame, type Shot } from "@/components/v2/showcase";
 import { ShoppingBag, PackageCheck, AlertTriangle } from "lucide-react";
@@ -104,16 +104,7 @@ export default function Commerce() {
         </div>
       </section>
 
-      <section className="v-sec tone-bone" aria-label="Pricing">
-        <div className="v-wrap v-split">
-          <div><span className="v-eyebrow">One plan</span><h2 className="v-h2">One build. One monthly price.</h2></div>
-          <div className="v-card">
-            <div className="v-price"><div className="n">{COMMERCE.build} <small>one time</small></div><div className="n">{COMMERCE.monthly} <small>per month</small></div></div>
-            <ul className="v-list"><li><span>Storefront and dashboard</span></li><li><span>Payments and delivery set up</span></li><li><span>Hosting and updates looked after</span></li></ul>
-            <p style={{ marginTop: 22 }}><Link className="v-btn v-btn--pri" to={START}>Plan my store</Link></p>
-          </div>
-        </div>
-      </section>
+      <PricePanel eyebrow="One plan" title="One build. One monthly price." lede="We build the store once, then look after it every month. You keep the sales." cta={{ to: START, label: "Plan my store" }} plan="OneSimpleCommerce" prices={[{ amount: COMMERCE.build, per: "one time" }, { amount: COMMERCE.monthly, per: "per month" }]} points={["Storefront and dashboard", "Payments and delivery set up", "Hosting and updates looked after", "£0 platform fee on your sales"]} foot="Card processing is charged by Stripe." />
       <CtaBlock title="Bring the business. We will build the shop around it." primary={{ to: START, label: "Start with the store brief" }} />
     </Layout>
   );
