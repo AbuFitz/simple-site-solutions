@@ -1673,8 +1673,7 @@ html:not([data-theme="dark"]) .v2 :is(.v-dark,.tone-moss,.gs,.hw,.sf__aside) .v-
 @media (max-width: 960px) { .v2 .h-hero__grid { grid-template-columns: 1fr; } }
 /* mobile Safari: keep the changing word on its own layer so it can never repaint the buttons below */
 .v2 .rot { isolation: isolate; }
-.v2 .h-hero--collage .v-actions { position: relative; z-index: 2; isolation: isolate; }
-.v2 .h-hero--collage .v-actions .v-btn { transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.v2 .h-hero--collage .v-actions { position: relative; z-index: 2; }
 @media (max-width: 700px) { .v2 .rot__w { transform: none; transition: opacity .35s; } .v2 .rot__w.on { transform: none; } }
 .v2 .ofr__art--sites > img { inset: auto -2% auto auto !important; top: 50% !important; width: 58% !important; height: auto !important; object-fit: contain !important; transform: translateY(-50%) !important; }
 @media (max-width: 760px) { .v2 .ofr__art--sites > img { width: 92% !important; right: -22% !important; top: 34% !important; } }
@@ -1729,3 +1728,7 @@ html[data-theme="dark"] .v2 .pt__h, html[data-theme="dark"] .v2 .pt__h::before {
 .v2 .v-soc { list-style: none; display: flex; gap: 10px; padding: 0; margin: 18px 0 0; }
 .v2 .v-soc a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--vline); color: var(--vink); transition: background .2s, transform .2s; }
 .v2 .v-soc a:hover { background: var(--hov); transform: translateY(-2px); }
+
+/* Safari paints a gradient-only button as nothing when it sits over a blurred layer, so give every primary button a solid colour underneath */
+html[data-theme="dark"] .v2 .v-btn--pri { background-color: #3ccf94; }
+@media (max-width: 700px) { html[data-theme="dark"] .v2 .h-hero--collage::before { display: none; } .v2 .h-hero--collage::before { opacity: .55; } }
