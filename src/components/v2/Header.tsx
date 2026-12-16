@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CalendarDays, ChevronDown, Globe, LayoutGrid, Package, Wrench } from "@/components/icons";
+import { ArrowRight, ChevronDown, DuoBrowser, DuoCar, DuoScissors, DuoSquares, DuoStorefront } from "@/components/icons";
 
 /**
  * Navigation copied from the OneSimpleCommerce site (Header.tsx): a floating glass pill, a highlight that glides between links,
  * a menu that rises out of the bar on a spring, and on phones a sheet that drops from the bar. Styles live in styles/nav.css.
  */
-const ICON = { cal: CalendarDays, bag: Package, wrench: Wrench, globe: Globe, boxes: LayoutGrid } as const;
+const ICON = { cal: DuoScissors, bag: DuoStorefront, wrench: DuoCar, globe: DuoBrowser, boxes: DuoSquares } as const;
 const spring = { type: "spring", bounce: 0.15, duration: 0.3 } as const;
 
 export const PRODUCT = [
@@ -109,7 +109,7 @@ export function Header() {
                 <motion.div className="menu" initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }} transition={spring} onPointerEnter={openMenu} onPointerLeave={(e) => { if (e.pointerType === "mouse") closeMenu(); }}>
                   <ul>{PRODUCT.map((p, i) => { const I = ICON[p.icon]; return (
                     <motion.li key={p.href} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.03 * i }}>
-                      <Link to={p.href} className="mi"><span className="ic" aria-hidden="true"><I size={24} /></span><span><b>{p.label}</b><span>{p.note}</span></span></Link>
+                      <Link to={p.href} className="mi"><span className="ic" data-k={p.icon} aria-hidden="true"><I size={26} /></span><span><b>{p.label}</b><span>{p.note}</span></span></Link>
                     </motion.li>); })}</ul>
                 </motion.div>)}</AnimatePresence>
               
@@ -125,7 +125,7 @@ export function Header() {
                     <p className="grp">What we build</p>
                     <ul className="sheet__tiles">{PRODUCT.map((p, i) => { const I = ICON[p.icon]; return (
                       <motion.li key={p.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, ...spring }}>
-                        <Link to={p.href} className="tile"><span className="ic"><I size={20} aria-hidden="true" /></span><b>{p.label}</b></Link>
+                        <Link to={p.href} className="tile"><span className="ic" data-k={p.icon}><I size={22} aria-hidden="true" /></span><b>{p.label}</b></Link>
                       </motion.li>); })}</ul>
                     <p className="grp">Explore</p>
                     <div className="sheet__links">{[...LINKS, ...MORE].map((l) => (<Link key={l.href} className="row" to={l.href} aria-current={here(l.href) ? "page" : undefined}>{l.label}<ArrowRight size={16} aria-hidden="true" /></Link>))}</div>

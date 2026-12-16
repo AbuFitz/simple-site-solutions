@@ -85,3 +85,14 @@ export const Wallet = make(P.Wallet);
 export const Wrench = make(P.Wrench);
 export const X = make(P.X, "regular");
 export const Zap = make(P.Lightning);
+
+/** Duotone set for the Solutions menu: two-tone fills read as small illustrations rather than line icons. */
+function duo(C: ComponentType<ComponentProps<typeof P.Check>>): LucideIcon {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  return function Icon({ strokeWidth, absoluteStrokeWidth, ...rest }: IconProps) { return <C weight="duotone" {...rest} />; };
+}
+export const DuoScissors = duo(P.Scissors);
+export const DuoStorefront = duo(P.Storefront);
+export const DuoBrowser = duo(P.AppWindow);
+export const DuoCar = duo(P.Car);
+export const DuoSquares = duo(P.SquaresFour);

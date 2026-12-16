@@ -7,7 +7,7 @@ import { GENERAL_FAQ } from "@/data/solutions";
 import { SITE, SOCIAL } from "@/data/site";
 import { HeroCollage, Rotator } from "@/components/v2/homeParts";
 import { PhoneFrame } from "@/components/v2/showcase";
-import { JobsGrid } from "@/components/v2/widgets";
+import { JobsGrid } from "@/components/v2/jobWidgets";
 import { Marquee } from "@/components/v2/Marquee";
 import imgBarber from "@/assets/photo/barber-client.webp";
 import imgCeramics from "@/assets/photo/store-collage.webp";
