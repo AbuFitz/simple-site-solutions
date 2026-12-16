@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Truck } from "@/components/icons";
 
@@ -133,19 +133,33 @@ function Tracking({ on }: { on: boolean }) {
 
 const TILT: Record<string, string> = { takings: "tl", diary: "tf", "next-up": "tr", fees: "tf", stock: "tl", rules: "tf", messages: "tr", tracking: "tf" };
 
-export function JobWidget({ slug }: { slug: string }) {
+type Bleed = "" | "l" | "r" | "b";
+
+/** The widget rides the scroll: it slides in from the side it bleeds off (or rises from the bottom) and settles as the tile reaches the middle of the screen. */
+export function JobWidget({ slug, bleed = "" }: { slug: string; bleed?: Bleed }) {
   const { ref, on } = useOnce<HTMLDivElement>();
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 62%"] });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6 });
+  const fromX = bleed === "r" ? 120 : bleed === "l" ? -120 : 0;
+  const x = useTransform(p, [0, 1], [reduce ? 0 : fromX, 0]);
+  const y = useTransform(p, [0, 1], [reduce ? 0 : bleed === "b" ? 140 : 60, 0]);
+  const o = useTransform(p, [0, 0.35, 1], [reduce ? 1 : 0, 1, 1]);
   const w: Record<string, React.ReactNode> = { takings: <Takings on={on} />, diary: <Diary />, "next-up": <NextUp />, fees: <Fees />, stock: <Stock on={on} />, rules: <Rules />, messages: <Messages />, tracking: <Tracking on={on} /> };
-  return <div ref={ref} className={`jwx ${TILT[slug] ?? "tf"} ${slug === "tracking" ? "trkx" : ""} ${on ? "is-on" : ""}`}>{w[slug] ?? null}</div>;
+  return (
+    <div ref={ref} className={`jwx ${TILT[slug] ?? "tf"} ${slug === "tracking" ? "trkx" : ""} ${bleed ? `bleed-${bleed}` : ""} ${on ? "is-on" : ""}`}>
+      <motion.div className="jwx__in" style={{ x, y, opacity: o }}>{w[slug] ?? null}</motion.div>
+    </div>
+  );
 }
 
 export function JobsGrid() {
-  const tiles: [string, string, string][] = [["takings", "Takings", "t-wide"], ["diary", "Diary", "t-wide"], ["next-up", "Next up", ""], ["fees", "Fees", ""], ["stock", "Stock", ""], ["rules", "Rules", ""], ["tracking", "Tracking", "t-big"], ["messages", "Messages", ""]];
+  const tiles: [string, string, string, Bleed][] = [["takings", "Takings", "t-wide", "b"], ["diary", "Diary", "t-wide", "r"], ["next-up", "Next up", "", "l"], ["fees", "Fees", "", ""], ["stock", "Stock", "", "r"], ["rules", "Rules", "", "l"], ["tracking", "Tracking", "t-big", ""], ["messages", "Messages", "", "b"]];
   return (
     <div className="jgrid">
-      {tiles.map(([slug, label, cls]) => (
+      {tiles.map(([slug, label, cls, bleed]) => (
         <Link key={slug} to={`/small-jobs/${slug}`} className={`jt ${cls}`}>
-          <div className="jt__v"><JobWidget slug={slug} /></div>
+          <div className="jt__v"><JobWidget slug={slug} bleed={bleed} /></div>
           <span className="jt__c">{label} <ArrowRight size={16} aria-hidden="true" /></span>
         </Link>
       ))}

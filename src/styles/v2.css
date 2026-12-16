@@ -2150,3 +2150,33 @@ html[data-theme="dark"] .v2 .cstage { background: radial-gradient(70% 80% at 30%
 .v2 .mq__c--d { aspect-ratio: 16 / 10; } .v2 .mq__c--m { aspect-ratio: 390 / 844; }
 .v2 .mq__c img, .v2 .mq__c--d img, .v2 .mq__c--m img { position: static; left: auto; top: auto; transform: none; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; box-shadow: none; }
 .v2 .mq__card { display: none; }
+
+/* Small jobs, third pass: widgets are cropped by their tile (bleeding off the right, left or bottom), ride the scroll in, and the dark ones are frosted glass over soft colour. */
+.v2 .jwx, .v2 .jwx.is-on, .v2 .jt .jwx, .v2 .jp-vis .jwx { opacity: 1; transition: transform .6s var(--ease); }
+.v2 .jwx.tl, .v2 .jwx.tl.is-on { transform: perspective(1000px) rotateX(5deg) rotateY(-11deg) rotateZ(-1deg); }
+.v2 .jwx.tr, .v2 .jwx.tr.is-on { transform: perspective(1000px) rotateX(5deg) rotateY(11deg) rotateZ(1deg); }
+.v2 .jwx.tf, .v2 .jwx.tf.is-on { transform: none; }
+.v2 .jt:hover .jwx, .v2 .jt:hover .jwx.is-on { transform: perspective(1000px) rotateX(0) rotateY(0) translateY(-6px); }
+.v2 .jwx__in { will-change: transform, opacity; }
+.v2 .jt__v { overflow: hidden; align-items: center; justify-items: center; }
+.v2 .jt__v::before { content: ""; position: absolute; inset: -10% -10% auto auto; width: 70%; height: 70%; border-radius: 50%; background: radial-gradient(circle, rgba(61,220,151,.38), transparent 65%); filter: blur(24px); pointer-events: none; }
+.v2 .jt:nth-child(3n+2) .jt__v::before { inset: auto auto -10% -10%; background: radial-gradient(circle, rgba(91,140,255,.4), transparent 65%); }
+.v2 .jt:nth-child(3n) .jt__v::before { inset: 10% auto auto -15%; background: radial-gradient(circle, rgba(166,120,255,.38), transparent 65%); }
+.v2 .jt__v > * { position: relative; }
+.v2 .jt .jwx.bleed-r { justify-self: end; margin-right: -22%; }
+.v2 .jt .jwx.bleed-l { justify-self: start; margin-left: -22%; }
+.v2 .jt .jwx.bleed-b { align-self: end; margin-bottom: -24%; }
+.v2 .jt__v { padding-bottom: 0; }
+.v2 .jw--dark { background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 40px 70px -34px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.28) inset; }
+.v2 .trk { background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border-color: rgba(255,255,255,.2); }
+@media (min-width: 761px) and (hover: hover) { .v2 .jw--dark, .v2 .trk { -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); } }
+@media (max-width: 760px) {
+  .v2 .jt .jwx.bleed-r { margin-right: -14%; } .v2 .jt .jwx.bleed-l { margin-left: -14%; } .v2 .jt .jwx.bleed-b { margin-bottom: -12%; }
+  .v2 .jt .jwx.tl, .v2 .jt .jwx.tr { transform: none; }
+  .v2 .jt__v::before { display: none; }
+  .v2 .jw--dark { background: linear-gradient(150deg, rgba(40,44,52,.96), rgba(18,20,24,.98)); }
+}
+@media (prefers-reduced-motion: reduce) { .v2 .jwx__in { transform: none !important; opacity: 1 !important; } }
+.v2 .jt .jwx.bleed-r { margin-right: -64px; } .v2 .jt .jwx.bleed-l { margin-left: -64px; } .v2 .jt .jwx.bleed-b { margin-bottom: -56px; }
+@media (max-width: 760px) { .v2 .jt .jwx.bleed-r { margin-right: -34px; } .v2 .jt .jwx.bleed-l { margin-left: -34px; } .v2 .jt .jwx.bleed-b { margin-bottom: -40px; } }
+.v2 .jt .jwx.bleed-l { margin-left: -40px; } .v2 .jt .jwx.bleed-r { margin-right: -52px; }
