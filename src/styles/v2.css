@@ -2189,3 +2189,25 @@ html[data-theme="dark"] .v2 .cstage { background: radial-gradient(70% 80% at 30%
   .v2 .mq::after { bottom: 0; background: linear-gradient(0deg, #050506, rgba(5,5,6,0)); }
   .v2 .mq__row { transform: translateZ(0); }
 }
+
+/* Widgets stay in place. The data inside them animates once, staggered, when the widget first appears on screen. */
+.v2 .jwx__in { transform: none !important; opacity: 1 !important; }
+.v2 .jw__ap { opacity: 0; transform: scaleY(.6); transform-origin: top; transition: opacity .5s var(--ease) var(--d, 0ms), transform .5s var(--ease) var(--d, 0ms); }
+.v2 .jwx.is-on .jw__ap { opacity: 1; transform: none; }
+.v2 .jw__rules i.tg { background: rgba(255,255,255,.16); transition: background .35s var(--ease) var(--d, 0ms); } .v2 .jw__rules i.tg s { transition: transform .35s var(--ease) var(--d, 0ms); }
+.v2 .jwx.is-on .jw__rules i.tg { background: #3ddc97; } .v2 .jwx.is-on .jw__rules i.tg s { transform: translateX(16px); }
+.v2 .jw__msg { opacity: 0; transform: translateY(10px); transition: opacity .45s var(--ease) var(--d, 0ms), transform .45s var(--ease) var(--d, 0ms); }
+.v2 .jwx.is-on .jw__msg { opacity: 1; transform: none; }
+.v2 .jw__steps li, .v2 .trk__steps li { transition: opacity .5s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .v2 .jw__ap, .v2 .jw__msg { opacity: 1; transform: none; transition: none; } }
+/* The crop is a hint, never at the cost of data: only padding and card edges leave the tile. */
+.v2 .jt .jwx.bleed-r { margin-right: -16px; } .v2 .jt .jwx.bleed-l { margin-left: -16px; } .v2 .jt .jwx.bleed-b { margin-bottom: -14px; }
+@media (max-width: 760px) { .v2 .jt .jwx.bleed-r { margin-right: -10px; } .v2 .jt .jwx.bleed-l { margin-left: -10px; } .v2 .jt .jwx.bleed-b { margin-bottom: -8px; } }
+
+/* Desktop framing as in Framer's showcase: the strip is as wide as the page content, tiles are cut off cleanly at its left and right edges, and both rows are the same height. Phones stay edge to edge. */
+@media (min-width: 761px) {
+  .v2 .mq, .v2 .mq__row:nth-child(2) { --h: clamp(300px, 31vw, 440px); }
+  .v2 .mq { width: min(var(--maxw), 100% - 48px); margin-inline: auto; overflow: hidden; gap: 10px; }
+  .v2 .mq__row { overflow: visible; }
+  .v2 .mq__c--d { aspect-ratio: 3 / 2; }
+}

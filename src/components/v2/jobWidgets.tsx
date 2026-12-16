@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Truck } from "@/components/icons";
 
@@ -7,7 +7,7 @@ import { ArrowRight, Check, Truck } from "@/components/icons";
 
 function useOnce<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+  const seen = useInView(ref, { once: true });
   const reduce = useReducedMotion();
   return { ref, on: seen || !!reduce };
 }
@@ -41,10 +41,10 @@ function Diary() {
     <div className="jw jw--dark">
       <div className="jw__top"><span className="jw__k">Thursday</span><span className="jw__pill">3 chairs</span></div>
       <div className="jw__cols">
-        {cols.map(([n, c, ap]) => (
+        {cols.map(([n, c, ap], ci) => (
           <div key={n} className="jw__col">
             <b style={{ color: c }}>{n}</b>
-            <div className="jw__track">{ap.map(([s, l, t, k], i) => (<span key={i} className={`jw__ap jw__ap--${k}`} style={{ top: `${s * 12.5}%`, height: `${l * 12.5 - 1.5}%` }}>{t}</span>))}</div>
+            <div className="jw__track">{ap.map(([s, l, t, k], i) => (<span key={i} className={`jw__ap jw__ap--${k}`} style={{ top: `${s * 12.5}%`, height: `${l * 12.5 - 1.5}%`, ["--d" as string]: `${(ci * 3 + i) * 110}ms` }}>{t}</span>))}</div>
           </div>
         ))}
       </div>
@@ -94,7 +94,7 @@ function Rules() {
   return (
     <div className="jw jw--dark">
       <div className="jw__top"><span className="jw__k">Your rules</span><span className="jw__pill">Set once</span></div>
-      <ul className="jw__rules">{rows.map(([a, b, x]) => (<li key={a}><div><span>{a}</span><small>{b}</small></div><i className={x ? "on" : ""} aria-hidden="true"><s /></i></li>))}</ul>
+      <ul className="jw__rules">{rows.map(([a, b, x]) => (<li key={a}><div><span>{a}</span><small>{b}</small></div><i className={x ? "tg" : ""} style={{ ["--d" as string]: `${400 + rows.findIndex((r) => r[0] === a) * 300}ms` }} aria-hidden="true"><s /></i></li>))}</ul>
     </div>
   );
 }
@@ -104,10 +104,10 @@ function Messages() {
     <div className="jw jw--dark">
       <div className="jw__top"><span className="jw__k">Booking confirmed</span><span className="jw__pill">Email</span></div>
       <div className="jw__thread">
-        <p className="jw__msg">Your skin fade is booked. Thu 14 March, 2:30pm.</p>
-        <p className="jw__msg">See you at the shop. Need to change it? Use the link below.</p>
-        <p className="jw__msg jw__msg--me">Can we move to 3pm?</p>
-        <p className="jw__msg jw__msg--ok"><Check size={14} aria-hidden="true" /> Moved to 3:00pm</p>
+        <p className="jw__msg" style={{ ["--d" as string]: "0ms" }}>Your skin fade is booked. Thu 14 March, 2:30pm.</p>
+        <p className="jw__msg" style={{ ["--d" as string]: "500ms" }}>See you at the shop. Need to change it? Use the link below.</p>
+        <p className="jw__msg jw__msg--me" style={{ ["--d" as string]: "1100ms" }}>Can we move to 3pm?</p>
+        <p className="jw__msg jw__msg--ok" style={{ ["--d" as string]: "1800ms" }}><Check size={14} aria-hidden="true" /> Moved to 3:00pm</p>
       </div>
     </div>
   );
@@ -135,21 +135,13 @@ const TILT: Record<string, string> = { takings: "tl", diary: "tf", "next-up": "t
 
 type Bleed = "" | "l" | "r" | "b";
 
-/** The widget rides the scroll: it slides in from the side it bleeds off (or rises from the bottom) and settles as the tile reaches the middle of the screen. */
+/** The widget sits still. Only the data inside it moves: counts run up, bars grow, appointments and messages arrive one by one, toggles flip. */
 export function JobWidget({ slug, bleed = "" }: { slug: string; bleed?: Bleed }) {
   const { ref, on } = useOnce<HTMLDivElement>();
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 62%"] });
-  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6 });
-  const fromX = bleed === "r" ? 120 : bleed === "l" ? -120 : 0;
-  const x = useTransform(p, [0, 1], [reduce ? 0 : fromX, 0]);
-  const y = useTransform(p, [0, 1], [reduce ? 0 : bleed === "b" ? 140 : 60, 0]);
-  // Opacity only dips slightly: a widget must never be invisible, even if a phone is slow to report scroll.
-  const o = useTransform(p, [0, 0.35, 1], [reduce ? 1 : 0.55, 1, 1]);
   const w: Record<string, React.ReactNode> = { takings: <Takings on={on} />, diary: <Diary />, "next-up": <NextUp />, fees: <Fees />, stock: <Stock on={on} />, rules: <Rules />, messages: <Messages />, tracking: <Tracking on={on} /> };
   return (
     <div ref={ref} className={`jwx ${TILT[slug] ?? "tf"} ${slug === "tracking" ? "trkx" : ""} ${bleed ? `bleed-${bleed}` : ""} ${on ? "is-on" : ""}`}>
-      <motion.div className="jwx__in" style={{ x, y, opacity: o }}>{w[slug] ?? null}</motion.div>
+      <div className="jwx__in">{w[slug] ?? null}</div>
     </div>
   );
 }
