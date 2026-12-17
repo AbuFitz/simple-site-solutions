@@ -6,6 +6,7 @@ import { Seo, breadcrumb } from "@/components/seo/Seo";
 import imgA from "@/assets/guides/squarespace-or-web-designer.webp";
 import imgB from "@/assets/photo/desk.webp";
 import imgC from "@/assets/guides/diy-website-builder-or-web-designer.webp";
+import { ShaderGradient } from "@/components/v2/ShaderGradient";
 import { DomainJourney } from "@/components/v2/DomainJourney";
 import { CtaBlock, Faq, faqJsonLd } from "@/components/v2/ui";
 
@@ -19,12 +20,15 @@ const FAQ = [
 ];
 
 type Result = { domain: string; available: boolean };
+const ENDINGS = [".co.uk", ".com", ".uk", ".shop", ".store"];
 
 function DomainFinder() {
   const [name, setName] = useState("");
+  const [tld, setTld] = useState(ENDINGS[0]);
   const [state, setState] = useState<"idle" | "busy" | "done" | "fail">("idle");
   const [results, setResults] = useState<Result[]>([]);
-  const query = name.trim().replace(/\s+/g, "");
+  const [searched, setSearched] = useState("");
+  const query = name.trim().toLowerCase().replace(/\.[a-z.]+$/, "").replace(/[^a-z0-9-]/g, "");
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (query.length < 2) return;
@@ -33,27 +37,42 @@ function DomainFinder() {
       const r = await fetch("/api/domain-search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: query }) });
       if (!r.ok) throw new Error(String(r.status));
       const d = (await r.json()) as { results: Result[] };
-      setResults(d.results);
+      setResults([...d.results].sort((a, b) => Number(b.domain.endsWith(tld)) - Number(a.domain.endsWith(tld))));
+      setSearched(query);
       setState("done");
     } catch {
       setState("fail");
     }
   };
   return (
-    <form className="dm-search" onSubmit={submit} aria-label="Domain search">
-      <label htmlFor="domain-idea">Start with a name</label>
-      <div className="dm-bar"><Globe size={20} aria-hidden="true" /><input id="domain-idea" value={name} onChange={(e) => setName(e.target.value)} placeholder="yourbusiness" autoComplete="off" /><span>.co.uk</span></div>
-      {state === "done" && (
-        <ul className="dm-found" aria-live="polite">
-          {results.map((x) => <li key={x.domain}><span>{x.domain}</span><em className={x.available ? "is-yes" : "is-no"}>{x.available ? "Available" : "Taken"}</em></li>)}
-        </ul>
-      )}
-      {state === "fail" && <p aria-live="polite">We could not check that just now. Send it over and we will check it for you.</p>}
-      <div className="dm-search__act">
-        <button className="v-btn v-btn--pri" type="submit" disabled={state === "busy" || query.length < 2}>{state === "busy" ? "Checking" : "Check availability"}</button>
-        <Link className="v-btn" to={query ? `/contact?topic=domain&name=${encodeURIComponent(query)}` : "/contact?topic=domain"}>Ask us to set it up</Link>
+    <div className="dmh__finder" id="finder">
+      <form className="dmh__bar" onSubmit={submit} aria-label="Domain search">
+        <Globe size={22} aria-hidden="true" />
+        <label htmlFor="domain-idea" className="v-sr">Your business name</label>
+        <input id="domain-idea" value={name} onChange={(e) => setName(e.target.value)} placeholder="yourbusiness" autoComplete="off" autoCapitalize="off" spellCheck={false} />
+        <span className="dmh__tld" aria-hidden="true">{tld}</span>
+        <button type="submit" disabled={state === "busy" || query.length < 2}>{state === "busy" ? "Checking" : "Check availability"}</button>
+      </form>
+      <div className="dmh__chips" role="group" aria-label="Preferred ending">
+        {ENDINGS.map((t) => <button key={t} type="button" className={t === tld ? "is-on" : ""} aria-pressed={t === tld} onClick={() => setTld(t)}>{t}</button>)}
       </div>
-    </form>
+      {state === "done" && (
+        <div className="dmh__res" aria-live="polite">
+          <h2>Results for <b>{searched}</b></h2>
+          <ul>
+            {results.map((x, i) => (
+              <li key={x.domain} className={i === 0 ? "is-top" : ""} style={{ animationDelay: i * 60 + "ms" }}>
+                <span className="dmh__dom">{x.domain}</span>
+                <em className={x.available ? "is-yes" : "is-no"}>{x.available ? "Available" : "Taken"}</em>
+                {x.available ? <Link to={`/contact?topic=domain&name=${encodeURIComponent(x.domain)}`}>Ask us to set it up <ArrowRight size={14} aria-hidden="true" /></Link> : <span className="dmh__na">Try another ending</span>}
+              </li>
+            ))}
+          </ul>
+          <p>Prices are confirmed with you before anything is registered.</p>
+        </div>
+      )}
+      {state === "fail" && <div className="dmh__res" aria-live="polite"><p>We could not check that just now. <Link to={`/contact?topic=domain&name=${encodeURIComponent(query)}`}>Send it over and we will check it for you.</Link></p></div>}
+    </div>
   );
 }
 
@@ -62,18 +81,22 @@ export default function Domains() {
   return (
     <Layout>
       <Seo path="/domains" jsonLd={schema} />
-      <section className="dm-hero">
-        <div className="v-wrap dm-hero__grid">
-          <div>
-            <p className="v-eyebrow">Domains, DNS and business email</p>
-            <h1>Your name online. Set up properly.</h1>
-            <p className="v-lede">We help choose the address, register or connect it, keep email working and point everything at the right place.</p>
-            <div className="v-actions"><a className="v-btn v-btn--pri" href="#finder">Check a name</a><Link className="v-btn" to="/guides/how-to-choose-a-domain-name">Read the domain guide</Link></div>
+      <section className="dmh" aria-labelledby="dmh-h">
+        <div className="v-wrap">
+          <div className="dmh__stage">
+            <ShaderGradient colors={["#0a1f17", "#1f6b4d", "#2a3f9e", "#8a4fd0", "#2fe08f"]} />
+            <div className="dmh__in">
+              <p className="v-eyebrow">Domains, DNS and business email</p>
+              <h1 id="dmh-h">Find the name.<br /> We handle the rest.</h1>
+              <p className="dmh__lede">Check what is available, then we register or connect it, keep your email working and point everything at the right place.</p>
+              <DomainFinder />
+            </div>
           </div>
-          <div className="dm-shell" id="finder">
-            <ul className="dm-tlds" aria-hidden="true">{[".co.uk", ".com", ".uk", ".shop", ".store", ".studio"].map((t) => <li key={t}>{t}</li>)}</ul>
-            <DomainFinder />
-          </div>
+          <ul className="dmh__facts">
+            <li><ShieldCheck size={18} aria-hidden="true" /><span>SSL and one standard-priced domain with Hosting &amp; Care</span></li>
+            <li><Mail size={18} aria-hidden="true" /><span>Business email setup included with Growth</span></li>
+            <li><Globe size={18} aria-hidden="true" /><span>Already own one? It can stay where it is</span></li>
+          </ul>
         </div>
       </section>
       <section className="dm-bento" aria-labelledby="domain-included">
