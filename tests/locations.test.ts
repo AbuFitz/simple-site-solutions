@@ -4,6 +4,7 @@ import { faqFor, locationJsonLd, staticLocationHtml, type LocData } from "../src
 
 const d = data as LocData;
 const slugs = d.locations.map((l) => l.slug);
+import { TOWN_CENTRES } from "../src/data/geo";
 
 describe("location pages data", () => {
   it("covers the original twelve places and keeps every slug unique", () => {
@@ -70,5 +71,8 @@ describe("location pages data", () => {
       expect(html).toContain(l.intro[0].slice(0, 40));
       for (const f of faqFor(l, d)) expect(html).toContain(f.q.replace(/&/g, "&amp;"));
     }
+  });
+  it("has map coordinates for every location", () => {
+    for (const s of slugs) expect(TOWN_CENTRES[s], s).toBeDefined();
   });
 });
