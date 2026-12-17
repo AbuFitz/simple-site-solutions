@@ -22,7 +22,7 @@
   },
   "/packages": {
     "title": "Website Packages & Prices | From £189 | OneSimpleSite",
-    "description": "Fixed-price websites for UK businesses: Launch £189 and Growth £489, plus tailored quotations for Enterprise projects. See exactly what each includes and what costs extra."
+    "description": "Fixed-price websites for UK businesses: Launch £189 and Growth £489, plus tailored quotes for Enterprise. See exactly what each includes."
   },
   "/solutions/commerce": {
     "title": "OneSimpleCommerce | Online Stores for UK Businesses | £479 + £39/month",
@@ -102,6 +102,14 @@
     "title": "ARF Mods | Automotive ecommerce website | OneSimpleSite",
     "description": "A parts and coding shop for BMW owners, organised by category and by model. What we built and the stack used."
   },
+  "/work/pokepiece-tcg": {
+    "title": "PokePieceTCG | Trading card store ecommerce | OneSimpleSite",
+    "description": "A UK store for sealed trading card products, with the storefront revamped on the owner's existing IONOS-hosted shop. What we built and the stack used."
+  },
+  "/work/graceful-divine-melts": {
+    "title": "Graceful Divine Melts | Wax melts ecommerce | OneSimpleSite",
+    "description": "Hand-poured, perfume-inspired wax melts from a small UK maker, with the Shopify storefront revamped. What we built and the stack used."
+  },
   "/about/farhan-m": {
     "title": "Farhan M, Client Director | OneSimpleSite",
     "description": "Farhan M is Client Director at OneSimpleSite. Client relationships, briefs, communication and project coordination."
@@ -116,7 +124,7 @@
   },
   "/solutions/barbers-salons": {
     "title": "Barber & Salon Booking System with Online Diary | OneSimpleSite",
-    "description": "Online booking, customer records and a back office for barbershops and hair salons, with optional deposits and SMS reminders. Built to your rules, with a live demo you can try."
+    "description": "Online booking, customer records and a back office for barbershops and salons, with optional deposits and SMS reminders. Try the live demo."
   },
   "/solutions/shopify": {
     "title": "Shopify Store Support, Redesign & Fixes UK | OneSimpleSite",
@@ -160,7 +168,7 @@
   },
   "/solutions/garages": {
     "title": "Garage & Mobile Mechanic Job Management Software | OneSimpleSite",
-    "description": "Jobs, estimates, invoices, payments and live customer tracking links for garages and mobile mechanics. Coming soon, built from a working mobile mechanic business. Talk to us."
+    "description": "Jobs, estimates, invoices, payments and live customer tracking links for garages and mobile mechanics. Coming soon, built from a working mobile mechanic business."
   },
   "/partners": {
     "title": "Become a Partner | OneSimpleSite",

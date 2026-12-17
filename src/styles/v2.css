@@ -2217,3 +2217,10 @@ html[data-theme="dark"] .v2 .cstage { background: radial-gradient(70% 80% at 30%
 .v2 .jwx, .v2 .jwx.tl, .v2 .jwx.tr, .v2 .jwx.tf, .v2 .jwx.is-on, .v2 .jwx.tl.is-on, .v2 .jwx.tr.is-on, .v2 .jwx.tf.is-on,
 .v2 .jt:hover .jwx, .v2 .jt:hover .jwx.is-on, .v2 .jp-vis .jwx { transform: none !important; transition: none !important; }
 .v2 .jt:hover .jt__c svg { transform: none; }
+
+/* QA: light-theme text contrast (WCAG 1.4.3). Dark theme keeps its own tokens. */
+html:not([data-theme="dark"]) .v2 { --mut: #62626c; --acc-t: #157a55; }
+html:not([data-theme="dark"]) .v2 :is(.v-dash__row time, .pt__t, .hiw__steps li > span) { color: var(--acc-t); }
+html:not([data-theme="dark"]) .v2 .v-dash__row em.ok { color: #0f6e4d; }
+html:not([data-theme="dark"]) .v2 .v-dash__row em.warn { color: #865400; }
+html:not([data-theme="dark"]) .v2 .v-page-hero p.bp-eyebrow { color: var(--mut) !important; }

@@ -49,7 +49,7 @@ export default function Guide() {
           <p className="v-note">{data.disclaimer}</p>
         </div>
       </article>
-      <CtaBlock title="Want it done for you?" lede="Fixed-price websites from £189, or a full booking and back-office system by quotation. Built for your trade and your area." primary={{ to: "/packages", label: "Packages and prices" }} secondary={{ to: "/solutions", label: "All solutions" }} />
+      <CtaBlock title="Want it done for you?" lede="Fixed-price websites from £189, or a full booking and back-office system by quotation. Built for your trade and your area." primary={{ to: "/packages", label: "Packages and prices" }} secondary={{ to: "/solutions/barbers-salons", label: "Booking systems" }} />
     </Layout>
   );
 }

@@ -297,7 +297,7 @@ export default function Onboard() {
           <span className="text-lg font-bold tracking-tight">
             one<span className="text-primary">simple</span>site
           </span>
-          <span className="text-xs text-muted-foreground">Client Onboarding</span>
+          <h1 className="text-xs text-muted-foreground font-normal">Client Onboarding</h1>
         </div>
       </header>
 
@@ -338,8 +338,8 @@ export default function Onboard() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Your Name *</label>
-                  <input
+                  <label htmlFor="ob-f1" className="block text-sm font-medium mb-2">Your Name *</label>
+                  <input id="ob-f1"
                     type="text"
                     value={formData.contactName}
                     onChange={(e) => updateField("contactName", e.target.value)}
@@ -350,8 +350,8 @@ export default function Onboard() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">Email Address *</label>
-                    <input
+                    <label htmlFor="ob-f2" className="block text-sm font-medium mb-2">Email Address *</label>
+                    <input id="ob-f2"
                       type="email"
                       value={formData.email}
                       onChange={(e) => updateField("email", e.target.value)}
@@ -360,8 +360,8 @@ export default function Onboard() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-2">Phone Number *</label>
-                    <input
+                    <label htmlFor="ob-f3" className="block text-sm font-medium mb-2">Phone Number *</label>
+                    <input id="ob-f3"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => updateField("phone", e.target.value)}
@@ -372,8 +372,8 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Business Name *</label>
-                  <input
+                  <label htmlFor="ob-f4" className="block text-sm font-medium mb-2">Business Name *</label>
+                  <input id="ob-f4"
                     type="text"
                     value={formData.businessName}
                     onChange={(e) => updateField("businessName", e.target.value)}
@@ -383,8 +383,8 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Trading Name (if different)</label>
-                  <input
+                  <label htmlFor="ob-f5" className="block text-sm font-medium mb-2">Trading Name (if different)</label>
+                  <input id="ob-f5"
                     type="text"
                     value={formData.tradingName}
                     onChange={(e) => updateField("tradingName", e.target.value)}
@@ -394,9 +394,9 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Business Type</label>
+                  <label htmlFor="ob-f6" className="block text-sm font-medium mb-2">Business Type</label>
                   <div className="relative">
-                    <select
+                    <select id="ob-f6"
                       value={formData.businessType}
                       onChange={(e) => updateField("businessType", e.target.value)}
                       className={selectClasses}
@@ -431,8 +431,8 @@ export default function Onboard() {
 
               <div className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Business Address</label>
-                  <textarea
+                  <label htmlFor="ob-f7" className="block text-sm font-medium mb-2">Business Address</label>
+                  <textarea id="ob-f7"
                     value={formData.businessAddress}
                     onChange={(e) => updateField("businessAddress", e.target.value)}
                     className={`${textareaClasses} min-h-[100px]`}
@@ -461,8 +461,8 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Service Areas *</label>
-                  <input
+                  <label htmlFor="ob-f8" className="block text-sm font-medium mb-2">Service Areas *</label>
+                  <input id="ob-f8"
                     type="text"
                     value={formData.serviceAreas}
                     onChange={(e) => updateField("serviceAreas", e.target.value)}
@@ -505,8 +505,8 @@ export default function Onboard() {
                   <div className="space-y-4">
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">Public Phone Number *</label>
-                        <input
+                        <label htmlFor="ob-f9" className="block text-sm font-medium mb-2">Public Phone Number *</label>
+                        <input id="ob-f9"
                           type="tel"
                           value={formData.publicPhone}
                           onChange={(e) => updateField("publicPhone", e.target.value)}
@@ -515,8 +515,8 @@ export default function Onboard() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">WhatsApp Number</label>
-                        <input
+                        <label htmlFor="ob-f10" className="block text-sm font-medium mb-2">WhatsApp Number</label>
+                        <input id="ob-f10"
                           type="tel"
                           value={formData.whatsappNumber}
                           onChange={(e) => updateField("whatsappNumber", e.target.value)}
@@ -527,8 +527,8 @@ export default function Onboard() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium mb-2">Public Email Address *</label>
-                      <input
+                      <label htmlFor="ob-f11" className="block text-sm font-medium mb-2">Public Email Address *</label>
+                      <input id="ob-f11"
                         type="email"
                         value={formData.publicEmail}
                         onChange={(e) => updateField("publicEmail", e.target.value)}
@@ -538,9 +538,9 @@ export default function Onboard() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium mb-2">Preferred contact method for enquiries</label>
+                      <label htmlFor="ob-f12" className="block text-sm font-medium mb-2">Preferred contact method for enquiries</label>
                       <div className="relative">
-                        <select
+                        <select id="ob-f12"
                           value={formData.preferredContact}
                           onChange={(e) => updateField("preferredContact", e.target.value)}
                           className={selectClasses}
@@ -566,8 +566,8 @@ export default function Onboard() {
                   <div className="space-y-4">
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">Facebook</label>
-                        <input
+                        <label htmlFor="ob-f13" className="block text-sm font-medium mb-2">Facebook</label>
+                        <input id="ob-f13"
                           type="url"
                           value={formData.facebookUrl}
                           onChange={(e) => updateField("facebookUrl", e.target.value)}
@@ -576,8 +576,8 @@ export default function Onboard() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">Instagram</label>
-                        <input
+                        <label htmlFor="ob-f14" className="block text-sm font-medium mb-2">Instagram</label>
+                        <input id="ob-f14"
                           type="url"
                           value={formData.instagramUrl}
                           onChange={(e) => updateField("instagramUrl", e.target.value)}
@@ -589,8 +589,8 @@ export default function Onboard() {
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">TikTok</label>
-                        <input
+                        <label htmlFor="ob-f15" className="block text-sm font-medium mb-2">TikTok</label>
+                        <input id="ob-f15"
                           type="url"
                           value={formData.tiktokUrl}
                           onChange={(e) => updateField("tiktokUrl", e.target.value)}
@@ -599,8 +599,8 @@ export default function Onboard() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">LinkedIn</label>
-                        <input
+                        <label htmlFor="ob-f16" className="block text-sm font-medium mb-2">LinkedIn</label>
+                        <input id="ob-f16"
                           type="url"
                           value={formData.linkedinUrl}
                           onChange={(e) => updateField("linkedinUrl", e.target.value)}
@@ -612,8 +612,8 @@ export default function Onboard() {
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2">YouTube</label>
-                        <input
+                        <label htmlFor="ob-f17" className="block text-sm font-medium mb-2">YouTube</label>
+                        <input id="ob-f17"
                           type="url"
                           value={formData.youtubeUrl}
                           onChange={(e) => updateField("youtubeUrl", e.target.value)}
@@ -622,8 +622,8 @@ export default function Onboard() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">X (Twitter)</label>
-                        <input
+                        <label htmlFor="ob-f18" className="block text-sm font-medium mb-2">X (Twitter)</label>
+                        <input id="ob-f18"
                           type="url"
                           value={formData.twitterUrl}
                           onChange={(e) => updateField("twitterUrl", e.target.value)}
@@ -634,8 +634,8 @@ export default function Onboard() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium mb-2">Other Social Media</label>
-                      <input
+                      <label htmlFor="ob-f19" className="block text-sm font-medium mb-2">Other Social Media</label>
+                      <input id="ob-f19"
                         type="url"
                         value={formData.otherSocialUrl}
                         onChange={(e) => updateField("otherSocialUrl", e.target.value)}
@@ -676,8 +676,8 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Who are your ideal customers? *</label>
-                  <textarea
+                  <label htmlFor="ob-f20" className="block text-sm font-medium mb-2">Who are your ideal customers? *</label>
+                  <textarea id="ob-f20"
                     value={formData.idealCustomers}
                     onChange={(e) => updateField("idealCustomers", e.target.value)}
                     className={`${textareaClasses} min-h-[100px]`}
@@ -775,8 +775,8 @@ export default function Onboard() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                   >
-                    <label className="block text-sm font-medium mb-2">Pricing Information</label>
-                    <textarea
+                    <label htmlFor="ob-f21" className="block text-sm font-medium mb-2">Pricing Information</label>
+                    <textarea id="ob-f21"
                       value={formData.pricingInfo}
                       onChange={(e) => updateField("pricingInfo", e.target.value)}
                       className={`${textareaClasses} min-h-[120px]`}
@@ -888,8 +888,8 @@ export default function Onboard() {
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium mb-2">Any logos you like for inspiration?</label>
-                          <textarea
+                          <label htmlFor="ob-f22" className="block text-sm font-medium mb-2">Any logos you like for inspiration?</label>
+                          <textarea id="ob-f22"
                             value={formData.logoInspiration}
                             onChange={(e) => updateField("logoInspiration", e.target.value)}
                             className={`${textareaClasses} min-h-[80px]`}
@@ -898,8 +898,8 @@ export default function Onboard() {
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium mb-2">What colours should the logo use?</label>
-                          <input
+                          <label htmlFor="ob-f23" className="block text-sm font-medium mb-2">What colours should the logo use?</label>
+                          <input id="ob-f23"
                             type="text"
                             value={formData.logoColours}
                             onChange={(e) => updateField("logoColours", e.target.value)}
@@ -913,8 +913,8 @@ export default function Onboard() {
                 )}
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Brand Colours (if you have them)</label>
-                  <input
+                  <label htmlFor="ob-f24" className="block text-sm font-medium mb-2">Brand Colours (if you have them)</label>
+                  <input id="ob-f24"
                     type="text"
                     value={formData.brandColors}
                     onChange={(e) => updateField("brandColors", e.target.value)}
@@ -1215,8 +1215,8 @@ export default function Onboard() {
                     className="p-5 rounded-xl bg-card border border-border"
                   >
                     <p className="text-sm font-medium mb-2">Booking System Setup: £39 add-on</p>
-                    <label className="block text-sm font-medium mb-2">Tell us about your booking needs</label>
-                    <textarea
+                    <label htmlFor="ob-f25" className="block text-sm font-medium mb-2">Tell us about your booking needs</label>
+                    <textarea id="ob-f25"
                       value={formData.bookingDetails}
                       onChange={(e) => updateField("bookingDetails", e.target.value)}
                       className={`${textareaClasses} min-h-[100px]`}
@@ -1344,8 +1344,8 @@ export default function Onboard() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                       >
-                        <label className="block text-sm font-medium mb-2">What is your domain name?</label>
-                        <input
+                        <label htmlFor="ob-f26" className="block text-sm font-medium mb-2">What is your domain name?</label>
+                        <input id="ob-f26"
                           type="text"
                           value={formData.domainName}
                           onChange={(e) => updateField("domainName", e.target.value)}
@@ -1493,8 +1493,8 @@ export default function Onboard() {
                 </div>
 
                 <div className="pt-5 border-t border-border">
-                  <label className="block text-sm font-medium mb-2">Anything that MUST be included?</label>
-                  <textarea
+                  <label htmlFor="ob-f27" className="block text-sm font-medium mb-2">Anything that MUST be included?</label>
+                  <textarea id="ob-f27"
                     value={formData.mustInclude}
                     onChange={(e) => updateField("mustInclude", e.target.value)}
                     className={`${textareaClasses} min-h-[100px]`}
@@ -1503,8 +1503,8 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Anything that must NOT be included?</label>
-                  <textarea
+                  <label htmlFor="ob-f28" className="block text-sm font-medium mb-2">Anything that must NOT be included?</label>
+                  <textarea id="ob-f28"
                     value={formData.mustNotInclude}
                     onChange={(e) => updateField("mustNotInclude", e.target.value)}
                     className={`${textareaClasses} min-h-[100px]`}
@@ -1513,8 +1513,8 @@ export default function Onboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Any other notes or special requests?</label>
-                  <textarea
+                  <label htmlFor="ob-f29" className="block text-sm font-medium mb-2">Any other notes or special requests?</label>
+                  <textarea id="ob-f29"
                     value={formData.additionalNotes}
                     onChange={(e) => updateField("additionalNotes", e.target.value)}
                     className={`${textareaClasses} min-h-[120px]`}
