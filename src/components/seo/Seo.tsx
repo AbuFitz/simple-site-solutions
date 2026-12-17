@@ -2,6 +2,8 @@ import { Helmet } from "react-helmet-async";
 import { SITE } from "@/data/site";
 import routeMeta from "@/data/meta.json";
 
+import ogPaths from "@/data/og-paths.json";
+const OG = new Set<string>(ogPaths);
 const META = routeMeta as Record<string, { title: string; description: string; noindex?: boolean }>;
 
 interface SeoProps {
@@ -21,7 +23,7 @@ export function Seo({ title: titleProp, description: descProp, path, noindex: no
   const description = descProp ?? m?.description ?? "";
   const noindex = noindexProp ?? m?.noindex;
   const url = `${SITE.url}${path === "/" ? "/" : path}`;
-  const image = `${SITE.url}/og-image.png`;
+  const image = OG.has(path) ? `${SITE.url}/og/${path === "/" ? "home" : path.slice(1).replace(/\//g, "--")}.jpg` : `${SITE.url}/og-image.png`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   return (
     <Helmet>

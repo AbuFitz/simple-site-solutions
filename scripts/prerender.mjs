@@ -22,6 +22,7 @@ for (const [p, m] of Object.entries(extra)) meta[p] = m;
 // Every other page: a plain-HTML copy of its rendered content (npm run seo:snapshot), so first-response HTML has real text, one H1 and crawlable links.
 const staticBodies = existsSync(join(root, "src/data/static-bodies.json")) ? JSON.parse(readFileSync(join(root, "src/data/static-bodies.json"), "utf8")) : {};
 for (const [p, body] of Object.entries(staticBodies)) if (meta[p] && !meta[p].body) meta[p] = { ...meta[p], body };
+const ogPaths = new Set(JSON.parse(readFileSync(join(root, "src/data/og-paths.json"), "utf8")));
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // Private/noindex pages (checkout, onboarding) still get one H1 so crawler reports have nothing to flag.
@@ -29,7 +30,7 @@ for (const [p, m] of Object.entries(meta)) if (!m.body && (m.noindex || p.starts
 
 function render(path, m) {
   const url = SITE + (path === "/" ? "/" : path);
-  const image = `${SITE}/og-image.png`;
+  const image = ogPaths.has(path) ? `${SITE}/og/${path === "/" ? "home" : path.slice(1).replace(/\//g, "--")}.jpg` : `${SITE}/og-image.png`;
   // data-rh marks these as owned by react-helmet-async, so the <Seo> component replaces them on hydration instead of duplicating them.
   const tag = (t) => t.replace(/ \/>$/, ' data-rh="true" />');
   const head = [
