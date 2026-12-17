@@ -1,44 +1,78 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, MessageSquare, ShieldCheck } from "@/components/icons";
+import { ArrowRight, Bell, CalendarCheck, Check, CreditCard, Globe, Mail, MessageSquare, ShieldCheck } from "@/components/icons";
 import billboard from "@/assets/campaign/onesimplesite-billboard.jpg";
 import owner from "@/assets/campaign/business-owner.png";
-import wedsentDesktop from "@/assets/marquee/wedsent-d.webp";
-import wedsentMobile from "@/assets/marquee/wedsent-m.webp";
+import diary from "@/assets/barber/diary.webp";
+import mDiary from "@/assets/barber/m-diary.webp";
+import shop from "@/assets/photo/barbershop.webp";
+
+function Head({ icon, title, tag }: { icon: React.ReactNode; title: string; tag?: string }) {
+  return <div className="wg-head"><span className="wg-chip">{icon}</span><b>{title}</b>{tag && <em className="wg-pill">{tag}</em>}</div>;
+}
+
+/** Shared construction: shell (48) > frame (36) > panel (20) > control (12). Outer radius = inner radius + inset. */
 
 export function BillboardStory() {
   return (
-    <section className="campaign" aria-labelledby="campaign-title">
-      <div className="v-wrap campaign__head">
-        <p className="v-eyebrow">Made to be noticed</p>
-        <h2 id="campaign-title" className="h-title">Your business should look bigger than the template it started from.</h2>
-        <p className="v-lede">A clear idea, written properly and art-directed for the place it appears. Website, launch visual, campaign page or the screen over the road.</p>
+    <section className="cx cx--ink" aria-labelledby="campaign-title">
+      <div className="v-wrap">
+        <header className="cx__head">
+          <p className="v-eyebrow">Made to be noticed</p>
+          <h2 id="campaign-title" className="h-title">One idea, written once, built for wherever it appears.</h2>
+          <p className="v-lede">The website, the launch visual, the sign over the road. We start with a single clear message and art-direct it for each place.</p>
+        </header>
+        <div className="cx-shell cx-board">
+          <figure className="cx-frame cx-board__frame">
+            <img src={billboard} alt="A OneSimpleSite campaign shown on a roadside billboard" width={1402} height={1122} loading="lazy" decoding="async" />
+          </figure>
+          <div className="cx-board__cluster" aria-label="The same message adapted for a website and a social post">
+            <div className="cx-panel cx-board__web">
+              <Head icon={<Globe size={16} />} title="On the website" />
+              <div className="cx-ad cx-ad--wide"><b>Everything online.</b><span>Built for your business.</span><i>Get started</i></div>
+            </div>
+            <div className="cx-panel cx-board__post">
+              <Head icon={<MessageSquare size={16} />} title="On social" />
+              <div className="cx-ad cx-ad--square"><b>Everything online.</b><span>Websites · stores · booking systems</span><em>onesimplesite</em></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <figure className="campaign__frame">
-        <img src={billboard} alt="A OneSimpleSite campaign displayed on a roadside billboard" width={1402} height={1122} loading="lazy" decoding="async" />
-        <figcaption>Campaign concept · OneSimpleSite, 2026</figcaption>
-      </figure>
     </section>
   );
 }
 
 export function HumanTrust() {
   return (
-    <section className="human" aria-labelledby="human-title">
-      <div className="v-wrap human__grid">
-        <div className="human__portrait" aria-hidden="true">
-          <div className="human__note human__note--one"><ShieldCheck size={18} /><b>You approve it</b><span>Nothing goes live unseen.</span></div>
-          <div className="human__note human__note--two"><MessageSquare size={18} /><b>Plain-English updates</b><span>No mystery handoff.</span></div>
-          <div className="human__note human__note--three"><Check size={18} /><b>Built around the job</b><span>Not a template with your logo.</span></div>
-          <img src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" />
+    <section className="cx cx--cream" aria-labelledby="human-title">
+      <div className="v-wrap cx-human">
+        <div className="cx-human__stage">
+          <div className="cx-shell cx-human__shell">
+            <div className="cx-frame cx-human__frame">
+              <img src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div className="cx-panel cx-human__card cx-human__card--a" aria-hidden="true">
+            <Head icon={<ShieldCheck size={16} />} title="Before it goes live" />
+            <ul className="wg-list wg-list--check">
+              <li className="is-done"><i><Check size={12} /></i><div><b>Copy</b></div><em className="wg-pill wg-pill--ok">Approved</em></li>
+              <li className="is-done"><i><Check size={12} /></i><div><b>Design</b></div><em className="wg-pill wg-pill--ok">Approved</em></li>
+              <li><i /><div><b>Launch</b></div><em className="wg-pill">Your call</em></li>
+            </ul>
+          </div>
+          <div className="cx-panel cx-human__card cx-human__card--b" aria-hidden="true">
+            <Head icon={<MessageSquare size={16} />} title="Update" tag="Example" />
+            <p>Opening hours are changed on the site. Anything else this week?</p>
+            <span className="wg-meta">Replied in plain English</span>
+          </div>
         </div>
-        <div className="human__copy">
+        <div className="cx-human__copy">
           <p className="v-eyebrow">People create trust</p>
-          <h2 id="human-title" className="h-title">You speak to people who can make the thing.</h2>
-          <p className="v-lede">Tell us what is not working. We turn it into a clear page, store or system, show you the real result, and explain what happens next.</p>
-          <ol>
-            <li><span>01</span><div><b>We listen for the real job.</b><p>More enquiries, fewer missed bookings, simpler stock or less chasing.</p></div></li>
-            <li><span>02</span><div><b>We make the work visible.</b><p>Copy, design and working screens are reviewed together.</p></div></li>
-            <li><span>03</span><div><b>You keep control.</b><p>Scope, price, ownership and launch are agreed in writing.</p></div></li>
+          <h2 id="human-title" className="h-title">You speak to the people who make the thing.</h2>
+          <p className="v-lede">Tell us what is not working. We turn it into a clear page, store or system, show you the real result and explain what happens next.</p>
+          <ol className="cx-steps">
+            <li><span>01</span><div><b>We listen for the real job.</b><p>More enquiries, fewer missed bookings, less chasing.</p></div></li>
+            <li><span>02</span><div><b>We make the work visible.</b><p>Copy, design and working screens reviewed together.</p></div></li>
+            <li><span>03</span><div><b>You keep control.</b><p>Scope, price and launch agreed in writing.</p></div></li>
           </ol>
           <Link className="v-btn v-btn--pri" to="/how-it-works">See how we work <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
@@ -49,25 +83,45 @@ export function HumanTrust() {
 
 export function LayeredProductStory() {
   return (
-    <section className="layered" aria-labelledby="layered-title">
-      <div className="v-wrap layered__head">
-        <div>
+    <section className="cx cx--paper" aria-labelledby="layered-title">
+      <div className="v-wrap">
+        <header className="cx__head">
           <p className="v-eyebrow">From page to product</p>
-          <h2 id="layered-title" className="h-title">We design the experience behind the screen.</h2>
+          <h2 id="layered-title" className="h-title">A booking system is more than one screen.</h2>
+          <p className="v-lede">The public page, the diary, the reminder and the deposit are one connected thing. Here is the barber demo pulled apart, with sample data.</p>
+        </header>
+        <div className="cx-shell cx-stack" role="group" aria-label="Exploded view of the barber booking demo, sample data">
+          <div className="cx-frame cx-stack__frame">
+            <img className="cx-stack__bg" src={shop} alt="" loading="lazy" decoding="async" />
+            <div className="cx-browser">
+              <div className="cx-browser__bar"><i /><i /><i /><span>Halden &amp; Co · Diary</span></div>
+              <img src={diary} alt="Diary view of the barber booking demo" width={1920} height={1161} loading="lazy" decoding="async" />
+            </div>
+            <div className="cx-phone"><img src={mDiary} alt="The same diary on a phone" width={780} height={1688} loading="lazy" decoding="async" /></div>
+          </div>
+          <div className="cx-panel cx-stack__p cx-stack__p--page">
+            <Head icon={<Globe size={16} />} title="Booking page" />
+            <div className="wg-row"><div><b>Require a deposit</b><span>Held until the appointment</span></div><em className="wg-toggle is-on" /></div>
+            <div className="wg-row"><div><b>Text reminders</b><span>Optional extra</span></div><em className="wg-toggle is-on" /></div>
+            <div className="wg-field"><label>Deposit</label><b>£10.00</b></div>
+          </div>
+          <div className="cx-panel cx-stack__p cx-stack__p--sms">
+            <Head icon={<Bell size={16} />} title="Reminder" tag="Sample" />
+            <p className="wg-bubble">Hi Sam, you&rsquo;re booked: Skin fade, Sat 12 at 13:00. Reply to move it.</p>
+            <span className="wg-meta">Sent the day before</span>
+          </div>
+          <div className="cx-panel cx-stack__p cx-stack__p--metric">
+            <Head icon={<CreditCard size={16} />} title="Deposits held" />
+            <b className="wg-num">£521</b>
+            <svg className="wg-spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 L20 22 L38 24 L56 14 L74 17 L92 8 L118 4" fill="none" stroke="#21825d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <span className="wg-meta"><CalendarCheck size={14} /> This month · sample data</span>
+          </div>
+          <figure className="cx-panel cx-stack__p cx-stack__p--photo"><img src={shop} alt="" width={640} height={420} loading="lazy" decoding="async" /><figcaption>The shop it was made for</figcaption></figure>
         </div>
-        <p className="v-lede">Wedsent is a studio prototype for personalised digital wedding invitations: design, invite, guest-specific RSVP and private event details. It is shown as work in progress, not a launched service.</p>
-      </div>
-      <div className="v-wrap layered__stage" aria-label="Layered interface concept for the Wedsent prototype">
-        <div className="layered__browser">
-          <div className="layered__chrome"><i /><i /><i /><span>wedsent.vercel.app</span></div>
-          <img src={wedsentDesktop} alt="Wedsent invitation prototype on desktop" width={1600} height={1000} loading="lazy" />
-        </div>
-        <div className="layered__phone"><img src={wedsentMobile} alt="Wedsent invitation prototype on a phone" width={780} height={1688} loading="lazy" /></div>
-        <div className="layered__card layered__card--rsvp"><small>RSVP</small><b>2 attending</b><span>Reception · 18:30</span><em>Reply saved</em></div>
-        <div className="layered__card layered__card--guest"><small>Guest link</small><b>Sarah &amp; Adam</b><span>Personal wording · private details</span><div><i /><i /><i /></div></div>
-        <div className="layered__card layered__card--studio"><small>Studio</small><b>Design slots, not endless controls</b><span>Type · colour · wording · events</span></div>
       </div>
     </section>
   );
 }
 
+/* Re-exported for Domains */
+export { ShieldCheck, Mail };
