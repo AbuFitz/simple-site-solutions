@@ -67,9 +67,9 @@ ${socials}<br>
 };
 
 const CARDS = [
-  { img: "showcase-booking.jpg", alt: "The Halden & Co. barber demo: a booking site with a diary behind it", kicker: "Barbers and salons", head: "Online booking and a diary for every chair.", body: "£29 a month. Deposits and text reminders are optional extras.", href: "/solutions/barbers-salons", cta: "See booking" },
-  { img: "showcase-store.jpg", alt: "FixNow Mechanics Shop, an online store we built", kicker: "Online stores", head: "Your own store, with no platform fee on your sales.", body: "£479 to build, then £39 a month. Card processing is charged by Stripe.", href: "/solutions/commerce", cta: "See stores" },
-  { img: "showcase-website.jpg", alt: "Stonebridge Construction, a website we built", kicker: "Websites", head: "A fixed-price site built around your business.", body: "Packages from £189, built and looked after for you.", href: "/packages", cta: "See packages" },
+  { img: "showcase-booking.jpg", alt: "The Halden & Co. barber demo: a booking site with a diary behind it", kicker: "Barbers and salons", head: "Online booking and a diary for every chair.", body: "Clients book themselves, and you see every chair in one place.", href: "/solutions/barbers-salons", cta: "See booking" },
+  { img: "showcase-store.jpg", alt: "FixNow Mechanics Shop, an online store we built", kicker: "Online stores", head: "Your own store, with no platform fee on your sales.", body: "A store and dashboard of your own, built around how you sell.", href: "/solutions/commerce", cta: "See stores" },
+  { img: "showcase-website.jpg", alt: "Stonebridge Construction, a website we built", kicker: "Websites", head: "A fixed-price site built around your business.", body: "Built and looked after for you, in a package that fits.", href: "/packages", cta: "See packages" },
 ];
 
 /** A marketing block of real product snapshots for customer-facing emails. */
