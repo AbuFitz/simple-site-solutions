@@ -92,10 +92,10 @@ for (const width of [390, 1440]) {
   });
 }
 
-test("the footer links to the hub and every place from any page", async ({ page }) => {
+test("the footer links to the area hub and a short list of main places from any page", async ({ page }) => {
   await page.goto("/about");
   await settle(page);
   const foot = page.getByRole("contentinfo");
-  await expect(foot.getByRole("link", { name: "Web design near you" })).toHaveAttribute("href", "/web-design");
-  for (const l of locs) await expect(foot.getByRole("link", { name: l.name, exact: true })).toHaveAttribute("href", `/web-design/${l.slug}`);
+  await expect(foot.getByRole("link", { name: "All areas" })).toHaveAttribute("href", "/web-design");
+  for (const l of locs.filter((x) => ["hemel-hempstead", "london", "birmingham", "glasgow"].includes(x.slug))) await expect(foot.getByRole("link", { name: l.name, exact: true })).toHaveAttribute("href", `/web-design/${l.slug}`);
 });

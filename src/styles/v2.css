@@ -223,7 +223,8 @@ html[data-theme="dark"] .v2, .v2 .v-dark {
 
 /* footer */
 .v-foot { border-top: 1px solid var(--vline); padding: 64px 0 28px; background: var(--bg2); }
-.v-foot__g { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 32px; }
+.v-foot__g { display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 28px; }
+@media (max-width: 1100px) { .v-foot__g { grid-template-columns: repeat(3, 1fr); } .v-foot__g > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .v-foot__g { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .v-foot__g { grid-template-columns: 1fr; } }
 .v-foot h2 { font: 500 11.5px var(--fm); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); margin-bottom: 14px; }
 .v-foot li + li { margin-top: 9px; }

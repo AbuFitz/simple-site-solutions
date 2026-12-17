@@ -13,6 +13,8 @@ export const SOLUTIONS = [
   { to: "/packages", label: "Websites", blurb: "Fixed-price sites from £189", icon: Globe },
 ] as const;
 
+const FOOT_AREAS = ["hemel-hempstead", "st-albans", "watford", "london", "birmingham", "manchester", "leeds", "glasgow"];
+
 const TOP = [
   { to: "/work", label: "Work" },
   { to: "/how-it-works", label: "How it works" },
@@ -124,28 +126,47 @@ export function Foot() {
           </div>
           <nav aria-label="Solutions">
             <h2>Solutions</h2>
-            <ul>{SOLUTIONS.map((s) => <li key={s.to}><Link to={s.to}>{s.label}</Link></li>)}</ul>
+            <ul>{SOLUTIONS.map((s) => <li key={s.to}><Link to={s.to}>{s.label}</Link></li>)}<li><Link to="/solutions/business-systems">Business systems</Link></li></ul>
+          </nav>
+          <nav aria-label="Services">
+            <h2>Services</h2>
+            <ul>
+              <li><Link to="/packages">Website packages</Link></li>
+              <li><Link to="/solutions/shopify">Shopify support</Link></li>
+              <li><Link to="/solutions/ionos">IONOS support</Link></li>
+              <li><Link to="/preview">Free site preview</Link></li>
+              <li><Link to="/demo">Booking demo</Link></li>
+              <li><Link to="/integrations">Integrations</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label="Work and guides">
+            <h2>Work and guides</h2>
+            <ul>
+              <li><Link to="/work">All our work</Link></li>
+              <li><Link to="/work/fixnow-mechanics">FixNow Mechanics</Link></li>
+              <li><Link to="/work/true-to-detail">True To Detail</Link></li>
+              <li><Link to="/guides">Guides</Link></li>
+              <li><Link to="/guides/wix-or-web-designer">Wix or a web designer?</Link></li>
+              <li><Link to="/guides/wordpress-or-web-designer">WordPress or a web designer?</Link></li>
+              <li><Link to="/faq">FAQ</Link></li>
+            </ul>
           </nav>
           <nav aria-label="Company">
             <h2>Company</h2>
             <ul>
-              <li><Link to="/work">Work</Link></li>
               <li><Link to="/how-it-works">How it works</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
               <li><Link to="/about">About</Link></li>
-              <li><Link to="/solutions/business-systems">Business systems</Link></li>
-              <li><Link to="/guides">Guides</Link></li>
-              <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>
               <li><Link to="/partners">Become a partner</Link></li>
               <li><a href="https://portal.onesimplesite.co.uk/login">Client portal</a></li>
             </ul>
           </nav>
-          <nav aria-label="Areas and social">
+          <nav aria-label="Areas">
             <h2>Areas</h2>
             <ul>
-              {locationData.locations.map((l) => <li key={l.slug}><Link to={locationPath(l.slug)}>{l.name}</Link></li>)}
-              <li><Link to="/web-design">Web design near you</Link></li>
+              {FOOT_AREAS.map((slug) => { const l = locationData.locations.find((x) => x.slug === slug); return l ? <li key={slug}><Link to={locationPath(slug)}>{l.name}</Link></li> : null; })}
+              <li><Link to="/web-design">All areas</Link></li>
             </ul>
           </nav>
         </div>
