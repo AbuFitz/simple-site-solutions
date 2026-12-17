@@ -1,5 +1,5 @@
 {
-  "published": "2026-10-14",
+  "published": "2026-12-17",
   "disclaimer": "OneSimpleSite is independent and is not affiliated with, endorsed by or sponsored by any company named in this guide. Product and company names belong to their owners. Plans, prices and features change, so check each provider's own site for current details.",
   "guides": [
     {
@@ -296,7 +296,74 @@
         { "q": "Is WordPress free?", "a": "The WordPress.org software is free. You still pay for hosting and a domain, and possibly for themes, plugins and help." },
         { "q": "Is WordPress good for local SEO?", "a": "It can be set up very well. As with any platform, you still need clear titles, a real map, fast pages and consistent business details." }
       ],
-      "related": ["diy-website-builder-or-web-designer", "wix-or-web-designer", "godaddy-website-builder-or-web-designer"]
+      "related": ["diy-website-builder-or-web-designer", "wix-or-web-designer", "godaddy-website-builder-or-web-designer", "how-to-choose-a-domain-name"]
+    },
+    {
+      "slug": "how-to-choose-a-domain-name",
+      "short": "Choosing a domain",
+      "title": "How to Choose a Domain Name for Your Business | OneSimpleSite",
+      "metaDescription": "A practical UK small-business guide to choosing a domain name: spelling, .co.uk or .com, ownership, email, redirects and what to avoid.",
+      "h1": "How to choose a domain name people can remember and trust",
+      "dek": "The best domain is rarely the cleverest one. It is the one a customer can hear once, spell correctly and find again.",
+      "sections": [
+        {
+          "h": "Start with what somebody will type",
+          "p": [
+            "Say the name out loud. If you have to explain the spelling, the hyphen or the extra word, it will be hard to pass on. Short is useful, but clear beats short: a recognisable business name is better than a cramped abbreviation nobody knows.",
+            "Try it in a sentence: visit us at yourname.co.uk. If that feels awkward, keep looking. Check for accidental double letters and for words that become something else when they are joined together."
+          ]
+        },
+        {
+          "h": ".co.uk, .com or something more specific",
+          "p": [
+            "For a business mainly serving the UK, .co.uk is familiar and immediately local. A .com can make sense when the business sells internationally or when it is already the name customers know. Newer endings such as .shop, .studio or .tech can work, but people are still more likely to remember the common endings.",
+            "You do not need to buy every variation. It can be sensible to secure the obvious .co.uk and .com pair, or a common misspelling, when losing it would genuinely confuse customers. Point the extras to one main domain so there is a single address to promote."
+          ]
+        },
+        {
+          "h": "Check the name beyond the registrar",
+          "p": [
+            "Availability is only the first check. Search the business name, look at Companies House where relevant, check the UK Intellectual Property Office trade mark search, and see whether the same name is already established in your sector. A domain being available does not give you the right to use somebody else's brand.",
+            "Look at matching social handles as well. They do not have to be identical, but a consistent name makes the business easier to recognise."
+          ]
+        },
+        {
+          "h": "Own it in your own name",
+          "p": [
+            "The domain should be registered using business details and a recovery email the business controls. A designer or agency can manage the technical settings without becoming the owner. Keep the login, renewal date and registrar written somewhere the business can reach.",
+            "Turn on two-factor authentication. If privacy protection is available for the domain, use it where appropriate. Keep the renewal payment method current; losing a domain can take the website and business email offline together."
+          ]
+        },
+        {
+          "h": "Treat email and the website as separate connections",
+          "p": [
+            "Your domain points different services in different directions. The website records can change while the email records stay where they are. Before a new site launches, record the existing DNS settings so mail is not accidentally interrupted.",
+            "A professional address such as hello@yourbusiness.co.uk is easier to trust than a free mailbox, but the mailbox subscription is separate from owning the domain. Ask who supplies it, what it costs at renewal and how it is recovered."
+          ]
+        },
+        {
+          "h": "The domain helps; the pages do the ranking",
+          "p": [
+            "A clean, relevant name helps people recognise and return to the site. It does not make a site rank by itself. Search visibility comes from useful pages, clear service and location language, technical quality, real business profiles and links earned from genuine places.",
+            "Avoid stuffing a domain with every service and town. A readable brand domain can support many focused pages; a long string of keywords is hard to remember and can make the business look temporary."
+          ]
+        }
+      ],
+      "checklist": [
+        "Can somebody spell it after hearing it once?",
+        "Does the ending suit where the business actually trades?",
+        "Have I checked the business name and trade marks, not just domain availability?",
+        "Is it registered to the business with a recovery email we control?",
+        "Are the renewal date, registrar and two-factor recovery details recorded?",
+        "Will the website change preserve the existing email DNS records?"
+      ],
+      "faq": [
+        { "q": "Is .co.uk or .com better for a UK business?", "a": ".co.uk is a clear, familiar choice for a business mainly serving the UK. .com is useful for international trading or when customers already know it. The clearer name is usually more important than owning a fashionable ending." },
+        { "q": "Should my town be in the domain name?", "a": "Only when it is genuinely part of the business name or service. Most businesses are better with a memorable brand domain and a strong page for each real service area." },
+        { "q": "Does buying a domain include a business email address?", "a": "Not automatically. The domain is the address; the mailbox is a separate service. OneSimpleSite can connect a customer-owned mailbox, and the Growth package includes setup for one account. Subscription charges remain separate." },
+        { "q": "Can I move a domain later?", "a": "Usually yes, subject to the registrar's transfer rules and any temporary lock after registration or a recent transfer. Keep ownership and recovery details current so a future move is straightforward." }
+      ],
+      "related": ["godaddy-website-builder-or-web-designer", "squarespace-or-web-designer", "diy-website-builder-or-web-designer"]
     }
   ]
 }

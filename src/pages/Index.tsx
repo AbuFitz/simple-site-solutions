@@ -16,6 +16,7 @@ import barberToday from "@/assets/barber/today.webp";
 import dOverview from "@/assets/commerce/d-overview.webp";
 import mListing from "@/assets/commerce/m-fixnow-listing.webp";
 import shopMobile from "@/assets/commerce/m-overview.webp";
+import { BillboardStory, HumanTrust, LayeredProductStory } from "@/components/v2/contentShowcases";
 
 
 
@@ -119,6 +120,12 @@ export default function Index() {
         </div>
         <Marquee />
       </section>
+
+      <BillboardStory />
+
+      <HumanTrust />
+
+      <LayeredProductStory />
 
       <section className="h-cta tone-moss">
         <div className="v-wrap">
