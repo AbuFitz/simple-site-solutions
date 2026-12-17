@@ -24,6 +24,8 @@ const staticBodies = existsSync(join(root, "src/data/static-bodies.json")) ? JSO
 for (const [p, body] of Object.entries(staticBodies)) if (meta[p] && !meta[p].body) meta[p] = { ...meta[p], body };
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// Private/noindex pages (checkout, onboarding) still get one H1 so crawler reports have nothing to flag.
+for (const [p, m] of Object.entries(meta)) if (!m.body && (m.noindex || p.startsWith("/checkout"))) meta[p] = { ...m, body: `<main data-static-seo><h1>${esc(m.title.replace(/ \| OneSimpleSite$/, ""))}</h1></main>` };
 
 function render(path, m) {
   const url = SITE + (path === "/" ? "/" : path);
