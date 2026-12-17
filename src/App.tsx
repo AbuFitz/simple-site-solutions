@@ -7,7 +7,7 @@ import { MotionConfig } from "framer-motion";
 import { RouteFallback } from "@/components/RouteFallback";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
-import { trackEvent } from "@/lib/track";
+import { isTestVisitor, trackEvent } from "@/lib/track";
 import { Analytics } from "@vercel/analytics/react";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { PressGlow } from "@/components/oss/PressGlow";
@@ -81,7 +81,7 @@ const App = () => {
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <Analytics beforeSend={(e) => (/\/(onboard|checkout)/.test(e.url) ? null : e)} />
+      <Analytics beforeSend={(e) => (/\/(onboard|checkout)/.test(e.url) || isTestVisitor() ? null : e)} />
       <BrowserRouter>
         <Suspense fallback={<RouteFallback />}>
         <Routes>

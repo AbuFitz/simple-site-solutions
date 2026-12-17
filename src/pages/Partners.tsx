@@ -31,7 +31,7 @@ export default function Partners() {
     const message = `Partner enquiry\nType: ${v.kind}\nOrganisation: ${v.org || "n/a"}\n\n${v.message || "(no message)"}`.slice(0, 2000);
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: v.name, email: v.email, message, company_site: honeypot }) });
-      if (r.ok) trackEvent("partner_enquiry_sent");
+      if (r.ok && !honeypot) trackEvent("partner_enquiry_sent");
       setStatus(r.ok ? "sent" : "failed");
     } catch { setStatus("failed"); }
   };

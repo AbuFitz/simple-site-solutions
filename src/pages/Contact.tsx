@@ -81,7 +81,7 @@ export default function Contact() {
         body: JSON.stringify({ ...values, message: (prefix + values.message).slice(0, 2000), company_site: honeypot }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok) { trackEvent("enquiry_sent", { topic: topic ?? "none" }); setStatus("sent"); return; }
+      if (r.ok) { if (!honeypot) trackEvent("enquiry_sent", { topic: topic ?? "none" }); setStatus("sent"); return; }
       if (r.status === 400 && j.fields) {
         setErrors(j.fields);
         setStepNo(steps.indexOf(j.fields.message ? "message" : "who"));

@@ -194,7 +194,7 @@ export default function Start() {
       }
 
       clearDraft();
-      trackEvent("start_brief_sent", { package: selectedPackage ?? "unsure" });
+      if (!honeypot) trackEvent("start_brief_sent", { package: selectedPackage ?? "unsure" });
       setIsSubmitted(true);
     } catch (error) {
       setSubmitError(
