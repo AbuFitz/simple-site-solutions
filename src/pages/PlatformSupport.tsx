@@ -79,6 +79,8 @@ const SYSTEMS: Platform = {
   fits: ["You run on spreadsheets, paper or a pile of different apps", "Off-the-shelf software almost fits but not quite", "You run jobs, bookings or visits and need a clear record of each", "You want to own the way your business works, not rent someone else's"],
   faq: [
     { q: "Is this a ready-made product?", a: "Not usually. Our booking system for barbers and salons is a product. Anything wider is built to fit your business, after we have talked through how you work today." },
+    { q: "Is this a CRM for my service business?", a: "It can include one. A CRM is the customer records, history and follow-up part, and we build it together with the jobs, quotes, invoices and bookings around it, so the whole day sits in one place rather than a CRM plus five other tools." },
+    { q: "Can you build a custom CRM for a small business?", a: "Yes. We start from how you take enquiries, do the work and get paid, then build only what that needs. You see the scope and price in writing first." },
     { q: "What have you built like this?", a: "A booking and back-office system for barbers and salons, a merchant dashboard for online stores, and a back office for a mobile mechanic covering customers, vehicles, jobs, estimates, invoicing, payments, an engineer login and live tracking links." },
     { q: "What does it cost?", a: "It is quoted from a conversation, because a simple customer list and a full job system are very different jobs. You see the scope and price in writing before we start." },
     { q: "How long does it take?", a: "We give you a timeline in the written scope. It depends on what you need, so we do not promise a number before we have heard it." },

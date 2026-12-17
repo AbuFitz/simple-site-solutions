@@ -52,22 +52,36 @@ export function Stage3D({ children, height = 520, rx = 8, ry = -14, className = 
   );
 }
 
-/** Sample back-office glimpse. Labelled as sample data wherever it is used. */
+/** Miniature of the real booking studio (demos/barber): same type, pills, tiles, meters and tags. Sample data, labelled where used. */
 export function DashPreview() {
-  const rows: [string, string, string, string?][] = [
-    ["09:15", "Finn C. · Hot towel shave", "Completed", "ok"],
-    ["10:30", "Mei B. · The works", "In the chair", "warn"],
-    ["11:15", "Lola D. · Skin fade", "Deposit paid", "ok"],
-    ["13:00", "Nina Y. · The works", "Deposit paid", "ok"],
-    ["13:20", "Sana F. · Cut and beard", "Booked"],
+  const stats: [string, string][] = [["Booked", "20"], ["Done", "9"], ["No-shows", "1"], ["Booked value", "£612"]];
+  const chairs: [string, number, string][] = [["Marcus", 82, "7 booked · 82% full"], ["Theo", 64, "5 booked · 64% full"]];
+  const rail: [string, string, string, string, boolean][] = [
+    ["09:15", "Finn C.", "Hot towel shave", "Completed", true],
+    ["10:30", "Mei B.", "The works", "Booked", false],
+    ["11:15", "Lola D.", "Skin fade", "Booked", false],
   ];
   return (
-    <div className="v-dash" role="img" aria-label="Sample back office showing today's appointments, takings and deposits">
-      <div className="v-dash__bar"><i /><i /><i /></div>
-      <div className="v-dash__body">
-        <div><small>Today</small><b>20</b></div><div><small>Taken</small><b>£97</b></div><div><small>Deposits held</small><b>£521</b></div><div><small>No-shows</small><b>1</b></div>
+    <div className="sm" role="img" aria-label="Sample of the booking studio: the next appointment, the day in numbers, chair loads and today's appointments">
+      <div className="sm__bar"><span className="sm__tag">Studio</span><b>Halden &amp; Co.</b><span className="sm__date">Today</span></div>
+      <div className="sm__body">
+        <section className="sm__next">
+          <span className="sm__eye">Up next</span>
+          <p className="sm__big">10:30</p>
+          <p className="sm__line"><strong>Mei B.</strong> · The works</p>
+          <p className="sm__small">With Marcus · 45 min · £35</p>
+          <span className="sm__btn">Open appointment</span>
+        </section>
+        <dl className="sm__stats">{stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <section className="sm__card">
+          <span className="sm__eye">Chairs today</span>
+          <ul className="sm__chairs">{chairs.map(([n, p, t]) => <li key={n}><div><strong>{n}</strong><small>{t}</small></div><i><u style={{ width: `${p}%` }} /></i></li>)}</ul>
+        </section>
+        <section className="sm__card">
+          <span className="sm__eye">The day</span>
+          <ol className="sm__rail">{rail.map(([t, n, s, tag, past]) => <li key={t} data-past={past || undefined}><time>{t}</time><span><b>{n}</b> · {s}</span><em className={`sm__t sm__t--${tag === "Booked" ? "b" : "c"}`}>{tag}</em></li>)}</ol>
+        </section>
       </div>
-      <div className="v-dash__rows">{rows.map(([t, w, s, c]) => <div className="v-dash__row" key={t}><time>{t}</time><span>{w}</span><em className={c}>{s}</em></div>)}</div>
     </div>
   );
 }

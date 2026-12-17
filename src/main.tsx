@@ -3,6 +3,8 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource-variable/geist-mono/wght.css";
+import "@fontsource-variable/outfit/wght.css";
+import "@fontsource-variable/figtree/wght.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource-variable/funnel-display/wght.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
