@@ -4,6 +4,10 @@ import { Car, Check, ClipboardList, FileText, Inbox, MapPin, Receipt } from "@/c
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { Faq, faqJsonLd } from "@/components/v2/ui";
+import { StickyStack } from "@/components/v2/StickyStack";
+import dash from "@/assets/photo/garage-dashboard.webp";
+import road from "@/assets/photo/garage-roadside.webp";
+import track from "@/assets/photo/garage-tracking.webp";
 import { SidCta } from "@/components/v2/SidCta";
 
 const FAQ = [
@@ -49,9 +53,12 @@ export default function Garages() {
       <section className="v-sec" aria-label="Where jobs slip">
         <div className="v-wrap">
           <h2 className="h-title">Where garage work usually slips.</h2>
-          <ul className="gpain">
-            {PAIN.map(([p, a]) => (<li key={p}><span>The problem</span><b>{p}</b><span>What it does</span><p>{a}</p></li>))}
-          </ul>
+          <StickyStack label="Where garage work slips and what fixes it" items={[
+            { kicker: "Enquiries", chip: "3 new today", title: PAIN[0][0], body: PAIN[0][1], img: dash, widget: <><h4>New requests</h4><div className="ss__row">Brake noise<span>Watford · today</span></div><div className="ss__row">Service due<span>Hemel · Sat</span></div><div className="ss__row">Warning light<span>St Albans · Mon</span></div></> },
+            { kicker: "Quotes", chip: "Sent in one step", title: PAIN[1][0], body: PAIN[1][1], img: road, pos: "center 30%", widget: <><h4>Estimate</h4><div className="ss__row">Work<span>Front brake pads</span></div><div className="ss__row">Status<span>Ready to send</span></div><span className="ss__btn">Send estimate</span></> },
+            { kicker: "Arrival", chip: "Live", title: PAIN[2][0], body: PAIN[2][1], img: track, widget: <><h4>Live tracking</h4><div className="ss__row">On the way<span>Private link</span></div><div className="ss__bar"><i /></div><div className="ss__row">Arriving<span>14:20</span></div></> },
+            { kicker: "Paperwork", chip: "Draft ready", title: PAIN[3][0], body: PAIN[3][1], img: imgWork, widget: <><h4>Invoice</h4><div className="ss__row">Drafted for you<span>Awaiting your approval</span></div><div className="ss__row">Payment<span>Status stays visible</span></div><span className="ss__btn">Approve invoice</span></> },
+          ]} />
         </div>
       </section>
 

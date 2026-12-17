@@ -26,11 +26,11 @@ export function BillboardStory() {
             <img src={billboard} alt="A OneSimpleSite campaign shown on a roadside billboard" width={1402} height={1122} loading="lazy" decoding="async" />
           </figure>
           <div className="cx-board__cluster" aria-label="The same message adapted for a website and a social post">
-            <div className="cx-panel cx-board__web">
+            <div className="cx-panel cx-board__web cx-glass">
               <Head icon={<Globe size={16} />} title="On the website" />
               <div className="cx-ad cx-ad--wide"><b>Everything online.</b><span>Built for your business.</span><i>Get started</i></div>
             </div>
-            <div className="cx-panel cx-board__post">
+            <div className="cx-panel cx-board__post cx-glass">
               <Head icon={<MessageSquare size={16} />} title="On social" />
               <div className="cx-ad cx-ad--square"><b>Everything online.</b><span>Websites · stores · booking systems</span><em>onesimplesite</em></div>
             </div>
@@ -97,7 +97,7 @@ export function LayeredProductStory() {
               <div className="cx-browser__bar"><i /><i /><i /><span>Halden &amp; Co · Diary</span></div>
               <img src={diary} alt="Diary view of the barber booking demo" width={1920} height={1161} loading="lazy" decoding="async" />
             </div>
-            <div className="cx-phone"><img src={mDiary} alt="The same diary on a phone" width={780} height={1688} loading="lazy" decoding="async" /></div>
+            <div className="cx-phone"><span className="cx-phone__island" aria-hidden="true" /><img src={mDiary} alt="The same diary on a phone" width={780} height={1688} loading="lazy" decoding="async" /></div>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--page">
             <Head icon={<Globe size={16} />} title="Booking page" />
@@ -105,7 +105,7 @@ export function LayeredProductStory() {
             <div className="wg-row"><div><b>Text reminders</b><span>Optional extra</span></div><em className="wg-toggle is-on" /></div>
             <div className="wg-field"><label>Deposit</label><b>£10.00</b></div>
           </div>
-          <div className="cx-panel cx-stack__p cx-stack__p--sms">
+          <div className="cx-panel cx-stack__p cx-stack__p--sms cx-glass">
             <Head icon={<Bell size={16} />} title="Reminder" tag="Sample" />
             <p className="wg-bubble">Hi Sam, you&rsquo;re booked: Skin fade, Sat 12 at 13:00. Reply to move it.</p>
             <span className="wg-meta">Sent the day before</span>

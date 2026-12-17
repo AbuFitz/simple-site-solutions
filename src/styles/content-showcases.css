@@ -238,3 +238,45 @@
 .cx-stack__frame > .cx-browser, .cx-stack__frame > .cx-phone { position: relative; z-index: 1; }
 .cx-stack__frame > .cx-phone { position: absolute; z-index: 2; }
 .cx-stack__p--photo { display: none !important; }
+
+/* Phone rule: real proportions (iPhone ~ 0.48 width:height, bezel ~3.5% of width, corner ~17%), full size, cropped by the frame, never squeezed to fit. */
+.cx-phone, .cx-stack__frame > .cx-phone { width: 210px; right: 7%; bottom: -150px; padding: 7px; border-radius: 36px; background: #0c0e10; box-shadow: 0 0 0 1.5px #3a3f43 inset, 0 30px 60px -20px rgba(0,0,0,.6); aspect-ratio: .482; overflow: hidden; }
+.cx-phone img { height: 100%; width: 100%; aspect-ratio: auto; object-fit: cover; object-position: top; border-radius: 29px; }
+.cx-phone__island { position: absolute; z-index: 3; top: 15px; left: 50%; width: 30%; height: 3.4%; min-height: 12px; transform: translateX(-50%); border-radius: 999px; background: #000; }
+@media (min-width: 961px) { .cx-phone { right: 7%; width: 210px; } }
+@media (max-width: 960px) { .cx-phone, .cx-stack__frame > .cx-phone { width: 170px; right: 16px; bottom: -120px; } }
+
+/* Sticky stack */
+.ss { display: grid; gap: 24px; padding-bottom: 8px; }
+.ss__card { position: sticky; top: calc(96px + var(--i) * 16px); display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 12px; padding: 12px; border-radius: 48px; background: #fff; border: 1px solid rgba(11,15,13,.1); box-shadow: 0 1px 2px rgba(11,15,13,.05), 0 30px 60px -30px rgba(11,15,13,.25); min-height: 440px; }
+.ss__copy { padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.ss__copy small { font: 600 12px var(--f); letter-spacing: .09em; text-transform: uppercase; color: #21825d; }
+.ss__copy h3 { font: 600 clamp(26px,2.6vw,38px)/1.05 var(--f); letter-spacing: -.035em; margin: 0; }
+.ss__copy p { margin: 0; font: 400 16px/1.55 var(--f); color: #5b645e; max-width: 40ch; }
+.ss__media { position: relative; border-radius: 36px; overflow: hidden; background: #1d2321; min-height: 416px; isolation: isolate; }
+.ss__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(.45) brightness(.78); }
+.ss__media::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(14,20,17,.34); }
+.ss__widget { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(420px, calc(100% - 48px)); background: #fff; color: #0b0f0d; border-radius: 20px 20px 0 0; padding: 24px 24px 28px; box-shadow: 0 -20px 50px -16px rgba(0,0,0,.4); }
+.ss__widget h4 { margin: 0 0 14px; font: 700 11.5px var(--f); letter-spacing: .09em; text-transform: uppercase; }
+.ss__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(11,15,13,.09); font: 500 15px var(--f); } .ss__row:first-of-type { border-top: 0; }
+.ss__row span { color: #6b746d; font-weight: 400; font-size: 13.5px; }
+.ss__btn { display: inline-block; margin-top: 14px; padding: 11px 18px; border-radius: 12px; background: #0b0f0d; color: #fff; font: 600 14px var(--f); }
+.ss__bar { height: 8px; border-radius: 99px; background: #e6eae6; margin: 14px 0 6px; overflow: hidden; } .ss__bar i { display: block; height: 100%; width: 62%; background: #21825d; border-radius: 99px; }
+@media (max-width: 860px) { .ss__card { grid-template-columns: 1fr; position: relative; top: auto; border-radius: 32px; } .ss__copy { padding: 24px 20px 12px; } .ss__media { min-height: 360px; border-radius: 24px; } }
+
+/* Material system. Two tiers: frosted glass (crystal) and layered solid. Both get a specular top edge and a contact shadow. */
+.cx-panel, .dm-ui, .ss__widget {
+  box-shadow: 0 0 0 1px rgba(11,15,13,.06), 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(11,15,13,.05), 0 12px 24px -8px rgba(11,15,13,.18), 0 36px 64px -24px rgba(11,15,13,.38);
+}
+.cx-glass { background: rgba(255,255,255,.58) !important; -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); border: 1px solid rgba(255,255,255,.7) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(255,255,255,.25) inset, 0 12px 28px -10px rgba(0,0,0,.35), 0 40px 70px -28px rgba(0,0,0,.45) !important; }
+.cx-glass .wg-bubble, .cx-glass p { background: rgba(255,255,255,.55); }
+/* layered solid: a frosted plate peeks out behind the front card */
+.ss__widget::before { content: ""; position: absolute; left: 14px; right: 14px; top: -16px; height: 44px; border-radius: 20px 20px 0 0; background: rgba(255,255,255,.34); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border: 1px solid rgba(255,255,255,.55); border-bottom: 0; z-index: -1; }
+.ss__widget { z-index: 1; }
+.ss__chip { position: absolute; z-index: 2; left: 20px; top: 20px; padding: 9px 14px; border-radius: 12px; font: 600 13px var(--f); color: #fff; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border: 1px solid rgba(255,255,255,.4); box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 12px 30px -10px rgba(0,0,0,.5); }
+.dm-ui-pair .dm-ui:last-child { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); border: 1px solid rgba(255,255,255,.7); }
+.cx-board__cluster .cx-ad { box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 8px 20px -8px rgba(0,0,0,.5); }
+.ss__widget::before { display: none; }
+.cx-glass .wg-meta, .cx-glass .wg-head b { color: #1b211d; }
+.cx-glass .wg-pill { background: rgba(255,255,255,.7); color: #2b332d; }
