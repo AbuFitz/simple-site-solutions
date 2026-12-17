@@ -1,3 +1,4 @@
+import { trackEvent } from "@/lib/track";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { recallPreview } from "@/lib/preview/generate";
@@ -193,6 +194,7 @@ export default function Start() {
       }
 
       clearDraft();
+      trackEvent("start_brief_sent", { package: selectedPackage ?? "unsure" });
       setIsSubmitted(true);
     } catch (error) {
       setSubmitError(

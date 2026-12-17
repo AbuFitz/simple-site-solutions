@@ -7,6 +7,8 @@ import { MotionConfig } from "framer-motion";
 import { RouteFallback } from "@/components/RouteFallback";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
+import { trackEvent } from "@/lib/track";
+import { Analytics } from "@vercel/analytics/react";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { PressGlow } from "@/components/oss/PressGlow";
 import { ScrollGlow } from "@/components/oss/ScrollGlow";
@@ -65,12 +67,21 @@ const App = () => {
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
     if (!conn?.saveData) prefetch();
   }, []);
+  useEffect(() => {
+    const on = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href^='mailto:'],a[href^='tel:']");
+      if (a) trackEvent(a.getAttribute("href")!.startsWith("tel:") ? "phone_click" : "email_click");
+    };
+    document.addEventListener("click", on);
+    return () => document.removeEventListener("click", on);
+  }, []);
   return (
   <MotionConfig reducedMotion="user">
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <Analytics beforeSend={(e) => (/\/(onboard|checkout)/.test(e.url) ? null : e)} />
       <BrowserRouter>
         <Suspense fallback={<RouteFallback />}>
         <Routes>

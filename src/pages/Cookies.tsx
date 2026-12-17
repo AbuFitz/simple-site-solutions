@@ -17,7 +17,7 @@ const SECTIONS: LegalSection[] = [
     <p>These are strictly necessary for features you ask for, so they do not need consent. On the client portal, a sign-in cookie keeps you logged in and is likewise essential.</p>
   </>) },
   { id: "not", title: "What we do not use", body: (
-    <p>No analytics, advertising or tracking cookies, and no social media embeds. We do not follow you across other websites or share your browsing with advertisers. If we ever add analytics we will ask for your consent first and update this page.</p>
+    <p>No advertising or tracking cookies, and no social media embeds. We count visits and enquiries with privacy-friendly analytics that sets no cookies and does not identify you or follow you across other websites. We never share your browsing with advertisers.</p>
   ) },
   { id: "third", title: "Maps and lookups", body: (
     <p>Our local area pages load a map from openstreetmap.org. If you use the website preview and type a town or postcode, your browser looks it up with OpenStreetMap or postcodes.io. Those services see your IP address and what you typed. They are community and public-data services, not advertising networks, and we add no cookies for them.</p>

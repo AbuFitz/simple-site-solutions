@@ -10,7 +10,7 @@ const fill = (s, name) => s.replaceAll("{city}", name);
 export const faqFor = (loc, data) => [...loc.faq, ...data.shared.faq.map((f) => ({ q: fill(f.q, loc.name), a: fill(f.a, loc.name) }))];
 
 export const hubTitle = "Small Business Web Design Across the UK | OneSimpleSite";
-export const hubDescription = "Web design for businesses across the UK. Fixed-price websites from £189, with local pages for Hertfordshire, Bedfordshire, Buckinghamshire and London.";
+export const hubDescription = "Web design for businesses across the UK. Fixed-price websites from £189, with pages for cities, towns and counties from Hertfordshire to Scotland.";
 
 const org = (siteUrl) => ({ "@type": "Organization", name: "OneSimpleSite", url: siteUrl });
 
@@ -94,7 +94,7 @@ ${faqFor(loc, data).map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\
 }
 
 export function staticHubHtml(data) {
-  const counties = [...new Set(data.locations.map((l) => l.county))];
+  const counties = [...new Set(data.locations.map((l) => l.county))].sort((a, b) => Number(b === "UK counties") - Number(a === "UK counties"));
   return `<main data-static-seo>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / Web design</nav>
 <h1>Web design across the UK</h1>

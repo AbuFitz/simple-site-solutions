@@ -6,9 +6,11 @@ const d = data as LocData;
 const slugs = d.locations.map((l) => l.slug);
 
 describe("location pages data", () => {
-  it("covers the twelve requested places once each", () => {
-    expect(d.locations.map((l) => l.name).sort()).toEqual(["Aylesbury", "Dunstable", "Harpenden", "Hatfield", "Hemel Hempstead", "London", "Luton", "Milton Keynes", "St Albans", "Stevenage", "Watford", "Welwyn Garden City"]);
+  it("covers the original twelve places and keeps every slug unique", () => {
+    const names = d.locations.map((l) => l.name);
+    for (const n of ["Aylesbury", "Dunstable", "Harpenden", "Hatfield", "Hemel Hempstead", "London", "Luton", "Milton Keynes", "St Albans", "Stevenage", "Watford", "Welwyn Garden City"]) expect(names).toContain(n);
     expect(new Set(slugs).size).toBe(slugs.length);
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it("has unique, well-sized titles and descriptions that name the place", () => {

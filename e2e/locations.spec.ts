@@ -39,7 +39,7 @@ for (const width of [390, 1440]) {
       await settle(page);
       await expect(page.getByRole("heading", { level: 1 })).toContainText("across the UK");
       await expect(page.getByText("OneSimpleSite provides web design and development for businesses across the UK.").first()).toBeVisible();
-      for (const l of locs) await expect(page.getByRole("main").getByRole("link", { name: `Web design ${l.name}` })).toBeVisible();
+      for (const l of locs) await expect(page.getByRole("main").locator(`a[href="/web-design/${l.slug}"]`).first()).toBeVisible();
       await expectNoHorizontalOverflow(page);
       expect(errors).toEqual([]);
     });

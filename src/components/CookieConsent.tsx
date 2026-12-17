@@ -34,7 +34,7 @@ export function CookieConsent() {
   return (
     <div className="oss-cookie" role="dialog" aria-live="polite" aria-label="Cookie notice">
       <p>
-        Essential cookies only. No tracking, analytics or marketing. <Link to="/cookies">Details</Link>
+        Essential cookies only. Visit counts are cookieless and anonymous. <Link to="/cookies">Details</Link>
       </p>
       <button type="button" onClick={accept} aria-label="Close cookie notice">
         Got it

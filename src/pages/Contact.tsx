@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBa
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { SITE } from "@/data/site";
+import { trackEvent } from "@/lib/track";
 import imgDesk from "@/assets/photo/sites-collage.webp";
 import imgBarbershop from "@/assets/photo/barbershop.webp";
 import imgCeramics from "@/assets/photo/store-collage.webp";
@@ -80,7 +81,7 @@ export default function Contact() {
         body: JSON.stringify({ ...values, message: (prefix + values.message).slice(0, 2000), company_site: honeypot }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.ok) { setStatus("sent"); return; }
+      if (r.ok) { trackEvent("enquiry_sent", { topic: topic ?? "none" }); setStatus("sent"); return; }
       if (r.status === 400 && j.fields) {
         setErrors(j.fields);
         setStepNo(steps.indexOf(j.fields.message ? "message" : "who"));

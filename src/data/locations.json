@@ -2,21 +2,54 @@
   "ukLine": "OneSimpleSite provides web design and development for businesses across the UK.",
   "shared": {
     "localSeo": [
-      { "title": "A page and a title for how people search", "body": "Each page gets its own title, heading and description written around what you do and where you work, so search engines and customers can tell what the page is for." },
-      { "title": "Your location, shown properly", "body": "A real map, your service area written out in plain words, and your name, address and phone number set out the same way everywhere you appear online." },
-      { "title": "Fast and easy on a phone", "body": "Most local searches happen on a phone. Pages are built mobile-first, kept light, and made to be read and used with a thumb." },
-      { "title": "Structured data that is true", "body": "We add the technical markup that helps search engines understand your business and services. We only mark up facts you can back up, never invented reviews or ratings." },
-      { "title": "Honest about what SEO can do", "body": "A well-built site gives you a strong foundation. Rankings depend on your competition, your reviews and your Google Business Profile, so nobody can honestly guarantee a position." }
+      {
+        "title": "A page and a title for how people search",
+        "body": "Each page gets its own title, heading and description written around what you do and where you work, so search engines and customers can tell what the page is for."
+      },
+      {
+        "title": "Your location, shown properly",
+        "body": "A real map, your service area written out in plain words, and your name, address and phone number set out the same way everywhere you appear online."
+      },
+      {
+        "title": "Fast and easy on a phone",
+        "body": "Most local searches happen on a phone. Pages are built mobile-first, kept light, and made to be read and used with a thumb."
+      },
+      {
+        "title": "Structured data that is true",
+        "body": "We add the technical markup that helps search engines understand your business and services. We only mark up facts you can back up, never invented reviews or ratings."
+      },
+      {
+        "title": "Honest about what SEO can do",
+        "body": "A well-built site gives you a strong foundation. Rankings depend on your competition, your reviews and your Google Business Profile, so nobody can honestly guarantee a position."
+      }
     ],
     "steps": [
-      { "title": "Tell us about your business", "body": "Fill in the project brief with what you do, where you work and what you want customers to do." },
-      { "title": "We plan and build it", "body": "We reply by email to confirm scope, then design and build your pages around your trade and your area." },
-      { "title": "Review, adjust, launch", "body": "You check the site, request the changes your package includes, and it goes live on your domain." }
+      {
+        "title": "Tell us about your business",
+        "body": "Fill in the project brief with what you do, where you work and what you want customers to do."
+      },
+      {
+        "title": "We plan and build it",
+        "body": "We reply by email to confirm scope, then design and build your pages around your trade and your area."
+      },
+      {
+        "title": "Review, adjust, launch",
+        "body": "You check the site, request the changes your package includes, and it goes live on your domain."
+      }
     ],
     "faq": [
-      { "q": "Do you have an office in {city}?", "a": "OneSimpleSite works online with businesses across the UK, including {city}. There is no need to travel or meet in person: the project brief, email and your review of the finished pages cover everything." },
-      { "q": "How much does a website for a {city} business cost?", "a": "Our packages are fixed-price: Launch £189 and Growth £489, with tailored quotations for larger Enterprise projects. What each includes, and anything that costs extra, is listed on the packages page. Prices are the same wherever you are in the UK." },
-      { "q": "Can you guarantee my business will rank on Google in {city}?", "a": "No, and be wary of anyone who does. We build the site properly for local search: clear titles, a real map, fast mobile pages and honest structured data. Where you rank also depends on competition, reviews and your Google Business Profile." }
+      {
+        "q": "Do you have an office in {city}?",
+        "a": "OneSimpleSite works online with businesses across the UK, including {city}. There is no need to travel or meet in person: the project brief, email and your review of the finished pages cover everything."
+      },
+      {
+        "q": "How much does a website for a {city} business cost?",
+        "a": "Our packages are fixed-price: Launch £189 and Growth £489, with tailored quotations for larger Enterprise projects. What each includes, and anything that costs extra, is listed on the packages page. Prices are the same wherever you are in the UK."
+      },
+      {
+        "q": "Can you guarantee my business will rank on Google in {city}?",
+        "a": "No, and be wary of anyone who does. We build the site properly for local search: clear titles, a real map, fast mobile pages and honest structured data. Where you rank also depends on competition, reviews and your Google Business Profile."
+      }
     ]
   },
   "locations": [
@@ -33,16 +66,47 @@
       ],
       "local": "Hemel Hempstead was designated a new town in 1947 and today the area has the Old Town high street, the large Maylands business park to the east and plenty of homes across Dacorum, so customers can be anywhere from the town centre to the villages around it. A good local site names the places you actually cover, so people in Apsley, Leverstock Green or Gadebridge know you work near them.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, heating engineers, builders and cleaners serving homes across Dacorum." },
-        { "name": "Garages and mobile mechanics", "line": "A site built around getting a quote or booking fast, with your coverage area made clear." },
-        { "name": "Salons, barbers and clinics", "line": "Services, a booking route and a map for customers finding you from the Old Town or nearby." },
-        { "name": "Business-park companies", "line": "A credible company site for firms based on Maylands and the surrounding estates." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, heating engineers, builders and cleaners serving homes across Dacorum."
+        },
+        {
+          "name": "Garages and mobile mechanics",
+          "line": "A site built around getting a quote or booking fast, with your coverage area made clear."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, a booking route and a map for customers finding you from the Old Town or nearby."
+        },
+        {
+          "name": "Business-park companies",
+          "line": "A credible company site for firms based on Maylands and the surrounding estates."
+        }
       ],
-      "areas": ["Apsley", "Leverstock Green", "Gadebridge", "Boxmoor", "Berkhamsted", "Kings Langley", "Tring", "Redbourn"],
-      "neighbours": ["watford", "st-albans", "harpenden"],
+      "areas": [
+        "Apsley",
+        "Leverstock Green",
+        "Gadebridge",
+        "Boxmoor",
+        "Berkhamsted",
+        "Kings Langley",
+        "Tring",
+        "Redbourn"
+      ],
+      "neighbours": [
+        "watford",
+        "st-albans",
+        "harpenden"
+      ],
       "faq": [
-        { "q": "Can a website help me win work beyond Hemel Hempstead town itself?", "a": "Yes. List the towns and villages you really cover, such as Berkhamsted, Kings Langley or Tring, in plain words on the site and on the map. That helps customers there see you work near them, and it gives search engines honest local detail rather than a vague claim." },
-        { "q": "I am on a business park. Do I need a different kind of site?", "a": "Usually a company-style site: who you are, what you do, who you do it for and how to get in touch. We would still add a clear map and directions so visitors and delivery drivers can find you." }
+        {
+          "q": "Can a website help me win work beyond Hemel Hempstead town itself?",
+          "a": "Yes. List the towns and villages you really cover, such as Berkhamsted, Kings Langley or Tring, in plain words on the site and on the map. That helps customers there see you work near them, and it gives search engines honest local detail rather than a vague claim."
+        },
+        {
+          "q": "I am on a business park. Do I need a different kind of site?",
+          "a": "Usually a company-style site: who you are, what you do, who you do it for and how to get in touch. We would still add a clear map and directions so visitors and delivery drivers can find you."
+        }
       ]
     },
     {
@@ -58,16 +122,48 @@
       ],
       "local": "St Albans sits on the site of the Roman town of Verulamium and has a cathedral, a long-running city centre market and a train line straight into London. That means customers compare you with businesses in the city as well as in London, so a local site should be clear about where you work and what makes your service different.",
       "sectors": [
-        { "name": "Independent shops and cafes", "line": "A site that shows what you sell, where you are and when to come, without feeling like a template." },
-        { "name": "Professional practices", "line": "Solicitors, accountants, therapists and clinics who need to look credible and be easy to contact." },
-        { "name": "Trades and home services", "line": "Builders, decorators, gardeners and cleaners working across the city and the villages around it." },
-        { "name": "Tutors and personal services", "line": "Clear subjects, a simple enquiry route and the areas you teach or visit." }
+        {
+          "name": "Independent shops and cafes",
+          "line": "A site that shows what you sell, where you are and when to come, without feeling like a template."
+        },
+        {
+          "name": "Professional practices",
+          "line": "Solicitors, accountants, therapists and clinics who need to look credible and be easy to contact."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Builders, decorators, gardeners and cleaners working across the city and the villages around it."
+        },
+        {
+          "name": "Tutors and personal services",
+          "line": "Clear subjects, a simple enquiry route and the areas you teach or visit."
+        }
       ],
-      "areas": ["Harpenden", "Hatfield", "Redbourn", "Wheathampstead", "London Colney", "Radlett", "Colney Heath", "Sandridge"],
-      "neighbours": ["harpenden", "hatfield", "hemel-hempstead", "watford"],
+      "areas": [
+        "Harpenden",
+        "Hatfield",
+        "Redbourn",
+        "Wheathampstead",
+        "London Colney",
+        "Radlett",
+        "Colney Heath",
+        "Sandridge"
+      ],
+      "neighbours": [
+        "harpenden",
+        "hatfield",
+        "hemel-hempstead",
+        "watford"
+      ],
       "faq": [
-        { "q": "Does my St Albans business need a different kind of site from one in London?", "a": "The build is the same. What differs is the message: a St Albans business is often competing on trust and local knowledge, so the site should lead with your area, your work and the people customers will deal with." },
-        { "q": "I work in St Albans and the villages. How do I show that?", "a": "We write your service area out in plain words, add it to your map and mention the villages you genuinely cover, such as Wheathampstead, Redbourn or Sandridge, so customers there can see you are near." }
+        {
+          "q": "Does my St Albans business need a different kind of site from one in London?",
+          "a": "The build is the same. What differs is the message: a St Albans business is often competing on trust and local knowledge, so the site should lead with your area, your work and the people customers will deal with."
+        },
+        {
+          "q": "I work in St Albans and the villages. How do I show that?",
+          "a": "We write your service area out in plain words, add it to your map and mention the villages you genuinely cover, such as Wheathampstead, Redbourn or Sandridge, so customers there can see you are near."
+        }
       ]
     },
     {
@@ -83,16 +179,47 @@
       ],
       "local": "Watford has a busy High Street and shopping centre, Watford Junction station, the football club at Vicarage Road and large residential areas such as Cassiobury, Oxhey and Garston. Many customers search for something close to home, so naming the neighbourhoods you cover helps people see you are nearby.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, locksmiths, cleaners and builders serving homes across the town and nearby." },
-        { "name": "Restaurants, cafes and takeaways", "line": "A site that shows who you are and gets people through the door or onto your ordering route." },
-        { "name": "Salons, barbers and beauty", "line": "Services, booking and a clear map for customers choosing between a lot of nearby options." },
-        { "name": "Local services and offices", "line": "A credible site for firms who win work by recommendation and need to look the part online." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, locksmiths, cleaners and builders serving homes across the town and nearby."
+        },
+        {
+          "name": "Restaurants, cafes and takeaways",
+          "line": "A site that shows who you are and gets people through the door or onto your ordering route."
+        },
+        {
+          "name": "Salons, barbers and beauty",
+          "line": "Services, booking and a clear map for customers choosing between a lot of nearby options."
+        },
+        {
+          "name": "Local services and offices",
+          "line": "A credible site for firms who win work by recommendation and need to look the part online."
+        }
       ],
-      "areas": ["Bushey", "Oxhey", "Garston", "Rickmansworth", "Abbots Langley", "Radlett", "Croxley Green", "Kings Langley"],
-      "neighbours": ["hemel-hempstead", "st-albans", "london"],
+      "areas": [
+        "Bushey",
+        "Oxhey",
+        "Garston",
+        "Rickmansworth",
+        "Abbots Langley",
+        "Radlett",
+        "Croxley Green",
+        "Kings Langley"
+      ],
+      "neighbours": [
+        "hemel-hempstead",
+        "st-albans",
+        "london"
+      ],
       "faq": [
-        { "q": "I work across Watford and Bushey. Should that be one page or two?", "a": "One site, with clear wording about both areas. If you have real, different things to say about each, such as different services or a separate base, separate pages can help. Thin, near-identical pages for every town usually do not." },
-        { "q": "How do I stand out in a busy town like Watford?", "a": "By being specific. Name your services, your areas and what customers can expect, and make the next step obvious. A clean, fast site that says exactly what you do beats a vague one that tries to say everything." }
+        {
+          "q": "I work across Watford and Bushey. Should that be one page or two?",
+          "a": "One site, with clear wording about both areas. If you have real, different things to say about each, such as different services or a separate base, separate pages can help. Thin, near-identical pages for every town usually do not."
+        },
+        {
+          "q": "How do I stand out in a busy town like Watford?",
+          "a": "By being specific. Name your services, your areas and what customers can expect, and make the next step obvious. A clean, fast site that says exactly what you do beats a vague one that tries to say everything."
+        }
       ]
     },
     {
@@ -108,16 +235,47 @@
       ],
       "local": "London has 32 boroughs plus the City, and customers think in terms of where they are: a street, a station, a borough. A London site works best when it is specific about the areas you actually cover, rather than just saying London, and when each area page has something real to say.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, locksmiths, cleaners and builders who need to show which boroughs they cover." },
-        { "name": "Independent restaurants and shops", "line": "A site that shows what makes you different and makes it easy to find, book or order." },
-        { "name": "Clinics, studios and practices", "line": "Services, a booking route and a clear map for customers choosing between nearby options." },
-        { "name": "Freelancers and consultants", "line": "A clear, credible site that explains what you do and who you do it for." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, locksmiths, cleaners and builders who need to show which boroughs they cover."
+        },
+        {
+          "name": "Independent restaurants and shops",
+          "line": "A site that shows what makes you different and makes it easy to find, book or order."
+        },
+        {
+          "name": "Clinics, studios and practices",
+          "line": "Services, a booking route and a clear map for customers choosing between nearby options."
+        },
+        {
+          "name": "Freelancers and consultants",
+          "line": "A clear, credible site that explains what you do and who you do it for."
+        }
       ],
-      "areas": ["North London", "East London", "South London", "West London", "Central London", "Barnet", "Croydon", "Hackney"],
-      "neighbours": ["watford", "st-albans", "hatfield"],
+      "areas": [
+        "North London",
+        "East London",
+        "South London",
+        "West London",
+        "Central London",
+        "Barnet",
+        "Croydon",
+        "Hackney"
+      ],
+      "neighbours": [
+        "watford",
+        "st-albans",
+        "hatfield"
+      ],
       "faq": [
-        { "q": "London is huge. How do I show which part I cover?", "a": "Name the boroughs or neighbourhoods you really work in, show them on a map and mention them in your page wording. Be wary of pages for dozens of areas you do not serve: they rarely help and can look like spam." },
-        { "q": "Is a fixed-price site enough in such a competitive city?", "a": "A good site is one part of winning work. Your reviews, your Google Business Profile and how quickly you respond matter too. We build the site properly so that it works for you, and we are honest about what it can and cannot do alone." }
+        {
+          "q": "London is huge. How do I show which part I cover?",
+          "a": "Name the boroughs or neighbourhoods you really work in, show them on a map and mention them in your page wording. Be wary of pages for dozens of areas you do not serve: they rarely help and can look like spam."
+        },
+        {
+          "q": "Is a fixed-price site enough in such a competitive city?",
+          "a": "A good site is one part of winning work. Your reviews, your Google Business Profile and how quickly you respond matter too. We build the site properly so that it works for you, and we are honest about what it can and cannot do alone."
+        }
       ]
     },
     {
@@ -133,16 +291,47 @@
       ],
       "local": "Luton is known for its hat-making history, London Luton Airport and Luton Town football club, and is a short distance from Dunstable, Harpenden and Hitchin. Customers often search for something close to home, so naming the areas you cover, such as Leagrave, Bury Park or Stopsley, helps people see you are nearby.",
       "sectors": [
-        { "name": "Restaurants, cafes and takeaways", "line": "A site that shows your food, your location and how to order or book." },
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and cleaners serving homes across the town and around it." },
-        { "name": "Independent shops and traders", "line": "A clear site that shows what you sell, where you are and how to get in touch." },
-        { "name": "Travel-related and local services", "line": "Taxis, parking, repairs and other services that people search for by place." }
+        {
+          "name": "Restaurants, cafes and takeaways",
+          "line": "A site that shows your food, your location and how to order or book."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and cleaners serving homes across the town and around it."
+        },
+        {
+          "name": "Independent shops and traders",
+          "line": "A clear site that shows what you sell, where you are and how to get in touch."
+        },
+        {
+          "name": "Travel-related and local services",
+          "line": "Taxis, parking, repairs and other services that people search for by place."
+        }
       ],
-      "areas": ["Leagrave", "Bury Park", "Stopsley", "Barton-le-Clay", "Caddington", "Houghton Regis", "Dunstable", "Harpenden"],
-      "neighbours": ["dunstable", "harpenden", "st-albans"],
+      "areas": [
+        "Leagrave",
+        "Bury Park",
+        "Stopsley",
+        "Barton-le-Clay",
+        "Caddington",
+        "Houghton Regis",
+        "Dunstable",
+        "Harpenden"
+      ],
+      "neighbours": [
+        "dunstable",
+        "harpenden",
+        "st-albans"
+      ],
       "faq": [
-        { "q": "My customers search from Luton and Dunstable. Can one site cover both?", "a": "Yes. One site can name both towns, show them on the map and explain how you serve each. If you have genuinely different things to say about each place, separate pages can help." },
-        { "q": "Can the site speak to customers in more than one language?", "a": "We can plan a site that is clear and simple in English first. If you need another language, tell us in the project brief and we will explain what is practical for the package you choose." }
+        {
+          "q": "My customers search from Luton and Dunstable. Can one site cover both?",
+          "a": "Yes. One site can name both towns, show them on the map and explain how you serve each. If you have genuinely different things to say about each place, separate pages can help."
+        },
+        {
+          "q": "Can the site speak to customers in more than one language?",
+          "a": "We can plan a site that is clear and simple in English first. If you need another language, tell us in the project brief and we will explain what is practical for the package you choose."
+        }
       ]
     },
     {
@@ -158,16 +347,48 @@
       ],
       "local": "Dunstable sits beside Dunstable Downs, home to the London Gliding Club, and next to Luton and Houghton Regis. Many local businesses serve all three, so a site that names the places you cover helps customers see you work near them.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and cleaners covering Dunstable and the surrounding towns." },
-        { "name": "Independent shops and cafes", "line": "A site that shows what you offer and where to find you." },
-        { "name": "Salons, barbers and clinics", "line": "Services, booking and a map for customers choosing close to home." },
-        { "name": "Garages and vehicle services", "line": "A site built around getting a quote or booking quickly, with your coverage area clear." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and cleaners covering Dunstable and the surrounding towns."
+        },
+        {
+          "name": "Independent shops and cafes",
+          "line": "A site that shows what you offer and where to find you."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, booking and a map for customers choosing close to home."
+        },
+        {
+          "name": "Garages and vehicle services",
+          "line": "A site built around getting a quote or booking quickly, with your coverage area clear."
+        }
       ],
-      "areas": ["Houghton Regis", "Luton", "Toddington", "Totternhoe", "Markyate", "Eaton Bray", "Kensworth", "Caddington"],
-      "neighbours": ["luton", "harpenden", "aylesbury", "milton-keynes"],
+      "areas": [
+        "Houghton Regis",
+        "Luton",
+        "Toddington",
+        "Totternhoe",
+        "Markyate",
+        "Eaton Bray",
+        "Kensworth",
+        "Caddington"
+      ],
+      "neighbours": [
+        "luton",
+        "harpenden",
+        "aylesbury",
+        "milton-keynes"
+      ],
       "faq": [
-        { "q": "I am in Dunstable but also cover Luton. Which should come first?", "a": "Lead with the place customers most associate with you, usually where you are based, and mention the others clearly. Keep your name, address and phone number the same everywhere, including on your Google Business Profile." },
-        { "q": "Do I need a big site for a small local business?", "a": "Often not. A few clear pages that explain what you do, where you work and how to get in touch can do the job. We will suggest the package that fits and tell you if a smaller one will do." }
+        {
+          "q": "I am in Dunstable but also cover Luton. Which should come first?",
+          "a": "Lead with the place customers most associate with you, usually where you are based, and mention the others clearly. Keep your name, address and phone number the same everywhere, including on your Google Business Profile."
+        },
+        {
+          "q": "Do I need a big site for a small local business?",
+          "a": "Often not. A few clear pages that explain what you do, where you work and how to get in touch can do the job. We will suggest the package that fits and tell you if a smaller one will do."
+        }
       ]
     },
     {
@@ -183,16 +404,48 @@
       ],
       "local": "Harpenden has a traditional high street, a large common and a direct train line towards London and Bedford. It sits close to St Albans, Luton and Wheathampstead, so many local businesses serve more than one town and benefit from naming the places they cover.",
       "sectors": [
-        { "name": "Independent shops and cafes", "line": "A site that shows what makes you different and where to find you on the high street." },
-        { "name": "Professional practices", "line": "Clinics, therapists, solicitors and accountants who need to look credible and be easy to contact." },
-        { "name": "Trades and home services", "line": "Builders, decorators, gardeners and cleaners serving homes in the town and around it." },
-        { "name": "Tutors and personal services", "line": "Clear subjects, areas covered and a simple enquiry route for parents and clients." }
+        {
+          "name": "Independent shops and cafes",
+          "line": "A site that shows what makes you different and where to find you on the high street."
+        },
+        {
+          "name": "Professional practices",
+          "line": "Clinics, therapists, solicitors and accountants who need to look credible and be easy to contact."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Builders, decorators, gardeners and cleaners serving homes in the town and around it."
+        },
+        {
+          "name": "Tutors and personal services",
+          "line": "Clear subjects, areas covered and a simple enquiry route for parents and clients."
+        }
       ],
-      "areas": ["Wheathampstead", "Redbourn", "Kimpton", "Batford", "Luton", "St Albans", "Flamstead", "Markyate"],
-      "neighbours": ["st-albans", "luton", "dunstable", "hatfield"],
+      "areas": [
+        "Wheathampstead",
+        "Redbourn",
+        "Kimpton",
+        "Batford",
+        "Luton",
+        "St Albans",
+        "Flamstead",
+        "Markyate"
+      ],
+      "neighbours": [
+        "st-albans",
+        "luton",
+        "dunstable",
+        "hatfield"
+      ],
       "faq": [
-        { "q": "Is a small site enough for a Harpenden shop or practice?", "a": "Often yes. A few well-written pages that explain what you do, show your location and make contact easy can work better than a large site. We will suggest the package that fits and say so if a smaller one will do." },
-        { "q": "How do I show I serve Harpenden and nearby villages?", "a": "Write the places you genuinely cover, such as Wheathampstead, Kimpton or Redbourn, into your service area wording and map. It helps customers there see you are close, and it gives search engines honest local detail." }
+        {
+          "q": "Is a small site enough for a Harpenden shop or practice?",
+          "a": "Often yes. A few well-written pages that explain what you do, show your location and make contact easy can work better than a large site. We will suggest the package that fits and say so if a smaller one will do."
+        },
+        {
+          "q": "How do I show I serve Harpenden and nearby villages?",
+          "a": "Write the places you genuinely cover, such as Wheathampstead, Kimpton or Redbourn, into your service area wording and map. It helps customers there see you are close, and it gives search engines honest local detail."
+        }
       ]
     },
     {
@@ -208,16 +461,48 @@
       ],
       "local": "Hatfield is home to the University of Hertfordshire, The Galleria shopping centre, Hatfield House and Old Hatfield, and sits between St Albans and Welwyn Garden City. That means a mix of student, commuter and family customers, and business areas close by, so a local site should be clear about who you serve and where.",
       "sectors": [
-        { "name": "Student-facing services", "line": "Food, repairs, tutoring and personal services that need to be found quickly and understood at a glance." },
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and cleaners serving homes across Hatfield and nearby." },
-        { "name": "Cafes, restaurants and takeaways", "line": "Menus, a map and an easy way to order or book, for customers around the campus and the town." },
-        { "name": "Offices and business-park firms", "line": "A credible company site for firms based in and around Hatfield." }
+        {
+          "name": "Student-facing services",
+          "line": "Food, repairs, tutoring and personal services that need to be found quickly and understood at a glance."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and cleaners serving homes across Hatfield and nearby."
+        },
+        {
+          "name": "Cafes, restaurants and takeaways",
+          "line": "Menus, a map and an easy way to order or book, for customers around the campus and the town."
+        },
+        {
+          "name": "Offices and business-park firms",
+          "line": "A credible company site for firms based in and around Hatfield."
+        }
       ],
-      "areas": ["Old Hatfield", "Welham Green", "Brookmans Park", "Smallford", "Welwyn Garden City", "St Albans", "Potters Bar", "North Mymms"],
-      "neighbours": ["welwyn-garden-city", "st-albans", "harpenden", "stevenage"],
+      "areas": [
+        "Old Hatfield",
+        "Welham Green",
+        "Brookmans Park",
+        "Smallford",
+        "Welwyn Garden City",
+        "St Albans",
+        "Potters Bar",
+        "North Mymms"
+      ],
+      "neighbours": [
+        "welwyn-garden-city",
+        "st-albans",
+        "harpenden",
+        "stevenage"
+      ],
       "faq": [
-        { "q": "I serve students as well as local residents. Can the site reflect that?", "a": "Yes. We write the site around both audiences: clear services, simple pricing details you provide, and a map that makes it easy to find you. We only state what you tell us is true." },
-        { "q": "Can one site cover Hatfield and Welwyn Garden City?", "a": "Yes. Name both clearly in your service area and on the map. If you have genuinely different things to say about each, separate pages can help." }
+        {
+          "q": "I serve students as well as local residents. Can the site reflect that?",
+          "a": "Yes. We write the site around both audiences: clear services, simple pricing details you provide, and a map that makes it easy to find you. We only state what you tell us is true."
+        },
+        {
+          "q": "Can one site cover Hatfield and Welwyn Garden City?",
+          "a": "Yes. Name both clearly in your service area and on the map. If you have genuinely different things to say about each, separate pages can help."
+        }
       ]
     },
     {
@@ -233,16 +518,47 @@
       ],
       "local": "Welwyn Garden City was founded in 1920 as a garden city and has a central shopping area around the Howard Centre, plus employment areas and residential neighbourhoods around it. It sits close to Hatfield, Welwyn and Hertford, so many local businesses serve several places and should name them.",
       "sectors": [
-        { "name": "Independent shops and traders", "line": "A site that shows what you sell, where you are and how to get in touch." },
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and gardeners serving homes across the town and nearby." },
-        { "name": "Professional services", "line": "Accountants, solicitors, clinics and consultants who need to look credible online." },
-        { "name": "Cafes and local hospitality", "line": "A site that shows your food, your location and how to book or order." }
+        {
+          "name": "Independent shops and traders",
+          "line": "A site that shows what you sell, where you are and how to get in touch."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and gardeners serving homes across the town and nearby."
+        },
+        {
+          "name": "Professional services",
+          "line": "Accountants, solicitors, clinics and consultants who need to look credible online."
+        },
+        {
+          "name": "Cafes and local hospitality",
+          "line": "A site that shows your food, your location and how to book or order."
+        }
       ],
-      "areas": ["Welwyn", "Digswell", "Hatfield", "Hertford", "Knebworth", "Codicote", "Brookmans Park", "Cole Green"],
-      "neighbours": ["hatfield", "stevenage", "st-albans"],
+      "areas": [
+        "Welwyn",
+        "Digswell",
+        "Hatfield",
+        "Hertford",
+        "Knebworth",
+        "Codicote",
+        "Brookmans Park",
+        "Cole Green"
+      ],
+      "neighbours": [
+        "hatfield",
+        "stevenage",
+        "st-albans"
+      ],
       "faq": [
-        { "q": "Do I need a Google Business Profile as well as a website?", "a": "Ideally yes. They work together. Your site and profile should use the same name, address, phone number and service area, so customers and search engines see a consistent picture. The profile is free and you manage it yourself." },
-        { "q": "I work in Welwyn Garden City and Hatfield. How should I show that?", "a": "Name both clearly in your service area and on the map, and be specific about what you offer in each. We will help you word it so it reads naturally." }
+        {
+          "q": "Do I need a Google Business Profile as well as a website?",
+          "a": "Ideally yes. They work together. Your site and profile should use the same name, address, phone number and service area, so customers and search engines see a consistent picture. The profile is free and you manage it yourself."
+        },
+        {
+          "q": "I work in Welwyn Garden City and Hatfield. How should I show that?",
+          "a": "Name both clearly in your service area and on the map, and be specific about what you offer in each. We will help you word it so it reads naturally."
+        }
       ]
     },
     {
@@ -258,16 +574,47 @@
       ],
       "local": "Stevenage was designated the first new town in England in 1946, and has a town centre, an Old Town and large employment areas such as Gunnels Wood Road. It sits near Hitchin, Letchworth and Welwyn, so many businesses serve a wide area and benefit from naming the places they cover.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and cleaners serving homes across the town and nearby." },
-        { "name": "Industrial and trade firms", "line": "A clear company site for firms on employment areas like Gunnels Wood Road, with directions and contact details." },
-        { "name": "Independent shops and cafes", "line": "Shops and cafes that want to be found, show what they offer and be easy to get in touch with." },
-        { "name": "Local services and practices", "line": "Clinics, tutors, garages and personal services who need to be easy to find and contact." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and cleaners serving homes across the town and nearby."
+        },
+        {
+          "name": "Industrial and trade firms",
+          "line": "A clear company site for firms on employment areas like Gunnels Wood Road, with directions and contact details."
+        },
+        {
+          "name": "Independent shops and cafes",
+          "line": "Shops and cafes that want to be found, show what they offer and be easy to get in touch with."
+        },
+        {
+          "name": "Local services and practices",
+          "line": "Clinics, tutors, garages and personal services who need to be easy to find and contact."
+        }
       ],
-      "areas": ["Old Town", "Knebworth", "Hitchin", "Letchworth", "Baldock", "Welwyn", "Graveley", "Aston"],
-      "neighbours": ["welwyn-garden-city", "hatfield", "luton"],
+      "areas": [
+        "Old Town",
+        "Knebworth",
+        "Hitchin",
+        "Letchworth",
+        "Baldock",
+        "Welwyn",
+        "Graveley",
+        "Aston"
+      ],
+      "neighbours": [
+        "welwyn-garden-city",
+        "hatfield",
+        "luton"
+      ],
       "faq": [
-        { "q": "Our business is on an industrial estate. Does that hurt local search?", "a": "Not in itself. What helps is a clear address, a real map, directions and consistent contact details everywhere you appear. We would set the site up so customers and delivery drivers can find you easily." },
-        { "q": "I cover Stevenage, Hitchin and Letchworth. How should the site say that?", "a": "Write the towns you really cover into your service area and onto the map. If each has something distinct to say, separate pages can help, but near-identical pages for every town usually do not." }
+        {
+          "q": "Our business is on an industrial estate. Does that hurt local search?",
+          "a": "Not in itself. What helps is a clear address, a real map, directions and consistent contact details everywhere you appear. We would set the site up so customers and delivery drivers can find you easily."
+        },
+        {
+          "q": "I cover Stevenage, Hitchin and Letchworth. How should the site say that?",
+          "a": "Write the towns you really cover into your service area and onto the map. If each has something distinct to say, separate pages can help, but near-identical pages for every town usually do not."
+        }
       ]
     },
     {
@@ -283,16 +630,47 @@
       ],
       "local": "Aylesbury is the county town of Buckinghamshire, with a historic Market Square, the Waterside Theatre and growing neighbourhoods around it. It serves villages such as Wendover, Haddenham and Waddesdon, so a local site should name the places you cover.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and gardeners covering the town and villages across the Vale." },
-        { "name": "Independent shops and cafes", "line": "A site that shows what you sell, where you are and when to visit." },
-        { "name": "Farm and rural businesses", "line": "Farm shops, equine services and rural trades that need a clear site and a wide service area." },
-        { "name": "Professional services", "line": "Accountants, solicitors, clinics and consultants who need to look credible and be easy to contact." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and gardeners covering the town and villages across the Vale."
+        },
+        {
+          "name": "Independent shops and cafes",
+          "line": "A site that shows what you sell, where you are and when to visit."
+        },
+        {
+          "name": "Farm and rural businesses",
+          "line": "Farm shops, equine services and rural trades that need a clear site and a wide service area."
+        },
+        {
+          "name": "Professional services",
+          "line": "Accountants, solicitors, clinics and consultants who need to look credible and be easy to contact."
+        }
       ],
-      "areas": ["Wendover", "Haddenham", "Waddesdon", "Stone", "Thame", "Tring", "Buckingham", "Princes Risborough"],
-      "neighbours": ["milton-keynes", "dunstable", "hemel-hempstead"],
+      "areas": [
+        "Wendover",
+        "Haddenham",
+        "Waddesdon",
+        "Stone",
+        "Thame",
+        "Tring",
+        "Buckingham",
+        "Princes Risborough"
+      ],
+      "neighbours": [
+        "milton-keynes",
+        "dunstable",
+        "hemel-hempstead"
+      ],
       "faq": [
-        { "q": "I cover Aylesbury and the villages around. How do we show that?", "a": "Write the villages and towns you genuinely serve, such as Wendover, Haddenham or Waddesdon, into your service area wording and map. It helps customers there see you work near them." },
-        { "q": "Can a rural business use the same kind of site?", "a": "Yes. The layout is planned around what you do. For a rural business that usually means clear services, a wide service area, and simple ways to call or enquire from a phone." }
+        {
+          "q": "I cover Aylesbury and the villages around. How do we show that?",
+          "a": "Write the villages and towns you genuinely serve, such as Wendover, Haddenham or Waddesdon, into your service area wording and map. It helps customers there see you work near them."
+        },
+        {
+          "q": "Can a rural business use the same kind of site?",
+          "a": "Yes. The layout is planned around what you do. For a rural business that usually means clear services, a wide service area, and simple ways to call or enquire from a phone."
+        }
       ]
     },
     {
@@ -308,16 +686,1671 @@
       ],
       "local": "Milton Keynes was designated a new town in 1967 and brought together older towns and villages such as Bletchley, Wolverton, Stony Stratford and Newport Pagnell, along with a planned grid of roads and estates. Customers often think in terms of these areas, so a good local site names the ones you really cover.",
       "sectors": [
-        { "name": "Trades and home services", "line": "Plumbers, electricians, builders and cleaners serving homes across the city and its estates." },
-        { "name": "Offices and business-park firms", "line": "A credible company site for firms based in the city's business areas." },
-        { "name": "Independent shops and restaurants", "line": "A site that shows what you offer and makes it easy to find, book or order." },
-        { "name": "Clinics, studios and personal services", "line": "Services, booking and a clear map for customers choosing close to home." }
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and cleaners serving homes across the city and its estates."
+        },
+        {
+          "name": "Offices and business-park firms",
+          "line": "A credible company site for firms based in the city's business areas."
+        },
+        {
+          "name": "Independent shops and restaurants",
+          "line": "A site that shows what you offer and makes it easy to find, book or order."
+        },
+        {
+          "name": "Clinics, studios and personal services",
+          "line": "Services, booking and a clear map for customers choosing close to home."
+        }
       ],
-      "areas": ["Bletchley", "Wolverton", "Stony Stratford", "Newport Pagnell", "Woburn Sands", "Olney", "Fenny Stratford", "Shenley"],
-      "neighbours": ["aylesbury", "dunstable", "luton"],
+      "areas": [
+        "Bletchley",
+        "Wolverton",
+        "Stony Stratford",
+        "Newport Pagnell",
+        "Woburn Sands",
+        "Olney",
+        "Fenny Stratford",
+        "Shenley"
+      ],
+      "neighbours": [
+        "aylesbury",
+        "dunstable",
+        "luton"
+      ],
       "faq": [
-        { "q": "Milton Keynes is spread across many areas. How should the site describe where I work?", "a": "Name the areas customers know, such as Bletchley, Wolverton, Stony Stratford or Newport Pagnell, rather than only saying Milton Keynes. Show them on the map and in your wording so people in each can see you work near them." },
-        { "q": "Do I need a different site if I work for businesses rather than homes?", "a": "The build is similar, but the message changes: who you work with, what you deliver and how to start a conversation. We write the site around the audience you tell us about in the project brief." }
+        {
+          "q": "Milton Keynes is spread across many areas. How should the site describe where I work?",
+          "a": "Name the areas customers know, such as Bletchley, Wolverton, Stony Stratford or Newport Pagnell, rather than only saying Milton Keynes. Show them on the map and in your wording so people in each can see you work near them."
+        },
+        {
+          "q": "Do I need a different site if I work for businesses rather than homes?",
+          "a": "The build is similar, but the message changes: who you work with, what you deliver and how to start a conversation. We write the site around the audience you tell us about in the project brief."
+        }
+      ]
+    },
+    {
+      "slug": "birmingham",
+      "name": "Birmingham",
+      "county": "West Midlands",
+      "h1": "Web design in Birmingham",
+      "title": "Web Design Birmingham | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Birmingham businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Birmingham is the UK's second city, with independent businesses in every neighbourhood: makers and retailers in the Jewellery Quarter, studios and venues in Digbeth, professional firms around Colmore Row and trades serving homes across the suburbs. Customers search on their phone first, and your website is usually what they find.",
+        "We build clear, fast, professionally designed websites for Birmingham businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Birmingham site names the districts you actually serve, such as Edgbaston, Harborne or Moseley, and shows a real map, so a customer there can see at a glance that you work near them.",
+      "sectors": [
+        {
+          "name": "Retail and makers",
+          "line": "Independent shops and workshops that need a clear catalogue, opening hours and a way to buy or enquire."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, electricians, builders and cleaners serving homes across the city and the Black Country."
+        },
+        {
+          "name": "Professional services",
+          "line": "Accountants, solicitors and consultants who need a credible, clear company site."
+        },
+        {
+          "name": "Hospitality and venues",
+          "line": "Restaurants, cafés and event spaces with menus, booking and directions up front."
+        }
+      ],
+      "areas": [
+        "Jewellery Quarter",
+        "Digbeth",
+        "Edgbaston",
+        "Harborne",
+        "Moseley",
+        "Kings Heath",
+        "Sutton Coldfield",
+        "Solihull"
+      ],
+      "neighbours": [
+        "luton",
+        "northampton",
+        "leicester"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a site for a Birmingham business without meeting in person?",
+          "a": "Yes. We work by phone, video call and email, and send drafts to review online. Many of our customers never meet us, and the result is the same fixed-price site."
+        },
+        {
+          "q": "Should I list the areas of Birmingham I cover?",
+          "a": "Yes, if they are places you genuinely serve. Naming districts such as Harborne or Sutton Coldfield in plain words helps customers there, and gives search engines honest local detail."
+        }
+      ]
+    },
+    {
+      "slug": "manchester",
+      "name": "Manchester",
+      "county": "Greater Manchester",
+      "h1": "Web design in Manchester",
+      "title": "Web Design Manchester | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Manchester businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Manchester has one of the busiest small-business scenes in the north: creative studios and bars in the Northern Quarter, offices around Deansgate and Spinningfields, media and tech firms at Salford Quays, and trades and shops across the suburbs. Whatever you do, customers compare you online before they call.",
+        "We build clear, fast, professionally designed websites for Manchester businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A strong Manchester site is clear about where you work, whether that is the city centre, Didsbury, Chorlton or across Greater Manchester, and makes the next step obvious on a phone.",
+      "sectors": [
+        {
+          "name": "Creative and digital studios",
+          "line": "A confident portfolio-led site that explains what you do and how to start a project."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Local trades covering Greater Manchester, with the areas you work in written out plainly."
+        },
+        {
+          "name": "Bars, cafés and restaurants",
+          "line": "Menus, opening times, booking and directions that load fast on a phone."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route for customers nearby."
+        }
+      ],
+      "areas": [
+        "Northern Quarter",
+        "Ancoats",
+        "Deansgate",
+        "Salford",
+        "Didsbury",
+        "Chorlton",
+        "Altrincham",
+        "Stockport"
+      ],
+      "neighbours": [
+        "sheffield",
+        "leeds",
+        "liverpool"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with businesses outside the south of England?",
+          "a": "Yes. We are UK-wide and work remotely, so a Manchester business gets the same process, price and quality as anyone else."
+        },
+        {
+          "q": "Can I have a booking system as well as a website?",
+          "a": "Yes. Barbers and salons can add online booking, and shops can add a store. Ask us and we will say honestly which option fits."
+        }
+      ]
+    },
+    {
+      "slug": "leeds",
+      "name": "Leeds",
+      "county": "West Yorkshire",
+      "h1": "Web design in Leeds",
+      "title": "Web Design Leeds | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Leeds businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Leeds is a big commercial city with a large legal, financial and professional scene in the centre, a student population around Headingley, and independent shops, cafés and trades in areas like Chapel Allerton and Kirkstall. Each of those businesses needs to look credible the moment someone searches.",
+        "We build clear, fast, professionally designed websites for Leeds businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A Leeds website should say where you work in plain words, whether that is the city centre, Roundhay, Headingley or the wider West Yorkshire area, so nearby customers can see you are local.",
+      "sectors": [
+        {
+          "name": "Professional services",
+          "line": "Solicitors, accountants and advisers who need a clear, trustworthy company site."
+        },
+        {
+          "name": "Independent shops and cafés",
+          "line": "Opening hours, menus or products, and directions that work on a phone."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders and electricians covering Leeds and the surrounding towns."
+        },
+        {
+          "name": "Student-facing businesses",
+          "line": "Services and offers explained simply for a younger audience searching on mobile."
+        }
+      ],
+      "areas": [
+        "City centre",
+        "Headingley",
+        "Chapel Allerton",
+        "Kirkstall",
+        "Roundhay",
+        "Horsforth",
+        "Pudsey",
+        "Wakefield"
+      ],
+      "neighbours": [
+        "sheffield",
+        "manchester",
+        "nottingham"
+      ],
+      "faq": [
+        {
+          "q": "Can you design a Leeds site around my trade?",
+          "a": "Yes. We plan the layout around how your customers decide, whether that is a quote form for a tradesperson or a menu and booking link for a café."
+        },
+        {
+          "q": "How long does a site take?",
+          "a": "Launch typically takes 5 to 7 working days and Growth 10 to 14, from when we have your content."
+        }
+      ]
+    },
+    {
+      "slug": "liverpool",
+      "name": "Liverpool",
+      "county": "Merseyside",
+      "h1": "Web design in Liverpool",
+      "title": "Web Design Liverpool | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Liverpool businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Liverpool has a strong independent scene: creative businesses in the Baltic Triangle, hospitality around Bold Street and the Georgian Quarter, visitor-facing firms near the Albert Dock, and trades across the city and the Wirral. These businesses win work when they are easy to find and easy to contact.",
+        "We build clear, fast, professionally designed websites for Liverpool businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Liverpool site names the places you cover, from the city centre to Aigburth, Allerton or across Merseyside, with a real map and a clear call-to-action.",
+      "sectors": [
+        {
+          "name": "Hospitality and visitor businesses",
+          "line": "Menus, bookings, opening times and directions for customers and visitors."
+        },
+        {
+          "name": "Creative and digital firms",
+          "line": "A portfolio-led site that shows the work and makes getting in touch easy."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage areas written out so customers across Merseyside know you work near them."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route that works on a phone."
+        }
+      ],
+      "areas": [
+        "Baltic Triangle",
+        "Georgian Quarter",
+        "Bold Street",
+        "Albert Dock",
+        "Aigburth",
+        "Allerton",
+        "Wirral",
+        "Bootle"
+      ],
+      "neighbours": [
+        "manchester",
+        "sheffield",
+        "leeds"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a bilingual or multi-page site?",
+          "a": "Yes. Launch is up to three pages and Growth up to ten. Tell us what you need and we will recommend the right size."
+        },
+        {
+          "q": "Do you build online shops for Liverpool businesses?",
+          "a": "Yes. OneSimpleCommerce is our done-for-you online store, with a £0 platform fee."
+        }
+      ]
+    },
+    {
+      "slug": "bristol",
+      "name": "Bristol",
+      "county": "Bristol",
+      "h1": "Web design in Bristol",
+      "title": "Web Design Bristol | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Bristol businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Bristol is full of independent businesses: makers and cafés in Stokes Croft and Bedminster, professional firms on the Harbourside, and trades serving Clifton, Redland and the suburbs. Many are owner-run, and a clear, quick website is often the difference between being found and being missed.",
+        "We build clear, fast, professionally designed websites for Bristol businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Bristol site names the areas you actually cover, such as Clifton, Southville or Bishopston, and shows a map and a simple way to get in touch.",
+      "sectors": [
+        {
+          "name": "Cafés, restaurants and makers",
+          "line": "A site that shows the food or the product well, with opening times and directions."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Builders, plumbers and electricians covering Bristol and the surrounding area."
+        },
+        {
+          "name": "Creative and digital firms",
+          "line": "A portfolio-led site that explains what you do."
+        },
+        {
+          "name": "Wellbeing and clinics",
+          "line": "Treatments, prices and an easy booking route."
+        }
+      ],
+      "areas": [
+        "Clifton",
+        "Stokes Croft",
+        "Bedminster",
+        "Southville",
+        "Redland",
+        "Bishopston",
+        "Harbourside",
+        "Filton"
+      ],
+      "neighbours": [
+        "reading",
+        "oxford",
+        "cardiff"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with small, owner-run Bristol businesses?",
+          "a": "Yes. Most of our customers are small, owner-run businesses, and the packages are priced and scoped for them."
+        },
+        {
+          "q": "Can I update the site myself later?",
+          "a": "Hosting & Care includes small monthly content changes, and larger changes are quoted separately."
+        }
+      ]
+    },
+    {
+      "slug": "sheffield",
+      "name": "Sheffield",
+      "county": "South Yorkshire",
+      "h1": "Web design in Sheffield",
+      "title": "Web Design Sheffield | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Sheffield businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Sheffield mixes independent makers and bars around Kelham Island, shops and restaurants along Ecclesall Road, trades across the suburbs and a large student population. It is a city where word of mouth matters, and a good website backs it up when someone searches.",
+        "We build clear, fast, professionally designed websites for Sheffield businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A strong Sheffield site names where you work, whether that is Nether Edge, Crookes, Hillsborough or across South Yorkshire, and keeps the next step simple.",
+      "sectors": [
+        {
+          "name": "Makers and independent shops",
+          "line": "Product or portfolio pages, with clear contact and ordering details."
+        },
+        {
+          "name": "Bars, cafés and restaurants",
+          "line": "Menus, opening times and a booking link that works on a phone."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage areas written out in plain words."
+        },
+        {
+          "name": "Student-facing services",
+          "line": "Clear services and prices for a mobile-first audience."
+        }
+      ],
+      "areas": [
+        "Kelham Island",
+        "Ecclesall Road",
+        "Nether Edge",
+        "Crookes",
+        "Hillsborough",
+        "Dore",
+        "Rotherham",
+        "Chesterfield"
+      ],
+      "neighbours": [
+        "leeds",
+        "nottingham",
+        "manchester"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a site for a maker or craft business?",
+          "a": "Yes. We design around the product and, if you want to sell online, OneSimpleCommerce gives you your own store."
+        },
+        {
+          "q": "What do I need to provide?",
+          "a": "Your logo if you have one, a description of what you do, photos and contact details. We help with the rest."
+        }
+      ]
+    },
+    {
+      "slug": "nottingham",
+      "name": "Nottingham",
+      "county": "Nottinghamshire",
+      "h1": "Web design in Nottingham",
+      "title": "Web Design Nottingham | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Nottingham businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Nottingham has a lively mix of independent shops and bars in the Lace Market and Hockley, professional firms in the centre, family-run trades across West Bridgford, Beeston and Sherwood, and two large universities. Customers look a business up online before they visit or call.",
+        "We build clear, fast, professionally designed websites for Nottingham businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Nottingham site names the districts you cover and makes the phone number, quote form or booking button the easiest thing on the page.",
+      "sectors": [
+        {
+          "name": "Independent shops and bars",
+          "line": "Opening times, menus or products, and directions."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Nottingham and the surrounding towns."
+        },
+        {
+          "name": "Professional services",
+          "line": "A clear, credible company site."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route."
+        }
+      ],
+      "areas": [
+        "Lace Market",
+        "Hockley",
+        "West Bridgford",
+        "Beeston",
+        "Sherwood",
+        "Arnold",
+        "Long Eaton",
+        "Mapperley"
+      ],
+      "neighbours": [
+        "leicester",
+        "sheffield",
+        "northampton"
+      ],
+      "faq": [
+        {
+          "q": "Do you offer booking systems for Nottingham salons and barbers?",
+          "a": "Yes. Our booking system is built for barbers and salons, with an online diary and optional deposits and text reminders."
+        },
+        {
+          "q": "Can I see examples of your work?",
+          "a": "Yes. Our work page shows real sites we have built, with what we built and the stack used."
+        }
+      ]
+    },
+    {
+      "slug": "leicester",
+      "name": "Leicester",
+      "county": "Leicestershire",
+      "h1": "Web design in Leicester",
+      "title": "Web Design Leicester | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Leicester businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Leicester is a diverse, business-minded city with independent retailers, restaurants and wholesalers around the Golden Mile in Belgrave, professional firms in the centre, and trades and services across Oadby, Evington and Clarendon Park. A clear website helps each of them be found and trusted.",
+        "We build clear, fast, professionally designed websites for Leicester businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Leicester site is specific about what you sell or do and where you work, and makes the next step obvious on a phone.",
+      "sectors": [
+        {
+          "name": "Independent retailers",
+          "line": "Product pages, opening times and an easy way to enquire or buy."
+        },
+        {
+          "name": "Restaurants and food businesses",
+          "line": "Menus, bookings and directions."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage areas written out in plain words. Written around how people in Leicester actually search."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site with clear contact details."
+        }
+      ],
+      "areas": [
+        "Belgrave",
+        "Clarendon Park",
+        "Evington",
+        "Oadby",
+        "Braunstone",
+        "Narborough",
+        "Loughborough",
+        "Market Harborough"
+      ],
+      "neighbours": [
+        "nottingham",
+        "northampton",
+        "birmingham"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a site in more than one language?",
+          "a": "We can talk it through. Tell us what you need and we will say honestly what is possible and what it would cost."
+        },
+        {
+          "q": "Do you build online stores?",
+          "a": "Yes. OneSimpleCommerce is a done-for-you online store with a £0 platform fee."
+        }
+      ]
+    },
+    {
+      "slug": "cambridge",
+      "name": "Cambridge",
+      "county": "Cambridgeshire",
+      "h1": "Web design in Cambridge",
+      "title": "Web Design Cambridge | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Cambridge businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Cambridge is known for its university and for a large science and technology cluster around the Cambridge Science Park, alongside independent shops on Mill Road, cafés in the centre and trades across Chesterton, Cherry Hinton and Trumpington. A site has to be credible to specialists and clear to everyday customers.",
+        "We build clear, fast, professionally designed websites for Cambridge businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Cambridge site is exact about what you offer and who for, names the areas you cover and gives a simple way to get in touch.",
+      "sectors": [
+        {
+          "name": "Science and technology firms",
+          "line": "A clear company site that explains what you do to customers and partners."
+        },
+        {
+          "name": "Independent shops and cafés",
+          "line": "Opening times, menus and directions."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Cambridge and the villages around it."
+        },
+        {
+          "name": "Tutors and professional services",
+          "line": "Services, credentials and a booking or enquiry route."
+        }
+      ],
+      "areas": [
+        "Mill Road",
+        "Chesterton",
+        "Cherry Hinton",
+        "Trumpington",
+        "Histon",
+        "Cambourne",
+        "Ely",
+        "St Ives"
+      ],
+      "neighbours": [
+        "peterborough",
+        "bedford",
+        "hitchin"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a site for a start-up?",
+          "a": "Yes. Launch is a good starting point, and you can move up to Growth as you add pages."
+        },
+        {
+          "q": "Do you work with businesses in the villages around Cambridge?",
+          "a": "Yes. We work remotely across the UK, and a site can name every village you serve."
+        }
+      ]
+    },
+    {
+      "slug": "oxford",
+      "name": "Oxford",
+      "county": "Oxfordshire",
+      "h1": "Web design in Oxford",
+      "title": "Web Design Oxford | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Oxford businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Oxford is a university city with a busy centre, independent shops and cafés in Jericho and along the Cowley Road, healthcare and research around Headington, and trades and services across Summertown and the surrounding villages. Visitors and residents alike search online first.",
+        "We build clear, fast, professionally designed websites for Oxford businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Oxford site names the areas you cover and makes the quote form, phone number or booking button easy to find on a phone.",
+      "sectors": [
+        {
+          "name": "Cafés, restaurants and shops",
+          "line": "Menus, products and opening times with clear directions."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Oxford and the Oxfordshire villages."
+        },
+        {
+          "name": "Tutors and professional services",
+          "line": "Services and a clear way to enquire."
+        },
+        {
+          "name": "Visitor-facing businesses",
+          "line": "Tours, stays and experiences explained simply for visitors."
+        }
+      ],
+      "areas": [
+        "Jericho",
+        "Cowley Road",
+        "Headington",
+        "Summertown",
+        "Botley",
+        "Abingdon",
+        "Witney",
+        "Kidlington"
+      ],
+      "neighbours": [
+        "reading",
+        "aylesbury",
+        "high-wycombe"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a site for a tutor or a small clinic?",
+          "a": "Yes. We design around how your customers choose you and add a clear enquiry or booking route."
+        },
+        {
+          "q": "Can the site help people find me from nearby villages?",
+          "a": "Yes. Naming the villages you genuinely serve helps customers there and gives search engines honest local detail."
+        }
+      ]
+    },
+    {
+      "slug": "reading",
+      "name": "Reading",
+      "county": "Berkshire",
+      "h1": "Web design in Reading",
+      "title": "Web Design Reading | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Reading businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Reading is a major business hub on the Thames Valley corridor, with offices and technology firms around the centre and the business parks, independent shops and cafés in areas like Caversham and Earley, and trades serving homes across Berkshire. Customers compare you online before they get in touch.",
+        "We build clear, fast, professionally designed websites for Reading businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A strong Reading site is clear about where you work, whether that is Caversham, Tilehurst, Woodley or across the Thames Valley.",
+      "sectors": [
+        {
+          "name": "Technology and professional firms",
+          "line": "A credible company site that explains what you do."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage areas written out plainly."
+        },
+        {
+          "name": "Independent shops and cafés",
+          "line": "Opening times, menus or products, and directions. Written around how people in Reading actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route."
+        }
+      ],
+      "areas": [
+        "Caversham",
+        "Earley",
+        "Tilehurst",
+        "Woodley",
+        "Whiteknights",
+        "Wokingham",
+        "Theale",
+        "Newbury"
+      ],
+      "neighbours": [
+        "slough",
+        "oxford",
+        "bristol"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with Thames Valley businesses?",
+          "a": "Yes. We work with businesses across the UK, including Reading and the Thames Valley."
+        },
+        {
+          "q": "How much does a website cost?",
+          "a": "Launch is £189 and Growth is £489, one-off, with hosting and care available as a separate monthly plan."
+        }
+      ]
+    },
+    {
+      "slug": "northampton",
+      "name": "Northampton",
+      "county": "Northamptonshire",
+      "h1": "Web design in Northampton",
+      "title": "Web Design Northampton | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Northampton businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Northampton has a long footwear-making history and today a mix of logistics, professional services, independent shops and trades across Kingsthorpe, Abington and Duston. Local customers search online first, and a clear site helps you stand out from the larger firms.",
+        "We build clear, fast, professionally designed websites for Northampton businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Northampton site is specific about what you do and where, and keeps the next step simple on a phone.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Northampton and the county."
+        },
+        {
+          "name": "Independent shops and cafés",
+          "line": "Opening times, products and directions."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Far Cotton and Wellingborough so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Kingsthorpe",
+        "Abington",
+        "Duston",
+        "Weston Favell",
+        "Far Cotton",
+        "Wellingborough",
+        "Kettering",
+        "Daventry"
+      ],
+      "neighbours": [
+        "bedford",
+        "milton-keynes",
+        "leicester"
+      ],
+      "faq": [
+        {
+          "q": "Can you build a site for a trade business?",
+          "a": "Yes. We build around a quote form or phone number, with the areas you cover made clear."
+        },
+        {
+          "q": "What happens after the site is live?",
+          "a": "You can add Hosting & Care for hosting, SSL, backups and small monthly changes."
+        }
+      ]
+    },
+    {
+      "slug": "peterborough",
+      "name": "Peterborough",
+      "county": "Cambridgeshire",
+      "h1": "Web design in Peterborough",
+      "title": "Web Design Peterborough | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Peterborough businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Peterborough is a growing city with a busy centre, large employers and logistics firms, and independent shops, trades and services in areas such as Werrington, Stanground and Orton. Customers search online first, and a clear site makes a small firm look established.",
+        "We build clear, fast, professionally designed websites for Peterborough businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Peterborough site names the places you serve and makes the phone number or quote form easy to find.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Peterborough and the surrounding villages."
+        },
+        {
+          "name": "Independent shops and cafés",
+          "line": "Opening times, products and directions. A good fit for people searching from Orton or Bretton."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in Peterborough actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Hampton and Stamford so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Werrington",
+        "Stanground",
+        "Orton",
+        "Bretton",
+        "Hampton",
+        "Stamford",
+        "Whittlesey",
+        "Yaxley"
+      ],
+      "neighbours": [
+        "cambridge",
+        "northampton",
+        "bedford"
+      ],
+      "faq": [
+        {
+          "q": "Do you serve businesses outside the main city?",
+          "a": "Yes. We work remotely, so villages and towns around Peterborough are as easy to serve as the centre."
+        },
+        {
+          "q": "Can I pay in stages?",
+          "a": "Ask us at the start. We will confirm the payment terms for the package you choose."
+        }
+      ]
+    },
+    {
+      "slug": "cardiff",
+      "name": "Cardiff",
+      "county": "Wales",
+      "h1": "Web design in Cardiff",
+      "title": "Web Design Cardiff | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Cardiff businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Cardiff is the capital of Wales and a busy commercial city, with firms around the Bay and the centre, independent shops and cafés in Pontcanna, Canton and Roath, and trades serving homes across the city and the Vale of Glamorgan. Customers look you up online before they call.",
+        "We build clear, fast, professionally designed websites for Cardiff businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Cardiff site names the areas you cover, from Cathays to Whitchurch, and makes the next step clear on a phone. If you would like Welsh-language content, tell us at the start and we will say honestly what is possible.",
+      "sectors": [
+        {
+          "name": "Independent shops and cafés",
+          "line": "Opening times, menus or products, and directions. Useful for customers in Cardiff Bay and Pontcanna."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Cardiff and the Vale of Glamorgan."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in Cardiff actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Cathays and Whitchurch so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Cardiff Bay",
+        "Pontcanna",
+        "Canton",
+        "Roath",
+        "Cathays",
+        "Whitchurch",
+        "Penarth",
+        "Llandaff"
+      ],
+      "neighbours": [
+        "bristol",
+        "reading",
+        "birmingham"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with businesses in Wales?",
+          "a": "Yes. We are UK-wide and work remotely, so a Cardiff business gets the same process and price."
+        },
+        {
+          "q": "Can the site include Welsh?",
+          "a": "Tell us at the start. We will say honestly what is possible for the package you choose."
+        }
+      ]
+    },
+    {
+      "slug": "edinburgh",
+      "name": "Edinburgh",
+      "county": "Scotland",
+      "h1": "Web design in Edinburgh",
+      "title": "Web Design Edinburgh | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Edinburgh businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Edinburgh combines a large visitor economy with a strong professional and finance sector, and independent shops, cafés and trades across Leith, Stockbridge, Morningside and Portobello. A clear, quick website helps visitors and residents choose you.",
+        "We build clear, fast, professionally designed websites for Edinburgh businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Edinburgh site names the districts you cover and makes the next step obvious for customers searching on a phone.",
+      "sectors": [
+        {
+          "name": "Visitor-facing businesses",
+          "line": "Tours, stays and experiences explained simply, with booking and directions."
+        },
+        {
+          "name": "Cafés, restaurants and shops",
+          "line": "Menus, products and opening times."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Edinburgh and the Lothians."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Names places like Portobello and New Town so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Leith",
+        "Stockbridge",
+        "Morningside",
+        "Marchmont",
+        "Portobello",
+        "New Town",
+        "Musselburgh",
+        "Dalkeith"
+      ],
+      "neighbours": [
+        "glasgow",
+        "newcastle",
+        "leeds"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with Scottish businesses?",
+          "a": "Yes. We are UK-wide and work remotely, so an Edinburgh business gets the same process and price."
+        },
+        {
+          "q": "Can I take bookings from visitors?",
+          "a": "Barbers and salons can use our booking system. Tell us what you need and we will say what fits."
+        }
+      ]
+    },
+    {
+      "slug": "glasgow",
+      "name": "Glasgow",
+      "county": "Scotland",
+      "h1": "Web design in Glasgow",
+      "title": "Web Design Glasgow | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Glasgow businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Glasgow is Scotland's largest city, with a lively independent scene in the West End and Finnieston, offices around the Merchant City, and shops, trades and services across the Southside, Shawlands and Partick. Customers compare you online before they pick up the phone.",
+        "We build clear, fast, professionally designed websites for Glasgow businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Glasgow site names the areas you cover and gives customers a simple way to get in touch from their phone.",
+      "sectors": [
+        {
+          "name": "Bars, cafés and restaurants",
+          "line": "Menus, booking and directions."
+        },
+        {
+          "name": "Independent shops and makers",
+          "line": "Products, opening times and a way to enquire or buy."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Glasgow and the surrounding area."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Shawlands and Partick so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Finnieston",
+        "Merchant City",
+        "West End",
+        "Southside",
+        "Shawlands",
+        "Partick",
+        "Paisley",
+        "Hamilton"
+      ],
+      "neighbours": [
+        "edinburgh",
+        "newcastle",
+        "manchester"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with Glasgow businesses?",
+          "a": "Yes. We are UK-wide and work remotely."
+        },
+        {
+          "q": "What does a website cost?",
+          "a": "Launch is £189 and Growth is £489, one-off."
+        }
+      ]
+    },
+    {
+      "slug": "newcastle",
+      "name": "Newcastle upon Tyne",
+      "county": "Tyne and Wear",
+      "h1": "Web design in Newcastle upon Tyne",
+      "title": "Web Design Newcastle upon Tyne | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Newcastle upon Tyne businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Newcastle has a busy city centre, a strong hospitality scene around the Quayside and Jesmond, and trades, shops and services across Gosforth, Heaton and the wider North East. A clear website helps a local firm look established when customers compare options.",
+        "We build clear, fast, professionally designed websites for Newcastle upon Tyne businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Newcastle site names the areas you cover and makes the phone number or booking button easy to find.",
+      "sectors": [
+        {
+          "name": "Bars, restaurants and venues",
+          "line": "Menus, bookings and directions. Useful for customers in Quayside and Jesmond."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Tyneside and Northumberland."
+        },
+        {
+          "name": "Independent shops",
+          "line": "Products, opening times and a way to enquire."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Ouseburn and Gateshead so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Quayside",
+        "Jesmond",
+        "Gosforth",
+        "Heaton",
+        "Ouseburn",
+        "Gateshead",
+        "Tynemouth",
+        "Whitley Bay"
+      ],
+      "neighbours": [
+        "leeds",
+        "edinburgh",
+        "glasgow"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with North East businesses?",
+          "a": "Yes. We are UK-wide and work remotely. For Newcastle upon Tyne, that includes places like Quayside, Jesmond and Gosforth."
+        },
+        {
+          "q": "Can you build a shop for me?",
+          "a": "Yes. OneSimpleCommerce is a done-for-you online store with a £0 platform fee. For Newcastle upon Tyne, that includes places like Quayside, Jesmond and Gosforth."
+        }
+      ]
+    },
+    {
+      "slug": "bedford",
+      "name": "Bedford",
+      "county": "Bedfordshire",
+      "h1": "Web design in Bedford",
+      "title": "Web Design Bedford | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Bedford businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Bedford is a busy Bedfordshire town with a lively centre along the River Great Ouse, independent shops and restaurants, professional firms and trades serving Kempston, Putnoe and the villages around. Customers look you up on their phone before they call.",
+        "We build clear, fast, professionally designed websites for Bedford businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Bedford site names the places you cover and shows a real map, so customers in nearby villages can see you work near them.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Bedford and rural Bedfordshire."
+        },
+        {
+          "name": "Independent shops and restaurants",
+          "line": "Menus, products and opening times. A good fit for people searching from Biddenham or Goldington."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in Bedford actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Elstow and Wootton so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Kempston",
+        "Putnoe",
+        "Biddenham",
+        "Goldington",
+        "Elstow",
+        "Wootton",
+        "Sandy",
+        "Biggleswade"
+      ],
+      "neighbours": [
+        "luton",
+        "milton-keynes",
+        "cambridge"
+      ],
+      "faq": [
+        {
+          "q": "Can the site cover nearby villages?",
+          "a": "Yes. List the villages you genuinely serve in plain words and on the map."
+        },
+        {
+          "q": "How long does a website take?",
+          "a": "Launch typically takes 5 to 7 working days and Growth 10 to 14, from when we have your content. For Bedford, that includes places like Kempston, Putnoe and Biddenham."
+        }
+      ]
+    },
+    {
+      "slug": "hitchin",
+      "name": "Hitchin",
+      "county": "Hertfordshire",
+      "h1": "Web design in Hitchin",
+      "title": "Web Design Hitchin | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Hitchin businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Hitchin is a Hertfordshire market town with an independent high street, a busy weekly market, offices and trades serving North Hertfordshire. Local customers search online first, and a clear site makes a small business look established.",
+        "We build clear, fast, professionally designed websites for Hitchin businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Hitchin site names the villages you cover, such as Preston, Pirton or Offley, and makes the next step simple.",
+      "sectors": [
+        {
+          "name": "Independent shops and cafés",
+          "line": "Products, menus and opening times."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across North Hertfordshire."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in Hitchin actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Charlton and Letchworth so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Preston",
+        "Pirton",
+        "Offley",
+        "Ickleford",
+        "Charlton",
+        "Letchworth",
+        "Baldock",
+        "Stevenage"
+      ],
+      "neighbours": [
+        "letchworth",
+        "stevenage",
+        "luton"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with North Hertfordshire businesses?",
+          "a": "Yes. Hertfordshire is our home area, and we also work with businesses across the UK."
+        },
+        {
+          "q": "Can you help my site appear in local searches?",
+          "a": "Every site gets its own page titles, descriptions and headings written around what you do and where you work. Search results are never guaranteed."
+        }
+      ]
+    },
+    {
+      "slug": "letchworth",
+      "name": "Letchworth Garden City",
+      "county": "Hertfordshire",
+      "h1": "Web design in Letchworth Garden City",
+      "title": "Web Design Letchworth Garden City | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Letchworth Garden City businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Letchworth Garden City, founded in 1903 as the world's first garden city, has a town-centre high street, business areas, independent shops and trades serving North Hertfordshire. A clear website helps a local business be found by customers nearby.",
+        "We build clear, fast, professionally designed websites for Letchworth Garden City businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Letchworth site names the areas you cover, such as Baldock, Norton and Willian, and makes the next step simple.",
+      "sectors": [
+        {
+          "name": "Independent shops and cafés",
+          "line": "Products, menus and opening times. Useful for customers in Baldock and Norton."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across North Hertfordshire. A good fit for people searching from Willian or Wilbury."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in Letchworth Garden City actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Hitchin and Stotfold so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Baldock",
+        "Norton",
+        "Willian",
+        "Wilbury",
+        "Hitchin",
+        "Stotfold",
+        "Arlesey",
+        "Royston"
+      ],
+      "neighbours": [
+        "hitchin",
+        "stevenage",
+        "bedford"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with small Letchworth businesses?",
+          "a": "Yes. Most of our customers are small, owner-run businesses."
+        },
+        {
+          "q": "Can I add online booking later?",
+          "a": "Yes. Barbers and salons can add our booking system, and shops can add a store."
+        }
+      ]
+    },
+    {
+      "slug": "hertford",
+      "name": "Hertford",
+      "county": "Hertfordshire",
+      "h1": "Web design in Hertford",
+      "title": "Web Design Hertford | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Hertford businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Hertford is the county town of Hertfordshire, with an independent town centre, offices and trades serving the Lea Valley and East Hertfordshire. Customers look you up online before they call or visit.",
+        "We build clear, fast, professionally designed websites for Hertford businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Hertford site names the places you cover, such as Ware, Bengeo and Hertingfordbury, and makes the next step clear.",
+      "sectors": [
+        {
+          "name": "Independent shops and cafés",
+          "line": "Products, menus and opening times. Useful for customers in Ware and Bengeo."
+        },
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across East Hertfordshire."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in Hertford actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Great Amwell and Hoddesdon so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Ware",
+        "Bengeo",
+        "Hertingfordbury",
+        "Sele",
+        "Great Amwell",
+        "Hoddesdon",
+        "Cheshunt",
+        "Bishop's Stortford"
+      ],
+      "neighbours": [
+        "welwyn-garden-city",
+        "stevenage",
+        "hatfield"
+      ],
+      "faq": [
+        {
+          "q": "Can the site cover Ware and nearby villages?",
+          "a": "Yes. List the places you genuinely serve in plain words and on the map."
+        },
+        {
+          "q": "What is included in a website?",
+          "a": "Design, copy and an enquiry form, with hosting and care available separately."
+        }
+      ]
+    },
+    {
+      "slug": "high-wycombe",
+      "name": "High Wycombe",
+      "county": "Buckinghamshire",
+      "h1": "Web design in High Wycombe",
+      "title": "Web Design High Wycombe | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for High Wycombe businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "High Wycombe is a large Buckinghamshire town with a history in furniture making, a busy centre and business parks, and trades, shops and services across Hazlemere, Loudwater and the Chilterns villages. Customers compare you online before they call.",
+        "We build clear, fast, professionally designed websites for High Wycombe businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good High Wycombe site names the places you cover, from Marlow to Beaconsfield, and keeps the next step simple on a phone.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across South Buckinghamshire and the Chilterns."
+        },
+        {
+          "name": "Independent shops and cafés",
+          "line": "Products, menus and opening times. A good fit for people searching from Hazlemere or Flackwell Heath."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible company site. Written around how people in High Wycombe actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Loudwater and Princes Risborough so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Marlow",
+        "Beaconsfield",
+        "Hazlemere",
+        "Flackwell Heath",
+        "Loudwater",
+        "Princes Risborough",
+        "Amersham",
+        "Chesham"
+      ],
+      "neighbours": [
+        "aylesbury",
+        "slough",
+        "oxford"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with Buckinghamshire businesses?",
+          "a": "Yes. We have local pages for Aylesbury and Milton Keynes and work across the whole county."
+        },
+        {
+          "q": "Can you build an online shop?",
+          "a": "Yes. OneSimpleCommerce is a done-for-you online store with a £0 platform fee. For High Wycombe, that includes places like Marlow, Beaconsfield and Hazlemere."
+        }
+      ]
+    },
+    {
+      "slug": "slough",
+      "name": "Slough",
+      "county": "Berkshire",
+      "h1": "Web design in Slough",
+      "title": "Web Design Slough | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Slough businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Slough is a major business town with large employers and the long-established Slough Trading Estate, independent shops and restaurants, and trades serving Langley, Burnham and nearby Windsor and Eton. A clear site helps a small firm stand out.",
+        "We build clear, fast, professionally designed websites for Slough businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work with you by phone, video and email, so you never need to travel to us."
+      ],
+      "local": "A good Slough site names the places you cover and makes the phone number or quote form easy to find.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Coverage across Slough, Windsor and the surrounding area."
+        },
+        {
+          "name": "Independent shops and restaurants",
+          "line": "Menus, products and opening times. A good fit for people searching from Windsor or Eton."
+        },
+        {
+          "name": "Business services",
+          "line": "A credible company site. Written around how people in Slough actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services and a booking route. Names places like Datchet and Cippenham so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Langley",
+        "Burnham",
+        "Windsor",
+        "Eton",
+        "Datchet",
+        "Cippenham",
+        "Iver",
+        "Maidenhead"
+      ],
+      "neighbours": [
+        "reading",
+        "high-wycombe",
+        "watford"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with Berkshire businesses?",
+          "a": "Yes. We work with businesses across the UK, including Slough and the Thames Valley."
+        },
+        {
+          "q": "Can you work around a busy schedule?",
+          "a": "Yes. We work by phone, video and email around your day."
+        }
+      ]
+    },
+    {
+      "slug": "hertfordshire",
+      "name": "Hertfordshire",
+      "county": "UK counties",
+      "h1": "Web design in Hertfordshire",
+      "title": "Web Design Hertfordshire | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Hertfordshire businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Hertfordshire is our home county, with busy towns including Watford, St Albans, Hemel Hempstead, Stevenage and Hatfield, and a large number of owner-run trades, shops and professional firms. Customers across the county search on their phone first.",
+        "We build clear, fast, professionally designed websites for Hertfordshire businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work by phone, video and email, so you never need to travel."
+      ],
+      "local": "A good Hertfordshire site names the towns and villages you genuinely serve, and links to a clear way to get in touch.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders, electricians and cleaners serving towns and villages across Hertfordshire."
+        },
+        {
+          "name": "Shops, cafés and hospitality",
+          "line": "Opening times, menus or products, and directions that work on a phone."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible, clear company site."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route. Names places like Hatfield and Welwyn Garden City so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Watford",
+        "St Albans",
+        "Hemel Hempstead",
+        "Stevenage",
+        "Hatfield",
+        "Welwyn Garden City",
+        "Harpenden",
+        "Hitchin"
+      ],
+      "neighbours": [
+        "hemel-hempstead",
+        "st-albans",
+        "watford"
+      ],
+      "faq": [
+        {
+          "q": "Do you have a local page for my Hertfordshire town?",
+          "a": "We have pages for Hemel Hempstead, St Albans, Watford, Harpenden, Hatfield, Welwyn Garden City, Stevenage, Hitchin, Letchworth and Hertford. If yours is not listed, we still work with you in exactly the same way."
+        },
+        {
+          "q": "Do you work with Hertfordshire businesses in person?",
+          "a": "We work by phone, video and email, which suits most owners. Ask us if you would like to talk in person."
+        }
+      ]
+    },
+    {
+      "slug": "bedfordshire",
+      "name": "Bedfordshire",
+      "county": "UK counties",
+      "h1": "Web design in Bedfordshire",
+      "title": "Web Design Bedfordshire | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Bedfordshire businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Bedfordshire has busy towns including Luton, Bedford and Dunstable, with large employers alongside many owner-run trades, shops and services. A clear website helps a small firm be found by customers nearby.",
+        "We build clear, fast, professionally designed websites for Bedfordshire businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work by phone, video and email, so you never need to travel."
+      ],
+      "local": "A good Bedfordshire site names the towns and villages you genuinely serve and makes the next step simple.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders, electricians and cleaners serving towns and villages across Bedfordshire."
+        },
+        {
+          "name": "Shops, cafés and hospitality",
+          "line": "Opening times, menus or products, and directions that work on a phone. A good fit for people searching from Dunstable or Leighton Buzzard."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible, clear company site. Written around how people in Bedfordshire actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route. Names places like Biggleswade and Kempston so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Luton",
+        "Bedford",
+        "Dunstable",
+        "Leighton Buzzard",
+        "Biggleswade",
+        "Kempston",
+        "Houghton Regis",
+        "Sandy"
+      ],
+      "neighbours": [
+        "luton",
+        "dunstable",
+        "bedford"
+      ],
+      "faq": [
+        {
+          "q": "Do you have local pages for Bedfordshire?",
+          "a": "Yes. We have pages for Luton, Dunstable and Bedford."
+        },
+        {
+          "q": "How much does a website cost?",
+          "a": "Launch is £189 and Growth is £489, one-off. For Bedfordshire, that includes places like Luton, Bedford and Dunstable."
+        }
+      ]
+    },
+    {
+      "slug": "buckinghamshire",
+      "name": "Buckinghamshire",
+      "county": "UK counties",
+      "h1": "Web design in Buckinghamshire",
+      "title": "Web Design Buckinghamshire | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Buckinghamshire businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Buckinghamshire includes Milton Keynes, Aylesbury and High Wycombe, with villages across the Chilterns and the Vale of Aylesbury, and a large number of owner-run trades, shops and professional firms.",
+        "We build clear, fast, professionally designed websites for Buckinghamshire businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work by phone, video and email, so you never need to travel."
+      ],
+      "local": "A good Buckinghamshire site names the towns and villages you genuinely serve and keeps the next step simple on a phone.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders, electricians and cleaners serving towns and villages across Buckinghamshire."
+        },
+        {
+          "name": "Shops, cafés and hospitality",
+          "line": "Opening times, menus or products, and directions that work on a phone. A good fit for people searching from High Wycombe or Marlow."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible, clear company site. Written around how people in Buckinghamshire actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route. Names places like Beaconsfield and Amersham so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Milton Keynes",
+        "Aylesbury",
+        "High Wycombe",
+        "Marlow",
+        "Beaconsfield",
+        "Amersham",
+        "Chesham",
+        "Buckingham"
+      ],
+      "neighbours": [
+        "milton-keynes",
+        "aylesbury",
+        "high-wycombe"
+      ],
+      "faq": [
+        {
+          "q": "Do you have local pages for Buckinghamshire?",
+          "a": "Yes. We have pages for Milton Keynes, Aylesbury and High Wycombe."
+        },
+        {
+          "q": "Do you build online stores?",
+          "a": "Yes. OneSimpleCommerce is a done-for-you online store with a £0 platform fee. For Buckinghamshire, that includes places like Milton Keynes, Aylesbury and High Wycombe."
+        }
+      ]
+    },
+    {
+      "slug": "cambridgeshire",
+      "name": "Cambridgeshire",
+      "county": "UK counties",
+      "h1": "Web design in Cambridgeshire",
+      "title": "Web Design Cambridgeshire | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Cambridgeshire businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Cambridgeshire is home to Cambridge and Peterborough, a large science and technology sector, market towns such as Ely, Huntingdon and St Ives, and many owner-run trades, shops and services.",
+        "We build clear, fast, professionally designed websites for Cambridgeshire businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work by phone, video and email, so you never need to travel."
+      ],
+      "local": "A good Cambridgeshire site names the places you genuinely serve, including the villages, and makes the next step simple.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders, electricians and cleaners serving towns and villages across Cambridgeshire."
+        },
+        {
+          "name": "Shops, cafés and hospitality",
+          "line": "Opening times, menus or products, and directions that work on a phone. A good fit for people searching from Ely or Huntingdon."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible, clear company site. Written around how people in Cambridgeshire actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route. Names places like St Ives and St Neots so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Cambridge",
+        "Peterborough",
+        "Ely",
+        "Huntingdon",
+        "St Ives",
+        "St Neots",
+        "March",
+        "Wisbech"
+      ],
+      "neighbours": [
+        "cambridge",
+        "peterborough",
+        "bedford"
+      ],
+      "faq": [
+        {
+          "q": "Do you have local pages for Cambridgeshire?",
+          "a": "Yes. We have pages for Cambridge and Peterborough."
+        },
+        {
+          "q": "Can you build a site for a start-up?",
+          "a": "Yes. Launch is a good starting point, and you can move up to Growth as you add pages. For Cambridgeshire, that includes places like Cambridge, Peterborough and Ely."
+        }
+      ]
+    },
+    {
+      "slug": "essex",
+      "name": "Essex",
+      "county": "UK counties",
+      "h1": "Web design in Essex",
+      "title": "Web Design Essex | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Essex businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Essex has large towns and cities including Chelmsford, Colchester and Southend-on-Sea, plus Basildon, Harlow and many market towns, with a large number of owner-run trades, shops and services.",
+        "We build clear, fast, professionally designed websites for Essex businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work by phone, video and email, so you never need to travel."
+      ],
+      "local": "A good Essex site names the towns you genuinely serve and keeps the next step simple on a phone.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders, electricians and cleaners serving towns and villages across Essex."
+        },
+        {
+          "name": "Shops, cafés and hospitality",
+          "line": "Opening times, menus or products, and directions that work on a phone. A good fit for people searching from Southend-on-Sea or Basildon."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible, clear company site. Written around how people in Essex actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route. Names places like Harlow and Brentwood so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Chelmsford",
+        "Colchester",
+        "Southend-on-Sea",
+        "Basildon",
+        "Harlow",
+        "Brentwood",
+        "Braintree",
+        "Maldon"
+      ],
+      "neighbours": [
+        "london",
+        "hertford",
+        "cambridge"
+      ],
+      "faq": [
+        {
+          "q": "Do you work with Essex businesses?",
+          "a": "Yes. We are UK-wide and work remotely, so an Essex business gets the same process and price."
+        },
+        {
+          "q": "What does a website cost?",
+          "a": "Launch is £189 and Growth is £489, one-off. For Essex, that includes places like Chelmsford, Colchester and Southend-on-Sea."
+        }
+      ]
+    },
+    {
+      "slug": "oxfordshire",
+      "name": "Oxfordshire",
+      "county": "UK counties",
+      "h1": "Web design in Oxfordshire",
+      "title": "Web Design Oxfordshire | From £189 | OneSimpleSite",
+      "metaDescription": "Web design for Oxfordshire businesses. Fixed-price websites from £189, built for local search by OneSimpleSite, UK-wide.",
+      "intro": [
+        "Oxfordshire includes Oxford, Banbury, Bicester, Witney, Abingdon and Didcot, with a university, a large research sector and many owner-run trades, shops and services across the villages.",
+        "We build clear, fast, professionally designed websites for Oxfordshire businesses: layouts planned around your trade, plain-English wording, a real map of where you work and a call, quote or booking button that is easy to find. You get a fixed price up front, and we work by phone, video and email, so you never need to travel."
+      ],
+      "local": "A good Oxfordshire site names the towns and villages you genuinely serve and makes the next step simple.",
+      "sectors": [
+        {
+          "name": "Trades and home services",
+          "line": "Plumbers, builders, electricians and cleaners serving towns and villages across Oxfordshire."
+        },
+        {
+          "name": "Shops, cafés and hospitality",
+          "line": "Opening times, menus or products, and directions that work on a phone. A good fit for people searching from Bicester or Witney."
+        },
+        {
+          "name": "Professional services",
+          "line": "A credible, clear company site. Written around how people in Oxfordshire actually search."
+        },
+        {
+          "name": "Salons, barbers and clinics",
+          "line": "Services, prices and a booking route. Names places like Abingdon and Didcot so nearby customers see you work near them."
+        }
+      ],
+      "areas": [
+        "Oxford",
+        "Banbury",
+        "Bicester",
+        "Witney",
+        "Abingdon",
+        "Didcot",
+        "Kidlington",
+        "Thame"
+      ],
+      "neighbours": [
+        "oxford",
+        "reading",
+        "aylesbury"
+      ],
+      "faq": [
+        {
+          "q": "Do you have a local page for Oxfordshire?",
+          "a": "Yes. We have a page for Oxford."
+        },
+        {
+          "q": "Can the site cover several towns?",
+          "a": "Yes. Name the places you genuinely serve in plain words and on the map."
+        }
       ]
     }
   ]

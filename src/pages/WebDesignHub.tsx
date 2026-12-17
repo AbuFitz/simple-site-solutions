@@ -7,7 +7,7 @@ import locationData from "@/data/locations.json";
 import { HUB_PATH, hubDescription, hubJsonLd, hubTitle, locationPath, type LocData } from "@/lib/locationSeo.mjs";
 
 const data = locationData as LocData;
-const counties = [...new Set(data.locations.map((l) => l.county))];
+const counties = [...new Set(data.locations.map((l) => l.county))].sort((a, b) => Number(b === "UK counties") - Number(a === "UK counties"));
 
 export default function WebDesignHub() {
   return (
