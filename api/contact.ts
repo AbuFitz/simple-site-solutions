@@ -44,8 +44,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       html: `${shellOpen}${title("New message", 36)}${row("From", `${escapeHtml(d.name)}`)}${row("Email", `<a href="mailto:${escapeHtml(d.email)}" style="color:#4FD9A0;">${escapeHtml(d.email)}</a>`)}${row("Message", escapeHtml(d.message))}${foot("Sent from the contact form on onesimplesite.co.uk.")}${shellClose}`,
     });
     if (error) {
-      console.error("contact send failed:", error.message);
-      return json(res, 502, { error: "We couldn't send your message. Please email us directly." });
+      console.error("contact send failed:", error.name, error.message);
+      // `code` is Resend's own error name (for example "validation_error"). It carries no secrets and makes a failure traceable.
+      return json(res, 502, { error: "We couldn't send your message. Please email us directly.", code: error.name });
     }
     // Receipt for the sender. The owner's copy is the record, so a failure here is only logged.
     const receipt = await resend.emails.send({
