@@ -19,6 +19,9 @@ const guideData = JSON.parse(readFileSync(join(root, "src/data/guides.json"), "u
 extra[GUIDES_PATH] = { title: guidesHubTitle, description: guidesHubDescription, jsonLd: guidesHubJsonLd(guideData, SITE), body: staticGuidesHubHtml(guideData) };
 for (const g of guideData.guides) extra[guidePath(g.slug)] = { title: g.title, description: g.metaDescription, jsonLd: guideJsonLd(g, guideData, SITE), body: staticGuideHtml(g, guideData) };
 for (const [p, m] of Object.entries(extra)) meta[p] = m;
+// Every other page: a plain-HTML copy of its rendered content (npm run seo:snapshot), so first-response HTML has real text, one H1 and crawlable links.
+const staticBodies = existsSync(join(root, "src/data/static-bodies.json")) ? JSON.parse(readFileSync(join(root, "src/data/static-bodies.json"), "utf8")) : {};
+for (const [p, body] of Object.entries(staticBodies)) if (meta[p] && !meta[p].body) meta[p] = { ...meta[p], body };
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -68,9 +71,8 @@ for (const [path, m] of Object.entries(meta)) {
   if (!m.noindex && !path.startsWith("/checkout")) urls.push(path);
 }
 
-const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-  .map((p) => `  <url><loc>${SITE}${p === "/" ? "/" : p}</loc><lastmod>${today}</lastmod></url>`)
+  .map((p) => `  <url><loc>${SITE}${p === "/" ? "/" : p}</loc></url>`)
   .join("\n")}\n</urlset>\n`;
 writeFileSync(join(dist, "sitemap.xml"), sitemap);
 if (!existsSync(join(dist, "robots.txt"))) throw new Error("prerender: robots.txt missing from dist");

@@ -9,7 +9,7 @@ const fill = (s, name) => s.replaceAll("{city}", name);
 /** City-specific questions first, then the shared ones with the city name filled in. */
 export const faqFor = (loc, data) => [...loc.faq, ...data.shared.faq.map((f) => ({ q: fill(f.q, loc.name), a: fill(f.a, loc.name) }))];
 
-export const hubTitle = "Web Design Across the UK | Local Areas | OneSimpleSite";
+export const hubTitle = "Small Business Web Design Across the UK | OneSimpleSite";
 export const hubDescription = "Web design for businesses across the UK. Fixed-price websites from £189, with local pages for Hertfordshire, Bedfordshire, Buckinghamshire and London.";
 
 const org = (siteUrl) => ({ "@type": "Organization", name: "OneSimpleSite", url: siteUrl });
