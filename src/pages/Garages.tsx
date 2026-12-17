@@ -10,6 +10,9 @@ const FAQ = [
   { q: "Is OneSimpleGarage available now?", a: "Not as a packaged product. OneSimpleGarage is a working name for what we are building next. It grows out of the back office we built for a mobile mechanic business. If you run a garage or mobile mechanic business and want a system built around your jobs, talk to us: we build it with you, in writing, with the scope and price agreed first." },
   { q: "What is it based on?", a: "A working back office for a mobile mechanic business: customers, vehicles, jobs, estimates, invoicing, payments, an engineer portal and live tracking links for customers." },
   { q: "Can it work for a garage with a workshop, not just mobile?", a: "Yes. Jobs, estimates, invoices and customer records work the same. Live tracking is for mobile work, so a workshop would leave it out." },
+  { q: "Is this garage management software I can buy off the shelf?", a: "No. It is built to fit your garage or mobile business, not sold as a fixed package. Our wider approach is explained on the custom business systems page." },
+  { q: "Can it be used for mobile mechanic invoicing and job tracking?", a: "That is what the back office it grows from does: jobs, estimates, invoices, payment status and a tracking link customers can open." },
+  { q: "Does it keep a record of each customer's vehicles?", a: "Yes. Customers and their vehicles are kept together with the jobs and invoices for each, so the history is in one place." },
   { q: "What does it cost?", a: "It is quoted, because it depends on the size of the team and what you need. We give you a written quote after one conversation." },
 ];
 
@@ -61,6 +64,7 @@ export default function Garages() {
             <p><Link className="v-btn v-btn--pri" to="/contact?topic=garage">Register your interest</Link></p>
           </div>
           <Faq items={FAQ} />
+          <p className="v-note">Want something wider than a garage? See <Link className="v-link" to="/solutions/business-systems">custom business systems</Link>.</p>
         </div>
       </section>
       <SidCta title="Tell us how your jobs run." lede="Ask Sid, or tell us how a job goes from phone call to paid invoice. That tells us what to build." contact={{ to: "/contact?topic=garage", label: "Talk to us" }} />

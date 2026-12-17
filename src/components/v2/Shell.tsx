@@ -133,6 +133,7 @@ export function Foot() {
               <li><Link to="/how-it-works">How it works</Link></li>
               <li><Link to="/pricing">Pricing</Link></li>
               <li><Link to="/about">About</Link></li>
+              <li><Link to="/solutions/business-systems">Business systems</Link></li>
               <li><Link to="/guides">Guides</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>

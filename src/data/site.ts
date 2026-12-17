@@ -30,6 +30,7 @@ export const PAGES_FOR_SITEMAP = [
   "/solutions/garages",
   "/solutions/shopify",
   "/solutions/ionos",
+  "/solutions/business-systems",
   "/small-jobs/takings",
   "/small-jobs/diary",
   "/small-jobs/next-up",

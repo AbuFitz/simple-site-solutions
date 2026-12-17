@@ -9,7 +9,7 @@ import imgSites from "@/assets/photo/sites-collage.webp";
 
 type Platform = {
   path: string; name: string; eyebrow: string; h1: [string, string]; lede: string; hero: string; heroAlt: string;
-  does: [string, string][]; fits: string[]; faq: { q: string; a: string }[]; review?: { quote: string[]; who: string; where: string };
+  does: [string, string][]; fits: string[]; faq: { q: string; a: string }[]; own?: { doesTitle: string; isForLede: string; topic: string; ask: string }; review?: { quote: string[]; who: string; where: string };
 };
 
 const SHOPIFY: Platform = {
@@ -62,6 +62,30 @@ const IONOS: Platform = {
   ],
 };
 
+const SYSTEMS: Platform = {
+  path: "/solutions/business-systems", name: "business systems", eyebrow: "Custom business systems",
+  h1: ["Software built around", "how your business runs."],
+  lede: "Customer records, jobs, quotes, invoices, bookings and a login for your team, in one system made for your trade instead of five tools stitched together. Quoted after a conversation, shown to you before it goes live.",
+  hero: imgSites, heroAlt: "Client websites and dashboards shown in browser windows",
+  own: { doesTitle: "What we build.", isForLede: "OneSimpleSite is an independent studio. We build the system with you, explain it in plain English, and quote it in writing before we start.", topic: "other", ask: "Describe the job you want off your plate" },
+  does: [
+    ["Customer records", "One place for customers, contact details, notes and history, so nothing lives in a notebook or a text thread."],
+    ["Jobs and diaries", "Jobs, appointments and who is doing what, laid out so the day is easy to see on a phone or a desk."],
+    ["Quotes and invoices", "Estimates and invoices that come from the same record as the job, with payments tracked against them."],
+    ["Online booking", "Customers pick a time themselves, and the booking lands in your diary. Deposits and text reminders can be added as extras."],
+    ["Team logins", "A separate, simpler view for the people doing the work, so they see their jobs and not your whole business."],
+    ["Customer links", "A page a customer can open to follow a job or booking, so fewer calls start with where are you."],
+  ],
+  fits: ["You run on spreadsheets, paper or a pile of different apps", "Off-the-shelf software almost fits but not quite", "You run jobs, bookings or visits and need a clear record of each", "You want to own the way your business works, not rent someone else's"],
+  faq: [
+    { q: "Is this a ready-made product?", a: "Not usually. Our booking system for barbers and salons is a product. Anything wider is built to fit your business, after we have talked through how you work today." },
+    { q: "What have you built like this?", a: "A booking and back-office system for barbers and salons, a merchant dashboard for online stores, and a back office for a mobile mechanic covering customers, vehicles, jobs, estimates, invoicing, payments, an engineer login and live tracking links." },
+    { q: "What does it cost?", a: "It is quoted from a conversation, because a simple customer list and a full job system are very different jobs. You see the scope and price in writing before we start." },
+    { q: "How long does it take?", a: "We give you a timeline in the written scope. It depends on what you need, so we do not promise a number before we have heard it." },
+    { q: "Do I see it before it goes live?", a: "Yes. We show you a working version first, back up anything we change, and nothing goes live until you have said yes." },
+  ],
+};
+
 const PROCESS = [
   { icon: ClipboardList, t: "We look first", d: "A short review of your store or site: what is working, what is slowing it down and what is in the way of sales." },
   { icon: ShieldCheck, t: "We back everything up", d: "Before anything is touched, we save a full copy, so there is always a way back." },
@@ -84,22 +108,22 @@ const DOES_ICONS = [Store, Globe, Package, Zap, Search, Wrench] as const;
 function Page({ p }: { p: Platform }) {
   return (
     <Layout>
-      <Seo path={p.path} jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: `${p.name} support`, path: p.path }]), faqJsonLd(p.faq), { "@context": "https://schema.org", "@type": "Service", name: `${p.name} website and store support`, provider: { "@type": "Organization", name: "OneSimpleSite", url: "https://onesimplesite.co.uk" }, areaServed: "GB", serviceType: `${p.name} support` }]} />
+      <Seo path={p.path} jsonLd={[breadcrumb([{ name: "Home", path: "/" }, { name: p.own ? "Business systems" : `${p.name} support`, path: p.path }]), faqJsonLd(p.faq), { "@context": "https://schema.org", "@type": "Service", name: p.own ? "Custom business systems" : `${p.name} website and store support`, provider: { "@type": "Organization", name: "OneSimpleSite", url: "https://onesimplesite.co.uk" }, areaServed: "GB", serviceType: p.own ? "Custom business software" : `${p.name} support` }]} />
       <section className="v-dark bp-hero">
         <div className="v-wrap ps-hero">
           <div>
             <p className="bp-eyebrow">{p.eyebrow}</p>
             <h1 className="bp-h1">{p.h1[0]} <span className="v-grad">{p.h1[1]}</span></h1>
             <p className="gh__lede">{p.lede}</p>
-            <div className="v-actions"><Link className="v-btn v-btn--pri" to="/contact?topic=store">Tell us what you need <ArrowRight size={16} aria-hidden="true" /></Link><a className="v-btn" href="#how">How we work</a></div>
+            <div className="v-actions"><Link className="v-btn v-btn--pri" to={`/contact?topic=${p.own?.topic ?? "store"}`}>Tell us what you need <ArrowRight size={16} aria-hidden="true" /></Link><a className="v-btn" href="#how">How we work</a></div>
           </div>
           <img className="ps-hero__img" src={p.hero} alt={p.heroAlt} width={1400} height={900} fetchPriority="high" />
         </div>
       </section>
 
-      <section className="v-sec" aria-label={`What we do for ${p.name} sites`}>
+      <section className="v-sec" aria-label={p.own ? "What we build" : `What we do for ${p.name} sites`}>
         <div className="v-wrap">
-          <h2 className="h-title">What we do on {p.name}.</h2>
+          <h2 className="h-title">{p.own ? p.own.doesTitle : `What we do on ${p.name}.`}</h2>
           <ul className="ps-grid">{p.does.map(([t, d], i) => { const I = DOES_ICONS[i % DOES_ICONS.length]; return (<li key={t}><I size={26} aria-hidden="true" /><h3>{t}</h3><p>{d}</p></li>); })}</ul>
         </div>
       </section>
@@ -137,18 +161,19 @@ function Page({ p }: { p: Platform }) {
         <div className="v-wrap sdl">
           <div className="sdl__h">
             <h2 className="h-title">Is this for you?</h2>
-            <p className="v-lede">OneSimpleSite is an independent studio. We are not part of {p.name} and we do not sell it. We help you get more from it.</p>
+            <p className="v-lede">{p.own ? p.own.isForLede : `OneSimpleSite is an independent studio. We are not part of ${p.name} and we do not sell it. We help you get more from it.`}</p>
             <ul className="v-list">{p.fits.map((f) => <li key={f}><span>{f}</span></li>)}</ul>
           </div>
           <Faq items={p.faq} />
         </div>
       </section>
 
-      <SidCta title={`Questions about your ${p.name} site?`} lede="Ask Sid, or tell us what you have and what is not working. We will say honestly what we would do and what it costs." contact={{ to: "/contact?topic=store", label: "Talk to us" }} />
+      <SidCta title={p.own ? "Not sure what you need yet?" : `Questions about your ${p.name} site?`} lede="Ask Sid, or tell us what you have and what is not working. We will say honestly what we would do and what it costs." contact={{ to: `/contact?topic=${p.own?.topic ?? "store"}`, label: "Talk to us" }} />
     </Layout>
   );
 }
 
 export const ShopifySupport = () => <Page p={SHOPIFY} />;
 export const IonosSupport = () => <Page p={IONOS} />;
+export const SystemsSupport = () => <Page p={SYSTEMS} />;
 export default ShopifySupport;

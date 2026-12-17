@@ -168,7 +168,7 @@
   },
   "/solutions/garages": {
     "title": "Garage & Mobile Mechanic Job Management Software | OneSimpleSite",
-    "description": "Jobs, estimates, invoices, payments and live customer tracking links for garages and mobile mechanics. Coming soon, built from a working mobile mechanic business."
+    "description": "Job, estimate, invoice and customer vehicle records plus live tracking links for garages and mobile mechanics. Quoted, built from a working mobile mechanic business."
   },
   "/partners": {
     "title": "Become a Partner | OneSimpleSite",
@@ -181,5 +181,9 @@
   "/pricing": {
     "title": "Pricing: Websites from £189, Stores, Booking Systems | OneSimpleSite",
     "description": "Fixed-price websites from £189, OneSimpleCommerce stores from £479 plus £39 a month, and the barber and salon booking system at £29 a month."
+  },
+  "/solutions/business-systems": {
+    "title": "Custom Business Systems for Small Businesses UK | OneSimpleSite",
+    "description": "Customer records, jobs, quotes, invoices and online booking built around how your business runs. Quoted in writing, shown before it goes live."
   }
 }
