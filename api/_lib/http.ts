@@ -82,3 +82,13 @@ export function escapeHtml(text: string): string {
 
 /** Strip CR/LF so user text can never inject mail headers or break a subject line. */
 export const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
+
+/**
+ * The inbox for enquiries. A hand-pasted env value often carries quotes, spaces or a newline, which Resend rejects as an invalid `to`.
+ * This cleans it, checks it, and falls back to the public address rather than failing every form.
+ */
+export function adminEmail(env: NodeJS.ProcessEnv = process.env): string {
+  const fallback = "hello@onesimplesite.co.uk";
+  const cleaned = (env.ADMIN_EMAIL || "").replace(/\\n/g, " ").replace(/["'<>]/g, " ").trim().split(/[\s,;]+/)[0] || "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned) ? cleaned : fallback;
+}

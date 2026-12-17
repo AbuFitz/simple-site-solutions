@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 import { z } from "zod";
-import { clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
+import { adminEmail, clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
 import { getAddon, getPackage, hosting } from "../src/data/packages.js";
 import { button, foot as footBlock, lead, row, section, shellClose, shellOpen, title } from "./_lib/emailKit.js";
@@ -9,7 +9,7 @@ import { button, foot as footBlock, lead, row, section, shellClose, shellOpen, t
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM_EMAIL = "OneSimpleSite <noreply@onesimplesite.co.uk>";
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "hello@onesimplesite.co.uk";
+const ADMIN_EMAIL = adminEmail();
 const BASE_URL = "https://onesimplesite.co.uk";
 
 interface OnboardFormData {

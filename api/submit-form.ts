@@ -2,14 +2,14 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 import { briefSchema } from "../src/lib/brief-schema.js";
 import { getAddon, getPackage, hosting } from "../src/data/packages.js";
-import { clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
+import { adminEmail, clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
 import { foot as footBlock, row, shellClose, shellOpen } from "./_lib/emailKit.js";
 
 
 // Email configuration
 const FROM_EMAIL = "OneSimpleSite <noreply@onesimplesite.co.uk>";
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "hello@onesimplesite.co.uk";
+const ADMIN_EMAIL = adminEmail();
 const BASE_URL = process.env.SITE_URL || "https://onesimplesite.co.uk";
 
 interface FormData {

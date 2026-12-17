@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { escapeHtml, oneLine } from "./http.js";
+import { adminEmail, escapeHtml, oneLine } from "./http.js";
 import { getPackage } from "../../src/data/packages.js";
 
 /**
@@ -56,7 +56,7 @@ export async function fulfilOnce(s: PaidSession): Promise<"fulfilled" | "duplica
 async function notifyOwner(s: PaidSession) {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY not configured");
-  const to = process.env.ADMIN_EMAIL || "hello@onesimplesite.co.uk";
+  const to = adminEmail();
   const pkg = getPackage(s.packageId);
   const amount = `£${(s.amountTotal / 100).toFixed(2)}`;
   const { error } = await new Resend(key).emails.send({

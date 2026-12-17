@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 import { z } from "zod";
-import { clientIp, escapeHtml, json, oneLine, originAllowed } from "./_lib/http.js";
+import { clientIp, adminEmail, escapeHtml, json, oneLine, originAllowed } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
 import { esc, foot, lead, row, shellClose, shellOpen, title } from "./_lib/emailKit.js";
 
@@ -38,7 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: "OneSimpleSite <noreply@onesimplesite.co.uk>",
-      to: process.env.ADMIN_EMAIL || "hello@onesimplesite.co.uk",
+      to: adminEmail(),
       replyTo: d.email,
       subject: oneLine(`Website message from ${d.name}`),
       html: `${shellOpen}${title("New message", 36)}${row("From", `${escapeHtml(d.name)}`)}${row("Email", `<a href="mailto:${escapeHtml(d.email)}" style="color:#4FD9A0;">${escapeHtml(d.email)}</a>`)}${row("Message", escapeHtml(d.message))}${foot("Sent from the contact form on onesimplesite.co.uk.")}${shellClose}`,
@@ -52,7 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const receipt = await resend.emails.send({
       from: "OneSimpleSite <noreply@onesimplesite.co.uk>",
       to: d.email,
-      replyTo: process.env.ADMIN_EMAIL || "hello@onesimplesite.co.uk",
+      replyTo: adminEmail(),
       subject: "We got your message",
       html: `${shellOpen}${title(`Thanks, ${esc(d.name)}.`)}${lead("We have your message and will reply by email.")}${row("Your message", esc(d.message))}<tr><td style="padding:32px 0;font-size:17px;line-height:1.6;color:#C9CBC6;">Need to add something? Reply to this email.<br><span style="color:#EFEBE3;">The OneSimpleSite team</span></td></tr>${foot("Sent because you used the contact form on onesimplesite.co.uk.")}${shellClose}`,
     });
