@@ -3,9 +3,10 @@ import { CalendarCheck, Bell, MessageSquare } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Faq, faqJsonLd, PricePanel, Reveal } from "@/components/v2/ui";
-import { BentoCard } from "@/components/v2/bento";
 import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
-import { ChairLoad, ReminderFlow, SlotGuard } from "@/components/v2/barberVisuals";
+import { StickyStack } from "@/components/v2/StickyStack";
+import shopPhoto from "@/assets/photo/barbershop.webp";
+import clientPhoto from "@/assets/photo/barber-client.webp";
 import today from "@/assets/barber/today.webp";
 import diary from "@/assets/barber/diary.webp";
 import emails from "@/assets/barber/emails.webp";
@@ -59,11 +60,11 @@ export default function BarbersSalons() {
         <div className="v-wrap">
           <span className="v-eyebrow">What it fixes</span>
           <h2 className="v-h2" style={{ maxWidth: 760 }}>The three things that cost a shop money.</h2>
-          <div className="bn-grid bn-grid--3">
-            <Reveal><BentoCard badge="No-shows" title="Clients turn up." sub="Booking confirmations and a one-tap change, with optional reminder texts. Empty chairs get refilled, not wasted."><ReminderFlow /></BentoCard></Reveal>
-            <Reveal><BentoCard dark badge="Double bookings" title="The diary is never wrong." sub="A slot that is taken is closed for everyone, even if two people tap it at once."><SlotGuard /></BentoCard></Reveal>
-            <Reveal><BentoCard badge="Busy chairs" title="See the day at a glance." sub="Who is up next, how full each chair is, what is still open."><ChairLoad /></BentoCard></Reveal>
-          </div>
+          <StickyStack label="The three things that cost a shop money" items={[
+            { kicker: "No-shows", chip: "Reminder sent", title: "Clients turn up.", body: "Booking confirmations and a one-tap change, with optional reminder texts. Empty chairs get refilled, not wasted.", img: shopPhoto, widget: <><h4>Reminder</h4><div className="ss__row">Hi Sam, you&rsquo;re booked<span>Sat 12 · 13:00</span></div><div className="ss__row">Skin fade<span>with Theo</span></div><span className="ss__btn">Reply to move it</span></> },
+            { kicker: "Double bookings", chip: "Slot closed", title: "The diary is never wrong.", body: "A slot that is taken is closed for everyone, even if two people tap it at once.", img: clientPhoto, widget: <><h4>Slot closed</h4><div className="ss__row">11:00 with Marcus<span>Just taken</span></div><div className="ss__row">Next free<span>11:30</span></div><span className="ss__btn">Offer 11:30</span></> },
+            { kicker: "Busy chairs", chip: "Today", title: "See the day at a glance.", body: "Who is up next, how full each chair is, what is still open.", img: shopPhoto, pos: "center 70%", widget: <><h4>Chairs today</h4><div className="ss__row">Marcus<span>5 booked</span></div><div className="ss__bar"><i /></div><div className="ss__row">Theo<span>3 booked</span></div><div className="ss__bar"><i style={{ width: "38%" }} /></div></> },
+          ]} />
         </div>
       </section>
 

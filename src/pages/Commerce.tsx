@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
+import { StickyStack } from "@/components/v2/StickyStack";
+import storePhoto from "@/assets/photo/ceramics.webp";
 import { PricePanel } from "@/components/v2/ui";
 import { SidCta } from "@/components/v2/SidCta";
 import { COMMERCE } from "@/data/solutions";
@@ -68,14 +70,7 @@ export default function Commerce() {
       <section className="v-dark cx-sec" aria-label="From product to parcel">
         <div className="v-wrap">
           <Arrive><h2 className="cx-h2">From product to parcel, in one place.</h2></Arrive>
-          <ol className="cflow">
-            {STEPS.map(([n, t, d, img, alt]) => (
-              <li key={n}>
-                <Arrive className="cflow__txt"><span>{n}</span><h3>{t}</h3><p>{d}</p></Arrive>
-                <div className="cflow__vis"><Drift from={50} to={-50}><Win src={img} alt={alt} /></Drift></div>
-              </li>
-            ))}
-          </ol>
+          <StickyStack label="From product to parcel" items={STEPS.map(([n, t, d, img, alt], i) => ({ kicker: n + " · " + t, title: t === "List" ? "Add what you sell." : t === "Sell" ? "A store that looks like your brand." : t === "Fulfil" ? "Every order in one queue." : "Know what is working.", body: d, img: storePhoto, widget: <img className="ss__shot" src={img} alt={alt} width={1920} height={1200} loading="lazy" decoding="async" /> }))} />
         </div>
       </section>
 

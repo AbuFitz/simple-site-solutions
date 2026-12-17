@@ -60,7 +60,7 @@ export function HumanTrust() {
             </ul>
           </div>
           <div className="cx-panel cx-human__card cx-human__card--b" aria-hidden="true">
-            <Head icon={<MessageSquare size={16} />} title="Update" tag="Example" />
+            <Head icon={<MessageSquare size={16} />} title="Update" />
             <p>Opening hours are changed on the site. Anything else this week?</p>
             <span className="wg-meta">Replied in plain English</span>
           </div>
@@ -88,9 +88,9 @@ export function LayeredProductStory() {
         <header className="cx__head">
           <p className="v-eyebrow">From page to product</p>
           <h2 id="layered-title" className="h-title">A booking system is more than one screen.</h2>
-          <p className="v-lede">The public page, the diary, the reminder and the deposit are one connected thing. Here is the barber demo pulled apart, with sample data.</p>
+          <p className="v-lede">The public page, the diary, the reminder and the deposit are one connected thing. Here is our barber booking system pulled apart.</p>
         </header>
-        <div className="cx-shell cx-stack" role="group" aria-label="Exploded view of the barber booking demo, sample data">
+        <div className="cx-shell cx-stack" role="group" aria-label="Exploded view of the barber booking demo">
           <div className="cx-frame cx-stack__frame">
             <img className="cx-stack__bg" src={shop} alt="" loading="lazy" decoding="async" />
             <div className="cx-browser">
@@ -106,7 +106,7 @@ export function LayeredProductStory() {
             <div className="wg-field"><label>Deposit</label><b>£10.00</b></div>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--sms cx-glass">
-            <Head icon={<Bell size={16} />} title="Reminder" tag="Sample" />
+            <Head icon={<Bell size={16} />} title="Reminder" />
             <p className="wg-bubble">Hi Sam, you&rsquo;re booked: Skin fade, Sat 12 at 13:00. Reply to move it.</p>
             <span className="wg-meta">Sent the day before</span>
           </div>
@@ -114,7 +114,7 @@ export function LayeredProductStory() {
             <Head icon={<CreditCard size={16} />} title="Deposits held" />
             <b className="wg-num">£521</b>
             <svg className="wg-spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 L20 22 L38 24 L56 14 L74 17 L92 8 L118 4" fill="none" stroke="#21825d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <span className="wg-meta"><CalendarCheck size={14} /> This month · sample data</span>
+            <span className="wg-meta"><CalendarCheck size={14} /> This month</span>
           </div>
           <figure className="cx-panel cx-stack__p cx-stack__p--photo"><img src={shop} alt="" width={640} height={420} loading="lazy" decoding="async" /><figcaption>The shop it was made for</figcaption></figure>
         </div>

@@ -18,6 +18,7 @@ See `.env.example` (all values empty in git).
 
 | Variable | Needed for | Behaviour when missing |
 |---|---|---|
+| `NAMECOM_USERNAME`, `NAMECOM_TOKEN`, `NAMECOM_API_BASE` | Domain search on /domains (name.com Core API). Test host is https://api.dev.name.com; production is https://api.name.com | The search shows an "ask us" message and the contact route still works. |
 | `RESEND_API_KEY` | Brief, contact and onboarding forms | Forms return 503 and the page shows an honest "couldn't send, email us" message. Nothing is reported as sent. |
 | `ADMIN_EMAIL` | Recipient | Defaults to `hello@onesimplesite.co.uk` |
 | `SITE_URL` | Redirect target and origin check | Same-host posts are still accepted; checkout is disabled |

@@ -17,16 +17,41 @@ const FAQ = [
   { q: "What if the name I want is taken?", a: "We check sensible alternatives: a clearer word, a useful UK ending, or a name that is easier to say. We do not add hyphens and filler words just to force a match." },
 ];
 
+type Result = { domain: string; available: boolean };
+
 function DomainFinder() {
   const [name, setName] = useState("");
-  const submit = (e: FormEvent) => e.preventDefault();
+  const [state, setState] = useState<"idle" | "busy" | "done" | "fail">("idle");
+  const [results, setResults] = useState<Result[]>([]);
   const query = name.trim().replace(/\s+/g, "");
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (query.length < 2) return;
+    setState("busy");
+    try {
+      const r = await fetch("/api/domain-search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: query }) });
+      if (!r.ok) throw new Error(String(r.status));
+      const d = (await r.json()) as { results: Result[] };
+      setResults(d.results);
+      setState("done");
+    } catch {
+      setState("fail");
+    }
+  };
   return (
-    <form className="dm-search" onSubmit={submit} aria-label="Domain idea">
+    <form className="dm-search" onSubmit={submit} aria-label="Domain search">
       <label htmlFor="domain-idea">Start with a name</label>
       <div className="dm-bar"><Globe size={20} aria-hidden="true" /><input id="domain-idea" value={name} onChange={(e) => setName(e.target.value)} placeholder="yourbusiness" autoComplete="off" /><span>.co.uk</span></div>
-      <p>A planning tool, not a live checker. We confirm availability and the registration price before buying anything.</p>
-      <Link className="v-btn v-btn--pri" to={query ? `/contact?topic=domain&name=${encodeURIComponent(query)}` : "/contact?topic=domain"}>Ask us to check it <ArrowRight size={16} aria-hidden="true" /></Link>
+      {state === "done" && (
+        <ul className="dm-found" aria-live="polite">
+          {results.map((x) => <li key={x.domain}><span>{x.domain}</span><em className={x.available ? "is-yes" : "is-no"}>{x.available ? "Available" : "Taken"}</em></li>)}
+        </ul>
+      )}
+      {state === "fail" && <p aria-live="polite">We could not check that just now. Send it over and we will check it for you.</p>}
+      <div className="dm-search__act">
+        <button className="v-btn v-btn--pri" type="submit" disabled={state === "busy" || query.length < 2}>{state === "busy" ? "Checking" : "Check availability"}</button>
+        <Link className="v-btn" to={query ? `/contact?topic=domain&name=${encodeURIComponent(query)}` : "/contact?topic=domain"}>Ask us to set it up</Link>
+      </div>
     </form>
   );
 }
@@ -65,7 +90,6 @@ export default function Domains() {
                   <li><span>yourbusiness.com</span><em>Worth asking</em></li>
                   <li><span>your-business.co.uk</span><em className="is-no">Avoid</em></li>
                 </ul>
-                <p className="dm-ui__note">Example names. We confirm availability first.</p>
               </div>
             </article>
             <article className="dm-tile dm-tile--b">
@@ -80,7 +104,7 @@ export default function Domains() {
               <img src={imgC} alt="" loading="lazy" decoding="async" />
               <div className="dm-tile__copy"><h3>DNS without the guesswork</h3><p>Website, www address, email and verification records connected without breaking what already works.</p></div>
               <div className="dm-ui dm-ui--dns">
-                <div className="dm-ui__top"><h4>DNS settings</h4><span>Illustrative</span></div>
+                <div className="dm-ui__top"><h4>DNS settings</h4></div>
                 <table><thead><tr><th>Host</th><th>Type</th><th>Points to</th></tr></thead><tbody>
                   {[["@", "A", "Your website"], ["www", "CNAME", "Your website"], ["@", "MX", "Your mailbox"], ["@", "TXT", "Verification"], ["_dmarc", "TXT", "Email protection"]].map(([h, t, d]) => <tr key={h + t + d}><td>{h}</td><td>{t}</td><td>{d}</td></tr>)}
                 </tbody></table>

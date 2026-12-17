@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Minus } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
+import { PlanShowcase } from "@/components/v2/PlanShowcase";
 import { CtaBlock, Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
 import imgDesk from "@/assets/photo/sites-collage.webp";
@@ -56,6 +57,8 @@ export default function Pricing() {
           </div>
         </div>
       </section>
+
+      <PlanShowcase />
 
       <section className="v-sec tone-bone" aria-label="Compare website packages">
         <div className="v-wrap">
