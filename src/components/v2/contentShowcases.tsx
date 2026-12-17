@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Bell, CalendarCheck, Check, CreditCard, Globe, Mail, MessageSquare, ShieldCheck } from "@/components/icons";
-import billboard from "@/assets/campaign/onesimplesite-billboard.jpg";
+import { ArrowRight, Bell, CalendarCheck, Check, Globe, Mail, MessageSquare, ShieldCheck } from "@/components/icons";
 import owner from "@/assets/campaign/business-owner.png";
 import diary from "@/assets/barber/diary.webp";
 import mDiary from "@/assets/barber/m-diary.webp";
@@ -11,35 +10,6 @@ function Head({ icon, title, tag }: { icon: React.ReactNode; title: string; tag?
 }
 
 /** Shared construction: shell (48) > frame (36) > panel (20) > control (12). Outer radius = inner radius + inset. */
-
-export function BillboardStory() {
-  return (
-    <section className="cx cx--ink" aria-labelledby="campaign-title">
-      <div className="v-wrap">
-        <header className="cx__head">
-          <p className="v-eyebrow">Made to be noticed</p>
-          <h2 id="campaign-title" className="h-title">One idea, written once, built for wherever it appears.</h2>
-          <p className="v-lede">The website, the launch visual, the sign over the road. We start with a single clear message and art-direct it for each place.</p>
-        </header>
-        <div className="cx-shell cx-board">
-          <figure className="cx-frame cx-board__frame">
-            <img src={billboard} alt="A OneSimpleSite campaign shown on a roadside billboard" width={1402} height={1122} loading="lazy" decoding="async" />
-          </figure>
-          <div className="cx-board__cluster" aria-label="The same message adapted for a website and a social post">
-            <div className="cx-panel cx-board__web cx-glass">
-              <Head icon={<Globe size={16} />} title="On the website" />
-              <div className="cx-ad cx-ad--wide"><b>Everything online.</b><span>Built for your business.</span><i>Get started</i></div>
-            </div>
-            <div className="cx-panel cx-board__post cx-glass">
-              <Head icon={<MessageSquare size={16} />} title="On social" />
-              <div className="cx-ad cx-ad--square"><b>Everything online.</b><span>Websites · stores · booking systems</span><em>onesimplesite</em></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function HumanTrust() {
   return (
@@ -111,7 +81,7 @@ export function LayeredProductStory() {
             <span className="wg-meta">Sent the day before</span>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--metric">
-            <Head icon={<CreditCard size={16} />} title="Deposits held" />
+            <Head icon={<svg className="wg-visa" viewBox="0 0 48 16" aria-label="Visa" role="img"><text x="24" y="13" textAnchor="middle" fontFamily="Geist Variable, system-ui, sans-serif" fontWeight="800" fontStyle="italic" fontSize="16" letterSpacing="-0.5" fill="#1a1f71">VISA</text></svg>} title="Deposits held" />
             <b className="wg-num">£521</b>
             <svg className="wg-spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 L20 22 L38 24 L56 14 L74 17 L92 8 L118 4" fill="none" stroke="#21825d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <span className="wg-meta"><CalendarCheck size={14} /> This month</span>
