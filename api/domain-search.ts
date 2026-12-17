@@ -4,7 +4,7 @@ import { rateLimit } from "./_lib/rateLimit.js";
 
 /**
  * Domain availability via name.com's Core API. Credentials stay server-side.
- * NAMECOM_USERNAME, NAMECOM_TOKEN; NAMECOM_API_BASE defaults to the test host (https://api.dev.name.com).
+ * NAMECOM_USERNAME, NAMECOM_TOKEN; NAMECOM_API_BASE defaults to the test host (https://api.dev.name.com). A trailing /core/v1 is accepted and ignored.
  * Only availability is returned. Prices are never shown to visitors, so nothing is quoted by accident.
  */
 const ENDINGS = [".co.uk", ".com", ".uk", ".shop", ".store"];
@@ -25,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const name = raw.toLowerCase().replace(/\.[a-z.]+$/, "").replace(/[^a-z0-9-]/g, "").replace(/^-+|-+$/g, "");
   if (name.length < 2 || name.length > 63) return json(res, 400, { error: "Enter a name between 2 and 63 letters or numbers." });
 
-  const base = (process.env.NAMECOM_API_BASE || "https://api.dev.name.com").replace(/\/+$/, "");
+  const base = (process.env.NAMECOM_API_BASE || "https://api.dev.name.com").replace(/\/+$/, "").replace(/\/core\/v1$/, "");
   try {
     const r = await fetch(`${base}/core/v1/domains:checkAvailability`, {
       method: "POST",
