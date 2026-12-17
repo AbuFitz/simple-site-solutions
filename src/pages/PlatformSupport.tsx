@@ -150,7 +150,7 @@ function Page({ p }: { p: Platform }) {
         <section className="v-sec" style={{ paddingTop: 0 }} aria-label="Customer feedback">
           <div className="v-wrap">
             <figure className="ps-rev">
-              <blockquote>{p.review.quote.map((q) => <p key={q}>{q}</p>)}</blockquote>
+              <blockquote>{p.review.quote.map((q, i, a) => <p key={q}>{i === 0 ? "\u201C" : ""}{q}{i === a.length - 1 ? "\u201D" : ""}</p>)}</blockquote>
               <figcaption><b>{p.review.who}</b><span>{p.review.where}</span></figcaption>
             </figure>
           </div>
