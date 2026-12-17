@@ -47,7 +47,6 @@ function DomainFinder() {
   return (
     <div className="dmh__finder" id="finder">
       <form className="dmh__bar" onSubmit={submit} aria-label="Domain search">
-        <Globe size={22} aria-hidden="true" />
         <label htmlFor="domain-idea" className="v-sr">Your business name</label>
         <input id="domain-idea" value={name} onChange={(e) => setName(e.target.value)} placeholder="yourbusiness" autoComplete="off" autoCapitalize="off" spellCheck={false} />
         <span className="dmh__tld" aria-hidden="true">{tld}</span>
@@ -93,9 +92,9 @@ export default function Domains() {
             </div>
           </div>
           <ul className="dmh__facts">
-            <li><ShieldCheck size={18} aria-hidden="true" /><span>SSL and one standard-priced domain with Hosting &amp; Care</span></li>
-            <li><Mail size={18} aria-hidden="true" /><span>Business email setup included with Growth</span></li>
-            <li><Globe size={18} aria-hidden="true" /><span>Already own one? It can stay where it is</span></li>
+            <li><span>SSL and one standard-priced domain with Hosting &amp; Care</span></li>
+            <li><span>Business email setup included with Growth</span></li>
+            <li><span>Already own one? It can stay where it is</span></li>
           </ul>
         </div>
       </section>
@@ -108,7 +107,7 @@ export default function Domains() {
               <img src={imgA} alt="" loading="lazy" decoding="async" />
               <div className="dm-tile__copy"><h3>Find a name people can say out loud</h3><p>We check spelling, likely confusion and sensible alternatives before you commit.</p></div>
               <div className="dm-ui dm-ui--search">
-                <div className="dm-ui__bar"><Globe size={18} aria-hidden="true" /><span>yourbusiness</span><b>.co.uk</b></div>
+                <div className="dm-ui__bar"><span>yourbusiness</span><b>.co.uk</b></div>
                 <ul>
                   <li><span>yourbusiness.co.uk</span><em>First suggestion</em></li>
                   <li><span>yourbusiness.com</span><em>Worth asking</em></li>

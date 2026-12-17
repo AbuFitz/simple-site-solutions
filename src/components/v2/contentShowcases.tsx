@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Bell, CalendarCheck, Check, Globe, Mail, MessageSquare, ShieldCheck } from "@/components/icons";
+import { ArrowRight, Check, Mail, ShieldCheck } from "@/components/icons";
 import owner from "@/assets/campaign/business-owner.png";
 import diary from "@/assets/barber/diary.webp";
 import mDiary from "@/assets/barber/m-diary.webp";
 import shop from "@/assets/photo/barbershop.webp";
+import roadside from "@/assets/campaign/frog-billboard-simple.jpg";
 
 function Head({ icon, title, tag }: { icon?: React.ReactNode; title: string; tag?: string }) {
   return <div className="wg-head">{icon && <span className="wg-chip">{icon}</span>}<b>{title}</b>{tag && <em className="wg-pill">{tag}</em>}</div>;
@@ -71,23 +72,42 @@ export function LayeredProductStory() {
             <div className="cx-phone"><span className="cx-phone__island" aria-hidden="true" /><img src={mDiary} alt="The same diary on a phone" width={780} height={1688} loading="lazy" decoding="async" /></div>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--page">
-            <Head icon={<Globe size={16} />} title="Booking page" />
+            <Head title="Booking page" />
             <div className="wg-row"><div><b>Require a deposit</b><span>Held until the appointment</span></div><em className="wg-toggle is-on" /></div>
             <div className="wg-row"><div><b>Text reminders</b><span>Optional extra</span></div><em className="wg-toggle is-on" /></div>
             <div className="wg-field"><label>Deposit</label><b>£10.00</b></div>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--sms cx-glass">
-            <Head icon={<Bell size={16} />} title="Reminder" />
-            <p className="wg-bubble">Hi Sam, you&rsquo;re booked: Skin fade, Sat 12 at 13:00. Reply to move it.</p>
+            <Head title="Reminder" />
+            <p className="wg-msg">Hi Sam, you&rsquo;re booked: Skin fade, Sat 12 at 13:00. Reply to move it.</p>
             <span className="wg-meta">Sent the day before</span>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--metric">
-            <Head icon={<svg className="wg-visa" viewBox="0 0 48 16" aria-label="Visa" role="img"><text x="24" y="13" textAnchor="middle" fontFamily="Geist Variable, system-ui, sans-serif" fontWeight="800" fontStyle="italic" fontSize="16" letterSpacing="-0.5" fill="#1a1f71">VISA</text></svg>} title="Deposits held" />
+            <Head title="Deposits held" />
             <b className="wg-num">£521</b>
             <svg className="wg-spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 L20 22 L38 24 L56 14 L74 17 L92 8 L118 4" fill="none" stroke="#21825d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <span className="wg-meta"><CalendarCheck size={14} /> This month</span>
+            <span className="wg-meta">This month</span>
           </div>
           <figure className="cx-panel cx-stack__p cx-stack__p--photo"><img src={shop} alt="" width={640} height={420} loading="lazy" decoding="async" /><figcaption>The shop it was made for</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The roadside billboard, framed as a soft card: copy left, rounded photo right. */
+export function CampaignCard() {
+  return (
+    <section className="cx cx--paper cx-cmp" aria-labelledby="campaign-title">
+      <div className="v-wrap">
+        <div className="cx-cmp__card">
+          <div className="cx-cmp__copy">
+            <h2 id="campaign-title">Skip the faff.</h2>
+            <p>Websites, stores and booking systems, built for you.</p>
+          </div>
+          <div className="cx-cmp__stage">
+            <img className="is-on" src={roadside} alt="The Skip the Faff billboard beside a road, with traffic passing" width={1672} height={941} loading="lazy" decoding="async" />
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
 
 type Stage = { t: string; d: string; ui: () => JSX.Element };
 type Path = { id: string; tab: string; lead: string; stages: Stage[] };
@@ -16,7 +16,7 @@ const PATHS: Path[] = [
   { id: "new", tab: "I need a domain", lead: "From a name idea to an address that works.",
     stages: [
       { t: "Choose the name", d: "We check spelling, likely confusion and sensible endings before you commit.", ui: () => (
-        <div className="dmj-ui"><div className="dmj-bar"><Globe size={18} aria-hidden="true" /><span>yourbusiness</span><b>.co.uk</b></div>
+        <div className="dmj-ui"><div className="dmj-bar"><span>yourbusiness</span><b>.co.uk</b></div>
           <ul><li><span>yourbusiness.co.uk</span><em>First suggestion</em></li><li><span>yourbusiness.com</span><em>Worth asking</em></li><li><span>your-business.co.uk</span><em className="is-no">Avoid</em></li></ul></div>) },
       { t: "Register it properly", d: "The registered details and recovery email are agreed with you before anything is bought.", ui: () => (
         <div className="dmj-ui"><h4>Registration details</h4><dl><dt>Registrant</dt><dd>Your business name</dd><dt>Recovery email</dt><dd>An address you control</dd><dt>Renews</dt><dd>Date shared with you</dd></dl><div className="dmj-tog"><i className="wg-toggle is-on" />Auto-renew, agreed with you first</div></div>) },

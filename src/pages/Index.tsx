@@ -17,7 +17,7 @@ import dOverview from "@/assets/commerce/d-overview.webp";
 import mListing from "@/assets/commerce/m-fixnow-listing.webp";
 import shopMobile from "@/assets/commerce/m-overview.webp";
 import billboard from "@/assets/campaign/billboard-phone.jpg";
-import { HumanTrust, LayeredProductStory } from "@/components/v2/contentShowcases";
+import { CampaignCard, HumanTrust, LayeredProductStory } from "@/components/v2/contentShowcases";
 
 
 
@@ -126,6 +126,8 @@ export default function Index() {
       <HumanTrust />
 
       <LayeredProductStory />
+
+      <CampaignCard />
 
       <section className="h-cta tone-moss">
         <div className="v-wrap">
