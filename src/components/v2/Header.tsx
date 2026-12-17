@@ -1,3 +1,4 @@
+import { syncThemeColor } from "@/lib/theme";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -36,6 +37,7 @@ function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.dataset.theme = next ? "dark" : "light";
+    syncThemeColor(next);
     try { localStorage.setItem("oss_theme", next ? "dark" : "light"); } catch { /* storage may be blocked */ }
   };
   return (

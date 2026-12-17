@@ -1,3 +1,4 @@
+import { syncThemeColor } from "@/lib/theme";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, CalendarCheck, Moon, Sun, Menu, ShoppingBag, Wrench, Globe, Boxes, X } from "@/components/icons";
@@ -27,6 +28,7 @@ function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.dataset.theme = next ? "dark" : "light";
+    syncThemeColor(next);
     try { localStorage.setItem("oss_theme", next ? "dark" : "light"); } catch { /* private mode */ }
   };
   return (
