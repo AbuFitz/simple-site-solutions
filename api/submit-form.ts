@@ -4,7 +4,7 @@ import { briefSchema } from "../src/lib/brief-schema.js";
 import { getAddon, getPackage, hosting } from "../src/data/packages.js";
 import { adminEmail, clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
-import { foot as footBlock, row, shellClose, shellOpen } from "./_lib/emailKit.js";
+import { foot as footBlock, row, shellClose, shellOpen, showcase } from "./_lib/emailKit.js";
 
 
 // Email configuration
@@ -74,6 +74,7 @@ ${row("What you do", escapeHtml(data.businessDescription))}
 ${data.selectedAddons.length > 0 ? row("Add-ons", formatAddons(data.selectedAddons)) : ""}
 ${row("Monthly plan", monthlyPlanLabel(data.monthlyPlan, data.selectedPackage))}
 <tr><td style="padding:32px 0;font-size:17px;line-height:1.6;color:#C9CBC6;">Questions? Reply to this email.<br><span style="color:#EFEBE3;">The OneSimpleSite team</span></td></tr>
+${showcase()}
 ${foot}
 ${SHELL_CLOSE}`;
 }

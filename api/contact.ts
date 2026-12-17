@@ -3,7 +3,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { clientIp, adminEmail, escapeHtml, json, oneLine, originAllowed } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
-import { esc, foot, lead, row, shellClose, shellOpen, title } from "./_lib/emailKit.js";
+import { esc, foot, lead, row, shellClose, shellOpen, showcase, title } from "./_lib/emailKit.js";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Your name is required").max(100),
@@ -54,7 +54,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       to: d.email,
       replyTo: adminEmail(),
       subject: "We got your message",
-      html: `${shellOpen}${title(`Thanks, ${esc(d.name)}.`)}${lead("We have your message and will reply by email.")}${row("Your message", esc(d.message))}<tr><td style="padding:32px 0;font-size:17px;line-height:1.6;color:#C9CBC6;">Need to add something? Reply to this email.<br><span style="color:#EFEBE3;">The OneSimpleSite team</span></td></tr>${foot("Sent because you used the contact form on onesimplesite.co.uk.")}${shellClose}`,
+      html: `${shellOpen}${title(`Thanks, ${esc(d.name)}.`)}${lead("We have your message and will reply by email.")}${row("Your message", esc(d.message))}<tr><td style="padding:32px 0;font-size:17px;line-height:1.6;color:#C9CBC6;">Need to add something? Reply to this email.<br><span style="color:#EFEBE3;">The OneSimpleSite team</span></td></tr>${showcase()}${foot("Sent because you used the contact form on onesimplesite.co.uk.")}${shellClose}`,
     });
     if (receipt.error) console.error("contact receipt failed:", receipt.error.message);
     return json(res, 200, { success: true });
