@@ -16,9 +16,7 @@ import barberToday from "@/assets/barber/today.webp";
 import dOverview from "@/assets/commerce/d-overview.webp";
 import mListing from "@/assets/commerce/m-fixnow-listing.webp";
 import shopMobile from "@/assets/commerce/m-overview.webp";
-import campaignLeap from "@/assets/campaign/frog-billboard-leap.jpg";
-import campaignPortrait from "@/assets/campaign/frog-billboard-one-page.jpg";
-import campaignRoadside from "@/assets/campaign/frog-billboard-simple.jpg";
+import billboard from "@/assets/campaign/billboard-phone.jpg";
 import { HumanTrust, LayeredProductStory } from "@/components/v2/contentShowcases";
 
 
@@ -121,13 +119,7 @@ export default function Index() {
           </div>
           <Link className="v-btn" to="/work">See all work</Link>
         </div>
-        <div className="v-wrap mqsec__campaign" aria-label="Skip the faff billboard campaign">
-          <div className="mqsec__campaign-wide">
-            <figure><img src={campaignLeap} alt="A flat OneSimpleSite Skip the Faff poster photographed on a London brick-wall billboard" width={1622} height={970} loading="lazy" decoding="async" /><figcaption>01 · Brick wall</figcaption></figure>
-            <figure><img src={campaignRoadside} alt="A flat OneSimpleSite Skip the Faff campaign photographed across two roadside billboards" width={1672} height={941} loading="lazy" decoding="async" /><figcaption>03 · Roadside</figcaption></figure>
-          </div>
-          <figure className="mqsec__campaign-portrait"><img src={campaignPortrait} alt="A flat OneSimpleSite Skip the Faff poster photographed above a London bus route" width={1024} height={1536} loading="lazy" decoding="async" /><figcaption>02 · High street</figcaption></figure>
-        </div>
+        <div className="v-wrap"><img className="mqsec__bb" src={billboard} alt="A OneSimpleSite campaign on a roadside billboard" width={1402} height={1122} loading="lazy" decoding="async" /></div>
         <Marquee />
       </section>
 

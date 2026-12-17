@@ -5,8 +5,8 @@ import diary from "@/assets/barber/diary.webp";
 import mDiary from "@/assets/barber/m-diary.webp";
 import shop from "@/assets/photo/barbershop.webp";
 
-function Head({ icon, title, tag }: { icon: React.ReactNode; title: string; tag?: string }) {
-  return <div className="wg-head"><span className="wg-chip">{icon}</span><b>{title}</b>{tag && <em className="wg-pill">{tag}</em>}</div>;
+function Head({ icon, title, tag }: { icon?: React.ReactNode; title: string; tag?: string }) {
+  return <div className="wg-head">{icon && <span className="wg-chip">{icon}</span>}<b>{title}</b>{tag && <em className="wg-pill">{tag}</em>}</div>;
 }
 
 /** Shared construction: shell (48) > frame (36) > panel (20) > control (12). Outer radius = inner radius + inset. */
@@ -20,9 +20,10 @@ export function HumanTrust() {
             <div className="cx-frame cx-human__frame">
               <img src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" />
             </div>
+            <div className="cx-human__fg" aria-hidden="true"><img src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" /></div>
           </div>
           <div className="cx-panel cx-human__card cx-human__card--a" aria-hidden="true">
-            <Head icon={<ShieldCheck size={16} />} title="Before it goes live" />
+            <Head title="Before it goes live" />
             <ul className="wg-list wg-list--check">
               <li className="is-done"><i><Check size={12} /></i><div><b>Copy</b></div><em className="wg-pill wg-pill--ok">Approved</em></li>
               <li className="is-done"><i><Check size={12} /></i><div><b>Design</b></div><em className="wg-pill wg-pill--ok">Approved</em></li>
@@ -30,7 +31,7 @@ export function HumanTrust() {
             </ul>
           </div>
           <div className="cx-panel cx-human__card cx-human__card--b" aria-hidden="true">
-            <Head icon={<MessageSquare size={16} />} title="Update" />
+            <Head title="Update" />
             <p>Opening hours are changed on the site. Anything else this week?</p>
             <span className="wg-meta">Replied in plain English</span>
           </div>
