@@ -5,6 +5,12 @@
 const BASE_URL = "https://onesimplesite.co.uk";
 const MUTED = "#8A938E";
 
+// Email-safe stacks: each resolves to a good native face on Apple, Windows, Android and Outlook, so nothing depends on a web font loading.
+// Body uses the platform UI face (San Francisco, Segoe UI, Roboto); headlines use Helvetica Neue / Arial in bold; labels use a system monospace.
+export const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Helvetica,Arial,sans-serif";
+export const HEAD = "'Helvetica Neue',Helvetica,'Arial Nova',Arial,sans-serif";
+export const MONO = "'SF Mono',SFMono-Regular,ui-monospace,Menlo,Consolas,'Liberation Mono','Courier New',monospace";
+
 const TEAM = [
   { name: "Farhan", email: "Farhan@onesimplesite.co.uk" },
   { name: "Matthew", email: "Matthew@onesimplesite.co.uk" },
@@ -28,26 +34,26 @@ export const esc = (text: string | undefined | null): string =>
     .replace(/\n/g, "<br>");
 
 export const shellOpen = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head>
-<body style="margin:0;padding:0;background:#080C0B;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#EFEBE3;">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>body,table,td,div,p,a{font-family:${SANS};-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;} .hd{font-family:${HEAD};} .mono{font-family:${MONO};}</style><!--[if mso]><style>body,table,td,div,p,a{font-family:Arial,sans-serif !important;}</style><![endif]--></head>
+<body style="margin:0;padding:0;background:#080C0B;font-family:${SANS};color:#EFEBE3;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#080C0B;"><tr><td align="center" style="padding:48px 24px;">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">`;
 
 export const shellClose = `</table></td></tr></table></body></html>`;
 
 export const title = (text: string, size = 40) =>
-  `<tr><td style="font-size:${size}px;line-height:1.05;font-weight:700;letter-spacing:-1.5px;text-transform:uppercase;padding-bottom:24px;">${text}</td></tr>`;
+  `<tr><td class="hd" style="font-family:${HEAD};font-size:${size}px;line-height:1.05;font-weight:700;letter-spacing:-1.5px;text-transform:uppercase;padding-bottom:24px;">${text}</td></tr>`;
 
 export const lead = (html: string) =>
   `<tr><td style="font-size:17px;line-height:1.6;color:#C9CBC6;padding-bottom:32px;">${html}</td></tr>`;
 
 /** A labelled value. `value` must already be escaped HTML. */
 export const row = (label: string, value: string) =>
-  `<tr><td style="padding:14px 0;border-top:1px solid #26322D;"><div style="font:12px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase;color:#4FD9A0;margin-bottom:4px;">${label}</div><div style="font-size:17px;line-height:1.45;color:#EFEBE3;">${value}</div></td></tr>`;
+  `<tr><td style="padding:14px 0;border-top:1px solid #26322D;"><div style="font:12px ${MONO};letter-spacing:1px;text-transform:uppercase;color:#4FD9A0;margin-bottom:4px;">${label}</div><div style="font-size:17px;line-height:1.45;color:#EFEBE3;">${value}</div></td></tr>`;
 
 /** Group heading used between blocks of rows. */
 export const section = (text: string) =>
-  `<tr><td style="padding:36px 0 12px;font:13px 'Courier New',monospace;letter-spacing:2px;text-transform:uppercase;color:#EFEBE3;">${text}</td></tr>`;
+  `<tr><td style="padding:36px 0 12px;font:13px ${MONO};letter-spacing:2px;text-transform:uppercase;color:#EFEBE3;">${text}</td></tr>`;
 
 export const link = (href: string, text: string) =>
   `<a href="${esc(href)}" style="color:#4FD9A0;">${esc(text)}</a>`;
@@ -74,6 +80,6 @@ const CARDS = [
 
 /** A marketing block of real product snapshots for customer-facing emails. */
 export const showcase = () => {
-  const card = (c: (typeof CARDS)[number]) => `<tr><td style="padding:0 0 16px;"><table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#0E1512;border:1px solid #26322D;border-radius:18px;"><tr><td style="padding:0;"><a href="${BASE_URL}${c.href}"><img src="${BASE_URL}/email/${c.img}" width="518" alt="${esc(c.alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:17px 17px 0 0;"></a></td></tr><tr><td style="padding:20px 22px 24px;"><div style="font:12px 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase;color:#4FD9A0;margin-bottom:8px;">${c.kicker}</div><div style="font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.5px;color:#EFEBE3;margin-bottom:8px;">${c.head}</div><div style="font-size:15px;line-height:1.55;color:#AEB3AE;margin-bottom:14px;">${c.body}</div><a href="${BASE_URL}${c.href}" style="font-size:15px;font-weight:700;color:#4FD9A0;text-decoration:none;">${c.cta} &rarr;</a></td></tr></table></td></tr>`;
+  const card = (c: (typeof CARDS)[number]) => `<tr><td style="padding:0 0 16px;"><table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#0E1512;border:1px solid #26322D;border-radius:18px;"><tr><td style="padding:0;"><a href="${BASE_URL}${c.href}"><img src="${BASE_URL}/email/${c.img}" width="518" alt="${esc(c.alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:17px 17px 0 0;"></a></td></tr><tr><td style="padding:20px 22px 24px;"><div style="font:12px ${MONO};letter-spacing:1px;text-transform:uppercase;color:#4FD9A0;margin-bottom:8px;">${c.kicker}</div><div class="hd" style="font-family:${HEAD};font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.5px;color:#EFEBE3;margin-bottom:8px;">${c.head}</div><div style="font-size:15px;line-height:1.55;color:#AEB3AE;margin-bottom:14px;">${c.body}</div><a href="${BASE_URL}${c.href}" style="font-size:15px;font-weight:700;color:#4FD9A0;text-decoration:none;">${c.cta} &rarr;</a></td></tr></table></td></tr>`;
   return `${section("While you wait: what we build")}${CARDS.map(card).join("")}<tr><td style="padding:4px 0 8px;"><a href="${BASE_URL}/work" style="display:inline-block;border:1px solid #3a4a43;color:#EFEBE3;font-size:15px;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:999px;">See our work</a></td></tr>`;
 };
