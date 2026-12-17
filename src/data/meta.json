@@ -185,5 +185,9 @@
   "/solutions/business-systems": {
     "title": "Custom CRM & Business Systems for Service Firms | OneSimpleSite",
     "description": "A custom CRM, jobs, quotes, invoices and online booking built around how your service business runs. Quoted in writing, shown before it goes live."
+  },
+  "/domains": {
+    "title": "Domain Setup for Small Businesses UK | OneSimpleSite",
+    "description": "Choose, register or connect a business domain, keep email working and point it at the right website. One standard-priced domain and SSL are included with Hosting & Care."
   }
 }

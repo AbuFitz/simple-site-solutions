@@ -43,6 +43,7 @@ const IonosSupport = lazy(() => import("./pages/PlatformSupport").then((m) => ({
 const Demo = lazy(() => import("./pages/Demo"));
 const Partners = lazy(() => import("./pages/Partners"));
 const Pricing = lazy(() => import("./pages/Pricing"));
+const Domains = lazy(() => import("./pages/Domains"));
 const DevTemplate = import.meta.env.DEV ? lazy(() => import("./pages/DevTemplate")) : null;
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -102,6 +103,7 @@ const App = () => {
           <Route path="/partners" element={<Partners />} />
           <Route path="/integrations" element={<Navigate to="/solutions/barbers-salons" replace />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/domains" element={<Domains />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/preview" element={<Preview />} />
           <Route path="/guides" element={<GuidesHub />} />

@@ -14,6 +14,7 @@ export const PRODUCT = [
   { href: "/solutions/barbers-salons", label: "Barbers and salons", note: "Online booking, diary and customer list built for the chair", icon: "cal" },
   { href: "/solutions/commerce", label: "Online stores", note: "OneSimpleCommerce: your own store and dashboard", icon: "bag" },
   { href: "/packages", label: "Websites", note: "Fixed-price sites from £189", icon: "globe" },
+  { href: "/domains", label: "Domains", note: "Choose, connect and keep control of your name", icon: "boxes" },
   { href: "/solutions/garages", label: "Garages and mechanics", note: "Jobs, invoices and live tracking. Coming soon", icon: "wrench" },
 ] as const;
 const LINKS = [{ href: "/work", label: "Work" }, { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/contact", label: "Contact" }] as const;

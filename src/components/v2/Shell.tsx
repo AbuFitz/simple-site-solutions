@@ -137,6 +137,7 @@ export function Foot() {
               <li><Link to="/preview">Free site preview</Link></li>
               <li><Link to="/demo">Booking demo</Link></li>
               <li><Link to="/integrations">Integrations</Link></li>
+              <li><Link to="/domains">Domains &amp; email</Link></li>
             </ul>
           </nav>
           <nav aria-label="Work and guides">
@@ -148,6 +149,7 @@ export function Foot() {
               <li><Link to="/guides">Guides</Link></li>
               <li><Link to="/guides/wix-or-web-designer">Wix or a web designer?</Link></li>
               <li><Link to="/guides/wordpress-or-web-designer">WordPress or a web designer?</Link></li>
+              <li><Link to="/guides/how-to-choose-a-domain-name">How to choose a domain</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
             </ul>
           </nav>

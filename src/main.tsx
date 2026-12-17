@@ -19,6 +19,7 @@ import "./styles/oss-inner.css";
 import "./styles/oss-commerce.css";
 import "./styles/v2.css";
 import "./styles/nav.css";
+import "./styles/content-showcases.css";
 
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
