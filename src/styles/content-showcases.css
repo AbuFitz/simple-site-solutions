@@ -576,3 +576,55 @@ html[data-theme="dark"] .cx-cmp__copy h2 { color: #7ee2b8; } html[data-theme="da
   .v2 .dmh__tld { flex: none; font-size: 20px; }
   .v2 .dmh__bar button { flex: 1 1 100%; }
 }
+
+/* Domains: choose -> details -> sent, all inside the results card */
+.dmh__steps { list-style: none; margin: 0 0 22px; padding: 0; display: flex; gap: 8px; }
+.dmh__steps li { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: #eef1ec; font: 600 13.5px var(--f); color: #6a736c; transition: background .4s, color .4s; border: 0; margin: 0; animation: none; grid-template-columns: none; }
+.dmh__steps li span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; font-size: 12px; flex: none; }
+.dmh__steps li.is-on { background: #0b0f0d; color: #fff; } .dmh__steps li.is-on span { background: #4fd39a; color: #0b0f0d; }
+.dmh__steps li.is-done { background: #dff3e8; color: #17684a; } .dmh__steps li.is-done span { background: #17684a; color: #fff; }
+.dmh__pane { animation: dmh-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.dmh__res .dmh__pick { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: 600 14px var(--f); color: #fff; background: #0b0f0d; padding: 10px 16px; border-radius: 999px; transition: transform .2s; } .dmh__pick:hover { transform: translateY(-1px); }
+.dmh__chosen { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding: 18px 22px; border-radius: 20px; background: #eef1ec; margin-bottom: 20px; }
+.dmh__chosen span { font: 600 12px var(--fm, var(--f)); letter-spacing: .08em; text-transform: uppercase; color: #6a736c; } .dmh__chosen b { font: 600 clamp(22px, 3vw, 30px) var(--f); letter-spacing: -.03em; } .dmh__chosen button { margin-left: auto; border: 0; background: none; font: 600 14px var(--f); color: #17684a; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.dmh__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dmh__fields label { display: grid; gap: 7px; font: 600 14px var(--f); color: #0b0f0d; } .dmh__fields label:nth-child(n+3) { grid-column: 1 / -1; } .dmh__fields i { font-style: normal; font-weight: 400; color: #6a736c; }
+.dmh__fields input, .dmh__fields textarea { font: 500 17px var(--f); color: #0b0f0d; background: #fff; border: 1.5px solid rgba(11,15,13,.18); border-radius: 16px; padding: 15px 16px; width: 100%; outline: 0; resize: vertical; transition: border-color .2s, box-shadow .2s; }
+.dmh__fields input:focus, .dmh__fields textarea:focus { border-color: #21825d; box-shadow: 0 0 0 4px rgba(79,211,154,.35); } .dmh__fields [aria-invalid="true"] { border-color: #b3402f; }
+.dmh__fields small { font: 500 13px var(--f); color: #b3402f; } .dmh__err { color: #b3402f !important; font-weight: 600 !important; }
+.dmh__next { margin: 22px 0 6px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.dmh__next li { display: flex; gap: 12px; align-items: center; padding: 0; border: 0; margin: 0; animation: none; grid-template-columns: none; font: 500 15px/1.4 var(--f); color: #2c322e; } .dmh__next b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #dff3e8; color: #17684a; font-size: 13px; }
+.dmh__res .dmh__go { width: 100%; margin-top: 18px; min-height: 64px; border: 0; border-radius: 999px; background: #0b0f0d; color: #fff; font: 600 18px var(--f); cursor: pointer; transition: transform .2s, opacity .2s; } .dmh__go:hover:not(:disabled) { transform: translateY(-1px); } .dmh__go:disabled { opacity: .5; cursor: default; }
+.dmh__done { text-align: center; display: grid; justify-items: center; gap: 6px; padding: 10px 0 6px; } .dmh__done h2 { font: 600 clamp(22px, 3vw, 30px) var(--f); color: #0b0f0d; margin: 8px 0 0; } .dmh__done p { max-width: 46ch; font-size: 15.5px; line-height: 1.55; }
+.dmh__tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #4fd39a; color: #0b0f0d; animation: dmh-pop .6s cubic-bezier(.2,1.4,.3,1) both; } @keyframes dmh-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.dmh__acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.dmh__acts a, .dmh__acts button { font: 600 14.5px var(--f); padding: 12px 20px; border-radius: 999px; border: 1.5px solid rgba(11,15,13,.18); background: #fff; color: #0b0f0d; cursor: pointer; text-decoration: none; }
+.dmh__acts a { background: #0b0f0d; color: #fff; border-color: #0b0f0d; }
+@media (max-width: 560px) { .dmh__fields { grid-template-columns: 1fr; } .dmh__fields label:nth-child(n+3) { grid-column: auto; } .dmh__steps li { padding: 8px; font-size: 12px; justify-content: center; } .dmh__steps li span { display: none; } .dmh__res li .dmh__pick { grid-column: 1 / -1; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .dmh__pane, .dmh__tick { animation: none; } }
+.dmh__form .dmh__next { margin-top: 30px; }
+
+/* Domains flow v2: lives on the gradient stage, same big pill as the search */
+.dmh__flow { gap: 22px; justify-items: center; text-align: center; }
+.dmh__fhead { display: inline-flex; align-items: center; gap: 14px; padding: 10px 12px 10px 22px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); animation: dmh-in .5s cubic-bezier(.2,.8,.2,1) both; }
+.dmh__fdom { font: 600 clamp(18px, 2.4vw, 24px) var(--f); letter-spacing: -.03em; color: #fff; }
+.dmh__fhead button { border: 0; border-radius: 999px; padding: 8px 14px; background: rgba(255,255,255,.18); color: #fff; font: 600 13px var(--f); cursor: pointer; }
+.dmh__prog { display: flex; gap: 8px; width: min(320px, 70%); } .dmh__prog i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); transition: background .5s; } .dmh__prog i.is-on { background: #4fd39a; }
+.dmh__fpane { width: 100%; display: grid; gap: 18px; justify-items: center; animation: dmh-slide .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes dmh-slide { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.dmh__fpane h2 { margin: 0; font: 600 clamp(30px, 4.6vw, 56px)/1.05 var(--f); letter-spacing: -.045em; color: #fff; text-wrap: balance; }
+.dmh__fpane .dmh__bar { width: 100%; }
+.dmh__ferr { margin: 0; padding: 8px 16px; border-radius: 999px; background: rgba(179,64,47,.85); color: #fff; font: 600 14px var(--f); }
+.dmh__fback { border: 0; background: none; color: rgba(255,255,255,.8); font: 600 14.5px var(--f); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.dmh__sum { width: 100%; margin: 0; display: grid; gap: 10px; text-align: left; }
+.dmh__sum div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 18px 24px; border-radius: 24px; background: #fff; color: #0b0f0d; }
+.dmh__sum dt { font: 600 12px var(--fm, var(--f)); letter-spacing: .08em; text-transform: uppercase; color: #6a736c; } .dmh__sum dd { margin: 0; font: 600 clamp(17px, 2vw, 21px) var(--f); letter-spacing: -.02em; overflow-wrap: anywhere; text-align: right; }
+.dmh__flow .dmh__next { width: 100%; margin: 4px 0 0; text-align: left; }
+.dmh__flow .dmh__next li { padding: 14px 20px; border-radius: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; }
+.dmh__flow .dmh__next b { background: #4fd39a; color: #0b0f0d; }
+.dmh__send { width: 100%; min-height: 72px; border: 0; border-radius: 999px; background: #fff; color: #0b0f0d; font: 600 20px var(--f); cursor: pointer; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); transition: transform .2s, box-shadow .2s; } .dmh__send:hover:not(:disabled) { transform: translateY(-2px); } .dmh__send:disabled { opacity: .6; cursor: default; }
+.dmh__fdone p { margin: 0; max-width: 46ch; font: 400 17px/1.55 var(--f); color: rgba(255,255,255,.9); }
+.dmh__fdone .dmh__tick { width: 72px; height: 72px; box-shadow: 0 0 0 10px rgba(79,211,154,.25); }
+.dmh__fdone .dmh__acts a { background: #fff; color: #0b0f0d; border-color: #fff; } .dmh__fdone .dmh__acts button { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); }
+@media (max-width: 560px) { .dmh__fhead { padding-left: 16px; } .dmh__sum div { padding: 14px 18px; } }
+@media (prefers-reduced-motion: reduce) { .dmh__fpane, .dmh__fhead { animation: none; } }

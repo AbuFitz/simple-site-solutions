@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Globe, Mail, ShieldCheck } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
@@ -28,6 +28,46 @@ function DomainFinder() {
   const [state, setState] = useState<"idle" | "busy" | "done" | "fail">("idle");
   const [results, setResults] = useState<Result[]>([]);
   const [searched, setSearched] = useState("");
+  const [pick, setPick] = useState<string | null>(null);
+  const [step, setStep] = useState<0 | 1 | 2 | 3 | "sent">(0);
+  const [form, setForm] = useState({ name: "", email: "", phone: "", note: "" });
+  const [errs, setErrs] = useState<Record<string, string>>({});
+  const [send, setSend] = useState<"idle" | "sending" | "failed">("idle");
+  const [failMsg, setFailMsg] = useState("");
+  const resRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (pick) resRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [pick, step]);
+  const choose = (d: string) => { setPick(d); setStep(0); setErrs({}); setSend("idle"); };
+  const back = () => { setPick(null); setSend("idle"); };
+  const FLOW = [
+    { q: "What should we call you?", key: "name" as const, type: "text", ph: "Your name", ac: "name" },
+    { q: "Where do we reply?", key: "email" as const, type: "email", ph: "you@yourbusiness.co.uk", ac: "email" },
+    { q: "Best number? Optional.", key: "phone" as const, type: "tel", ph: "07…", ac: "tel" },
+  ];
+  const advance = (e: FormEvent) => {
+    e.preventDefault();
+    if (typeof step !== "number" || step > 2) return;
+    const f = FLOW[step];
+    if (f.key === "name" && form.name.trim().length < 2) return setErrs({ name: "Pop your name in so we know who to reply to" });
+    if (f.key === "email" && !/^\S+@\S+\.\S+$/.test(form.email.trim())) return setErrs({ email: "That email does not look right yet" });
+    setErrs({}); setStep((step + 1) as 1 | 2 | 3);
+  };
+  const setF = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const submitDetails = async () => {
+    const honey = "";
+    setSend("sending");
+    const message = `Domain request: ${pick}\nWanted: register it and connect it to my website\n${form.phone.trim() ? `Phone: ${form.phone.trim()}\n` : ""}${form.note.trim() ? `\nNote: ${form.note.trim()}` : ""}`.slice(0, 2000);
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.name.trim(), email: form.email.trim(), message, company_site: honey }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { setStep("sent"); setSend("idle"); return; }
+      if (r.status === 400 && j.fields) { setErrs(j.fields); setStep(j.fields.email ? 1 : 0); }
+      setFailMsg(r.status === 429 ? "Too many attempts. Please wait a few minutes and try again." : j.error || "We could not send that.");
+      setSend("failed");
+    } catch {
+      setFailMsg("We could not reach the server. Check your connection and try again.");
+      setSend("failed");
+    }
+  };
   const query = name.trim().toLowerCase().replace(/\.[a-z.]+$/, "").replace(/[^a-z0-9-]/g, "");
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -44,6 +84,55 @@ function DomainFinder() {
       setState("fail");
     }
   };
+  if (pick) {
+    const n = typeof step === "number" ? step : 3;
+    const f = n < 3 ? FLOW[n] : null;
+    return (
+      <div className="dmh__finder dmh__flow" id="finder" ref={resRef}>
+        <div className="dmh__fhead">
+          <span className="dmh__fdom">{pick}</span>
+          {step !== "sent" && <button type="button" onClick={back}>Change</button>}
+        </div>
+        {step !== "sent" && <div className="dmh__prog" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i key={i} className={i <= n ? "is-on" : ""} />)}</div>}
+        {step === "sent" ? (
+          <div className="dmh__fpane dmh__fdone" key="sent" aria-live="polite">
+            <div className="dmh__tick"><Check size={26} aria-hidden="true" /></div>
+            <h2>Request sent.</h2>
+            <p>A copy is on its way to {form.email.trim()}. We will confirm the details with you before anything is registered.</p>
+            <div className="dmh__acts"><Link to="/pricing">See Hosting &amp; Care</Link><button type="button" onClick={() => { setPick(null); setStep(0); setForm({ name: "", email: "", phone: "", note: "" }); }}>Check another name</button></div>
+          </div>
+        ) : f ? (
+          <form className="dmh__fpane" key={"q" + n} onSubmit={advance} noValidate>
+            <h2>{f.q}</h2>
+            <div className="dmh__bar">
+              <input autoFocus type={f.type} autoComplete={f.ac} aria-label={f.q} value={form[f.key]} onChange={setF(f.key)} placeholder={f.ph} aria-invalid={Boolean(errs[f.key])} />
+              <button type="submit">{f.key === "phone" && !form.phone.trim() ? "Skip" : "Next"}</button>
+            </div>
+            {errs[f.key] && <p className="dmh__ferr" role="alert">{errs[f.key]}</p>}
+            {n > 0 && <button type="button" className="dmh__fback" onClick={() => setStep((n - 1) as 0 | 1)}>Back</button>}
+          </form>
+        ) : (
+          <div className="dmh__fpane" key="review">
+            <h2>Looks right?</h2>
+            <dl className="dmh__sum">
+              <div><dt>Domain</dt><dd>{pick}</dd></div>
+              <div><dt>Name</dt><dd>{form.name.trim()}</dd></div>
+              <div><dt>Reply to</dt><dd>{form.email.trim()}</dd></div>
+              {form.phone.trim() && <div><dt>Phone</dt><dd>{form.phone.trim()}</dd></div>}
+            </dl>
+            <ul className="dmh__next">
+              <li><b>1</b>We check the name and your details by email.</li>
+              <li><b>2</b>You confirm the order and who it is registered to.</li>
+              <li><b>3</b>We register it and connect it to your site.</li>
+            </ul>
+            {send === "failed" && <p className="dmh__ferr" role="alert">{failMsg}</p>}
+            <button type="button" className="dmh__send" disabled={send === "sending"} onClick={() => void submitDetails()}>{send === "sending" ? "Sending" : "Send request"}</button>
+            <button type="button" className="dmh__fback" onClick={() => setStep(2)}>Back</button>
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="dmh__finder" id="finder">
       <form className="dmh__bar" onSubmit={submit} aria-label="Domain search">
@@ -56,18 +145,20 @@ function DomainFinder() {
         {ENDINGS.map((t) => <button key={t} type="button" className={t === tld ? "is-on" : ""} aria-pressed={t === tld} onClick={() => setTld(t)}>{t}</button>)}
       </div>
       {state === "done" && (
-        <div className="dmh__res" aria-live="polite">
-          <h2>Results for <b>{searched}</b></h2>
-          <ul>
-            {results.map((x, i) => (
-              <li key={x.domain} className={i === 0 ? "is-top" : ""} style={{ animationDelay: i * 60 + "ms" }}>
-                <span className="dmh__dom">{x.domain}</span>
-                <em className={x.available ? "is-yes" : "is-no"}>{x.available ? "Available" : "Taken"}</em>
-                {x.available ? <Link to={`/contact?topic=domain&name=${encodeURIComponent(x.domain)}`}>Ask us to set it up <ArrowRight size={14} aria-hidden="true" /></Link> : <span className="dmh__na">Try another ending</span>}
-              </li>
-            ))}
-          </ul>
-          <p>Prices are confirmed with you before anything is registered.</p>
+        <div className="dmh__res" aria-live="polite" ref={resRef}>
+          <div className="dmh__pane" key="pick">
+            <h2>Results for <b>{searched}</b></h2>
+            <ul>
+              {results.map((x, i) => (
+                <li key={x.domain} className={i === 0 ? "is-top" : ""} style={{ animationDelay: i * 60 + "ms" }}>
+                  <span className="dmh__dom">{x.domain}</span>
+                  <em className={x.available ? "is-yes" : "is-no"}>{x.available ? "Available" : "Taken"}</em>
+                  {x.available ? <button type="button" className="dmh__pick" onClick={() => choose(x.domain)}>Choose this one <ArrowRight size={14} aria-hidden="true" /></button> : <span className="dmh__na">Try another ending</span>}
+                </li>
+              ))}
+            </ul>
+            <p>Nothing is registered or charged until you have confirmed the details with us.</p>
+          </div>
         </div>
       )}
       {state === "fail" && <div className="dmh__res" aria-live="polite"><p>We could not check that just now. <Link to={`/contact?topic=domain&name=${encodeURIComponent(query)}`}>Send it over and we will check it for you.</Link></p></div>}
