@@ -1,10 +1,11 @@
+/// <reference types="node" />
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 // Guards the SEO acceptance criterion: every indexable route's first-response HTML has real text,
 // exactly one H1 and crawlable links. Runs against the last build (npm run build).
-const dist = join(__dirname, "../../dist");
+const dist = join(process.cwd(), "dist");
 const sitemap = existsSync(join(dist, "sitemap.xml")) ? readFileSync(join(dist, "sitemap.xml"), "utf8") : "";
 const routes = [...sitemap.matchAll(/<loc>https:\/\/onesimplesite\.co\.uk([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 
