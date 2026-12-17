@@ -282,7 +282,6 @@ export function PricePanel({ eyebrow, title, lede, cta, plan, prices, points, fo
           </div>
           <div className="pnl__c">
             <div className="pnl__in">
-              <span className="pnl__tag">{plan}</span>
               {prices.some((x) => x.label) ? (
                 <div className="pnl__rows">{prices.map((x) => <div key={x.per}><span><strong>{x.label}</strong>{x.note && <em>{x.note}</em>}</span><span><b>{x.amount}</b><small>{x.per}</small></span></div>)}</div>
               ) : (

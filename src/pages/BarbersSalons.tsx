@@ -4,6 +4,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, Faq, faqJsonLd, PricePanel, Reveal } from "@/components/v2/ui";
 import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
+import { StepsRow } from "@/components/v2/StepsRow";
 import { StickyStack } from "@/components/v2/StickyStack";
 import shopPhoto from "@/assets/photo/barbershop.webp";
 import clientPhoto from "@/assets/photo/barber-client.webp";
@@ -98,18 +99,8 @@ export default function BarbersSalons() {
         </div>
       </section>
 
-      <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap sdl">
-          <div className="sdl__h">
-            <h2 className="h-title">Switching without a gap in your diary.</h2>
-          </div>
-          <ol className="hiw__steps">
-            {[["Check what exports", "Customers, services and future bookings."], ["Build and import", "Your services, prices and team, with customers brought across."], ["Switch the link", "Your bio points to the new page. Old bookings are honoured."]].map(([t, d], i) => (
-              <li key={t}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><h3>{t}</h3><p>{d}</p></div></li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <StepsRow eyebrow="Switching" title="Switching without a gap in your diary." steps={[["Check what exports", "Customers, services and future bookings."], ["Build and import", "Your services, prices and team, with customers brought across."], ["Switch the link", "Your bio points to the new page. Old bookings are honoured."]]} />
+
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap sdl">

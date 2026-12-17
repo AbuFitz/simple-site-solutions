@@ -6,6 +6,7 @@ import { Seo, breadcrumb } from "@/components/seo/Seo";
 import imgA from "@/assets/guides/squarespace-or-web-designer.webp";
 import imgB from "@/assets/photo/desk.webp";
 import imgC from "@/assets/guides/diy-website-builder-or-web-designer.webp";
+import { StepsRow } from "@/components/v2/StepsRow";
 import { CtaBlock, Faq, faqJsonLd } from "@/components/v2/ui";
 
 const FAQ = [
@@ -118,7 +119,8 @@ export default function Domains() {
           </div>
         </div>
       </section>
-      <section className="v-sec" style={{ paddingTop: 0 }}><div className="v-wrap v-split"><div><p className="v-eyebrow">Keep what works</p><h2 className="h-title">Already own the domain? It can stay where it is.</h2><p className="v-lede">A new website rarely needs a rushed transfer. We can point the existing domain at the new site, preserve the records your email uses and switch over only after the site is checked.</p></div><ol className="domain-steps"><li><span>01</span><b>Record the current settings</b><p>We note the live site and email records first.</p></li><li><span>02</span><b>Connect a private preview</b><p>You approve the site before the domain changes.</p></li><li><span>03</span><b>Switch and test</b><p>Website, forms, SSL and email are checked after launch.</p></li></ol></div></section>
+      <StepsRow eyebrow="Keep what works" title="Already own the domain? It can stay where it is." lede="A new website rarely needs a rushed transfer. We point the existing domain at the new site, keep the records your email uses and switch over only after the site is checked." steps={[["Record the settings", "We note the live site and email records first."], ["Preview privately", "You approve the site before the domain changes."], ["Switch and test", "Website, forms, SSL and email are checked after launch."]]} />
+
       <section className="v-sec" style={{ paddingTop: 0 }}><div className="v-wrap sdl"><div className="sdl__h"><p className="v-eyebrow">Straight answers</p><h2 className="h-title">Domain questions.</h2></div><Faq items={FAQ} /></div></section>
       <CtaBlock title="Have a name in mind?" lede="Send it over. We will check the sensible options and tell you what is available before anything is registered." primary={{ to: "/contact?topic=domain", label: "Check my domain idea" }} secondary={{ to: "/guides/how-to-choose-a-domain-name", label: "Read the guide" }} />
     </Layout>
