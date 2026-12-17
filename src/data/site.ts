@@ -8,8 +8,8 @@ export const SITE = {
   url: "https://onesimplesite.co.uk",
   /** PROVISIONAL: the address used by the existing forms and footer. Confirm the mailbox is monitored. */
   email: "hello@onesimplesite.co.uk",
-  /** Business phone number. Leave empty until the real number is confirmed; the contact page hides the row while empty. */
-  phone: "" as string,
+  /** Business phone number, supplied by the owner. The contact page hides the row if this is ever emptied. */
+  phone: "07732 420976" as string,
   country: "United Kingdom",
 } as const;
 

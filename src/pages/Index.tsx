@@ -27,6 +27,7 @@ const org = {
   name: "OneSimpleSite",
   url: SITE.url,
   email: SITE.email,
+  telephone: "+447732420976",
   description: "A booking system and CRM for barbers and salons, online stores, garage job software and fixed-price websites for UK small businesses.",
   areaServed: "GB",
   sameAs: SOCIAL.map((s) => s.url),

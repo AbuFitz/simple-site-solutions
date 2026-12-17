@@ -119,7 +119,7 @@ export function Foot() {
           <div>
             <Link to="/" className="v-logo"><img className="wm wm--d" src="/brand/onesimplesite-wordmark-dark.svg" alt="OneSimpleSite" width={114} height={22} /><img className="wm wm--l" src="/brand/onesimplesite-wordmark-light.svg" alt="" width={114} height={22} /></Link>
             <p className="v-mut" style={{ marginTop: 14, maxWidth: "34ch", fontSize: 15 }}>A booking system for barbers and salons, online stores, job software for garages and fixed-price websites.</p>
-            <p style={{ marginTop: 14 }}><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <p style={{ marginTop: 14 }}><a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.phone && <><br /><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></>}</p>
             <ul className="v-soc" aria-label="Social">{SOCIAL.map((n) => <li key={n.id}><a href={n.url} target="_blank" rel="noopener noreferrer me" aria-label={n.label}><SocialIcon id={n.id} /><span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
           </div>
           <nav aria-label="Solutions">
