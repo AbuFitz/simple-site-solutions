@@ -267,4 +267,43 @@ html[data-theme="light"] .sid-panel, html[data-theme="light"] .sid-ov { --sid-so
 .sid-in textarea::placeholder { color: var(--sid-solid-mute); }
 .sid-in button { background: var(--sid-solid-ink); color: var(--sid-solid); }
 .sid-in button:disabled { opacity: .28; }
-html[data-theme="light"] .sid-in, html[data-theme="light"] .sid-in:focus-within { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+
+
+/* ===== Sid surface: near-black with a slow tonal drift, inverted to near-white on the light theme ===== */
+.sid-bg, .sid-card { background: #050606; }
+.sid-bg::after { background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.05), transparent 60%), linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.35)); }
+.sid-card { box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset, 0 50px 100px -30px rgba(0,0,0,.7); }
+.sid-card::after { background: none; }
+html[data-theme="light"] .sid-bg, html[data-theme="light"] .sid-card { background: #ffffff; }
+html[data-theme="light"] .sid-bg::after { background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.7), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,.04)); }
+html[data-theme="light"] .sid-card { color: #0b0f0d; box-shadow: 0 0 0 1px rgba(0,0,0,.1) inset, 0 40px 80px -30px rgba(0,0,0,.35); }
+html[data-theme="light"] .sid-card .sid-intro h2 { color: #0b0f0d; }
+html[data-theme="light"] .sid-sub, html[data-theme="light"] .sid-phead__t p:last-child, html[data-theme="light"] .sid-note { color: rgba(11,15,13,.6); }
+html[data-theme="light"] .sid-m--assistant p, html[data-theme="light"] .sid-m--assistant p.is-err { color: #0b0f0d; }
+html[data-theme="light"] .sid-m--assistant p.is-err { color: #b3362a; }
+html[data-theme="light"] .sid-typing i { background: rgba(11,15,13,.6); }
+html[data-theme="light"] .sid-x, html[data-theme="light"] .sid-reset, html[data-theme="light"] .sid-ic { border-color: rgba(0,0,0,.14); background: rgba(0,0,0,.05); color: #0b0f0d; }
+html[data-theme="light"] .sid-x:hover, html[data-theme="light"] .sid-reset:hover { background: rgba(0,0,0,.1); }
+
+/* Link and suggestion chips: reflective glass instead of solid white. */
+.sid-acts a, .sid-follow a, .sid-follow button, .sid-follow .is-person, .sid-follow.is-row button, .sid-chips button, .sid-talk {
+  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.06)); color: #fff; border: 1px solid rgba(255,255,255,.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.25), 0 8px 20px -12px rgba(0,0,0,.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+.sid-acts a:hover, .sid-follow a:hover, .sid-follow button:hover, .sid-chips button:hover, .sid-talk:hover { background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.1)); }
+html[data-theme="light"] .sid-acts a, html[data-theme="light"] .sid-follow a, html[data-theme="light"] .sid-follow button, html[data-theme="light"] .sid-follow .is-person, html[data-theme="light"] .sid-follow.is-row button, html[data-theme="light"] .sid-chips button, html[data-theme="light"] .sid-talk {
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(0,0,0,.05)); color: #0b0f0d; border: 1px solid rgba(0,0,0,.12);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.06), 0 8px 18px -12px rgba(0,0,0,.35);
+}
+html[data-theme="light"] .sid-follow.is-list { border-top-color: rgba(0,0,0,.12); }
+html[data-theme="light"] .sid-follow.is-list::before { color: rgba(11,15,13,.55); }
+html[data-theme="light"] .sid-follow.is-list button { color: #0b0f0d; border-bottom-color: rgba(0,0,0,.1); background: none; box-shadow: none; }
+html[data-theme="light"] .sid-follow.is-list button::after { border-color: rgba(11,15,13,.6); }
+
+/* The stray dark bar in the type box was the textarea's own scrollbar. */
+.sid-in textarea { overflow: hidden; scrollbar-width: none; caret-color: currentColor; }
+.sid-in textarea::-webkit-scrollbar { display: none; }
+/* "Try asking" rows stay plain rows, not glass chips. */
+.sid-follow.is-list button, html[data-theme="light"] .sid-follow.is-list button { background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-theme="light"] .sid-follow.is-list button { border-bottom-color: rgba(0,0,0,.1); }

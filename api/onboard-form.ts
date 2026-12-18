@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 import { z } from "zod";
-import { adminEmail, clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
+import { adminEmail, clientIp, json, oneLine, originAllowed, sourceNote } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
 import { getAddon, getPackage, hosting } from "../src/data/packages.js";
 import { button, foot as footBlock, lead, row, section, shellClose, shellOpen, title } from "./_lib/emailKit.js";
@@ -206,7 +206,7 @@ ${footBlock("Sent because you completed our client onboarding form.")}
 ${shellClose}`;
 }
 
-function adminEmailHtml(data: OnboardFormData): string {
+function adminEmailHtml(data: OnboardFormData, source = ""): string {
   const pkg = getPackageInfo(data.confirmedPackage);
   const timestamp = new Date().toLocaleString("en-GB", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/London" });
   const mail = (e: string) => `<a href="mailto:${escapeHtml(e)}" style="color:#4FD9A0;">${escapeHtml(e)}</a>`;
@@ -232,6 +232,7 @@ function adminEmailHtml(data: OnboardFormData): string {
   return `${shellOpen}
 ${title("New client", 36)}
 ${lead(`<span style="color:#EFEBE3;">${escapeHtml(data.contactName)}</span> from <span style="color:#EFEBE3;">${escapeHtml(data.businessName)}</span> has completed onboarding.`)}
+${rowIf("Came from", source ? escapeHtml(source) : "")}
 ${row("Package", `${pkg.name} (${pkg.price})`)}
 
 ${section("1 · Contact")}
@@ -357,7 +358,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       to: ADMIN_EMAIL,
       replyTo: data.email,
       subject: oneLine(`New Client: ${data.businessName} - ${pkg.name} (${pkg.price})`),
-      html: adminEmailHtml(data),
+      html: adminEmailHtml(data, sourceNote(req)),
     });
     if (admin.error) {
       console.error("Failed to send admin notification:", admin.error.message);

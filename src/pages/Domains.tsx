@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { sourceHeaders } from "@/lib/attribution";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Globe, Mail, ShieldCheck } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
@@ -57,7 +58,7 @@ function DomainFinder({ id = "finder" }: { id?: string }) {
     setSend("sending");
     const message = `Domain request: ${pick}\nWanted: register it and connect it to my website\n${form.phone.trim() ? `Phone: ${form.phone.trim()}\n` : ""}${form.note.trim() ? `\nNote: ${form.note.trim()}` : ""}`.slice(0, 2000);
     try {
-      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.name.trim(), email: form.email.trim(), message, company_site: honey }) });
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", ...sourceHeaders() }, body: JSON.stringify({ name: form.name.trim(), email: form.email.trim(), message, company_site: honey }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok) { setStep("sent"); setSend("idle"); return; }
       if (r.status === 400 && j.fields) { setErrs(j.fields); setStep(j.fields.email ? 1 : 0); }
@@ -74,7 +75,7 @@ function DomainFinder({ id = "finder" }: { id?: string }) {
     if (query.length < 2) return;
     setState("busy");
     try {
-      const r = await fetch("/api/domain-search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: query }) });
+      const r = await fetch("/api/domain-search", { method: "POST", headers: { "Content-Type": "application/json", ...sourceHeaders() }, body: JSON.stringify({ name: query }) });
       if (!r.ok) throw new Error(String(r.status));
       const d = (await r.json()) as { results: Result[] };
       setResults([...d.results].sort((a, b) => Number(b.domain.endsWith(tld)) - Number(a.domain.endsWith(tld))));

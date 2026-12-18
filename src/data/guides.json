@@ -47,10 +47,20 @@
         "Will someone check it on a phone, and does it show where I work?"
       ],
       "faq": [
-        { "q": "Is a website builder cheaper than a web designer?", "a": "Usually in cash terms, yes, at least at first. Add the hours you spend and any extras you end up buying, and the gap is often smaller than it looks." },
-        { "q": "Can I start on a builder and move to a designer later?", "a": "Yes. It is common. Keep your domain registered in your own name and keep copies of your text and photos, and moving later is much easier." }
+        {
+          "q": "Is a website builder cheaper than a web designer?",
+          "a": "Usually in cash terms, yes, at least at first. Add the hours you spend and any extras you end up buying, and the gap is often smaller than it looks."
+        },
+        {
+          "q": "Can I start on a builder and move to a designer later?",
+          "a": "Yes. It is common. Keep your domain registered in your own name and keep copies of your text and photos, and moving later is much easier."
+        }
       ],
-      "related": ["godaddy-website-builder-or-web-designer", "wix-or-web-designer", "wordpress-or-web-designer"]
+      "related": [
+        "godaddy-website-builder-or-web-designer",
+        "wix-or-web-designer",
+        "wordpress-or-web-designer"
+      ]
     },
     {
       "slug": "godaddy-website-builder-or-web-designer",
@@ -97,10 +107,20 @@
         "Who writes the text, and who checks it on a phone?"
       ],
       "faq": [
-        { "q": "Can I keep my GoDaddy domain if I use a web designer?", "a": "Yes. Your domain stays registered where it is. A designer builds the site and points the domain at it, and you keep control of the domain." },
-        { "q": "Is GoDaddy good for local SEO?", "a": "A builder can be set up well for local search, but it will not do it for you. The work is the same whoever builds the site: clear titles, a real map, your details written the same way everywhere, and fast mobile pages." }
+        {
+          "q": "Can I keep my GoDaddy domain if I use a web designer?",
+          "a": "Yes. Your domain stays registered where it is. A designer builds the site and points the domain at it, and you keep control of the domain."
+        },
+        {
+          "q": "Is GoDaddy good for local SEO?",
+          "a": "A builder can be set up well for local search, but it will not do it for you. The work is the same whoever builds the site: clear titles, a real map, your details written the same way everywhere, and fast mobile pages."
+        }
       ],
-      "related": ["one-com-website-builder-or-web-designer", "diy-website-builder-or-web-designer", "wix-or-web-designer"]
+      "related": [
+        "one-com-website-builder-or-web-designer",
+        "diy-website-builder-or-web-designer",
+        "wix-or-web-designer"
+      ]
     },
     {
       "slug": "one-com-website-builder-or-web-designer",
@@ -146,10 +166,20 @@
         "Do I want to build and maintain this myself?"
       ],
       "faq": [
-        { "q": "Is SimpleSite the same as One.com?", "a": "SimpleSite merged with One.com and its builder is now part of One.com. If you see both names, they refer to the same company." },
-        { "q": "Can I keep my One.com email if my site is built elsewhere?", "a": "Usually yes. Email and the website are separate services, so a site can be built elsewhere while your email stays where it is. Check your own plan to be sure." }
+        {
+          "q": "Is SimpleSite the same as One.com?",
+          "a": "SimpleSite merged with One.com and its builder is now part of One.com. If you see both names, they refer to the same company."
+        },
+        {
+          "q": "Can I keep my One.com email if my site is built elsewhere?",
+          "a": "Usually yes. Email and the website are separate services, so a site can be built elsewhere while your email stays where it is. Check your own plan to be sure."
+        }
       ],
-      "related": ["godaddy-website-builder-or-web-designer", "diy-website-builder-or-web-designer", "squarespace-or-web-designer"]
+      "related": [
+        "godaddy-website-builder-or-web-designer",
+        "diy-website-builder-or-web-designer",
+        "squarespace-or-web-designer"
+      ]
     },
     {
       "slug": "wix-or-web-designer",
@@ -195,10 +225,20 @@
         "Where will my text and pictures be saved if I leave?"
       ],
       "faq": [
-        { "q": "Can I use my own domain with Wix?", "a": "Paid plans are designed for connecting your own domain. Check which plan you need on Wix's own pricing page, as plans change." },
-        { "q": "Is a Wix site good enough for a tradesperson?", "a": "It can be, if it is set up properly: clear services, a phone number at the top, your area and a map. The tool matters less than the content and setup." }
+        {
+          "q": "Can I use my own domain with Wix?",
+          "a": "Paid plans are designed for connecting your own domain. Check which plan you need on Wix's own pricing page, as plans change."
+        },
+        {
+          "q": "Is a Wix site good enough for a tradesperson?",
+          "a": "It can be, if it is set up properly: clear services, a phone number at the top, your area and a map. The tool matters less than the content and setup."
+        }
       ],
-      "related": ["squarespace-or-web-designer", "diy-website-builder-or-web-designer", "godaddy-website-builder-or-web-designer"]
+      "related": [
+        "squarespace-or-web-designer",
+        "diy-website-builder-or-web-designer",
+        "godaddy-website-builder-or-web-designer"
+      ]
     },
     {
       "slug": "squarespace-or-web-designer",
@@ -244,10 +284,20 @@
         "Does the template suit text-heavy local services, or is it built for photography?"
       ],
       "faq": [
-        { "q": "Is Squarespace good for SEO?", "a": "It gives you the basic controls. As with any builder, the results depend on what you write and how you set up each page, not on the platform alone." },
-        { "q": "Can I move my domain from Squarespace later?", "a": "Domains can generally be transferred between providers. Check the current transfer rules on your account before you need to." }
+        {
+          "q": "Is Squarespace good for SEO?",
+          "a": "It gives you the basic controls. As with any builder, the results depend on what you write and how you set up each page, not on the platform alone."
+        },
+        {
+          "q": "Can I move my domain from Squarespace later?",
+          "a": "Domains can generally be transferred between providers. Check the current transfer rules on your account before you need to."
+        }
       ],
-      "related": ["wix-or-web-designer", "diy-website-builder-or-web-designer", "one-com-website-builder-or-web-designer"]
+      "related": [
+        "wix-or-web-designer",
+        "diy-website-builder-or-web-designer",
+        "one-com-website-builder-or-web-designer"
+      ]
     },
     {
       "slug": "wordpress-or-web-designer",
@@ -293,10 +343,21 @@
         "Do I know which kind of WordPress I am buying?"
       ],
       "faq": [
-        { "q": "Is WordPress free?", "a": "The WordPress.org software is free. You still pay for hosting and a domain, and possibly for themes, plugins and help." },
-        { "q": "Is WordPress good for local SEO?", "a": "It can be set up very well. As with any platform, you still need clear titles, a real map, fast pages and consistent business details." }
+        {
+          "q": "Is WordPress free?",
+          "a": "The WordPress.org software is free. You still pay for hosting and a domain, and possibly for themes, plugins and help."
+        },
+        {
+          "q": "Is WordPress good for local SEO?",
+          "a": "It can be set up very well. As with any platform, you still need clear titles, a real map, fast pages and consistent business details."
+        }
       ],
-      "related": ["diy-website-builder-or-web-designer", "wix-or-web-designer", "godaddy-website-builder-or-web-designer", "how-to-choose-a-domain-name"]
+      "related": [
+        "diy-website-builder-or-web-designer",
+        "wix-or-web-designer",
+        "godaddy-website-builder-or-web-designer",
+        "how-to-choose-a-domain-name"
+      ]
     },
     {
       "slug": "how-to-choose-a-domain-name",
@@ -358,12 +419,96 @@
         "Will the website change preserve the existing email DNS records?"
       ],
       "faq": [
-        { "q": "Is .co.uk or .com better for a UK business?", "a": ".co.uk is a clear, familiar choice for a business mainly serving the UK. .com is useful for international trading or when customers already know it. The clearer name is usually more important than owning a fashionable ending." },
-        { "q": "Should my town be in the domain name?", "a": "Only when it is genuinely part of the business name or service. Most businesses are better with a memorable brand domain and a strong page for each real service area." },
-        { "q": "Does buying a domain include a business email address?", "a": "Not automatically. The domain is the address; the mailbox is a separate service. OneSimpleSite can connect a customer-owned mailbox, and the Growth package includes setup for one account. Subscription charges remain separate." },
-        { "q": "Can I move a domain later?", "a": "Usually yes, subject to the registrar's transfer rules and any temporary lock after registration or a recent transfer. Keep ownership and recovery details current so a future move is straightforward." }
+        {
+          "q": "Is .co.uk or .com better for a UK business?",
+          "a": ".co.uk is a clear, familiar choice for a business mainly serving the UK. .com is useful for international trading or when customers already know it. The clearer name is usually more important than owning a fashionable ending."
+        },
+        {
+          "q": "Should my town be in the domain name?",
+          "a": "Only when it is genuinely part of the business name or service. Most businesses are better with a memorable brand domain and a strong page for each real service area."
+        },
+        {
+          "q": "Does buying a domain include a business email address?",
+          "a": "Not automatically. The domain is the address; the mailbox is a separate service. OneSimpleSite can connect a customer-owned mailbox, and the Growth package includes setup for one account. Subscription charges remain separate."
+        },
+        {
+          "q": "Can I move a domain later?",
+          "a": "Usually yes, subject to the registrar's transfer rules and any temporary lock after registration or a recent transfer. Keep ownership and recovery details current so a future move is straightforward."
+        }
       ],
-      "related": ["godaddy-website-builder-or-web-designer", "squarespace-or-web-designer", "diy-website-builder-or-web-designer"]
+      "related": [
+        "godaddy-website-builder-or-web-designer",
+        "squarespace-or-web-designer",
+        "diy-website-builder-or-web-designer"
+      ]
+    },
+    {
+      "slug": "barber-booking-software-costs",
+      "short": "What booking software really costs",
+      "title": "Barber Booking Software: What It Really Costs | OneSimpleSite",
+      "metaDescription": "A barber or salon booking system rarely costs just the headline monthly fee. The four ways it is charged, and the questions to ask before you sign up.",
+      "h1": "Barber and salon booking software: what it really costs",
+      "dek": "The headline monthly price is only part of it. Here are the four ways booking software is charged, so you can compare like with like.",
+      "sections": [
+        {
+          "h": "Why two systems at the same price can cost very different amounts",
+          "p": [
+            "Booking software is sold in a few different shapes. Some charge a flat fee every month. Some charge per chair. Some are free for you and charge your customer a fee on each booking. Almost all of them charge separately for text messages.",
+            "Because of that, the price on the front page is a starting point. What you actually pay depends on how many chairs you have, how many bookings you take and how many texts you send."
+          ]
+        },
+        {
+          "h": "The four ways it is charged",
+          "p": [
+            "A flat monthly fee: one price however busy you are. Easy to plan around, and the simplest to compare.",
+            "A price per team member: cheap for a sole barber, but it grows each time someone joins. Check where the price steps up and whether there is a cap.",
+            "A fee on every booking: the software may look free to you, but the fee lands on your customer, or on you. Multiply it by the bookings you take in a month, and ask whether your customers will notice.",
+            "Text message credits: reminders cut no-shows, but each message is usually charged. A plan with an allowance can run out partway through the month, and a longer message can use more than one credit."
+          ]
+        },
+        {
+          "h": "Work it out for your own shop",
+          "p": [
+            "Write down three numbers: how many people work in the shop, how many bookings you take in a normal month, and how many texts you would send per booking (a confirmation, a reminder, and perhaps a thank-you).",
+            "Then price each option using those numbers, not the sample shop on its website. Include the booking fee if there is one, any extra team members, and the texts. The comparison often changes once the texts and the per-booking fee are in."
+          ]
+        },
+        {
+          "h": "What else to check besides price",
+          "p": [
+            "Can you take your customer list with you if you leave? Does the booking page use your own name and your own web address? Who do you speak to when something breaks on a busy Saturday? Are deposits part of the plan or an extra, and who pays the card fees?",
+            "A cheaper plan with no support and no way to export your customers can cost more than it saves."
+          ]
+        },
+        {
+          "h": "How OneSimpleSite charges",
+          "p": [
+            "Our barber and salon booking system is a flat monthly fee, with the details on the pricing page. Deposits and text reminders are optional extras rather than part of that fee, and text messages are charged per message by the provider, so you only pay for what you send.",
+            "It is a managed service: we set it up around your shop and look after it. If a simpler self-service tool suits you better, that is a sensible choice, and the questions above will help you pick one."
+          ]
+        }
+      ],
+      "checklist": [
+        "Is the price flat, per team member, per booking, or a mix?",
+        "How many texts are included, and what does each extra one cost?",
+        "Is there a fee on every booking, and who pays it?",
+        "Are deposits and card payments included, or an extra?",
+        "Can I export my customer list and use my own web address?",
+        "Who answers when something goes wrong?"
+      ],
+      "faq": [
+        {
+          "q": "Is free booking software really free?",
+          "a": "Often the fee moves to your customer, who pays a charge on each booking, or to text messages and extras. Multiply the fee by your monthly bookings to see what it adds up to."
+        },
+        {
+          "q": "Do I need text reminders?",
+          "a": "They are optional, but a reminder is one of the simplest ways to reduce no-shows. Check what each message costs before you switch them on."
+        }
+      ],
+      "related": [
+        "diy-website-builder-or-web-designer"
+      ]
     }
   ]
 }

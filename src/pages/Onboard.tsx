@@ -1,4 +1,5 @@
 import { addons as addonCatalogue, hosting as hostingCare, pricedPackages } from "@/data/packages";
+import { sourceHeaders } from "@/lib/attribution";
 import { Seo } from "@/components/seo/Seo";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -245,7 +246,7 @@ export default function Onboard() {
     try {
       const response = await fetch("/api/onboard-form", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...sourceHeaders() },
         body: JSON.stringify(formData),
       });
 

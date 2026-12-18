@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 import { briefSchema } from "../src/lib/brief-schema.js";
 import { getAddon, getPackage, hosting } from "../src/data/packages.js";
-import { adminEmail, clientIp, json, oneLine, originAllowed } from "./_lib/http.js";
+import { adminEmail, clientIp, json, oneLine, originAllowed, sourceNote } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
 import { foot as footBlock, row, shellClose, shellOpen, showcase } from "./_lib/emailKit.js";
 
@@ -80,11 +80,12 @@ ${SHELL_CLOSE}`;
 }
 
 // Admin notification email HTML
-function adminEmailHtml(data: FormData): string {
+function adminEmailHtml(data: FormData, source = ""): string {
   const pkg = getPackageInfo(data.selectedPackage);
   const site = data.websiteUrl ? escapeHtml(data.websiteUrl) : "";
   return `${SHELL_OPEN}
 <tr><td style="font-size:36px;line-height:1.05;font-weight:700;letter-spacing:-1.5px;text-transform:uppercase;padding-bottom:28px;">New enquiry</td></tr>
+${source ? row("Came from", escapeHtml(source)) : ""}
 ${row("From", `${escapeHtml(data.name)}, ${escapeHtml(data.businessName)}`)}
 ${row("Package", `${pkg.name}${pkg.price ? ` (${pkg.price})` : ""}`)}
 ${row("Email", `<a href="mailto:${escapeHtml(data.email)}" style="color:#4FD9A0;">${escapeHtml(data.email)}</a>`)}
@@ -145,7 +146,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       to: ADMIN_EMAIL,
       replyTo: data.email,
       subject: oneLine(`New Enquiry: ${data.businessName}${pkg.name !== "Not sure yet" ? ` - ${pkg.name}` : " (needs help choosing)"}`),
-      html: adminEmailHtml(data),
+      html: adminEmailHtml(data, sourceNote(req)),
     });
     if (admin.error) {
       console.error("Failed to send admin notification:", admin.error.message);

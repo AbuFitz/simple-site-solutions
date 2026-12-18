@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { sourceHeaders } from "@/lib/attribution";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, Globe, Loader2, ShoppingBag, MessageCircle, Wrench } from "@/components/icons";
@@ -77,7 +78,7 @@ export default function Contact() {
     try {
       const r = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...sourceHeaders() },
         body: JSON.stringify({ ...values, message: (prefix + values.message).slice(0, 2000), company_site: honeypot }),
       });
       const j = await r.json().catch(() => ({}));

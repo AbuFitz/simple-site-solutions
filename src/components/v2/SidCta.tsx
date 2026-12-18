@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, RotateCcw, X } from "@/components/icons";
+import { useSidPalette } from "@/components/v2/sidPalette";
 import { SidOrb } from "./SidOrb";
 import { ShaderGradient } from "./ShaderGradient";
 import { useSidMood } from "./useSidMood";
@@ -43,6 +44,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
   const abort = useRef<AbortController | null>(null);
   const started = msgs.length > 0;
   const mood = useSidMood(msgs, busy, text, started);
+  const palette = useSidPalette();
 
   const send = async (raw: string, base: Msg[] = msgs) => {
     const content = raw.trim().slice(0, 500);
@@ -97,7 +99,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
   return createPortal(
     <motion.div className="sid-ov" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <motion.div role="dialog" aria-modal="true" aria-label="Ask Sid, the OneSimpleSite adviser" className={`sid-card${started ? " is-chat" : ""}`} initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.98 }} transition={{ duration: 0.45, ease }}>
-        <div className="sid-bg" aria-hidden="true"><ShaderGradient colors={["#06120d", "#0f3b2c", "#1c6b55", "#2f9f7e", "#7fe9c4"]} /></div>
+        <div className="sid-bg" aria-hidden="true"><ShaderGradient colors={palette} /></div>
         <button type="button" className="sid-x" onClick={onClose} aria-label="Close"><X size={20} aria-hidden="true" /></button>
         {started && (
           <button type="button" className="sid-reset" onClick={() => { abort.current?.abort(); setBusy(false); setMsgs([]); }} aria-label="Start again"><RotateCcw size={17} aria-hidden="true" /></button>

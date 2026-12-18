@@ -1,4 +1,5 @@
 import { trackEvent } from "@/lib/track";
+import { sourceHeaders } from "@/lib/attribution";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { recallPreview } from "@/lib/preview/generate";
@@ -170,7 +171,7 @@ export default function Start() {
     try {
       const response = await fetch("/api/submit-form", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...sourceHeaders() },
         body: JSON.stringify({
           ...data,
           details: data.details,

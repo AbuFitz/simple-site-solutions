@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 import { z } from "zod";
-import { clientIp, adminEmail, escapeHtml, json, oneLine, originAllowed } from "./_lib/http.js";
+import { clientIp, adminEmail, escapeHtml, json, oneLine, originAllowed, sourceNote } from "./_lib/http.js";
 import { rateLimit } from "./_lib/rateLimit.js";
 import { esc, foot, lead, row, shellClose, shellOpen, showcase, title } from "./_lib/emailKit.js";
 
@@ -41,7 +41,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       to: adminEmail(),
       replyTo: d.email,
       subject: oneLine(`Website message from ${d.name}`),
-      html: `${shellOpen}${title("New message", 36)}${row("From", `${escapeHtml(d.name)}`)}${row("Email", `<a href="mailto:${escapeHtml(d.email)}" style="color:#4FD9A0;">${escapeHtml(d.email)}</a>`)}${row("Message", escapeHtml(d.message))}${foot("Sent from the contact form on onesimplesite.co.uk.")}${shellClose}`,
+      html: `${shellOpen}${title("New message", 36)}${sourceNote(req) ? row("Came from", esc(sourceNote(req))) : ""}${row("From", `${escapeHtml(d.name)}`)}${row("Email", `<a href="mailto:${escapeHtml(d.email)}" style="color:#4FD9A0;">${escapeHtml(d.email)}</a>`)}${row("Message", escapeHtml(d.message))}${foot("Sent from the contact form on onesimplesite.co.uk.")}${shellClose}`,
     });
     if (error) {
       console.error("contact send failed:", error.name, error.message);

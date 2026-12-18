@@ -1,6 +1,7 @@
 import { FormEvent, Fragment, KeyboardEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUp, RotateCcw, X } from "@/components/icons";
+import { useSidPalette } from "@/components/v2/sidPalette";
 import { SidOrb } from "@/components/v2/SidOrb";
 import { ShaderGradient } from "@/components/v2/ShaderGradient";
 import { useSidMood } from "@/components/v2/useSidMood";
@@ -186,6 +187,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
   const { pathname } = useLocation();
   const prompts = promptsFor(pathname);
   const mood = useSidMood(msgs.filter((m) => m.id !== "welcome"), busy, text, !fresh);
+  const palette = useSidPalette();
   // On phones the panel fills the visual viewport and its shadow paints the rest of the screen solid, so no page shows through around the keyboard.
   const style = mobile && box ? { top: box.top, height: box.height } : undefined;
 
@@ -201,7 +203,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       style={style}
       className={`sid-card sid-panel ${mobile ? "is-sheet" : ""} ${open ? "is-open" : ""}`}
     >
-      {open && <div className="sid-bg" aria-hidden="true"><ShaderGradient colors={["#06120d", "#0f3b2c", "#1c6b55", "#2f9f7e", "#7fe9c4"]} /></div>}
+      {open && <div className="sid-bg" aria-hidden="true"><ShaderGradient colors={palette} /></div>}
       <header className="sid-phead">
         <span className="sid-av" aria-hidden="true"><SidOrb size={56} state={mood} /></span>
         <div className="sid-phead__t"><p>Sid</p><p>OneSimpleSite assistant</p></div>

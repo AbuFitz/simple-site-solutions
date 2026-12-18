@@ -92,3 +92,10 @@ export function adminEmail(env: NodeJS.ProcessEnv = process.env): string {
   const cleaned = (env.ADMIN_EMAIL || "").replace(/\\n/g, " ").replace(/["'<>]/g, " ").trim().split(/[\s,;]+/)[0] || "";
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned) ? cleaned : fallback;
 }
+
+/** The first-touch note a form sends (landing page and referring host), cleaned for an owner email. Empty when absent. */
+export function sourceNote(req: { headers: Record<string, string | string[] | undefined> }): string {
+  const v = req.headers["x-oss-source"];
+  const s = Array.isArray(v) ? v[0] : v;
+  return typeof s === "string" ? s.replace(/[^\w\s=;/.:%-]/g, "").slice(0, 180) : "";
+}
