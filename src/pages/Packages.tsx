@@ -14,7 +14,7 @@ export default function Packages() {
   return (
     <Layout>
       <Seo path="/packages" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Websites", path: "/packages" }])} />
-      <PageHero variant="compact" eyebrow="Websites" title={<>A proper website, <span className="v-grad">priced plainly.</span></>} lede="Choose Launch or Growth. You see what is included, what it costs and roughly when it goes live. Need a store or barber booking? Those are separate." />
+      <PageHero variant="compact" eyebrow="Websites" title={<>A proper website, <span className="v-grad">priced plainly.</span></>} lede="Choose Launch or Growth. You see what is included, what it costs and roughly when it goes live. Need a store or barber booking? Those are separate." facts={["Fixed prices from £189", "Live in 5 to 14 working days", "1 to 3 revision rounds"]} />
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
           <div className="v-grid v-grid--2" style={{ marginTop: 0 }}>

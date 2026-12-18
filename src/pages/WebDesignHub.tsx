@@ -13,7 +13,7 @@ export default function WebDesignHub() {
   return (
     <Layout>
       <Seo path={HUB_PATH} title={hubTitle} description={hubDescription} jsonLd={hubJsonLd(data, SITE.url)} />
-      <PageHero eyebrow="Web design" title={<>Web design <span className="v-grad">across the UK</span></>} lede={data.ukLine} />
+      <PageHero eyebrow="Web design" title={<>Web design <span className="v-grad">across the UK</span></>} lede={data.ukLine} facts={["Fixed-price packages", "Plain-English process", "UK small businesses"]} />
       <section className="v-sec">
         <div className="v-wrap">
           {counties.map((c) => (

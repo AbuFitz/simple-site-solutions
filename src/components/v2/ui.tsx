@@ -124,7 +124,7 @@ export function PayCard() {
   );
 }
 
-export function PageHero({ eyebrow, title, lede, children, variant = "default", visual }: { eyebrow: string; title: ReactNode; lede?: string; children?: ReactNode; variant?: "default" | "compact" | "split"; visual?: ReactNode }) {
+export function PageHero({ eyebrow, title, lede, children, variant = "default", visual, facts }: { eyebrow: string; title: ReactNode; lede?: string; children?: ReactNode; variant?: "default" | "compact" | "split"; visual?: ReactNode; facts?: string[] }) {
   if (variant === "split" && visual) {
     return (
       <section className="v-hero">
@@ -142,6 +142,7 @@ export function PageHero({ eyebrow, title, lede, children, variant = "default", 
           <p className="bp-eyebrow" style={{ color: "var(--acc)" }}>{eyebrow}</p>
           <h1 className="pg-compact__h1">{title}</h1>
           {lede && <p className="v-lede">{lede}</p>}
+          {facts && <ul className="pg-facts">{facts.map((f) => <li key={f}>{f}</li>)}</ul>}
           {children}
         </div>
       </section>
@@ -152,6 +153,7 @@ export function PageHero({ eyebrow, title, lede, children, variant = "default", 
       <div className="v-wrap">
         <h1 className="v-h1">{title}</h1>
         {lede && <p className="v-lede">{lede}</p>}
+        {facts && <ul className="pg-facts">{facts.map((f) => <li key={f}>{f}</li>)}</ul>}
         {children}
       </div>
     </section>
