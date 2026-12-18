@@ -75,6 +75,14 @@ export function Header() {
     document.addEventListener("keydown", key); document.addEventListener("pointerdown", down);
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down); };
   }, [menu, mobile]);
+  /* A scroll folds the desktop dropdown away, so it never sits over content the visitor is scrolling to. */
+  useEffect(() => {
+    if (!menu || mobile) return;
+    const y0 = window.scrollY;
+    const f = () => { if (Math.abs(window.scrollY - y0) > 12) { clearTimeout(timer.current); setMenu(false); } };
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, [menu, mobile]);
   useEffect(() => { document.body.style.overflow = mobile ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [mobile]);
   const here = (h: string) => path === h || path.startsWith(h + "/");
   const productActive = PRODUCT.some((p) => here(p.href));

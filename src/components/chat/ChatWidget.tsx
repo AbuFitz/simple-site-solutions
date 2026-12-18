@@ -45,7 +45,7 @@ export function ChatWidget() {
   const [nudge, setNudge] = useState(false);
   const nudgeText = NUDGES.find(([re]) => re.test(pathname))?.[1];
 
-  // The nudge appears once per page per visit: after the reader has settled in (a little scrolling, or a few seconds), and folds away on a longer scroll or after a moment.
+  // The nudge appears once per page per visit, after a little scrolling or a few seconds, and folds away on its own after a moment (never mid-scroll).
   useEffect(() => {
     setNudge(false);
     if (!nudgeText || !consented || open) return;
@@ -64,7 +64,6 @@ export function ChatWidget() {
     const onScroll = () => {
       const d = window.scrollY - y0;
       if (!shown && d > 320) show();
-      else if (shown && d > 700) setNudge(false);
     };
     const t = window.setTimeout(show, 7000);
     window.addEventListener("scroll", onScroll, { passive: true });
