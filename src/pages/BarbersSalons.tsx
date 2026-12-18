@@ -50,7 +50,8 @@ export default function BarbersSalons() {
         <div className="v-wrap">
           <p className="bp-eyebrow">Booking system and CRM for barbers and salons</p>
           <h1 className="bp-h1">Every chair booked. <span className="v-grad">Every client yours.</span></h1>
-          <div className="v-actions" style={{ marginBottom: 28 }}>
+          <p className="v-lede bp-lede">Online booking, a diary for every chair and a customer list, set up around your shop. Deposits and text reminders are optional.</p>
+          <div className="v-actions" style={{ marginBottom: 40 }}>
             <Link className="v-btn v-btn--pri" to="/demo">Open the barbers and salons demo</Link>
             <Link className="v-btn" to="/contact?topic=booking">Talk to us</Link>
           </div>

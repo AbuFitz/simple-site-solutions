@@ -17,7 +17,7 @@ export const SITE = {
  * Delivery is only ever described per package, counted from when we have the customer's content.
  * PROVISIONAL: owner-set ranges, pending the pricing review (docs/pricing-review.md).
  */
-export const DELIVERY_OVERALL = "5–14 days";
+export const DELIVERY_OVERALL = "5 to 14 days";
 export const DELIVERY_NOTE = "Estimated from when we have the agreed information, assets, account access and initial payment. Late content moves the date.";
 
 /** We do not promise a reply time. Revisit once the owner confirms one they can always keep. */
@@ -51,9 +51,6 @@ export const PAGES_FOR_SITEMAP = [
   "/contact",
   "/partners",
   "/about",
-  "/about/farhan-m",
-  "/about/matthew-r",
-  "/about/abukar-s",
   "/privacy",
   "/terms",
   "/cookies",

@@ -43,6 +43,11 @@
   ],
   "redirects": [
     {
+      "source": "/about/:slug",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
       "source": "/solutions",
       "destination": "/",
       "permanent": true

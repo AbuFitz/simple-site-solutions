@@ -8,7 +8,7 @@ interface Passage { p: string; t: string; h: string; x: string; boost?: number }
 const CURATED: Passage[] = KNOWLEDGE.map((k) => ({ p: k.link?.href ?? "/contact", t: k.link?.label ?? k.title, h: `${k.title} ${k.keywords.join(" ")}`, x: k.text, boost: 1.6 } as Passage));
 const PASSAGES = [...(index as Passage[]), ...CURATED];
 
-export interface SiteAnswer { reply: string; actions: { label: string; href: string }[]; confidence: number; confident: boolean }
+export interface SiteAnswer { reply: string; actions: { label: string; href: string }[]; confidence: number; confident: boolean; coverage: number }
 
 // Index once per server instance: term frequencies, document frequencies and average length.
 const docs = PASSAGES.map((d) => {
@@ -25,7 +25,8 @@ const idf = (t: string) => Math.log(1 + (N - (df.get(t) ?? 0) + 0.5) / ((df.get(
 
 const NAMES: Record<string, string> = { "/": "Home", "/faq": "FAQ", "/packages": "Packages and prices", "/pricing": "Pricing", "/how-it-works": "How it works", "/contact": "Contact", "/start": "Start your project" };
 const label = (p: Passage) => NAMES[p.p] ?? p.t.replace(/\.$/, "").slice(0, 44);
-const sentences = (s: string) => s.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)?.map((x) => x.trim()).filter(Boolean) ?? [];
+// Split only where a full stop is followed by a space and a new sentence, so "co.uk" or "£244.50" never breaks mid-word.
+const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-Z£0-9"“(])/).map((x) => x.trim()).filter(Boolean);
 
 /**
  * Answers a question from the site's own text with no language model: BM25 ranking over every passage, then the sentences
@@ -71,5 +72,5 @@ export function siteAnswer(question: string): SiteAnswer | null {
     if (actions.some((a) => a.href === x.b.d.p)) continue;
     actions.push({ label: label(x.b.d), href: x.b.d.p });
   }
-  return { reply, actions, confidence, confident };
+  return { reply, actions, confidence, confident, coverage: top.cover };
 }

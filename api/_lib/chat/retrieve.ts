@@ -56,12 +56,18 @@ export function retrieve(question: string, k = 3, docs: KnowledgeDoc[] = KNOWLED
   return scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score).slice(0, k);
 }
 
-export type Intent = "price" | "time" | "human" | "start" | "chitchat" | "other";
+export type Intent = "price" | "time" | "human" | "start" | "chitchat" | "help" | "thanks" | "bye" | "identity" | "work" | "other";
 
 /** Cheap rules for the few questions where we answer straight from our data. Order matters. */
 export function classify(question: string): Intent {
   const t = question.toLowerCase().trim();
-  if (/^(hi|hello|hey|hiya|good (morning|afternoon|evening)|thanks|thank you|cheers|ok|okay)\b[\s!.?]*$/.test(t)) return "chitchat";
+  const bare = t.replace(/\b(sid|there|team|mate|please|pls)\b/g, "").replace(/[\s!.,?]+/g, " ").trim();
+  if (/^(hi+|hello+|hey+|hiya|yo|sup|howdy|good (morning|afternoon|evening)|hi there|how are you|how are you doing|whats up|what's up)$/.test(bare)) return "chitchat";
+  if (/^(thanks|thank you|thx|ta|cheers|ok thanks|great thanks|brilliant|perfect|great|nice|cool|ok|okay|got it|sounds good)$/.test(bare)) return "thanks";
+  if (/^(bye|goodbye|see you|cya|that'?s all|no thanks|nothing|im good|i'm good)$/.test(bare)) return "bye";
+  if (/\b(who|what) are you\b|\bare you (a |an )?(bot|robot|ai|real|human|person)\b|\byour name\b|\bwho am i (talking|speaking|chatting)\b/.test(t)) return "identity";
+  if (/^(i )?(need|want|require)? ?(some )?(help|assistance|support|advice)( please)?$|^(help|help me|can you help( me)?|can i get (some )?help|i have a question|question|i need some help|what can you (do|help (me )?with)|how can you help( me)?|what do you do)$/.test(bare)) return "help";
+  if (/\b(examples?|portfolio|previous (work|clients?|projects?)|past (work|projects?)|what have you (built|made|done)|show me (your )?(work|sites?))\b/.test(t)) return "work";
   if (/\b(speak|talk|chat) (to|with) (a |an |someone|somebody|human|person|real|team)|\b(real|actual) person\b|\bhuman\b|\bcall (me|you|us)\b|\bphone number\b/.test(t)) return "human";
   if (/\b(how much|price|prices|pricing|cost|costs|cheapest|quote|what do you charge|packages?)\b/.test(t) && !/\b(seo|hosting|logo|add-?ons?|domain)\b/.test(t)) return "price";
   if (/\b(how long|how quickly|how fast|turnaround|delivery time|how many days|deadline|urgent)\b/.test(t)) return "time";

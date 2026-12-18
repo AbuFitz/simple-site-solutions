@@ -1,8 +1,6 @@
-import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { CtaBlock, PageHero, Reveal } from "@/components/v2/ui";
-import { team } from "@/data/team";
 
 const PRINCIPLES = [
   { t: "Built around your business", d: "We start with how you work and what your customers need, then build the system or site around that." },
@@ -17,11 +15,14 @@ export default function About() {
       <Seo path="/about" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
       <PageHero eyebrow="About" title={<>Built around the way <span className="v-grad">you actually work.</span></>} lede="We make websites, online stores and booking systems for UK small businesses. Tell us what you need in plain English and we turn it into something that works." />
       <section className="v-sec" style={{ paddingTop: 0 }}>
-        <div className="v-wrap sdl">
-          <div className="sdl__h"><span className="v-eyebrow">The team</span><h2 className="v-h2">The people you will deal with.</h2></div>
-          <div className="ab__team">
-            {team.map((m) => <Reveal key={m.slug}><Link to={`/about/${m.slug}`} className="ab__p"><span className="v-chip">{m.role}</span><h3>{m.name}</h3><p>{m.does}</p></Link></Reveal>)}
-          </div>
+        <div className="v-wrap">
+          <Reveal>
+            <figure className="ab__quote">
+              <svg className="ab__qm" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V21.6C0 9.6 6 2.4 18 0l2.4 5.2C13.6 7.2 10.4 11.2 10.2 16.8H20V36H0Zm28 0V21.6C28 9.6 34 2.4 46 0l2 5.2C41.6 7.2 38.4 11.2 38.2 16.8H48V36H28Z" fill="currentColor" /></svg>
+              <blockquote><p>Start with the person using the site. Then make it look right and work properly.</p></blockquote>
+              <figcaption><b>Abukar S</b><span>Creative Director, OneSimpleSite</span></figcaption>
+            </figure>
+          </Reveal>
         </div>
       </section>
       <section className="v-sec tone-bone">

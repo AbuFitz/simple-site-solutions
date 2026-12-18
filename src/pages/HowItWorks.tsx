@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SidCta } from "@/components/v2/SidCta";
 import { Link } from "react-router-dom";
-import { ArrowRight, Activity, FileSignature, CreditCard, LifeBuoy, Users, ShieldCheck, Globe, ShoppingBag, CalendarCheck, Wrench, MessageSquare, FileText, Hammer, Rocket, MousePointerClick, ClipboardList, Eye, Check } from "@/components/icons";
+import { ArrowRight, Globe, ShoppingBag, CalendarCheck, Wrench, MessageSquare, FileText, Hammer, Rocket, MousePointerClick, ClipboardList, Eye, Check } from "@/components/icons";
 import type { LucideIcon } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
@@ -68,15 +68,6 @@ const ROUTES: Route[] = [
   },
 ];
 
-const PORTAL: [LucideIcon, string, string][] = [
-  [Activity, "See where it is up to", "Your project stage, the date we are aiming for and a checklist of what is ready before launch."],
-  [FileSignature, "Sign once, keep the copy", "Agreements are signed on any device and the signed PDF waits in your documents."],
-  [CreditCard, "Pay and keep receipts", "Pay on a secure card page, see what is due, and find every receipt in one place."],
-  [LifeBuoy, "Ask for changes", "Raise a request, get a reply by email and on the page, and see the whole history."],
-  [Users, "Bring your team", "Add colleagues with the access level that suits them, such as view only or billing."],
-  [ShieldCheck, "Two-step sign-in", "Switch on an authenticator app so only you can open your account."],
-];
-
 function RouteTabs() {
   const [id, setId] = useState(ROUTES[0].id);
   const r = ROUTES.find((x) => x.id === id) ?? ROUTES[0];
@@ -125,17 +116,6 @@ export default function HowItWorks() {
       </section>
       <section className="v-sec" style={{ paddingTop: 8 }}>
         <div className="v-wrap"><RouteTabs /></div>
-      </section>
-      <section className="v-sec tone-bone">
-        <div className="v-wrap">
-          <p className="v-eyebrow">Client portal</p>
-          <h2 className="h-title" style={{ maxWidth: "20ch" }}>Everything about your project, in one place.</h2>
-          <p className="v-lede" style={{ maxWidth: "52ch" }}>Every customer gets a login to follow the work, so you never have to chase an email thread.</p>
-          <ul className="pp-grid" tabIndex={0} aria-label="Client portal features, swipe or scroll sideways">
-            {PORTAL.map(([Icon, t, d]) => <li key={t}><Icon size={20} aria-hidden="true" /><h3>{t}</h3><p>{d}</p></li>)}
-          </ul>
-          <div className="v-actions"><a className="v-btn" href="https://portal.onesimplesite.co.uk/login">Client login <ArrowRight size={15} aria-hidden="true" /></a></div>
-        </div>
       </section>
       <SidCta title="Ready to start?" lede="Ask Sid how it works, or tell us about the business and we reply with next steps." chips={["How long does it take?", "What do you need from me?", "What happens after launch?", "Can I make changes later?"]} contact={{ to: "/start", label: "Start a website project" }} goText="Or start a website project" />
     </Layout>

@@ -65,7 +65,7 @@ export default function WebDesignLocation() {
             ))}
           </div>
           <p style={{ marginTop: 20 }}><Link className="v-link" to="/packages">Everything included<ArrowRight size={14} aria-hidden="true" /></Link></p>
-          <p className="v-note">Need more than a website — bookings, deposits, a CRM? See <Link className="v-link" to="/solutions/barbers-salons">our booking and back-office systems</Link>.</p>
+          <p className="v-note">Need more than a website, such as bookings, deposits or a CRM? See <Link className="v-link" to="/solutions/barbers-salons">our booking and back-office systems</Link>.</p>
         </div>
       </section>
 

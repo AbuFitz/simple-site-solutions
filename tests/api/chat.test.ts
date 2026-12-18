@@ -106,10 +106,11 @@ describe("POST /api/chat", () => {
     expect(f).not.toHaveBeenCalled();
   });
 
-  it("fails closed with no provider keys: 503 and offline true, for questions that need a model", async () => {
+  it("with no provider keys, an unanswerable question gets an honest menu instead of a guess", async () => {
     const res = await ask("zzqx wibble flurb");
-    expect(res.statusCode).toBe(503);
-    expect(res.body.offline).toBe(true);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.reply).toMatch(/not sure/i);
+    expect(res.body.actions.length).toBeGreaterThan(0);
   });
 
   it("uses Gemini first with the key in a header, never in the URL, and sends our context", async () => {

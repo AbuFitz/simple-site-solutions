@@ -25,6 +25,16 @@ export function directAnswer(question: string): { reply: string; actions: ChatAc
   switch (classify(question)) {
     case "chitchat":
       return { reply: "Hi, I'm Sid, OneSimpleSite's assistant. I can help with websites, online stores, booking systems for barbers and salons, and garage software: what they are, what they cost and how to start. What would you like to know?", actions: [] };
+    case "help":
+      return { reply: "Happy to help. I can explain the packages and what they cost, how long a site takes, how online stores and barber and salon booking work, or point you to the team. What are you trying to sort out?", actions: [A("Packages and prices", "/packages"), A("How it works", "/how-it-works"), A("Contact us", "/contact")] };
+    case "thanks":
+      return { reply: "You're welcome. Is there anything else you'd like to know?", actions: [] };
+    case "bye":
+      return { reply: "Thanks for stopping by. If you'd like to talk it through, the contact form is the quickest way to reach the team.", actions: [A("Contact us", "/contact")] };
+    case "identity":
+      return { reply: "I'm Sid, OneSimpleSite's assistant. I'm an automated assistant, not a person, and I answer from what is on this site. For anything specific to your business, the team confirms details by email.", actions: [A("Talk to the team", "/contact")] };
+    case "work":
+      return { reply: "The Work page shows what we have built, with what each business needed and what we made for it. There is also a live demo of the barber and salon booking system you can try.", actions: [A("See our work", "/work"), A("Try the demo", "/demo")] };
     case "price":
       if (/\b(barber|salon|booking|bookings|shop|store|commerce|garage|mechanic|crm|ecommerce)\b/i.test(question)) return null;
       return { reply: "Our fixed-price packages are Launch at £189 (up to 3 pages) and Growth at £489 (up to 10 pages, with advanced on-page SEO, business email and analytics setup). Online stores through OneSimpleCommerce are £479 to build plus £39 a month, with no platform fee on sales. Booking systems for barbers and salons, and garage software, are quoted after we hear how you work. Enterprise website projects get a tailored quotation.", actions: [A("See packages and prices", "/packages"), A("See all pricing", "/pricing")] };
@@ -68,7 +78,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (site?.confident) return json(res, 200, { reply: site.reply, actions: site.actions, source: "site" });
 
   if (configuredProviders(process.env as ProviderEnv).length === 0) {
-    if (site) return json(res, 200, { reply: `I am not certain I have that exactly, but this is the closest thing on the site: ${site.reply}`, actions: [...site.actions.slice(0, 2), A("Ask the team", "/contact")], source: "site" });
+    if (site && site.coverage >= 0.5) return json(res, 200, { reply: `I am not certain I have that exactly, but this is the closest thing on the site: ${site.reply}`, actions: [...site.actions.slice(0, 2), A("Ask the team", "/contact")], source: "site" });
+    if (!site || site.coverage < 0.5) return json(res, 200, { reply: "I'm not sure I can answer that one properly. I can help with packages and prices, how long things take, online stores, barber and salon booking, and how to start. For anything else the team will reply by email.", actions: [A("Packages and prices", "/packages"), A("How it works", "/how-it-works"), A("Ask the team", "/contact")], source: "site" });
     return json(res, 503, { error: "The chat assistant is offline right now. You can reach the team through the contact form.", offline: true });
   }
 
