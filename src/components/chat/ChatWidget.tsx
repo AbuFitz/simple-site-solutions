@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SidOrb } from "@/components/v2/SidOrb";
 
 const ChatPanel = lazy(() => import("./ChatPanel"));
@@ -70,24 +70,26 @@ export function ChatWidget() {
   return (
     <>
       {!open && consented && (
-        <button
-          ref={launcher}
-          type="button"
-          aria-expanded={false}
-          aria-controls="sid-chat"
-          aria-label="Open chat with Sid, our assistant"
-          onMouseEnter={loadPanel}
-          onFocus={loadPanel}
-          onClick={() => {
-            setOpen(true);
-            setEverOpened(true);
-          }}
-          data-mini={mini}
-          className={`sid-fab ${raised ? "is-raised" : ""}`}
-        >
-          <SidOrb size={44} />
-          <span className="sid-fab__t"><b>Ask Sid</b><i>Questions, prices, where to start</i></span>
-        </button>
+        <div className={`sid-dock ${raised ? "is-raised" : ""}`} data-mini={mini}>
+          <button
+            ref={launcher}
+            type="button"
+            aria-expanded={false}
+            aria-controls="sid-chat"
+            aria-label="Open chat with Sid, our assistant"
+            onMouseEnter={loadPanel}
+            onFocus={loadPanel}
+            onClick={() => {
+              setOpen(true);
+              setEverOpened(true);
+            }}
+            className="sid-fab"
+          >
+            <SidOrb size={48} />
+            <span className="sid-fab__t"><b>Ask Sid</b><i>Questions, prices, where to start</i></span>
+          </button>
+          {!/^\/(start|contact)/.test(pathname) && <Link to="/start" className="sid-dock__cta">Get started</Link>}
+        </div>
       )}
       {(open || everOpened) && (
         <Suspense fallback={null}>

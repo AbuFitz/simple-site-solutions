@@ -3,7 +3,9 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, RotateCcw, X } from "@/components/icons";
-import { SidOrb, type OrbState } from "./SidOrb";
+import { SidOrb } from "./SidOrb";
+import { ShaderGradient } from "./ShaderGradient";
+import { useSidMood } from "./useSidMood";
 
 const CHIPS = ["How much does a website cost?", "What do you build?", "Can you help with my Shopify store?", "Do you do booking for barbers?", "What happens after I get in touch?"];
 
@@ -40,15 +42,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
   const input = useRef<HTMLTextAreaElement>(null);
   const abort = useRef<AbortController | null>(null);
   const started = msgs.length > 0;
-  const [spoke, setSpoke] = useState(false);
-  const lastMsg = msgs[msgs.length - 1];
-  useEffect(() => {
-    if (lastMsg?.role !== "assistant") return;
-    setSpoke(true);
-    const t = window.setTimeout(() => setSpoke(false), 2200);
-    return () => window.clearTimeout(t);
-  }, [lastMsg?.id, lastMsg?.role]);
-  const mood: OrbState = busy ? "thinking" : lastMsg?.error ? "sad" : spoke ? "talking" : text.trim() ? "curious" : started ? "happy" : "idle";
+  const mood = useSidMood(msgs, busy, text, started);
 
   const send = async (raw: string, base: Msg[] = msgs) => {
     const content = raw.trim().slice(0, 500);
@@ -95,7 +89,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
   return createPortal(
     <motion.div className="sid-ov" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <motion.div role="dialog" aria-modal="true" aria-label="Ask Sid, the OneSimpleSite adviser" className={`sid-card${started ? " is-chat" : ""}`} initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.98 }} transition={{ duration: 0.45, ease }}>
-        <span className="sid-glow" aria-hidden="true" />
+        <div className="sid-bg" aria-hidden="true"><ShaderGradient colors={["#06120d", "#0f3b2c", "#1c6b55", "#2f9f7e", "#7fe9c4"]} /></div>
         <button type="button" className="sid-x" onClick={onClose} aria-label="Close"><X size={20} aria-hidden="true" /></button>
         {started && (
           <button type="button" className="sid-reset" onClick={() => { abort.current?.abort(); setBusy(false); setMsgs([]); }} aria-label="Start again"><RotateCcw size={17} aria-hidden="true" /></button>
@@ -104,7 +98,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
         <AnimatePresence mode="wait" initial={false}>
           {!started ? (
             <motion.div key="intro" className="sid-intro" exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.2 }}>
-              <motion.span className="sid-spark" initial={reduce ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7, ease }}><SidOrb size={104} state={text.trim() ? "curious" : "idle"} /></motion.span>
+              <motion.span className="sid-spark" initial={reduce ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7, ease }}><SidOrb size={112} state={mood} /></motion.span>
               <p className="sid-eyebrow">Ask Sid</p>
               <h2>How can we help your business?</h2>
               <p className="sid-sub">Sid is the OneSimpleSite adviser. Ask about websites, stores, booking systems, prices or what happens next. For anything specific, a person takes over.</p>
