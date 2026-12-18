@@ -33,20 +33,29 @@ export function Story({ flip, eyebrow, title, lede, points, to, cta, children }:
   );
 }
 
-/** Cycles through short identities, Shopify-style. The longest word sets the width so nothing jumps; reduced motion gets the first word only. */
+/** Types short identities one letter at a time, holds, deletes and moves on. The longest word reserves the width so nothing jumps; reduced motion gets the first word only. */
 export function Rotator({ words }: { words: string[] }) {
   const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  const [prev, setPrev] = useState(-1);
+  const [word, setWord] = useState(0);
+  const [n, setN] = useState(reduce ? words[0].length : 0);
+  const [dir, setDir] = useState<1 | -1>(1);
   useEffect(() => {
     if (reduce) return;
-    const t = setInterval(() => setI((v) => { setPrev(v); return (v + 1) % words.length; }), 2600);
-    return () => clearInterval(t);
-  }, [reduce, words.length]);
+    const full = words[word].length;
+    let delay = dir === 1 ? 85 + Math.random() * 60 : 38;
+    if (dir === 1 && n === full) delay = 1700;
+    if (dir === -1 && n === 0) delay = 320;
+    const t = setTimeout(() => {
+      if (dir === 1) { if (n < full) setN(n + 1); else setDir(-1); }
+      else if (n > 0) setN(n - 1);
+      else { setWord((word + 1) % words.length); setDir(1); }
+    }, delay);
+    return () => clearTimeout(t);
+  }, [reduce, words, word, n, dir]);
   return (
     <span className="rot">
       <span className="rot__sizer">{words.reduce((a, b) => (b.length > a.length ? b : a), "")}</span>
-      {words.map((w, k) => <span key={w} className={`rot__w ${k === i ? "on" : k === prev ? "out" : ""}`}>{w}</span>)}
+      <span className={`rot__w on rot__type${reduce ? "" : " is-typing"}`}>{words[word].slice(0, n)}</span>
     </span>
   );
 }

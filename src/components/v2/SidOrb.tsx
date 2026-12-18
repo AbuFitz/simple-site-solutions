@@ -84,6 +84,9 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
     const first = resolve(st.current);
     const cur = { l: [...first.l] as number[], r: [...first.r] as number[], tint: [...first.tint] };
     const mw = { talk: 0 };
+    const vl = [0, 0, 0, 0, 0, 0], vr = [0, 0, 0, 0, 0, 0];
+    const lv = { x: 0, y: 0 };
+    let prevS: OrbState = st.current, pop = 0, wig = 0, wigDir = 1, nextIdle = last + 3200, doubleBlink = 0;
     let paper = true, lumAt = 0;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
     io.observe(c);
@@ -116,15 +119,31 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       }
       const face = resolve(s);
       const k = Math.min(1, dt * 9);
-      for (let i = 0; i < 6; i++) { cur.l[i] += (face.l[i] - cur.l[i]) * k; cur.r[i] += (face.r[i] - cur.r[i]) * k; }
+      /* Underdamped springs: shapes overshoot a little and settle, so a change of mood has weight rather than snapping. */
+      const K = 230, C = 17;
+      for (let i = 0; i < 6; i++) {
+        vl[i] += ((face.l[i] - cur.l[i]) * K - vl[i] * C) * dt; cur.l[i] += vl[i] * dt;
+        vr[i] += ((face.r[i] - cur.r[i]) * K - vr[i] * C) * dt; cur.r[i] += vr[i] * dt;
+      }
       for (let i = 0; i < 3; i++) cur.tint[i] += (face.tint[i] - cur.tint[i]) * k * 0.6;
+      if (s !== prevS) { prevS = s; pop = 1; blink = Math.max(blink, 0.55); wig = 1; wigDir = Math.random() > 0.5 ? 1 : -1; }
+      pop = Math.max(0, pop - dt * 2.6); wig = Math.max(0, wig - dt * 1.6); doubleBlink = Math.max(0, doubleBlink - dt);
+      if (now > nextIdle && s !== "sleepy" && s !== "thinking" && now - lastMove > 1800) {
+        /* Small unprompted behaviours so he is never a held pose: a hop, a head wiggle, a quick double blink, a peek aside. */
+        const r = Math.random();
+        if (r < 0.28) jump = 0.7; else if (r < 0.55) { wig = 1; wigDir = Math.random() > 0.5 ? 1 : -1; } else if (r < 0.78) { blink = 1; doubleBlink = 0.32; } else { look.tx = (Math.random() > 0.5 ? 1 : -1) * 0.9; look.ty = -0.1; nextGlance = now + 1800; }
+        nextIdle = now + 2600 + Math.random() * 3600;
+      }
+      if (doubleBlink > 0 && doubleBlink < 0.08 && blink < 0.2) blink = 1;
       mw.talk += ((s === "talking" ? 1 : 0) - mw.talk) * k;
       if (now > lumAt) { lumAt = now + 600; const m = getComputedStyle(c).color.match(/[\d.]+/g); if (m) paper = (0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2]) > 140; }
 
       if (now - lastMove > 2500 && now > nextGlance && s !== "sleepy") { look.tx = (Math.random() - 0.5) * 1.4; look.ty = (Math.random() - 0.7) * 0.8; nextGlance = now + 2500 + Math.random() * 3500; }
       if (s === "thinking") { look.tx = Math.sin(now / 900) * 0.8; look.ty = -0.7; }
       if (s === "shy") { look.tx = -0.9; look.ty = 0.5; }
-      look.x += (look.tx - look.x) * Math.min(1, dt * 7); look.y += (look.ty - look.y) * Math.min(1, dt * 7);
+      const gx = look.tx + Math.sin(now / 1300) * 0.05, gy = look.ty + Math.sin(now / 1700 + 1) * 0.04;
+      lv.x += ((gx - look.x) * 120 - lv.x * 14) * dt; lv.y += ((gy - look.y) * 120 - lv.y * 14) * dt;
+      look.x += lv.x * dt; look.y += lv.y * dt;
       if (now > nextBlink) { blink = 1; nextBlink = now + 2200 + Math.random() * 3800; }
       blink = Math.max(0, blink - dt * 7);
       jump = Math.max(0, jump - dt * 2.2);
@@ -134,8 +153,9 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const bounce = Math.abs(Math.sin(now / 170)) * mw.talk + Math.abs(Math.sin(now / (s === "laughing" ? 110 : 240))) * lively * 0.8;
       const shiver = s === "scared" ? Math.sin(now / 35) * R * 0.012 : 0;
       const bob = Math.sin(now / (s === "sleepy" ? 1900 : 1100)) * R * 0.03 - bounce * R * 0.07 - Math.sin(jump * Math.PI) * R * 0.22 + (s === "sad" || s === "shy" ? R * 0.05 : 0);
-      const sq = 1 + Math.sin(now / 170) * 0.035 * mw.talk + Math.sin(jump * Math.PI) * 0.06 + (s === "excited" ? Math.sin(now / 120) * 0.025 : 0);
-      const lean = (s === "curious" || s === "confused" ? look.x * 0.14 + (s === "confused" ? -0.12 : 0.1) : 0) + (s === "thinking" ? Math.sin(now / 520) * 0.12 : 0) + (s === "proud" ? -0.05 : 0) + Math.sin(now / 1500) * 0.015 + (s === "angry" ? Math.sin(now / 60) * 0.012 : 0);
+      const breath = Math.sin(now / 900) * 0.016;
+      const sq = 1 + breath + Math.sin(now / 170) * 0.05 * mw.talk + Math.sin(jump * Math.PI) * 0.07 + Math.sin(pop * Math.PI) * 0.09 + (s === "excited" ? Math.sin(now / 120) * 0.03 : 0);
+      const lean = (s === "curious" || s === "confused" ? look.x * 0.14 + (s === "confused" ? -0.12 : 0.1) : 0) + (s === "thinking" ? Math.sin(now / 520) * 0.12 : 0) + (s === "proud" ? -0.05 : 0) + Math.sin(now / 1500) * 0.015 + (s === "angry" ? Math.sin(now / 60) * 0.012 : 0) + Math.sin(wig * Math.PI * 3) * wig * 0.16 * wigDir + look.x * 0.06 + mw.talk * Math.sin(now / 260) * 0.05;
 
       ctx.clearRect(0, 0, size, size);
       ctx.save();
@@ -146,13 +166,25 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const t = cur.tint.map(Math.round);
       /* Light surroundings: ink body with tinted eyes. Dark surroundings: paper body (tinted by mood) with ink eyes. */
       ctx.fillStyle = paper ? `rgb(${t})` : "#0d1110";
-      ctx.beginPath(); ctx.arc(0, 0, bodyR, 0, Math.PI * 2); ctx.fill();
+      /* The body is a soft blob, not a perfect disc: its outline ripples gently, more when he talks or is excited. */
+      const amp = 0.012 + 0.04 * mw.talk + 0.03 * lively + 0.02 * pop;
+      const blob = () => {
+        ctx.beginPath();
+        for (let a = 0; a <= 48; a++) {
+          const th = (a / 48) * Math.PI * 2;
+          const rr = bodyR * (1 + amp * (Math.sin(th * 3 + now / 420) * 0.6 + Math.sin(th * 5 - now / 310) * 0.4 + Math.sin(th * 2 + now / 700) * 0.5));
+          const x = Math.cos(th) * rr, y = Math.sin(th) * rr;
+          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      };
+      blob(); ctx.fill();
 
-      const fx = look.x * bodyR * 0.42, fy = look.y * bodyR * 0.36;
+      const fx = look.x * bodyR * 0.46, fy = look.y * bodyR * 0.4 - bob * 0.15;
       const ink = paper ? "#0d1110" : `rgb(${t})`;
       ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineCap = "round";
-      const pulse = mw.talk * 0.22 * Math.sin(now / 150);
-      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, bodyR, 0, Math.PI * 2); ctx.clip();
+      const pulse = mw.talk * 0.3 * Math.sin(now / 130) + mw.talk * 0.08 * Math.sin(now / 53);
+      ctx.save(); blob(); ctx.clip();
       drawEye(cur.l.map((v, i) => (i === 3 ? v * (1 + pulse) : v)), fx, fy, bodyR, closed, -1);
       drawEye(cur.r.map((v, i) => (i === 3 ? v * (1 - pulse) : v)), fx, fy, bodyR, closed, 1);
       ctx.restore();

@@ -242,3 +242,9 @@
 .v2 .bp-hero { padding-top: calc(78px + clamp(40px, 6vw, 80px)); }
 .v2 .bp-hero .bp-h1 { font-size: clamp(38px, 6vw, 80px); line-height: 1; letter-spacing: -0.045em; max-width: 14ch; margin: 0 0 20px; }
 .v2 .bp-hero .bp-lede { max-width: 38em; margin: 0 0 28px; color: rgba(255,255,255,.72); }
+
+/* Hero typewriter */
+.v2 .rot__type { transform: none !important; transition: none !important; }
+.v2 .rot__type.is-typing::after { content: ""; display: inline-block; width: .055em; height: .82em; margin-left: .06em; vertical-align: -.06em; background: currentColor; border-radius: 1px; animation: rot-caret 1s steps(1) infinite; }
+@keyframes rot-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .v2 .rot__type.is-typing::after { animation: none; } }
