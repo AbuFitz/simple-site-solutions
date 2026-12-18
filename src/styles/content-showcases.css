@@ -939,3 +939,6 @@ html[data-theme="dark"] .sid-nudge { color: #f4f4f1; --glass: linear-gradient(18
 .sid-nudge__x { display: none; }
 @media (min-width: 761px) { .sid-nudge { right: 22px; bottom: 22px; } }
 @media (prefers-reduced-motion: reduce) { .sid-nudge, .sid-nudge__t, .sid-nudge__o { transition: none; } }
+.sid-log { padding-bottom: 18px; scroll-padding-bottom: 18px; }
+.sid-follow.is-row { overflow-y: hidden; padding-bottom: 8px; flex: none; min-height: 44px; }
+.sid-follow.is-row button { line-height: 1.2; }

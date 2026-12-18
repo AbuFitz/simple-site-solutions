@@ -92,3 +92,7 @@
   .v2 .payf__row { grid-template-columns: 1fr; gap: 8px; } .v2 .payf__row h3 { align-self: start; }
   .v2 .payf__bar { grid-template-columns: 1fr; min-height: 0; } .v2 .payf__s--full { grid-column: auto; }
 }
+
+/* Space between a section heading and whatever it introduces: never let content touch the headline */
+.v2 .v-wrap > :is(.v-h2, .v-lede) + :is(div, ul, ol, section, figure, article, table, form, dl) { margin-top: clamp(28px, 4vw, 52px); }
+.v2 .v-wrap > .v-h2 + .v-lede { margin-top: 16px; }

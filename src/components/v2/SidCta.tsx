@@ -80,7 +80,13 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }, [msgs, busy, reduce]);
+  useEffect(() => {
+    const down = (behavior: ScrollBehavior) => list.current?.scrollTo({ top: list.current.scrollHeight, behavior });
+    down(reduce ? "auto" : "smooth");
+    // the follow-up row mounts after the reply and grows the log: settle on the true bottom once it has
+    const t = window.setTimeout(() => down("auto"), 420);
+    return () => window.clearTimeout(t);
+  }, [msgs, busy, reduce]);
 
   const submit = (e: FormEvent) => { e.preventDefault(); void send(text); };
   const ease = [0.2, 0.8, 0.2, 1] as const;
