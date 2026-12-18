@@ -628,3 +628,41 @@ html[data-theme="dark"] .cx-cmp__copy h2 { color: #7ee2b8; } html[data-theme="da
 .dmh__fdone .dmh__acts a { background: #fff; color: #0b0f0d; border-color: #fff; } .dmh__fdone .dmh__acts button { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); }
 @media (max-width: 560px) { .dmh__fhead { padding-left: 16px; } .dmh__sum div { padding: 14px 18px; } }
 @media (prefers-reduced-motion: reduce) { .dmh__fpane, .dmh__fhead { animation: none; } }
+
+/* ===== Mobile: keep the desktop composition, scaled (container units), fewer words. No stacking below. ===== */
+@media (max-width: 620px) {
+  .cx-m-hide { display: none !important; }
+  /* Human */
+  .cx-human__stage { container-type: inline-size; }
+  .cx-human__frame { height: 118cqw !important; }
+  .cx-human__fg { display: flex !important; inset: 8px; }
+  .cx-human__frame img, .cx-human__fg img { height: 100%; max-width: 100%; }
+  .cx-human__card { width: 50cqw !important; padding: 3.2cqw !important; }
+  .cx-human__card--a { display: block !important; left: -2.5cqw !important; right: auto !important; top: 9cqw !important; bottom: auto !important; z-index: 2 !important; }
+  .cx-human__card--b { display: block !important; right: -2.5cqw !important; left: auto !important; bottom: 9cqw !important; top: auto !important; z-index: 4 !important; }
+  .cx-human__card .wg-head { margin-bottom: 2.4cqw; } .cx-human__card .wg-head b { font-size: 12.5px; }
+  .cx-human__card ul { gap: 1.2cqw; font-size: 12px; } .cx-human__card .wg-list li { padding: 1.8cqw 0; gap: 2cqw; } .cx-human__card .wg-list b { font-size: 12.5px; }
+  .cx-human__card .wg-pill { font-size: 10px; padding: 3px 6px; }
+  .cx-human__card li i, .wg-list--check li > i { width: 16px; height: 16px; border-radius: 5px; }
+  .cx-human__card p { font-size: 12px; padding: 2.6cqw 3cqw; line-height: 1.4; }
+  /* Layered booking story */
+  .cx-stack { container-type: inline-size; display: block; position: relative; }
+  .cx-stack__frame { display: block !important; position: relative; padding: 0 !important; height: 112cqw; min-height: 0; }
+  .cx-stack__frame > .cx-browser { position: absolute !important; left: 4.5cqw; right: 4.5cqw; top: 5cqw; width: auto !important; margin: 0; }
+  .cx-stack__frame > .cx-phone { display: block !important; width: 30cqw !important; right: 6cqw !important; bottom: -17cqw !important; }
+  .cx-stack__p { position: absolute !important; width: 49cqw !important; padding: 3.2cqw !important; }
+  .cx-stack__p--page { left: -1.5cqw !important; top: 38cqw !important; right: auto !important; bottom: auto !important; }
+  .cx-stack__p--sms { left: 2cqw !important; right: auto !important; top: auto !important; bottom: 6cqw !important; width: 56cqw !important; }
+  .cx-stack__p--metric { display: none !important; }
+  .cx-stack__p .wg-head { margin-bottom: 2cqw; } .cx-stack__p .wg-head b { font-size: 12.5px; }
+  .cx-stack__p .wg-row { padding: 2cqw 0; } .cx-stack__p .wg-row b { font-size: 12.5px; } .cx-stack__p .wg-row span { font-size: 10.5px; }
+  .cx-stack__p .wg-msg { font-size: 12px; padding: 2.6cqw 3cqw; }
+  .cx-browser__bar { height: 26px; } .cx-browser__bar span { font-size: 9.5px; }
+}
+@media (max-width: 620px) {
+  .cx-human__card--a .wg-pill { display: none; }
+  .cx-human__card--a { width: 44cqw !important; }
+  .cx-stack__p .wg-row span { display: none; }
+  .cx-stack__p--page { width: 52cqw !important; }
+  .cx-stack__p .wg-toggle { transform: scale(.78); transform-origin: right center; }
+}

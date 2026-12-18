@@ -16,7 +16,6 @@ import barberToday from "@/assets/barber/today.webp";
 import dOverview from "@/assets/commerce/d-overview.webp";
 import mListing from "@/assets/commerce/m-fixnow-listing.webp";
 import shopMobile from "@/assets/commerce/m-overview.webp";
-import billboard from "@/assets/campaign/billboard-phone.jpg";
 import { CampaignCard, HumanTrust, LayeredProductStory } from "@/components/v2/contentShowcases";
 
 
@@ -119,7 +118,6 @@ export default function Index() {
           </div>
           <Link className="v-btn" to="/work">See all work</Link>
         </div>
-        <div className="v-wrap"><img className="mqsec__bb" src={billboard} alt="A OneSimpleSite campaign on a roadside billboard" width={1402} height={1122} loading="lazy" decoding="async" /></div>
         <Marquee />
       </section>
 

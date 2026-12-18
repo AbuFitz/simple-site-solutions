@@ -34,7 +34,7 @@ export function HumanTrust() {
           <div className="cx-panel cx-human__card cx-human__card--b" aria-hidden="true">
             <Head title="Update" />
             <p>Opening hours are changed on the site. Anything else this week?</p>
-            <span className="wg-meta">Replied in plain English</span>
+            <span className="wg-meta cx-m-hide">Replied in plain English</span>
           </div>
         </div>
         <div className="cx-human__copy">
@@ -74,19 +74,19 @@ export function LayeredProductStory() {
           <div className="cx-panel cx-stack__p cx-stack__p--page">
             <Head title="Booking page" />
             <div className="wg-row"><div><b>Require a deposit</b><span>Held until the appointment</span></div><em className="wg-toggle is-on" /></div>
-            <div className="wg-row"><div><b>Text reminders</b><span>Optional extra</span></div><em className="wg-toggle is-on" /></div>
-            <div className="wg-field"><label>Deposit</label><b>£10.00</b></div>
+            <div className="wg-row cx-m-hide"><div><b>Text reminders</b><span>Optional extra</span></div><em className="wg-toggle is-on" /></div>
+            <div className="wg-field cx-m-hide"><label>Deposit</label><b>£10.00</b></div>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--sms cx-glass">
             <Head title="Reminder" />
             <p className="wg-msg">Hi Sam, you&rsquo;re booked: Skin fade, Sat 12 at 13:00. Reply to move it.</p>
-            <span className="wg-meta">Sent the day before</span>
+            <span className="wg-meta cx-m-hide">Sent the day before</span>
           </div>
           <div className="cx-panel cx-stack__p cx-stack__p--metric">
             <Head title="Deposits held" />
             <b className="wg-num">£521</b>
             <svg className="wg-spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 L20 22 L38 24 L56 14 L74 17 L92 8 L118 4" fill="none" stroke="#21825d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <span className="wg-meta">This month</span>
+            <span className="wg-meta cx-m-hide">This month</span>
           </div>
           <figure className="cx-panel cx-stack__p cx-stack__p--photo"><img src={shop} alt="" width={640} height={420} loading="lazy" decoding="async" /><figcaption>The shop it was made for</figcaption></figure>
         </div>
