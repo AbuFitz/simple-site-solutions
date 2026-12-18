@@ -1,26 +1,21 @@
 import { useEffect, useState } from "react";
-import { moodForText, type OrbState } from "./SidOrb";
+import type { OrbState } from "./SidOrb";
 
 interface M { id: string; role: "user" | "assistant"; content: string; error?: boolean }
 
-/** One place that decides how Sid feels: waiting, answering, reacting to what was said, listening while you type. */
+/** Sid shows how he feels through his eyes only: listening while you type, thinking while he works, talking while he answers, calm otherwise. */
 export function useSidMood(msgs: M[], busy: boolean, text: string, started = true): OrbState {
   const last = msgs[msgs.length - 1];
-  const [phase, setPhase] = useState<"talk" | "react" | null>(null);
+  const [talking, setTalking] = useState(false);
   useEffect(() => {
-    if (last?.role !== "assistant") { setPhase(null); return; }
-    setPhase("talk");
-    const a = window.setTimeout(() => setPhase("react"), 1800);
-    const b = window.setTimeout(() => setPhase(null), 5200);
-    return () => { window.clearTimeout(a); window.clearTimeout(b); };
+    if (last?.role !== "assistant" || last.error) { setTalking(false); return; }
+    setTalking(true);
+    const a = window.setTimeout(() => setTalking(false), Math.min(5200, Math.max(1500, last.content.length * 28)));
+    return () => window.clearTimeout(a);
   }, [last?.id, last?.role]);
   if (busy) return "thinking";
   if (last?.error) return "sad";
-  if (text.trim()) return text.length > 40 ? "attentive" : "curious";
-  if (phase === "talk") return "talking";
-  if (phase === "react") {
-    const lastUser = [...msgs].reverse().find((m) => m.role === "user");
-    return (lastUser && moodForText(lastUser.content)) || "happy";
-  }
+  if (text.trim()) return "attentive";
+  if (talking) return "talking";
   return started ? "idle" : "idle";
 }

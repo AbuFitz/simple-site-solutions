@@ -121,9 +121,11 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const k = Math.min(1, dt * 9);
       /* Underdamped springs: shapes overshoot a little and settle, so a change of mood has weight rather than snapping. */
       const K = 230, C = 17;
-      for (let i = 0; i < 6; i++) {
-        vl[i] += ((face.l[i] - cur.l[i]) * K - vl[i] * C) * dt; cur.l[i] += vl[i] * dt;
-        vr[i] += ((face.r[i] - cur.r[i]) * K - vr[i] * C) * dt; cur.r[i] += vr[i] * dt;
+      /* Fixed 120 Hz sub-steps keep the springs identical on 60, 90 and 120 Hz screens, with no frame-time jitter. */
+      const steps = Math.max(1, Math.ceil(dt * 120)), h = dt / steps;
+      for (let n = 0; n < steps; n++) for (let i = 0; i < 6; i++) {
+        vl[i] += ((face.l[i] - cur.l[i]) * K - vl[i] * C) * h; cur.l[i] += vl[i] * h;
+        vr[i] += ((face.r[i] - cur.r[i]) * K - vr[i] * C) * h; cur.r[i] += vr[i] * h;
       }
       for (let i = 0; i < 3; i++) cur.tint[i] += (face.tint[i] - cur.tint[i]) * k * 0.6;
       if (s !== prevS) { prevS = s; pop = 1; blink = Math.max(blink, 0.55); wig = 1; wigDir = Math.random() > 0.5 ? 1 : -1; }
@@ -142,8 +144,10 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       if (s === "thinking") { look.tx = Math.sin(now / 900) * 0.8; look.ty = -0.7; }
       if (s === "shy") { look.tx = -0.9; look.ty = 0.5; }
       const gx = look.tx + Math.sin(now / 1300) * 0.05, gy = look.ty + Math.sin(now / 1700 + 1) * 0.04;
-      lv.x += ((gx - look.x) * 120 - lv.x * 14) * dt; lv.y += ((gy - look.y) * 120 - lv.y * 14) * dt;
-      look.x += lv.x * dt; look.y += lv.y * dt;
+      for (let n = 0; n < steps; n++) {
+        lv.x += ((gx - look.x) * 120 - lv.x * 14) * h; lv.y += ((gy - look.y) * 120 - lv.y * 14) * h;
+        look.x += lv.x * h; look.y += lv.y * h;
+      }
       if (now > nextBlink) { blink = 1; nextBlink = now + 2200 + Math.random() * 3800; }
       blink = Math.max(0, blink - dt * 7);
       jump = Math.max(0, jump - dt * 2.2);
@@ -153,25 +157,25 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const breath = Math.sin(now / 900) * 0.016;
       const ab = Math.abs;
       /* Each mood has its own motion: offsets in body radii, a roll, a squash and a body shape (width, height, egg-ness). */
-      const m = { ox: 0, oy: 0, rot: 0, sx: 1, sy: 1, bw: 1.03, bh: 0.98, egg: 0.05, amp: 0.022 };
+      const m = { ox: 0, oy: 0, rot: 0, sx: 1, sy: 1, bw: 1, bh: 1, egg: 0, amp: 0 };
       m.oy += Math.sin(T * 1.9) * 0.025; m.rot += Math.sin(T * 0.9) * 0.025; m.sx += breath; m.sy -= breath * 0.6;
       const burst = Math.max(0, Math.sin(T * 1.1)) ** 6;
       switch (s) {
         case "attentive": m.oy += Math.sin(T * 3.2) * 0.02 - 0.03; m.sy *= 1.03; m.rot += look.x * 0.06; break;
-        case "surprised": m.sy *= 1.06; m.sx *= 0.96; m.oy -= 0.04 + Math.sin(T * 30) * 0.006; m.bh = 1.02; m.bw = 0.97; break;
-        case "excited": m.oy -= ab(Math.sin(T * 8.5)) * 0.14; m.rot += Math.sin(T * 8.5) * 0.08; m.sy *= 1 + Math.sin(T * 17) * 0.04; m.sx *= 1 - Math.sin(T * 17) * 0.04; m.amp = 0.035; break;
-        case "happy": m.oy -= ab(Math.sin(T * 4.6)) * 0.07; m.rot += Math.sin(T * 4.6) * 0.07; m.bw = 1.07; m.bh = 0.96; m.amp = 0.03; break;
-        case "laughing": m.oy += Math.sin(T * 24) * 0.035 - ab(Math.sin(T * 6.5)) * 0.06; m.rot += Math.sin(T * 13) * 0.06; m.bw = 1.08; m.bh = 0.95; m.sy *= 1 + Math.sin(T * 24) * 0.03; m.amp = 0.04; break;
-        case "angry": m.ox += Math.sin(T * 48) * 0.012; m.rot += Math.sin(T * 33) * 0.012; m.sx *= 1.05; m.sy *= 0.94; m.bh = 0.95; m.bw = 1.06; m.amp = 0.035; break;
-        case "sad": m.oy += 0.07 + Math.sin(T * 0.9) * 0.02; m.rot += Math.sin(T * 0.8) * 0.04; m.sy *= 0.94; m.sx *= 1.02; m.oy += burst * Math.sin(T * 38) * 0.02; m.bh = 0.93; break;
-        case "scared": m.ox += Math.sin(T * 52) * 0.02; m.oy += Math.sin(T * 41) * 0.012; m.sy *= 0.93; m.sx *= 0.96; m.amp = 0.04; break;
+        case "surprised": m.sy *= 1.06; m.sx *= 0.96; m.oy -= 0.04 + Math.sin(T * 30) * 0.006;   break;
+        case "excited": m.oy -= ab(Math.sin(T * 8.5)) * 0.14; m.rot += Math.sin(T * 8.5) * 0.08; m.sy *= 1 + Math.sin(T * 17) * 0.04; m.sx *= 1 - Math.sin(T * 17) * 0.04;  break;
+        case "happy": m.oy -= ab(Math.sin(T * 4.6)) * 0.07; m.rot += Math.sin(T * 4.6) * 0.07;    break;
+        case "laughing": m.oy += Math.sin(T * 24) * 0.035 - ab(Math.sin(T * 6.5)) * 0.06; m.rot += Math.sin(T * 13) * 0.06;   m.sy *= 1 + Math.sin(T * 24) * 0.03;  break;
+        case "angry": m.ox += Math.sin(T * 48) * 0.012; m.rot += Math.sin(T * 33) * 0.012; m.sx *= 1.05; m.sy *= 0.94;    break;
+        case "sad": m.oy += 0.07 + Math.sin(T * 0.9) * 0.02; m.rot += Math.sin(T * 0.8) * 0.04; m.sy *= 0.94; m.sx *= 1.02; m.oy += burst * Math.sin(T * 38) * 0.02;  break;
+        case "scared": m.ox += Math.sin(T * 52) * 0.02; m.oy += Math.sin(T * 41) * 0.012; m.sy *= 0.93; m.sx *= 0.96;  break;
         case "suspicious": m.rot += -0.08 + Math.sin(T * 0.8) * 0.03; m.sx *= 1.05; m.sy *= 0.97; m.ox += Math.sin(T * 0.8) * 0.03; break;
-        case "confused": m.rot += Math.sin(T * 1.7) * 0.14; m.ox += Math.sin(T * 1.7) * 0.03; m.bw = 0.99; break;
+        case "confused": m.rot += Math.sin(T * 1.7) * 0.14; m.ox += Math.sin(T * 1.7) * 0.03;  break;
         case "curious": m.rot += look.x * 0.12 + 0.08; m.oy += Math.sin(T * 2.6) * 0.03 - 0.02; m.sy *= 1.04; break;
-        case "proud": m.sy *= 1.06; m.sx *= 1.04; m.oy -= 0.05 + Math.sin(T * 1.4) * 0.015; m.bw = 1.0; m.bh = 1.0; break;
+        case "proud": m.sy *= 1.06; m.sx *= 1.04; m.oy -= 0.05 + Math.sin(T * 1.4) * 0.015;   break;
         case "shy": m.rot += Math.sin(T * 1.4) * 0.09; m.ox += Math.sin(T * 1.4) * 0.05 - 0.03; m.oy += 0.04; m.sy *= 0.97; break;
-        case "unimpressed": m.oy += 0.05; m.sy *= 0.95; m.rot += Math.sin(T * 0.6) * 0.02; m.bw = 1.06; m.bh = 0.95; break;
-        case "sleepy": m.oy += 0.06 + Math.sin(T * 0.75) * 0.05; m.rot += Math.sin(T * 0.75) * 0.1; m.sy *= 0.95; m.bh = 0.95; break;
+        case "unimpressed": m.oy += 0.05; m.sy *= 0.95; m.rot += Math.sin(T * 0.6) * 0.02;   break;
+        case "sleepy": m.oy += 0.06 + Math.sin(T * 0.75) * 0.05; m.rot += Math.sin(T * 0.75) * 0.1; m.sy *= 0.95;  break;
         case "thinking": m.rot += Math.sin(T * 1.1) * 0.07; m.ox += Math.sin(T * 1.1) * 0.03; m.oy += Math.sin(T * 2.2) * 0.03; break;
         default: break;
       }
@@ -184,19 +188,20 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const bounce = Math.abs(Math.sin(now / 170)) * mw.talk;
       const bob = Math.sin(now / (s === "sleepy" ? 1900 : 1100)) * R * 0.02 - bounce * R * 0.07 - Math.sin(jump * Math.PI) * R * 0.22 + m.oy * R;
       const sq = 1 + Math.sin(now / 170) * 0.05 * mw.talk + Math.sin(jump * Math.PI) * 0.07 + Math.sin(pop * Math.PI) * 0.09;
+      const us = 1 + ((m.sx + m.sy) / 2 - 1) * 0.6;
       const lean = m.rot + Math.sin(wig * Math.PI * 3) * wig * 0.16 * wigDir + look.x * 0.05 + mw.talk * Math.sin(now / 260) * 0.05;
 
       ctx.clearRect(0, 0, size, size);
       ctx.save();
       ctx.translate(R + m.ox * R, R + bob);
       ctx.rotate(lean);
-      ctx.scale(m.sx / sq, m.sy * sq);
-      const bodyR = R * 0.8;
-      const t = cur.tint.map(Math.round);
+      ctx.scale(us * sq, us * sq);
+      const bodyR = R * 0.86;
+      const t = [255, 255, 255];
       /* Light surroundings: ink body with tinted eyes. Dark surroundings: paper body (tinted by mood) with ink eyes. */
       ctx.fillStyle = paper ? `rgb(${t})` : "#0d1110";
       /* An organic body: wider than tall, a little heavier at the bottom, outline rippling gently (more when he talks or is thrilled). */
-      const amp = m.amp + 0.03 * mw.talk + 0.012 * pop;
+      const amp = 0;
       const blob = () => {
         ctx.beginPath();
         for (let a = 0; a <= 56; a++) {
@@ -215,48 +220,11 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineCap = "round";
       const pulse = mw.talk * 0.3 * Math.sin(now / 130) + mw.talk * 0.08 * Math.sin(now / 53);
       ctx.save(); blob(); ctx.clip();
-      /* Blush on shy and happy faces, inside the body. */
-      if (s === "shy" || s === "happy" || s === "proud") {
-        const a = (s === "shy" ? 0.5 + Math.sin(T * 2) * 0.15 : 0.22);
-        ctx.fillStyle = paper ? `rgba(255,150,170,${a})` : `rgba(255,120,150,${a * 0.9})`;
-        for (const sgn of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sgn * bodyR * 0.62 + fx * 0.3, bodyR * 0.3, bodyR * 0.17, bodyR * 0.1, 0, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = ink;
-      }
       drawEye(cur.l.map((v, i) => (i === 3 ? v * (1 + pulse) : v)), fx, fy, bodyR, closed, -1);
       drawEye(cur.r.map((v, i) => (i === 3 ? v * (1 - pulse) : v)), fx, fy, bodyR, closed, 1);
-      /* Tears: sad ones fall one at a time from the lower eye, happy ones spill from laughing eyes. */
-      if (s === "sad" || s === "laughing") {
-        ctx.fillStyle = "rgba(120,190,255,.9)";
-        const drops = s === "sad" ? [[0.18, 0]] : [[-0.5, 0], [0.5, 0.5]];
-        for (const [dx0, off] of drops) {
-          const ph = ((T * (s === "sad" ? 0.55 : 1.3) + off) % 1);
-          const sx0 = (s === "sad" ? 0.2 : dx0) * bodyR + fx, sy0 = (-0.1 + ph * 0.9) * bodyR;
-          ctx.globalAlpha = Math.sin(Math.min(1, ph) * Math.PI) * 0.95;
-          ctx.beginPath(); ctx.ellipse(sx0, sy0, bodyR * 0.045, bodyR * 0.075, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-      }
       ctx.restore();
       ctx.restore();
 
-      /* Corner extras outside the body: they punctuate a mood (question mark, sparkles, steam, sweat, thought dots, zzz). */
-      const oc = paper ? "rgba(255,255,255,.92)" : "#0d1110";
-      ctx.save(); ctx.translate(R, R); ctx.fillStyle = oc; ctx.strokeStyle = oc; ctx.lineCap = "round"; ctx.lineJoin = "round";
-      const U = size * 0.1;
-      const star = (x: number, y: number, r: number, a: number) => { ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill(); ctx.globalAlpha = 1; };
-      if (s === "confused" || s === "curious") { ctx.font = `700 ${U * 2.4}px Geist Variable, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.globalAlpha = 0.65 + Math.sin(T * 3) * 0.3; ctx.fillText("?", R * 0.74 + Math.sin(T * 2) * U * 0.2, -R * 0.62 + Math.sin(T * 3) * U * 0.3); ctx.globalAlpha = 1; }
-      if (s === "surprised") { ctx.font = `800 ${U * 2.6}px Geist Variable, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.globalAlpha = 0.9; ctx.fillText("!", R * 0.78, -R * 0.55 - ab(Math.sin(T * 12)) * U * 0.25); ctx.globalAlpha = 1; }
-      if (s === "excited" || s === "proud" || (s === "happy" && Math.sin(T * 3) > 0.2)) {
-        star(R * 0.78, -R * 0.66, U * (0.8 + Math.sin(T * 7) * 0.35), 0.5 + Math.sin(T * 7) * 0.5 > 0 ? 0.9 : 0.4);
-        star(-R * 0.8, -R * 0.4, U * (0.55 + Math.sin(T * 6 + 2) * 0.3), 0.85);
-        if (s === "excited") star(R * 0.82, R * 0.1, U * (0.5 + Math.sin(T * 8 + 4) * 0.3), 0.8);
-      }
-      if (s === "angry") for (let k = 0; k < 2; k++) { const ph = (T * 0.9 + k * 0.5) % 1; ctx.globalAlpha = (1 - ph) * 0.7; ctx.beginPath(); ctx.arc((k ? 1 : -1) * R * 0.66, -R * 0.56 - ph * U * 1.2, U * (0.5 + ph * 0.5), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
-      if (s === "scared") { const ph = (T * 0.8) % 1; ctx.fillStyle = "rgba(120,190,255,.9)"; ctx.globalAlpha = 1 - ph * 0.6; ctx.beginPath(); ctx.ellipse(R * 0.76, -R * 0.52 + ph * R * 0.3, U * 0.35, U * 0.55, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
-      if (s === "thinking") for (let k = 0; k < 3; k++) { const on = ((T * 1.6 - k * 0.35) % 3 + 3) % 3 < 1.6 ? 1 : 0.25; ctx.globalAlpha = on; ctx.beginPath(); ctx.arc(R * (0.52 + k * 0.17), -R * (0.72 + k * 0.1), U * (0.28 + k * 0.1), 0, Math.PI * 2); ctx.fill(); }
-      ctx.globalAlpha = 1;
-      if (s === "sleepy") { ctx.font = `700 ${U * 1.7}px sans-serif`; for (let k = 0; k < 2; k++) { const ph = ((T * 0.45 + k * 0.5) % 1); ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.85; ctx.fillText("z", R * (0.62 + ph * 0.2), -R * (0.35 + ph * 0.45)); } ctx.globalAlpha = 1; }
-      ctx.restore();
       if (!reduce) raf = requestAnimationFrame(visible ? draw : wait);
     };
     const wait = () => { last = performance.now(); raf = requestAnimationFrame(visible ? draw : wait); };
@@ -273,15 +241,20 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
 
 export const EMOTIONS = Object.keys(FACES) as OrbState[];
 
-/** A mood for a visitor's message, so Sid reacts to what was said. */
+/** How Sid feels about what was said to him (not a mirror of it: a rude message makes him sad, a question makes him keen). */
 export function moodForText(t: string): OrbState | null {
   const s = t.toLowerCase();
-  if (/\b(thanks|thank you|cheers|brilliant|great|perfect|love it|amazing|awesome)\b/.test(s)) return "excited";
-  if (/\b(lol|haha|funny|joke)\b/.test(s)) return "laughing";
-  if (/\b(confus|don't understand|dont understand|what do you mean|not sure)\b/.test(s)) return "confused";
-  if (/\b(rubbish|useless|terrible|awful|stupid|hate)\b/.test(s)) return "sad";
-  if (/\b(cheap|price|cost|how much|expensive|£)\b/.test(s)) return "attentive";
-  if (/\b(really|sure\?|prove|guarantee)\b/.test(s)) return "suspicious";
-  if (/\b(hi|hello|hey)\b/.test(s)) return "happy";
+  if (/\b(rubbish|useless|terrible|awful|stupid|hate|worst|crap)\b/.test(s)) return "sad";
+  if (/\b(thanks|thank you|cheers|brilliant|great|perfect|love it|amazing|awesome|nice one)\b/.test(s)) return "proud";
+  if (/\b(lol|haha|funny|joke|lmao)\b/.test(s)) return "laughing";
+  if (/\b(hi|hello|hey|morning|afternoon|evening|bye|goodbye)\b/.test(s)) return "happy";
+  if (/\b(cheap|price|cost|how much|expensive|£|quote|budget)\b/.test(s)) return "attentive";
   return null;
+}
+
+/** How Sid feels about his own answer: unsure when he could not help, pleased when he gave a firm answer. */
+export function moodForReply(r: string): OrbState {
+  if (/\b(not sure|don'?t know|can'?t find|could not find|no answer|rephrase)\b/i.test(r)) return "confused";
+  if (/\b(sorry|unfortunately|can'?t|cannot)\b/i.test(r)) return "shy";
+  return "happy";
 }
