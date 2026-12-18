@@ -248,3 +248,23 @@
 .v2 .rot__type.is-typing::after { content: ""; display: inline-block; width: .055em; height: .82em; margin-left: .06em; vertical-align: -.06em; background: currentColor; border-radius: 1px; animation: rot-caret 1s steps(1) infinite; }
 @keyframes rot-caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .v2 .rot__type.is-typing::after { animation: none; } }
+
+/* ===== Sid chat: frameless replies, a white and a black version of the bubbles and the type box ===== */
+.sid-panel, .sid-ov { --sid-solid: #ffffff; --sid-solid-ink: #0b0f0d; --sid-solid-mute: rgba(11,15,13,.5); }
+html[data-theme="light"] .sid-panel, html[data-theme="light"] .sid-ov { --sid-solid: #0b0f0d; --sid-solid-ink: #ffffff; --sid-solid-mute: rgba(255,255,255,.55); }
+/* Sid's replies sit straight on the surface like plain text, no bubble. */
+.sid-m--assistant p, .sid-m--assistant p.is-err { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 2px 4px; border-radius: 0; color: #f6f8f6; font-size: 16.5px; line-height: 1.55; }
+.sid-m--assistant p.is-err { color: #ffb4a8; }
+.sid-m--assistant { max-width: 92%; }
+/* The visitor's message is the only bubble. */
+.sid-m--user p { background: var(--sid-solid); color: var(--sid-solid-ink); border: 0; box-shadow: none; border-radius: 20px 20px 6px 20px; }
+/* Typing indicator: three bare dots, no frame. */
+.sid-m--assistant p.sid-typing, .sid-m p.sid-typing { background: none !important; border: 0 !important; box-shadow: none !important; padding: 8px 4px !important; border-radius: 0 !important; }
+.sid-typing i { background: rgba(255,255,255,.75); }
+/* Type box: a solid pill with no ring and no green glow. */
+.sid-in, .sid-in:focus-within { background: var(--sid-solid); border: 0; box-shadow: none; }
+.sid-in textarea { color: var(--sid-solid-ink); }
+.sid-in textarea::placeholder { color: var(--sid-solid-mute); }
+.sid-in button { background: var(--sid-solid-ink); color: var(--sid-solid); }
+.sid-in button:disabled { opacity: .28; }
+html[data-theme="light"] .sid-in, html[data-theme="light"] .sid-in:focus-within { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
