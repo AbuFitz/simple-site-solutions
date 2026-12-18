@@ -174,3 +174,9 @@ html { scrollbar-gutter: stable; }
 /* the scroll light sits behind page content, so tables, cards and panels are never washed out */
 .scroll-glow { z-index: 1; }
 .v2 main, .v2 .v-foot { position: relative; z-index: 2; }
+
+/* Cookie notice: a floating card, clearly separate from the footer */
+.oss-cookie { left: 24px; right: auto; bottom: 24px; width: min(460px, calc(100vw - 48px)); padding: 14px 14px 14px 22px; border-radius: 999px; background: rgba(14, 18, 16, 0.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.55); animation-name: oss-cookie-up; }
+body.has-cookie main { padding-bottom: 0; }
+@keyframes oss-cookie-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 959px) { .oss-cookie { left: 12px; right: 12px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 10px 10px 10px 18px; border-radius: 28px; } .oss-cookie p { font-size: 13.5px; } }
