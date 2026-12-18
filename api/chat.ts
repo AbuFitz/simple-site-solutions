@@ -5,6 +5,7 @@ import { rateLimit } from "./_lib/rateLimit.js";
 import { KNOWLEDGE } from "./_lib/chat/knowledge.js";
 import { classify, retrieve } from "./_lib/chat/retrieve.js";
 import { MAX_MESSAGE_CHARS, MAX_TURNS, SYSTEM_PROMPT, checkReply, cleanInput, looksLikeInjection, type ChatMessage } from "./_lib/chat/guard.js";
+import { siteAnswer } from "./_lib/chat/answer.js";
 import { configuredProviders, generate, type ProviderEnv } from "./_lib/chat/providers.js";
 
 export const chatSchema = z.object({
@@ -62,7 +63,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const direct = directAnswer(last.content);
   if (direct) return json(res, 200, { reply: direct.reply, actions: direct.actions, source: "site" });
 
+  // Answer from the site's own text first (search, not a model): free, instant and unable to invent anything.
+  const site = siteAnswer(last.content);
+  if (site?.confident) return json(res, 200, { reply: site.reply, actions: site.actions, source: "site" });
+
   if (configuredProviders(process.env as ProviderEnv).length === 0) {
+    if (site) return json(res, 200, { reply: `I am not certain I have that exactly, but this is the closest thing on the site: ${site.reply}`, actions: [...site.actions.slice(0, 2), A("Ask the team", "/contact")], source: "site" });
     return json(res, 503, { error: "The chat assistant is offline right now. You can reach the team through the contact form.", offline: true });
   }
 

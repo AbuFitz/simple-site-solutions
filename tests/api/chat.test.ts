@@ -107,7 +107,7 @@ describe("POST /api/chat", () => {
   });
 
   it("fails closed with no provider keys: 503 and offline true, for questions that need a model", async () => {
-    const res = await ask("do you do seo for plumbers");
+    const res = await ask("zzqx wibble flurb");
     expect(res.statusCode).toBe(503);
     expect(res.body.offline).toBe(true);
   });
@@ -115,7 +115,7 @@ describe("POST /api/chat", () => {
   it("uses Gemini first with the key in a header, never in the URL, and sends our context", async () => {
     envWith({ GEMINI_API_KEY: "g-key", XAI_API_KEY: "x-key" });
     const f = vi.spyOn(globalThis, "fetch").mockResolvedValue(geminiOk("Every package has local SEO foundations. Nobody can guarantee a ranking, though."));
-    const res = await ask("do you do seo for plumbers");
+    const res = await ask("can you fly a drone over my yacht");
     expect(res.statusCode).toBe(200);
     expect(res.body.source).toBe("ai");
     const [url, init] = f.mock.calls[0] as [string, RequestInit];
@@ -129,7 +129,7 @@ describe("POST /api/chat", () => {
   it("falls back to Grok when Gemini fails, and the reply is still checked", async () => {
     envWith({ GEMINI_API_KEY: "g", XAI_API_KEY: "x" });
     const f = vi.spyOn(globalThis, "fetch").mockImplementation(async (u) => (String(u).includes("googleapis") ? new Response("quota", { status: 429 }) : grokOk("It's only £5 a month!")));
-    const res = await ask("do you do seo for plumbers");
+    const res = await ask("can you fly a drone over my yacht");
     expect(f).toHaveBeenCalledTimes(2);
     expect(res.statusCode).toBe(200);
     expect(res.body.reply).not.toContain("£5");
@@ -139,7 +139,7 @@ describe("POST /api/chat", () => {
   it("respects CHAT_PROVIDER_ORDER and skips unconfigured providers", async () => {
     envWith({ XAI_API_KEY: "x", CHAT_PROVIDER_ORDER: "grok,gemini" });
     const f = vi.spyOn(globalThis, "fetch").mockResolvedValue(grokOk("We work with businesses across the UK."));
-    const res = await ask("what areas do you cover");
+    const res = await ask("can you fly a drone over my yacht");
     expect(res.statusCode).toBe(200);
     expect(String(f.mock.calls[0][0])).toContain("api.x.ai");
   });
@@ -178,5 +178,16 @@ describe("POST /api/chat", () => {
     let last = 200;
     for (let i = 0; i < 25; i++) last = (await ask("hello", "5.5.5.5")).statusCode;
     expect(last).toBe(429);
+  });
+});
+
+describe("site answers without a model", () => {
+  it("answers a site question straight from the site's own text, with links and no provider call", async () => {
+    const f = vi.spyOn(globalThis, "fetch");
+    const res = await ask("do you do garage software");
+    expect(res.statusCode).toBe(200);
+    expect(res.body.source).toBe("site");
+    expect(res.body.actions.length).toBeGreaterThan(0);
+    expect(f).not.toHaveBeenCalled();
   });
 });

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { MessageCircle } from "@/components/icons";
+import { SidOrb } from "@/components/v2/SidOrb";
 
 const ChatPanel = lazy(() => import("./ChatPanel"));
 const loadPanel = () => import("./ChatPanel");
@@ -26,6 +26,22 @@ export function ChatWidget() {
   const [everOpened, setEverOpened] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
   const [consented, setConsented] = useState(hasConsent);
+  // Scroll behaviour: full pill at rest and when scrolling up or at the bottom, a single orb while scrolling down.
+  const [mini, setMini] = useState(false);
+  useEffect(() => {
+    let y = window.scrollY, idle = 0;
+    const on = () => {
+      const ny = window.scrollY, d = ny - y;
+      const nearEnd = window.innerHeight + ny > document.documentElement.scrollHeight - 160;
+      if (Math.abs(d) > 6) setMini(d > 0 && ny > 240 && !nearEnd);
+      if (nearEnd || ny < 240) setMini(false);
+      y = ny;
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => setMini(false), 1600);
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); window.clearTimeout(idle); };
+  }, []);
 
   useEffect(() => {
     const on = () => setConsented(true);
@@ -66,11 +82,11 @@ export function ChatWidget() {
             setOpen(true);
             setEverOpened(true);
           }}
-          className={`oss-chat-launcher fixed right-4 z-[60] flex h-14 items-center gap-2.5 rounded-full border-2 border-border bg-background pl-2 pr-2 shadow-xl transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:right-6 sm:pl-2 sm:pr-5 ${raised ? "bottom-24 sm:bottom-6" : "bottom-3 sm:bottom-6"}`}
+          data-mini={mini}
+          className={`sid-fab ${raised ? "is-raised" : ""}`}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-base font-extrabold text-primary-foreground" aria-hidden="true">S</span>
-          <span className="hidden text-sm font-semibold sm:inline">Ask Sid</span>
-          <MessageCircle className="mr-1 h-5 w-5 text-primary sm:hidden" aria-hidden="true" />
+          <SidOrb size={44} />
+          <span className="sid-fab__t"><b>Ask Sid</b><i>Questions, prices, where to start</i></span>
         </button>
       )}
       {(open || everOpened) && (

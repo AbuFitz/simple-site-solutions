@@ -74,7 +74,7 @@ export default function Garages() {
           <p className="v-note">Want something wider than a garage? See <Link className="v-link" to="/solutions/business-systems">custom business systems</Link>.</p>
         </div>
       </section>
-      <SidCta title="Tell us how your jobs run." lede="Ask Sid, or tell us how a job goes from phone call to paid invoice. That tells us what to build." contact={{ to: "/contact?topic=garage", label: "Talk to us" }} />
+      <SidCta chips={["What does garage software do?", "Can customers book online?", "How are quotes and invoices handled?", "What happens after I get in touch?"]} title="Tell us how your jobs run." lede="Ask Sid, or tell us how a job goes from phone call to paid invoice. That tells us what to build." contact={{ to: "/contact?topic=garage", label: "Talk to us" }} />
     </Layout>
   );
 }

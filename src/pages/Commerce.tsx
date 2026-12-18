@@ -92,7 +92,7 @@ export default function Commerce() {
 
       <PricePanel eyebrow="Pricing" title="Pay once to build. Then £39 a month." lede="£479 builds your store. £39 a month keeps it hosted, updated and running. There is no platform fee on your sales." cta={{ to: START, label: "Plan my store" }} plan="OneSimpleCommerce" prices={[{ amount: COMMERCE.build, per: "one time", label: "Build", note: "Your store, designed and set up" }, { amount: COMMERCE.monthly, per: "per month", label: "Running it", note: "Hosting, updates and care" }]} points={["Storefront and dashboard", "Payments and delivery set up", "Hosting and updates looked after", "£0 platform fee on your sales"]} foot="Card processing is charged by Stripe." />
 
-      <SidCta title="Questions about your store?" lede="Ask Sid, or send a short brief and get a written price." contact={{ to: START, label: "Start with the store brief" }} />
+      <SidCta chips={["How much does an online store cost?", "Can you move my store from Etsy or Wix?", "What are the monthly fees?", "How long does a store take to build?"]} title="Questions about your store?" lede="Ask Sid, or send a short brief and get a written price." contact={{ to: START, label: "Start with the store brief" }} />
     </Layout>
   );
 }

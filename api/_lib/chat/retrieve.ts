@@ -17,7 +17,7 @@ const SYNONYMS: Record<string, string[]> = {
 export const tokenize = (s: string): string[] =>
   s.toLowerCase().replace(/one\.com/g, "onecom").replace(/[^a-z0-9£\s'-]/g, " ").split(/\s+/).map((w) => w.replace(/^'+|'+$/g, "")).filter((w) => w && !STOP.has(w));
 
-const expand = (tokens: string[]) => tokens.flatMap((t) => [t, ...(SYNONYMS[t] ?? [])]);
+export const expand = (tokens: string[]) => tokens.flatMap((t) => [t, ...(SYNONYMS[t] ?? [])]);
 
 export interface Scored { doc: KnowledgeDoc; score: number }
 
