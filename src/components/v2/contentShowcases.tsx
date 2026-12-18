@@ -17,28 +17,24 @@ export function HumanTrust() {
     <section className="cx cx--cream" aria-labelledby="human-title">
       <div className="v-wrap cx-human">
         <div className="cx-human__stage">
-          <div className="cx-shell cx-human__shell">
-            <div className="cx-frame cx-human__frame">
-              <img src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" />
-            </div>
-            <div className="cx-human__fg" aria-hidden="true"><img src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" /></div>
-          </div>
+          <span className="cx-human__glow" aria-hidden="true" />
           <div className="cx-panel cx-human__card cx-human__card--a" aria-hidden="true">
-            <Head title="Before it goes live" />
-            <ul className="wg-list wg-list--check">
-              <li className="is-done"><i><Check size={12} /></i><div><b>Copy</b></div><em className="wg-pill wg-pill--ok">Approved</em></li>
-              <li className="is-done"><i><Check size={12} /></i><div><b>Design</b></div><em className="wg-pill wg-pill--ok">Approved</em></li>
-              <li><i /><div><b>Launch</b></div><em className="wg-pill">Your call</em></li>
-            </ul>
+            <Head title="From the team" />
+            <p>Your homepage draft is ready. Anything you would change?</p>
+            <span className="wg-meta cx-m-hide">Reply here or by email</span>
           </div>
+          <img className="cx-human__cut" src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" />
           <div className="cx-panel cx-human__card cx-human__card--b" aria-hidden="true">
-            <Head title="Update" />
-            <p>Opening hours are changed on the site. Anything else this week?</p>
-            <span className="wg-meta cx-m-hide">Replied in plain English</span>
+            <Head title="Agreed in writing" />
+            <ul className="wg-list wg-list--check">
+              <li className="is-done"><i><Check size={12} /></i><div><b>Scope</b></div></li>
+              <li className="is-done"><i><Check size={12} /></i><div><b>Price</b></div></li>
+              <li className="is-done"><i><Check size={12} /></i><div><b>Launch</b></div></li>
+            </ul>
           </div>
         </div>
         <div className="cx-human__copy">
-          <p className="v-eyebrow">People create trust</p>
+          <p className="v-eyebrow">Who you deal with</p>
           <h2 id="human-title" className="h-title">You speak to the people who make the thing.</h2>
           <p className="v-lede">Tell us what is not working. We turn it into a clear page, store or system, show you the real result and explain what happens next.</p>
           <ol className="cx-steps">

@@ -8,7 +8,7 @@ import imgB from "@/assets/photo/desk.webp";
 import imgC from "@/assets/guides/diy-website-builder-or-web-designer.webp";
 import { ShaderGradient } from "@/components/v2/ShaderGradient";
 import { DomainJourney } from "@/components/v2/DomainJourney";
-import { CtaBlock, Faq, faqJsonLd } from "@/components/v2/ui";
+import { Faq, faqJsonLd } from "@/components/v2/ui";
 
 const FAQ = [
   { q: "Can you buy the domain for me?", a: "We can check availability, register one standard-priced domain as part of Hosting & Care, and connect it to the website. The order and ownership details are confirmed with you first." },
@@ -22,7 +22,7 @@ const FAQ = [
 type Result = { domain: string; available: boolean };
 const ENDINGS = [".co.uk", ".com", ".uk", ".shop", ".store"];
 
-function DomainFinder() {
+function DomainFinder({ id = "finder" }: { id?: string }) {
   const [name, setName] = useState("");
   const [tld, setTld] = useState(ENDINGS[0]);
   const [state, setState] = useState<"idle" | "busy" | "done" | "fail">("idle");
@@ -88,7 +88,7 @@ function DomainFinder() {
     const n = typeof step === "number" ? step : 3;
     const f = n < 3 ? FLOW[n] : null;
     return (
-      <div className="dmh__finder dmh__flow" id="finder" ref={resRef}>
+      <div className="dmh__finder dmh__flow" id={id} ref={resRef}>
         <div className="dmh__fhead">
           <span className="dmh__fdom">{pick}</span>
           {step !== "sent" && <button type="button" onClick={back}>Change</button>}
@@ -134,10 +134,10 @@ function DomainFinder() {
     );
   }
   return (
-    <div className="dmh__finder" id="finder">
+    <div className="dmh__finder" id={id}>
       <form className="dmh__bar" onSubmit={submit} aria-label="Domain search">
-        <label htmlFor="domain-idea" className="v-sr">Your business name</label>
-        <input id="domain-idea" value={name} onChange={(e) => setName(e.target.value)} placeholder="yourbusiness" autoComplete="off" autoCapitalize="off" spellCheck={false} />
+        <label htmlFor={id + "-idea"} className="v-sr">Your business name</label>
+        <input id={id + "-idea"} value={name} onChange={(e) => setName(e.target.value)} placeholder="yourbusiness" autoComplete="off" autoCapitalize="off" spellCheck={false} />
         <span className="dmh__tld" aria-hidden="true">{tld}</span>
         <button type="submit" disabled={state === "busy" || query.length < 2}>{state === "busy" ? "Checking" : "Check availability"}</button>
       </form>
@@ -235,7 +235,20 @@ export default function Domains() {
       <DomainJourney />
 
       <section className="v-sec dm-faq"><div className="v-wrap sdl"><div className="sdl__h"><p className="v-eyebrow">Straight answers</p><h2 className="h-title">Domain questions.</h2></div><Faq items={FAQ} /></div></section>
-      <CtaBlock title="Have a name in mind?" lede="Send it over. We will check the sensible options and tell you what is available before anything is registered." primary={{ to: "/contact?topic=domain", label: "Check my domain idea" }} secondary={{ to: "/guides/how-to-choose-a-domain-name", label: "Read the guide" }} />
+      <section className="dmh dmh--end" aria-labelledby="dmh-end-h">
+        <div className="v-wrap">
+          <div className="dmh__stage">
+            <ShaderGradient colors={["#0a1424", "#2a3f9e", "#8a4fd0", "#1f6b4d", "#2fe08f"]} />
+            <div className="dmh__in">
+              <p className="v-eyebrow">Have a name in mind?</p>
+              <h2 id="dmh-end-h" className="dmh__title">Type it in.<br /> See what is free.</h2>
+              <p className="dmh__lede">Check it now. If it is available, tell us where to reach you and we will take it from there. Nothing is registered until you have confirmed.</p>
+              <DomainFinder id="finder-end" />
+              <div className="dmh__alt"><Link to="/guides/how-to-choose-a-domain-name">How to choose a name</Link><Link to="/contact?topic=domain">Talk it through with us</Link></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }
