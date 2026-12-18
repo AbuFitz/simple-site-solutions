@@ -19,8 +19,8 @@ export default function About() {
           <Reveal>
             <figure className="ab__quote">
               <svg className="ab__qm" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V21.6C0 9.6 6 2.4 18 0l2.4 5.2C13.6 7.2 10.4 11.2 10.2 16.8H20V36H0Zm28 0V21.6C28 9.6 34 2.4 46 0l2 5.2C41.6 7.2 38.4 11.2 38.2 16.8H48V36H28Z" fill="currentColor" /></svg>
-              <blockquote><p>Start with the person using the site. Then make it look right and work properly.</p></blockquote>
-              <figcaption><b>Abukar S</b><span>Creative Director, OneSimpleSite</span></figcaption>
+              <blockquote><p>The best part of what we do is making something complicated feel easy for the person actually running the business.</p></blockquote>
+              <figcaption><b>Abukar S</b><span>Product &amp; Operations Director, OneSimpleSite</span></figcaption>
             </figure>
           </Reveal>
         </div>
