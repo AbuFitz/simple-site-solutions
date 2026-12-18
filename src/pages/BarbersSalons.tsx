@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import { SidCta } from "@/components/v2/SidCta";
 import { CalendarCheck, Bell, MessageSquare } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, Faq, faqJsonLd, PricePanel, Reveal } from "@/components/v2/ui";
+import { Faq, faqJsonLd, PricePanel, Reveal } from "@/components/v2/ui";
 import { BrowserShowcase, PhoneShowcase, type Shot } from "@/components/v2/showcase";
 import { StepsRow } from "@/components/v2/StepsRow";
 import { StickyStack } from "@/components/v2/StickyStack";
@@ -113,7 +114,7 @@ export default function BarbersSalons() {
       </section>
 
       <PricePanel eyebrow="One price" title="£29 a month for the whole shop." lede="Online booking, the diary for every chair and your customer list in one system. Your name on the booking page. Deposits and text reminders are optional extras." cta={{ to: "/contact?topic=booking", label: "Talk to us" }} plan="Booking system" prices={[{ amount: "£29", per: "per month" }]} points={["Online booking for every chair", "Diary, customers and booking emails in one place", "Optional extra: deposits and a cancellation window", "Optional extra: text reminders"]} foot="Deposits and text reminders are optional extras. Texts are charged per message by the SMS provider, and we agree the rate with you first." />
-      <CtaBlock primary={{ to: "/contact?topic=booking", label: "Talk to us" }} title="See your shop in it." lede="Tell us about your chairs and how you take bookings now." secondary={{ to: "/demo", label: "Try the barbers and salons demo" }} />
+      <SidCta title="See your shop in it." lede="Ask Sid how booking, deposits and reminders work, or try the demo." chips={["How do deposits work?", "Do you do text reminders?", "What does the booking system cost?", "Can I keep my current site?"]} contact={{ to: "/contact?topic=booking", label: "Talk to us" }} />
     </Layout>
   );
 }

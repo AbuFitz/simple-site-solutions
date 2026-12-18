@@ -67,7 +67,6 @@ export function Header() {
   const closeMenu = useCallback((wait = 140) => { clearTimeout(timer.current); timer.current = setTimeout(() => setMenu(false), wait); }, []);
   const focused = path === "/start";
   useEffect(() => { setMenu(false); setMobile(false); }, [path]);
-  useEffect(() => { const o = () => setMobile(true); window.addEventListener("oss:open-menu", o); return () => window.removeEventListener("oss:open-menu", o); }, []);
   useEffect(() => { const f = () => setScrolled(window.scrollY > 10); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   useEffect(() => {
     if (!menu && !mobile) return;

@@ -130,7 +130,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
             ))}
             {busy && <div className="sid-m sid-m--assistant" role="status"><p className="sid-typing" aria-label="Sid is typing"><i /><i /><i /></p></div>}
             {!busy && (
-              <motion.div className="sid-follow" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+              <motion.div className="sid-follow is-row" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
                 {followups.map((c) => <button key={c} type="button" onClick={() => void send(c)}>{c}</button>)}
               </motion.div>
             )}
@@ -153,7 +153,7 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
 }
 
 /** A call to action that works: ask here and Sid answers in a focused conversation, with links to the right pages and a person one tap away. */
-export function SidCta({ title = "Ask Sid anything.", lede = "Sid is our adviser. Ask about prices, what we build or how it works. For anything specific, talk to us.", contact = { to: "/contact", label: "Talk to us" }, chips = CHIPS }: { title?: string; lede?: string; contact?: { to: string; label: string }; chips?: string[] }) {
+export function SidCta({ title = "Ask Sid anything.", lede = "Sid is our adviser. Ask about prices, what we build or how it works. For anything specific, talk to us.", contact = { to: "/contact", label: "Talk to us" }, chips = CHIPS, goText }: { goText?: string; title?: string; lede?: string; contact?: { to: string; label: string }; chips?: string[] }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<null | string>(null);
   const begin = (s: string) => { setOpen(s); setQ(""); };
@@ -169,7 +169,7 @@ export function SidCta({ title = "Ask Sid anything.", lede = "Sid is our adviser
           <div className="sidcta__bar"><span>Sid · OneSimpleSite adviser</span><button type="submit" aria-label="Ask Sid"><ArrowUp size={18} aria-hidden="true" /></button></div>
         </form>
         <div className="sidcta__chips">{chips.slice(0, 4).map((c) => <button key={c} type="button" onClick={() => begin(c)}>{c}</button>)}</div>
-        <p className="sidcta__go"><Link to={contact.to}>{contact.label} instead</Link></p>
+        <p className="sidcta__go"><Link to={contact.to}>{goText ?? `${contact.label} instead`}</Link></p>
       </div>
       <AnimatePresence>{open !== null && <Adviser key="adv" first={open} chips={chips} contact={contact} onClose={() => setOpen(null)} />}</AnimatePresence>
     </section>

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { SidOrb } from "@/components/v2/SidOrb";
 
 const ChatPanel = lazy(() => import("./ChatPanel"));
@@ -19,8 +19,21 @@ const hasConsent = () => {
 const HIDDEN = [/^\/checkout\//, /^\/onboard/, /^\/__tpl/];
 /** Pages with a sticky bottom action bar on phones: sit the launcher above it. */
 const RAISED: RegExp[] = [];
-/** Pages that get the full dock (orb + primary action + menu); elsewhere Sid is just the orb launcher. */
-const DOCK = [/^\/$/, /^\/(packages|pricing|faq|how-it-works|demo|work)/, /^\/solutions\//];
+/** The header already carries "Get started" and the menu, so Sid stays one quiet orb. On pages where a visitor is weighing something up he
+ *  offers one short, page-specific line, once per visit, then folds back into the orb. */
+const NUDGES: [RegExp, string][] = [
+  [/^\/solutions\/barbers-salons/, "Questions about booking?"],
+  [/^\/solutions\/commerce/, "What would a store cost?"],
+  [/^\/solutions\/garages/, "Ask about garage software"],
+  [/^\/solutions\/websites/, "Which site do I need?"],
+  [/^\/packages/, "Which package fits?"],
+  [/^\/pricing/, "Questions about prices?"],
+  [/^\/demo/, "How does this work?"],
+  [/^\/domains/, "Need help choosing?"],
+  [/^\/work\/./, "Want something like this?"],
+  [/^\/guides\/./, "Questions on this guide?"],
+];
+const NUDGED = "oss_sid_nudged";
 
 export function ChatWidget() {
   const { pathname } = useLocation();
@@ -28,22 +41,45 @@ export function ChatWidget() {
   const [everOpened, setEverOpened] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
   const [consented, setConsented] = useState(hasConsent);
-  // Scroll behaviour: full pill at rest and when scrolling up or at the bottom, a single orb while scrolling down.
-  const [mini, setMini] = useState(false);
+  const [tucked, setTucked] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const nudgeText = NUDGES.find(([re]) => re.test(pathname))?.[1];
+
+  // The nudge appears once per page per visit: after the reader has settled in (a little scrolling, or a few seconds), and folds away on a longer scroll or after a moment.
   useEffect(() => {
-    let y = window.scrollY, idle = 0;
-    const on = () => {
-      const ny = window.scrollY, d = ny - y;
-      const nearEnd = window.innerHeight + ny > document.documentElement.scrollHeight - 160;
-      if (Math.abs(d) > 6) setMini(d > 0 && ny > 240 && !nearEnd);
-      if (nearEnd || ny < 240) setMini(false);
-      y = ny;
-      window.clearTimeout(idle);
-      idle = window.setTimeout(() => setMini(false), 1600);
+    setNudge(false);
+    if (!nudgeText || !consented || open) return;
+    let seen: string[] = [];
+    try { seen = JSON.parse(window.sessionStorage.getItem(NUDGED) || "[]"); } catch { /* private mode */ }
+    if (seen.includes(pathname)) return;
+    let fold = 0, shown = false;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      try { window.sessionStorage.setItem(NUDGED, JSON.stringify([...seen, pathname])); } catch { /* ignore */ }
+      setNudge(true);
+      fold = window.setTimeout(() => setNudge(false), 6500);
     };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); window.clearTimeout(idle); };
-  }, []);
+    const y0 = window.scrollY;
+    const onScroll = () => {
+      const d = window.scrollY - y0;
+      if (!shown && d > 320) show();
+      else if (shown && d > 700) setNudge(false);
+    };
+    const t = window.setTimeout(show, 7000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.clearTimeout(t); window.clearTimeout(fold); window.removeEventListener("scroll", onScroll); };
+  }, [pathname, nudgeText, consented, open]);
+
+  // Tuck away while the page's own Sid section or the footer is on screen: it would only repeat them.
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll(".sidcta, footer"));
+    if (!els.length || !("IntersectionObserver" in window)) { setTucked(false); return; }
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); setTucked(seen.size > 0); }, { threshold: 0.25 });
+    const t = window.setTimeout(() => els.forEach((e) => io.observe(e)), 400);
+    return () => { window.clearTimeout(t); io.disconnect(); setTucked(false); };
+  }, [pathname]);
 
   useEffect(() => {
     const on = () => setConsented(true);
@@ -62,7 +98,6 @@ export function ChatWidget() {
   }, [pathname]);
 
   if (HIDDEN.some((r) => r.test(pathname))) return null;
-  const full = DOCK.some((r) => r.test(pathname));
   const raised = RAISED.some((r) => r.test(pathname));
 
   const close = () => {
@@ -73,7 +108,7 @@ export function ChatWidget() {
   return (
     <>
       {!open && consented && (
-        <div className={`sid-dock ${raised ? "is-raised" : ""} ${full ? "is-full" : "is-solo"}`} data-mini={mini}>
+        <div className={`sid-nudge ${nudge && nudgeText ? "is-open" : ""} ${tucked ? "is-tucked" : ""}`} style={raised ? { bottom: 96 } : undefined}>
           <button
             ref={launcher}
             type="button"
@@ -85,14 +120,13 @@ export function ChatWidget() {
             onClick={() => {
               setOpen(true);
               setEverOpened(true);
+              setNudge(false);
             }}
-            className="sid-fab"
+            className="sid-nudge__b"
           >
-            <SidOrb size={48} />
-            <span className="sid-fab__t"><b>Ask Sid</b><i>Questions, prices, where to start</i></span>
+            <span className="sid-nudge__o"><SidOrb size={42} /></span>
+            {nudgeText && <span className="sid-nudge__t" aria-hidden={!nudge}>{nudgeText}</span>}
           </button>
-          {full && <Link to="/start" className="sid-dock__cta">Get started</Link>}
-          {full && <button type="button" className="sid-dock__menu" aria-label="Open menu" onClick={() => window.dispatchEvent(new Event("oss:open-menu"))}><i /><i /><i /></button>}
         </div>
       )}
       {(open || everOpened) && (

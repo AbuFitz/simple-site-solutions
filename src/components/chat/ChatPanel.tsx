@@ -226,7 +226,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
           </div>
         ))}
         {fresh && (
-          <div className="sid-follow" aria-label="Suggested questions">
+          <div className="sid-follow is-list" aria-label="Suggested questions">
             {prompts.map((p) => (
               <button key={p} type="button" onClick={() => void send(p)}>{p}</button>
             ))}

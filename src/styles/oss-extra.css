@@ -72,7 +72,7 @@
 /* ---------- Chat widget: flat, mono, black and grey-white ---------- */
 .oss-chat-launcher { height: auto !important; border-radius: 2px !important; border: 1px solid rgba(239, 235, 227, 0.35) !important; background: #0b0f0d !important; color: var(--bone) !important; padding: 13px 20px !important; box-shadow: none !important; gap: 0 !important; font-family: var(--f-mono) !important; }
 .oss-chat-launcher > span:first-child, .oss-chat-launcher svg { display: none !important; }
-.oss-chat-launcher > span:nth-child(2) { display: inline !important; font: 500 14px var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--bone); }
+.oss-chat-launcher > span:nth-child(2) { display: inline !important; font: 500 14px var(--f-mono); letter-spacing: 0; text-transform: none; color: var(--bone); }
 .oss-chat-launcher:hover { transform: translateY(-3px) !important; background: var(--bone) !important; }
 .oss-chat-launcher:hover > span:nth-child(2) { color: var(--ink); }
 .oss-chat-launcher::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--spring); margin-right: 10px; animation: oss-blink 2.4s ease-in-out infinite; }
@@ -80,7 +80,7 @@
 .oss-chat-panel { border-radius: 18px !important; background: #0b0f0d !important; border: 0 !important; color: var(--bone) !important; font-family: var(--f-text); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6) !important; }
 .oss-chat-panel header { background: transparent !important; border: 0 !important; padding-top: 18px !important; padding-bottom: 6px !important; }
 .oss-chat-panel header > span { display: none; }
-.oss-chat-panel header p:first-child { font: 700 28px / 1 var(--f-display); letter-spacing: -0.04em; text-transform: uppercase; color: var(--bone); }
+.oss-chat-panel header p:first-child { font: 700 28px / 1 var(--f-display); letter-spacing: 0; text-transform: none; color: var(--bone); }
 .oss-chat-panel header p:last-child { font: 13px var(--f-mono) !important; color: #8b908c !important; }
 .oss-chat-panel [role="log"] p { border-radius: 0 !important; background: transparent !important; border: 0 !important; padding: 0 !important; color: var(--bone) !important; font-size: 17px !important; line-height: 1.45 !important; }
 .oss-chat-panel [role="log"] .justify-end p { color: #8b908c !important; text-align: right; }
@@ -121,7 +121,7 @@
 body.has-cookie main { padding-bottom: 96px; }
 .oss-cookie p { margin: 0; font-size: 15px; line-height: 1.4; color: rgba(239, 235, 227, 0.88); }
 .oss-cookie a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; }
-.oss-cookie button { flex: none; font: 600 14px var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); background: var(--bone); border: 0; padding: 11px 18px; border-radius: 999px; cursor: pointer; }
+.oss-cookie button { flex: none; font: 600 14px var(--f-mono); letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--bone); border: 0; padding: 11px 18px; border-radius: 999px; cursor: pointer; }
 @keyframes oss-cookie-in { from { transform: translateY(100%); } to { transform: none; } }
 @media (max-width: 959px) { .oss-cookie { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); } .oss-cookie p { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .oss-cookie { animation: none; } }

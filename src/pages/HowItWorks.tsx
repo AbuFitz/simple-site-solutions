@@ -1,10 +1,10 @@
 import { useState } from "react";
+import { SidCta } from "@/components/v2/SidCta";
 import { Link } from "react-router-dom";
 import { ArrowRight, Activity, FileSignature, CreditCard, LifeBuoy, Users, ShieldCheck, Globe, ShoppingBag, CalendarCheck, Wrench, MessageSquare, FileText, Hammer, Rocket, MousePointerClick, ClipboardList, Eye, Check } from "@/components/icons";
 import type { LucideIcon } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock } from "@/components/v2/ui";
 
 type Step = { icon: LucideIcon; t: string; d: string };
 type Route = { id: string; label: string; icon: LucideIcon; lede: string; time: string; steps: Step[]; you: string[]; we: string[]; cta: { to: string; label: string } };
@@ -137,7 +137,7 @@ export default function HowItWorks() {
           <div className="v-actions"><a className="v-btn" href="https://portal.onesimplesite.co.uk/login">Client login <ArrowRight size={15} aria-hidden="true" /></a></div>
         </div>
       </section>
-      <CtaBlock title="Ready to start?" lede="Tell us about the business. We will reply with the next steps." primary={{ to: "/contact", label: "Talk to us" }} secondary={{ to: "/start", label: "Start a website project" }} />
+      <SidCta title="Ready to start?" lede="Ask Sid how it works, or tell us about the business and we reply with next steps." chips={["How long does it take?", "What do you need from me?", "What happens after launch?", "Can I make changes later?"]} contact={{ to: "/start", label: "Start a website project" }} goText="Or start a website project" />
     </Layout>
   );
 }

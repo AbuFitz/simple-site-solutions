@@ -9,12 +9,12 @@ type Eye = [number, number, number, number, number, number]; // x, y, w, h, rota
 interface Face { l: Eye; r: Eye; tint: [number, number, number] }
 /** Two eyes as one cluster: centre, gap, size and a tilt each. Faces are drawn turned slightly up-left, like a flat character glancing off-frame. */
 const pair = (cx: number, cy: number, gap: number, w: number, h: number, rl: number, rr: number, arc = 0, tint: [number, number, number] = [255, 255, 255], dh = 0, dy = 0): Face => ({
-  l: [cx - gap / 2, cy + dy, w, h + dh, rl, arc], r: [cx + gap / 2, cy - dy, w, h - dh, rr, arc], tint,
+  l: [cx + 0.14 - gap / 2, cy + 0.12 + dy, w, h + dh, rl, arc], r: [cx + 0.14 + gap / 2, cy + 0.12 - dy, w, h - dh, rr, arc], tint,
 });
 
 /* Flat, graphic expressions: no mouth, no shading, the eyes say everything. Tint colours the body (light) or the eyes (dark). */
 const FACES: Record<Exclude<OrbState, "idle" | "thinking" | "talking">, Face> = {
-  neutral: pair(-0.2, -0.32, 0.5, 0.17, 0.44, 0.32, 0.32, 0, [255, 255, 255], 0, 0.05),
+  neutral: pair(-0.14, -0.2, 0.56, 0.2, 0.4, 0.14, -0.14, 0, [255, 255, 255]),
   attentive: pair(-0.12, -0.2, 0.5, 0.2, 0.38, 0.1, 0.1, 0, [214, 246, 234]),
   surprised: pair(-0.14, -0.22, 0.52, 0.26, 0.3, 0, 0, 0, [208, 232, 255]),
   excited: pair(-0.16, -0.3, 0.5, 0.18, 0.54, 0.34, 0.34, 0, [190, 245, 218]),

@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import { SidCta } from "@/components/v2/SidCta";
 import { Check } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { CtaBlock, PageHero, Reveal } from "@/components/v2/ui";
+import { PageHero, Reveal } from "@/components/v2/ui";
 import { addons, hosting, packages, scopeNotes, sharedFeatures } from "@/data/packages";
 import { DELIVERY_NOTE } from "@/data/site";
 
@@ -19,13 +20,13 @@ export default function Packages() {
           <div className="v-grid v-grid--2" style={{ marginTop: 0 }}>
             {fixed.map((p) => (
               <Reveal key={p.id}>
-                <article className="v-card" style={{ height: "100%", display: "grid", alignContent: "start", gap: 8, borderColor: p.recommended ? "rgba(140,153,255,0.55)" : undefined }}>
+                <article className={`v-card pkc ${p.recommended ? "is-rec" : ""}`}>
                   <div style={{ display: "flex", gap: 10, alignItems: "center" }}><h2 className="v-h3">{p.name}</h2>{p.recommended && <span className="v-chip">Suggested starting point</span>}</div>
                   <div className="v-price"><div className="n">£{p.price} {p.was && <small><s>£{p.was}</s> {p.saving}</small>}</div></div>
                   <p style={{ marginTop: 0 }}>{p.summary}</p>
                   <ul className="v-list">{p.features.map((f) => <li key={f.title}><span>{f.title}</span></li>)}</ul>
-                  <p className="v-mono" style={{ fontSize: 13, marginTop: 14 }}>{p.delivery} · {p.revisions}<br />{p.paymentText}</p>
-                  <p style={{ marginTop: 14 }}><Link className="v-btn v-btn--pri" to={`/start?package=${p.id}`}>Get started with {p.name}</Link></p>
+                  <dl className="pkc__meta"><div><dt>Delivery</dt><dd>{p.delivery}</dd></div><div><dt>Revisions</dt><dd>{p.revisions}</dd></div><div><dt>Payment</dt><dd>{p.paymentText}</dd></div></dl>
+                  <p className="pkc__cta"><Link className="v-btn v-btn--pri" to={`/start?package=${p.id}`}>Get started with {p.name}</Link></p>
                 </article>
               </Reveal>
             ))}
@@ -43,7 +44,7 @@ export default function Packages() {
         <div className="v-wrap sdl">
           <div className="sdl__h"><span className="v-eyebrow">Included with both</span><h2 className="v-h2">The same care in every site.</h2></div>
           <div className="pk">
-            <ul className="v-list">{sharedFeatures.map((f) => <li key={f.title}><span><b>{f.title}.</b> {f.text}</span></li>)}</ul>
+            <ul className="v-list">{sharedFeatures.map((f) => <li key={f.title}><span><b>{f.title}</b> {f.text}</span></li>)}</ul>
             <div className="v-card"><span className="v-eyebrow">Monthly</span><h3 className="v-h3" style={{ marginTop: 10 }}>{hosting.name} · £{hosting.price} a month</h3><p>{hosting.intro} Month to month, cancel with 30 days&apos; notice.</p>
               <ul className="v-list">{hosting.features.map((f) => <li key={f}><span>{f}</span></li>)}</ul></div>
           </div>
@@ -56,7 +57,7 @@ export default function Packages() {
           <ul className="pk__add">{addons.map((a) => <li key={a.id}><div><b>{a.name}</b><span>{a.explain}</span></div><em>£{a.price}</em></li>)}</ul>
         </div>
       </section>
-      <CtaBlock title="Ready when you are." lede="Choose a package and send your brief, or ask us a question first." primary={{ to: "/start", label: "Start your project" }} secondary={{ to: "/contact", label: "Ask a question" }} />
+      <SidCta title="Not sure which package?" lede="Ask Sid what fits your business, or send your brief when you are ready." chips={["Which package should I choose?", "What is included in every package?", "How long does it take?", "What does hosting and care cover?"]} contact={{ to: "/start", label: "Start your project" }} goText="Or start your project" />
     </Layout>
   );
 }

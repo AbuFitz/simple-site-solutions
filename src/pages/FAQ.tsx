@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
+import { SidCta } from "@/components/v2/SidCta";
 import { Link } from "react-router-dom";
 import { ArrowRight, Search, X } from "@/components/icons";
 import { faqs, FAQ_TOPICS, type FaqTopic } from "@/data/faqs";
 import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/seo/Seo";
-import { CtaBlock } from "@/components/v2/ui";
 import { ShaderGradient } from "@/components/v2/ShaderGradient";
 
 const faqJsonLd = {
@@ -112,7 +112,7 @@ export default function FAQ() {
           </div>
         </div>
       </section>
-      <CtaBlock title="Still have a question?" lede="Send it over and we will reply by email." />
+      <SidCta title="Still have a question?" lede="Ask Sid. If it needs a person, we reply by email." chips={["Do you offer SEO?", "What happens after I get in touch?", "Can I change things after launch?", "Who owns my website?"]} />
     </Layout>
   );
 }

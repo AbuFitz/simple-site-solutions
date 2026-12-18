@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import { SidCta } from "@/components/v2/SidCta";
 import { ArrowRight, Check, Minus } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
 import { PlanShowcase } from "@/components/v2/PlanShowcase";
-import { CtaBlock, Reveal } from "@/components/v2/ui";
+import { Reveal } from "@/components/v2/ui";
 import { COMMERCE } from "@/data/solutions";
 import imgDesk from "@/assets/photo/sites-collage.webp";
 import imgBarbershop from "@/assets/photo/barbershop.webp";
@@ -78,7 +79,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <CtaBlock title="Not sure which fits?" lede="Tell us about the business. We will point you to the right one and confirm it in writing." />
+      <SidCta title="Not sure which fits?" lede="Ask Sid about prices and what is included. Anything specific, we confirm in writing." chips={["Launch or Growth?", "What are the monthly costs?", "Are there extras I might need?", "How do deposits and payment work?"]} />
     </Layout>
   );
 }
