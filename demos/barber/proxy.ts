@@ -22,7 +22,9 @@ export async function proxy(req: NextRequest) {
     const { data } = await supabase.auth.getUser();
     // Open demo: the studio loads straight in as the shop owner instead of the sign-in page. The demo accounts and
     // password are synthetic and published (see lib/actions/demo.ts); this never runs outside DEMO_MODE=1.
-    if (!data.user && process.env.DEMO_MODE === '1' && req.nextUrl.pathname.startsWith('/studio')) {
+    // A customer session (Casey, Riley) is swapped for the owner too, so /studio never bounces to /account or the sign-in page.
+    const isCustomer = !!data.user?.email?.endsWith('@customers.halden-demo.test');
+    if ((!data.user || isCustomer) && process.env.DEMO_MODE === '1' && req.nextUrl.pathname.startsWith('/studio')) {
       await supabase.auth.signInWithPassword({ email: 'owner@halden-demo.test', password: 'halden-demo-login' });
     }
   } catch (e) {
