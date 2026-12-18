@@ -20,7 +20,7 @@ export default function Work() {
   return (
     <Layout>
       <Seo path="/work" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Our work", path: "/work" }])} />
-      <PageHero variant="compact" eyebrow="Work" title={<>Real businesses. <span className="v-grad">Real sites.</span></>} lede="What each business needed, and what we built for it. No invented results." facts={["What was needed", "What we built", "No invented results"]} />
+      <PageHero variant="compact" eyebrow="Work" title={<>Real businesses. <span className="v-grad">Real sites.</span></>} lede="What each business needed, and what we built for it. No invented results." />
 
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">

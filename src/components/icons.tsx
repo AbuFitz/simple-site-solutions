@@ -14,6 +14,7 @@ export const ArrowLeft = make(P.ArrowLeft);
 export const ArrowRight = make(P.ArrowRight);
 export const ArrowUp = make(P.ArrowUp);
 export const ArrowUpRight = make(P.ArrowUpRight);
+export const AtSign = make(P.At);
 export const Banknote = make(P.Money);
 export const Bell = make(P.Bell);
 export const Boxes = make(P.Cube);

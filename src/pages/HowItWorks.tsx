@@ -91,7 +91,7 @@ function RouteTabs() {
       </div>
       <div className="hx__panel" role="tabpanel" id="hx-panel" aria-labelledby={`hx-t-${r.id}`}>
         <p className="hx__lede">{r.lede}</p>
-        <ol className="hx__steps">
+        <ol className="hx__steps" tabIndex={0} aria-label="Steps, swipe or scroll sideways">
           {r.steps.map((s, i) => (
             <li key={s.t}>
               <span className="hx__n">{String(i + 1).padStart(2, "0")}</span>
@@ -131,7 +131,7 @@ export default function HowItWorks() {
           <p className="v-eyebrow">Client portal</p>
           <h2 className="h-title" style={{ maxWidth: "20ch" }}>Everything about your project, in one place.</h2>
           <p className="v-lede" style={{ maxWidth: "52ch" }}>Every customer gets a login to follow the work, so you never have to chase an email thread.</p>
-          <ul className="pp-grid">
+          <ul className="pp-grid" tabIndex={0} aria-label="Client portal features, swipe or scroll sideways">
             {PORTAL.map(([Icon, t, d]) => <li key={t}><Icon size={20} aria-hidden="true" /><h3>{t}</h3><p>{d}</p></li>)}
           </ul>
           <div className="v-actions"><a className="v-btn" href="https://portal.onesimplesite.co.uk/login">Client login <ArrowRight size={15} aria-hidden="true" /></a></div>

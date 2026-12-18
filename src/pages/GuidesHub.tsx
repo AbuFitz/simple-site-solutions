@@ -12,7 +12,7 @@ export default function GuidesHub() {
   return (
     <Layout>
       <Seo path={GUIDES_PATH} title={guidesHubTitle} description={guidesHubDescription} jsonLd={guidesHubJsonLd(data, SITE.url)} />
-      <PageHero variant="compact" eyebrow="Guides" title={<>Guides for <span className="v-grad">small businesses</span></>} lede="Plain guides to choosing between a do-it-yourself website builder and a web designer, written for UK small businesses." facts={[`${data.guides.length} plain-English guides`, "Written for UK small businesses"]} />
+      <PageHero variant="compact" eyebrow="Guides" title={<>Guides for <span className="v-grad">small businesses</span></>} lede="Plain guides to choosing between a do-it-yourself website builder and a web designer, written for UK small businesses." />
       <section className="v-sec">
         <div className="v-wrap">
           <div className="v-grid v-grid--2">

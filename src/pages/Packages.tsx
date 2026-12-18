@@ -3,7 +3,7 @@ import { SidCta } from "@/components/v2/SidCta";
 import { Check } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
 import { Seo, breadcrumb } from "@/components/seo/Seo";
-import { PageHero, Reveal } from "@/components/v2/ui";
+import { MobileFold, PageHero, Reveal } from "@/components/v2/ui";
 import { addons, hosting, packages, scopeNotes, sharedFeatures } from "@/data/packages";
 import { DELIVERY_NOTE } from "@/data/site";
 
@@ -14,7 +14,7 @@ export default function Packages() {
   return (
     <Layout>
       <Seo path="/packages" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Websites", path: "/packages" }])} />
-      <PageHero variant="compact" eyebrow="Websites" title={<>A proper website, <span className="v-grad">priced plainly.</span></>} lede="Choose Launch or Growth. You see what is included, what it costs and roughly when it goes live. Need a store or barber booking? Those are separate." facts={["Fixed prices from £189", "Live in 5 to 14 working days", "1 to 3 revision rounds"]} />
+      <PageHero variant="compact" eyebrow="Websites" title={<>A proper website, <span className="v-grad">priced plainly.</span></>} lede="Choose Launch or Growth. You see what is included, what it costs and roughly when it goes live. Need a store or barber booking? Those are separate." />
       <section className="v-sec" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
           <div className="v-grid v-grid--2" style={{ marginTop: 0 }}>
@@ -24,7 +24,7 @@ export default function Packages() {
                   <div style={{ display: "flex", gap: 10, alignItems: "center" }}><h2 className="v-h3">{p.name}</h2>{p.recommended && <span className="v-chip">Suggested starting point</span>}</div>
                   <div className="v-price"><div className="n">£{p.price} {p.was && <small><s>£{p.was}</s> {p.saving}</small>}</div></div>
                   <p style={{ marginTop: 0 }}>{p.summary}</p>
-                  <ul className="v-list">{p.features.map((f) => <li key={f.title}><span>{f.title}</span></li>)}</ul>
+                  <MobileFold label="What is included"><ul className="v-list">{p.features.map((f) => <li key={f.title}><span>{f.title}</span></li>)}</ul></MobileFold>
                   <dl className="pkc__meta"><div><dt>Delivery</dt><dd>{p.delivery}</dd></div><div><dt>Revisions</dt><dd>{p.revisions}</dd></div><div><dt>Payment</dt><dd>{p.paymentText}</dd></div></dl>
                   <p className="pkc__cta"><Link className="v-btn v-btn--pri" to={`/start?package=${p.id}`}>Get started with {p.name}</Link></p>
                 </article>
@@ -44,7 +44,7 @@ export default function Packages() {
         <div className="v-wrap sdl">
           <div className="sdl__h"><span className="v-eyebrow">Included with both</span><h2 className="v-h2">The same care in every site.</h2></div>
           <div className="pk">
-            <ul className="v-list">{sharedFeatures.map((f) => <li key={f.title}><span><b>{f.title}</b> {f.text}</span></li>)}</ul>
+            <MobileFold label="See everything included"><ul className="v-list">{sharedFeatures.map((f) => <li key={f.title}><span><b>{f.title}</b> {f.text}</span></li>)}</ul></MobileFold>
             <div className="v-card"><span className="v-eyebrow">Monthly</span><h3 className="v-h3" style={{ marginTop: 10 }}>{hosting.name} · £{hosting.price} a month</h3><p>{hosting.intro} Month to month, cancel with 30 days&apos; notice.</p>
               <ul className="v-list">{hosting.features.map((f) => <li key={f}><span>{f}</span></li>)}</ul></div>
           </div>

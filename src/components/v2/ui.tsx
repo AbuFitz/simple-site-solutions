@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 /** Fades a block in once as it scrolls into view. Content stays visible without JavaScript or with reduced motion. */
@@ -296,5 +296,23 @@ export function PricePanel({ eyebrow, title, lede, cta, plan, prices, points, fo
         </div>
       </div>
     </section>
+  );
+}
+
+/** Open on desktop, collapsed behind a plain "label" toggle on phones. Server render and desktop keep everything visible. */
+export function MobileFold({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 720px)");
+    const sync = () => setOpen(!mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return (
+    <details className="mfold" open={open} onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary><span>{label}</span><i aria-hidden="true" /></summary>
+      <div className="mfold__b">{children}</div>
+    </details>
   );
 }

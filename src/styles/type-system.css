@@ -145,8 +145,71 @@
 .v2 .pg-compact::before, .v2 .v-page-hero:not(.pg-compact)::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 520px; pointer-events: none; z-index: -1;
   background: radial-gradient(60% 70% at 18% 0%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%), radial-gradient(40% 60% at 86% 10%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 70%); }
 .v2 .v-page-hero { position: relative; }
-.pg-facts { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.v2 .v-page-hero:not(.pg-compact) .pg-facts { justify-content: center; }
-.pg-facts li { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px 9px 14px; border-radius: 999px; font: 550 15px/1.2 var(--f); border: 1px solid var(--vline); background: var(--glass, rgba(255,255,255,.6)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.pg-facts li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 20%, transparent); }
-@media (max-width: 560px) { .pg-facts { gap: 8px; } .pg-facts li { font-size: 14.5px; padding: 8px 14px 8px 12px; } }
+
+/* =====================================================================
+   Clean system (Wix / GoDaddy / Squarespace pattern)
+   - no pill banners, no gradient-split headings, no framed icons
+   - one tick, big plain numerals, two text sizes per section
+   - on phones: collapse long lists, swipe card rows
+   ===================================================================== */
+
+/* 1. No pill banners or eyebrow labels */
+.v2 :is(.v-eyebrow, .bp-eyebrow) { display: none !important; }
+.v2 :is(.v-chip, .wg-pill) { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; color: var(--mut2) !important; font: 500 14px var(--f) !important; box-shadow: none !important; }
+.v2 .v-chip::before, .v2 .wg-pill::before { content: none !important; }
+
+/* 2. Headings are one colour */
+.v2 .v-grad, .v2 .h-hero--collage h1 .v-grad { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+
+/* 3. Type scale: section title / card title / body. Hero H1 untouched. */
+.v2 :is(.v-h2, .h-title, .cx-h2, .dmj__head .h-title, .sdl__h .h-title, .pr .h-title) { font-size: clamp(30px, 3.6vw, 46px) !important; line-height: 1.1 !important; letter-spacing: -0.035em !important; font-weight: 600 !important; max-width: 20ch; text-wrap: balance; }
+.v2 :is(.v-h3, .pkc .v-h3) { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 600; }
+.v2 :is(.pp-grid h3, .hx__steps h3, .pk__add b, .cx-steps b) { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+.v2 :is(.pp-grid p, .hx__steps p, .pk__add span, .cx-steps p) { font-size: 16.5px; line-height: 1.55; opacity: .72; }
+.v2 .v-lede { font-size: clamp(17px, 1.4vw, 19.5px); line-height: 1.55; }
+
+/* 4. One tick everywhere: plain check, no bubble */
+.v-list li::before, .v2 .pk > .v-list li::before { width: 18px; height: 18px; border-radius: 0; margin-top: 3px; background: currentColor; opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / 18px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.v2 .hx__split li svg { color: currentColor; opacity: .85; width: 18px; height: 18px; }
+.v2 .hx__split > div:first-child { background: none; }
+.v2 .hx__split h4 { color: inherit; font: 600 17px var(--f); }
+
+/* 5. Icons are never framed */
+.v2 .pp-grid svg { background: none; padding: 0; width: 26px; height: 26px; border-radius: 0; }
+.vn .mi .ic, .vn .menu .mi > span.ic, .vn .sheet .tile .ic { background: none !important; border: 0 !important; width: 28px !important; height: 28px !important; border-radius: 0 !important; color: var(--ink) !important; opacity: .8; }
+.vn .mi { align-items: center; }
+
+/* 6. Step lists: big plain numerals, no icons */
+.v2 .hx__steps li svg { display: none; }
+.v2 .hx__steps li::before { display: none; }
+.v2 .hx__steps { gap: 16px; }
+.v2 .hx__steps li { padding: 24px 22px 26px; border: 1px solid var(--vline); border-radius: 20px; background: var(--bg); gap: 12px; }
+.v2 .hx__n { font: 500 44px/1 var(--f); letter-spacing: -0.04em; opacity: 1; color: var(--vink); margin-bottom: 14px; }
+
+/* 7. Collapsing list on phones */
+.mfold > summary { display: none; }
+.mfold__b { display: block; }
+@media (max-width: 720px) {
+  .mfold { border-top: 1px solid var(--vline); }
+  .mfold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 56px; cursor: pointer; font: 600 17px var(--f); list-style: none; }
+  .mfold > summary::-webkit-details-marker { display: none; }
+  .mfold > summary i { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .25s; }
+  .mfold[open] > summary i { transform: rotate(-135deg) translateY(-3px); }
+  .mfold:not([open]) .mfold__b { display: none; }
+}
+
+/* 8. Swipe rows on phones */
+@media (max-width: 720px) {
+  .v2 .hx__steps, .v2 .pp-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -20px; padding: 4px 20px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .v2 .hx__steps::-webkit-scrollbar, .v2 .pp-grid::-webkit-scrollbar { display: none; }
+  .v2 .hx__steps li, .v2 .pp-grid li { flex: 0 0 78%; scroll-snap-align: start; display: grid; align-content: start; padding: 22px; margin: 0; border: 1px solid var(--vline); border-radius: 20px; }
+  .v2 .hx__steps li { grid-template-columns: 1fr; }
+  .v2 .hx__n { display: block; font-size: 40px; }
+  .v2 .hx__steps p { max-width: none; }
+}
+.v2 .ofr__t small { display: none; }
+.v2 .pp__ph > span, .v2 .ss__chip { display: none !important; }
+.v2 .pr__h { margin-bottom: clamp(28px, 4vw, 48px); }
+.v2 .pr__h:has(+ .v-lede) { margin-bottom: 18px; }

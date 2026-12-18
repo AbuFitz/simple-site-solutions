@@ -18,11 +18,6 @@ export function HumanTrust() {
       <div className="v-wrap cx-human">
         <div className="cx-human__stage">
           <span className="cx-human__glow" aria-hidden="true" />
-          <div className="cx-panel cx-human__card cx-human__card--a" aria-hidden="true">
-            <Head title="From the team" />
-            <p>Your homepage draft is ready. Anything you would change?</p>
-            <span className="wg-meta cx-m-hide">Reply here or by email</span>
-          </div>
           <img className="cx-human__cut" src={owner} alt="" width={750} height={1000} loading="lazy" decoding="async" />
           <div className="cx-panel cx-human__card cx-human__card--b" aria-hidden="true">
             <Head title="Agreed in writing" />
