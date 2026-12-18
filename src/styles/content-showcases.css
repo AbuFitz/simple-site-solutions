@@ -666,3 +666,13 @@ html[data-theme="dark"] .cx-cmp__copy h2 { color: #7ee2b8; } html[data-theme="da
   .cx-stack__p--page { width: 52cqw !important; }
   .cx-stack__p .wg-toggle { transform: scale(.78); transform-origin: right center; }
 }
+
+/* Footer on phones: brand block on top, categories in two tidy columns underneath, clear gap between them */
+@media (max-width: 520px) {
+  .v2 .v-foot__g { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 36px; }
+  .v2 .v-foot__g > div:first-child { grid-column: 1 / -1; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--vline); }
+  .v2 .v-foot .v-logo { margin-left: -2px; }
+  .v2 .v-foot h2 { margin-bottom: 14px; }
+  .v2 .v-foot li + li { margin-top: 11px; }
+  .v2 .v-foot a { font-size: 14.5px; }
+}

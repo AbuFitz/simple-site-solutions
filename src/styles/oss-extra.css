@@ -180,3 +180,7 @@ html { scrollbar-gutter: stable; }
 body.has-cookie main { padding-bottom: 0; }
 @keyframes oss-cookie-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-width: 959px) { .oss-cookie { left: 12px; right: 12px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 10px 10px 10px 18px; border-radius: 28px; } .oss-cookie p { font-size: 13.5px; } }
+/* v2.css gives every direct child of .v2 position:relative; that dropped the notice into the page flow under the footer. */
+.v2 > .oss-cookie, .oss-cookie { position: fixed; z-index: 70; }
+
+body.has-cookie .v-foot { padding-bottom: 120px; }
