@@ -66,7 +66,7 @@ export default function Garages() {
         <div className="v-wrap sdl">
           <div className="sdl__h">
             <span className="v-eyebrow">Coming soon</span>
-            <h2 className="h-title">Coming soon.</h2>
+            <h2 className="h-title">Where it stands today.</h2>
             <p className="v-lede">It is not a packaged product you can sign up to today. The system already runs a working mobile mechanic business, and we are shaping it for other garages next. Talk to us and you will know exactly where it stands.</p>
             <p><Link className="v-btn v-btn--pri" to="/contact?topic=garage">Register your interest</Link></p>
           </div>
