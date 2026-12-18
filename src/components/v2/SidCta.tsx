@@ -84,6 +84,8 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
 
   const submit = (e: FormEvent) => { e.preventDefault(); void send(text); };
   const ease = [0.2, 0.8, 0.2, 1] as const;
+  const userMsgs = msgs.filter((m) => m.role === "user");
+  const needsHuman = userMsgs.length >= 3 || /\b(price|cost|quote|quoted|custom|bespoke|specific|call|talk|speak|human|person|contact|email|book|start|hire)\b/i.test(userMsgs[userMsgs.length - 1]?.content ?? "") || msgs.some((m) => m.role === "assistant" && (m as { error?: boolean }).error);
   const followups = chips.filter((c) => !msgs.some((m) => m.role === "user" && m.content === c)).slice(0, 3);
 
   return createPortal(
@@ -130,17 +132,19 @@ function Adviser({ first, chips, contact, onClose }: { first: string; chips: str
             {!busy && (
               <motion.div className="sid-follow" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
                 {followups.map((c) => <button key={c} type="button" onClick={() => void send(c)}>{c}</button>)}
-                <Link to={contact.to} onClick={onClose} className="is-person">{contact.label}</Link>
               </motion.div>
             )}
           </div>
         )}
 
+        <div className="sid-row">
         <form className="sid-in" onSubmit={submit}>
           <label className="sr-only" htmlFor="sid-adv-q">Your question for Sid</label>
           <textarea id="sid-adv-q" ref={input} rows={1} value={text} maxLength={500} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(text); } }} placeholder={started ? "Ask a follow-up…" : "Ask about a website, a store or a booking system…"} />
           <button type="submit" disabled={!text.trim() || busy} aria-label="Send message"><ArrowUp size={18} aria-hidden="true" /></button>
         </form>
+        <AnimatePresence>{needsHuman && started && <motion.span className="sid-talk-wrap" initial={reduce ? false : { opacity: 0, x: 12, scale: 0.9 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}><Link to={contact.to} onClick={onClose} className="sid-talk">{contact.label}</Link></motion.span>}</AnimatePresence>
+        </div>
         <p className="sid-note">Sid can make mistakes. Prices and promises are confirmed in writing by the team.</p>
       </motion.div>
     </motion.div>,

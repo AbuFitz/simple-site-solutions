@@ -5,31 +5,33 @@ export type OrbState =
   | "scared" | "suspicious" | "confused" | "curious" | "proud" | "shy" | "unimpressed" | "sleepy"
   | "thinking" | "talking";
 
-type Eye = [number, number, number, number, number, number]; // x, y, width, height, rotation, arc (0 capsule, 1 happy arc, -1 smile arc), all in body radii
-interface Face { l: Eye; r: Eye; mouth?: "talk" | "laugh" | "o" | "grin"; blush?: number; body: [number, number, number]; glow: [number, number, number] }
-const eyes = (l: Eye, r: Eye) => ({ l, r });
-const cap = (x: number, y: number, w: number, h: number, rot: number): Eye => [x, y, w, h, rot, 0];
+type Eye = [number, number, number, number, number, number]; // x, y, w, h, rotation, arc (0 capsule, 1 arc up, -1 arc down), in body radii
+interface Face { l: Eye; r: Eye; tint: [number, number, number] }
+/** Two eyes as one cluster: centre, gap, size and a tilt each. Faces are drawn turned slightly up-left, like a flat character glancing off-frame. */
+const pair = (cx: number, cy: number, gap: number, w: number, h: number, rl: number, rr: number, arc = 0, tint: [number, number, number] = [255, 255, 255], dh = 0, dy = 0): Face => ({
+  l: [cx - gap / 2, cy + dy, w, h + dh, rl, arc], r: [cx + gap / 2, cy - dy, w, h - dh, rr, arc], tint,
+});
 
-/** Expressions modelled on the common emoji-face vocabulary: small capsule eyes carry everything, with colour reacting to mood. */
+/* Flat, graphic expressions: no mouth, no shading, the eyes say everything. Tint colours the body (light) or the eyes (dark). */
 const FACES: Record<Exclude<OrbState, "idle" | "thinking" | "talking">, Face> = {
-  neutral: { ...eyes(cap(-0.3, 0, 0.17, 0.36, -0.12), cap(0.3, 0, 0.17, 0.36, 0.12)), body: [211, 227, 218], glow: [79, 227, 164] },
-  attentive: { ...eyes(cap(-0.28, 0, 0.21, 0.27, 0), cap(0.28, -0.05, 0.21, 0.27, 0)), body: [205, 232, 226], glow: [79, 227, 190] },
-  surprised: { ...eyes(cap(-0.27, 0, 0.25, 0.36, 0), cap(0.27, 0, 0.25, 0.36, 0)), mouth: "o", body: [214, 236, 246], glow: [90, 190, 255] },
-  excited: { ...eyes(cap(-0.34, -0.05, 0.17, 0.44, -0.2), cap(0.34, -0.05, 0.17, 0.44, 0.2)), mouth: "grin", blush: 0.8, body: [196, 246, 222], glow: [47, 224, 143] },
-  happy: { l: [-0.3, 0.04, 0.3, 0.14, 0, 1], r: [0.3, 0.04, 0.3, 0.14, 0, 1], blush: 1, body: [206, 244, 226], glow: [79, 227, 164] },
-  laughing: { l: [-0.3, 0.02, 0.3, 0.14, 0.5, -1], r: [0.3, 0.02, 0.3, 0.14, -0.5, -1], mouth: "laugh", blush: 1, body: [200, 246, 224], glow: [47, 224, 143] },
-  angry: { ...eyes(cap(-0.3, 0.02, 0.17, 0.3, -0.62), cap(0.3, 0.02, 0.17, 0.3, 0.62)), body: [240, 190, 176], glow: [255, 90, 70] },
-  sad: { ...eyes(cap(-0.3, 0.1, 0.17, 0.3, 0.5), cap(0.3, 0.1, 0.17, 0.3, -0.5)), body: [200, 212, 236], glow: [110, 140, 230] },
-  scared: { ...eyes(cap(-0.2, -0.04, 0.2, 0.46, 0.1), cap(0.2, -0.04, 0.2, 0.46, -0.1)), body: [214, 222, 238], glow: [150, 150, 240] },
-  suspicious: { ...eyes(cap(-0.3, 0.02, 0.3, 0.09, 0.05), cap(0.3, 0, 0.17, 0.3, 0.1)), body: [205, 214, 224], glow: [120, 130, 160] },
-  confused: { ...eyes(cap(-0.3, -0.03, 0.17, 0.32, -0.55), cap(0.3, 0.05, 0.2, 0.2, 0)), body: [226, 214, 240], glow: [170, 120, 240] },
-  curious: { ...eyes(cap(-0.29, 0.02, 0.17, 0.28, -0.1), cap(0.3, -0.03, 0.2, 0.46, 0.14)), body: [190, 232, 244], glow: [60, 200, 240] },
-  proud: { l: [-0.3, -0.04, 0.28, 0.14, 0, 1], r: [0.3, -0.04, 0.28, 0.14, 0, 1], blush: 0.5, body: [222, 218, 246], glow: [150, 130, 240] },
-  shy: { ...eyes(cap(-0.3, 0.1, 0.15, 0.22, 0.2), cap(0.3, 0.1, 0.15, 0.22, -0.2)), blush: 1.2, body: [250, 214, 214], glow: [255, 130, 150] },
-  unimpressed: { ...eyes(cap(-0.3, 0.02, 0.3, 0.09, 0), cap(0.3, 0.02, 0.3, 0.09, 0)), body: [208, 214, 212], glow: [120, 140, 130] },
-  sleepy: { ...eyes(cap(-0.3, 0.07, 0.27, 0.07, 0.12), cap(0.3, 0.07, 0.27, 0.07, -0.12)), body: [196, 206, 202], glow: [90, 130, 120] },
+  neutral: pair(-0.2, -0.32, 0.5, 0.17, 0.44, 0.32, 0.32, 0, [255, 255, 255], 0, 0.05),
+  attentive: pair(-0.12, -0.2, 0.5, 0.2, 0.38, 0.1, 0.1, 0, [214, 246, 234]),
+  surprised: pair(-0.14, -0.22, 0.52, 0.26, 0.3, 0, 0, 0, [208, 232, 255]),
+  excited: pair(-0.16, -0.3, 0.5, 0.18, 0.54, 0.34, 0.34, 0, [190, 245, 218]),
+  happy: pair(-0.18, -0.24, 0.54, 0.32, 0.18, 0.1, 0.1, 1, [196, 247, 222]),
+  laughing: pair(-0.14, -0.2, 0.54, 0.32, 0.18, 0, 0, 1, [180, 244, 214]),
+  angry: pair(-0.18, -0.26, 0.48, 0.17, 0.36, -0.8, 0.85, 0, [255, 205, 196]),
+  sad: pair(-0.18, -0.12, 0.5, 0.16, 0.34, 0.75, -0.75, 0, [208, 218, 246]),
+  scared: pair(-0.12, -0.3, 0.4, 0.15, 0.6, 0.12, -0.12, 0, [220, 224, 244]),
+  suspicious: { l: [-0.42, -0.2, 0.3, 0.09, 0.08, 0], r: [0.0, -0.26, 0.17, 0.36, 0.2, 0], tint: [214, 220, 228] },
+  confused: { l: [-0.42, -0.3, 0.16, 0.38, 0.95, 0], r: [-0.02, -0.18, 0.22, 0.22, 0, 0], tint: [228, 218, 246] },
+  curious: { l: [-0.4, -0.24, 0.15, 0.2, 0.2, 0], r: [-0.04, -0.3, 0.26, 0.34, 0.15, 0], tint: [204, 236, 248] },
+  proud: pair(-0.14, -0.3, 0.54, 0.3, 0.17, -0.12, 0.12, 1, [226, 218, 250]),
+  shy: pair(-0.34, -0.06, 0.4, 0.14, 0.24, 0.3, -0.3, 0, [255, 214, 220]),
+  unimpressed: pair(-0.16, -0.18, 0.5, 0.3, 0.09, 0.12, 0.12, 0, [222, 226, 224]),
+  sleepy: pair(-0.16, -0.12, 0.5, 0.28, 0.07, -0.1, 0.1, 0, [206, 214, 210]),
 };
-const THINKING: Face = { ...eyes(cap(-0.28, -0.1, 0.15, 0.26, -0.5), cap(0.28, -0.1, 0.15, 0.26, 0.5)), body: [196, 204, 250], glow: [120, 110, 255] };
+const THINKING: Face = pair(-0.1, -0.52, 0.46, 0.15, 0.3, 0.7, 0.55, 0, [214, 210, 252]);
 const resolve = (s: OrbState): Face => (s === "thinking" ? THINKING : s === "idle" || s === "talking" ? FACES.neutral : FACES[s]);
 
 /**
@@ -80,16 +82,17 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
 
     let raf = 0, last = performance.now(), blink = 0, nextBlink = last + 2400, nextGlance = last + 4000, visible = true;
     const first = resolve(st.current);
-    const cur = { l: [...first.l] as number[], r: [...first.r] as number[], body: [...first.body], glow: [...first.glow], blush: 0 };
-    const mw = { talk: 0, laugh: 0, o: 0, grin: 0 };
+    const cur = { l: [...first.l] as number[], r: [...first.r] as number[], tint: [...first.tint] };
+    const mw = { talk: 0 };
+    let paper = true, lumAt = 0;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
     io.observe(c);
 
     const drawEye = (e: number[], x: number, y: number, bodyR: number, closed: number, mirrorSign: number) => {
-      const [dx, dy, w, h0, rot, arc] = e;
+      const [dx, dy, w0, h00, rot, arc] = e; const w = w0 * 1.22, h0 = h00 * 1.22;
       const ex = x + dx * bodyR, ey = y + dy * bodyR;
       if (Math.abs(arc) > 0.5) {
-        ctx.lineWidth = Math.max(1.6, bodyR * 0.13);
+        ctx.lineWidth = Math.max(1.8, bodyR * 0.15);
         ctx.beginPath();
         const r = (w * bodyR) / 2;
         if (arc > 0) ctx.arc(ex, ey + r * 0.45, r, Math.PI * 1.12, Math.PI * 1.88); else ctx.arc(ex, ey - r * 0.45, r, Math.PI * 0.12, Math.PI * 0.88);
@@ -114,10 +117,9 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const face = resolve(s);
       const k = Math.min(1, dt * 9);
       for (let i = 0; i < 6; i++) { cur.l[i] += (face.l[i] - cur.l[i]) * k; cur.r[i] += (face.r[i] - cur.r[i]) * k; }
-      for (let i = 0; i < 3; i++) { cur.body[i] += (face.body[i] - cur.body[i]) * k * 0.6; cur.glow[i] += (face.glow[i] - cur.glow[i]) * k * 0.6; }
-      cur.blush += ((face.blush ?? 0) - cur.blush) * k;
-      const want = { talk: s === "talking" ? 1 : 0, laugh: face.mouth === "laugh" ? 1 : 0, o: face.mouth === "o" ? 1 : 0, grin: face.mouth === "grin" ? 1 : 0 };
-      for (const m of Object.keys(mw) as (keyof typeof mw)[]) mw[m] += (want[m] - mw[m]) * k;
+      for (let i = 0; i < 3; i++) cur.tint[i] += (face.tint[i] - cur.tint[i]) * k * 0.6;
+      mw.talk += ((s === "talking" ? 1 : 0) - mw.talk) * k;
+      if (now > lumAt) { lumAt = now + 600; const m = getComputedStyle(c).color.match(/[\d.]+/g); if (m) paper = (0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2]) > 140; }
 
       if (now - lastMove > 2500 && now > nextGlance && s !== "sleepy") { look.tx = (Math.random() - 0.5) * 1.4; look.ty = (Math.random() - 0.7) * 0.8; nextGlance = now + 2500 + Math.random() * 3500; }
       if (s === "thinking") { look.tx = Math.sin(now / 900) * 0.8; look.ty = -0.7; }
@@ -136,38 +138,26 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
       const lean = (s === "curious" || s === "confused" ? look.x * 0.14 + (s === "confused" ? -0.12 : 0.1) : 0) + (s === "thinking" ? Math.sin(now / 520) * 0.12 : 0) + (s === "proud" ? -0.05 : 0) + Math.sin(now / 1500) * 0.015 + (s === "angry" ? Math.sin(now / 60) * 0.012 : 0);
 
       ctx.clearRect(0, 0, size, size);
-      const g = cur.glow.map(Math.round);
-      const glow = ctx.createRadialGradient(R, size * 0.97, 0, R, size * 0.97, R * 0.95);
-      glow.addColorStop(0, `rgba(${g},.5)`); glow.addColorStop(1, `rgba(${g},0)`);
-      ctx.fillStyle = glow; ctx.fillRect(0, size * 0.55, size, size * 0.45);
-
       ctx.save();
       ctx.translate(R + shiver, R + bob);
       ctx.rotate(lean);
       ctx.scale(1 / sq, sq);
-      const bodyR = R * 0.84;
-      const b = cur.body.map(Math.round);
-      const body = ctx.createRadialGradient(-bodyR * 0.3, -bodyR * 0.4, bodyR * 0.1, 0, 0, bodyR);
-      body.addColorStop(0, "#ffffff"); body.addColorStop(0.7, `rgb(${Math.min(255, b[0] + 30)},${Math.min(255, b[1] + 22)},${Math.min(255, b[2] + 28)})`); body.addColorStop(1, `rgb(${b})`);
-      ctx.fillStyle = body;
+      const bodyR = R * 0.9;
+      const t = cur.tint.map(Math.round);
+      /* Light surroundings: ink body with tinted eyes. Dark surroundings: paper body (tinted by mood) with ink eyes. */
+      ctx.fillStyle = paper ? `rgb(${t})` : "#0d1110";
       ctx.beginPath(); ctx.arc(0, 0, bodyR, 0, Math.PI * 2); ctx.fill();
 
-      const fx = look.x * bodyR * 0.34, fy = look.y * bodyR * 0.3 + (s === "proud" ? -bodyR * 0.08 : 0);
-      ctx.fillStyle = "#101513"; ctx.strokeStyle = "#101513"; ctx.lineCap = "round";
-      const talkSquash = mw.talk * (0.15 * Math.sin(now / 170));
-      drawEye(cur.l.map((v, i) => (i === 3 ? v * (1 + talkSquash) : v)), fx, fy, bodyR, closed, -1);
-      drawEye(cur.r.map((v, i) => (i === 3 ? v * (1 - talkSquash) : v)), fx, fy, bodyR, closed, 1);
-
-      const my = fy + bodyR * 0.42;
-      ctx.lineWidth = Math.max(1.5, bodyR * 0.09);
-      if (mw.talk > 0.4) { const o = (0.4 + 0.6 * Math.abs(Math.sin(now / 130))) * bodyR * 0.09; ctx.globalAlpha = mw.talk; ctx.beginPath(); ctx.ellipse(fx, my, bodyR * 0.1, o, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
-      if (mw.o > 0.4) { ctx.globalAlpha = mw.o; ctx.beginPath(); ctx.ellipse(fx, my, bodyR * 0.07, bodyR * 0.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
-      if (mw.laugh > 0.4 || mw.grin > 0.4) { const a = Math.max(mw.laugh, mw.grin); const open = mw.laugh > 0.4 ? 0.5 + 0.5 * Math.abs(Math.sin(now / 110)) : 0.55; ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(fx - bodyR * 0.2, my - bodyR * 0.04); ctx.quadraticCurveTo(fx, my + bodyR * 0.3 * open, fx + bodyR * 0.2, my - bodyR * 0.04); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
-      if (cur.blush > 0.05) { ctx.fillStyle = `rgba(255,110,120,${Math.min(0.4, cur.blush * 0.3)})`; for (const side of [-1, 1]) { ctx.beginPath(); ctx.ellipse(fx + side * bodyR * 0.58, fy + bodyR * 0.3, bodyR * 0.13, bodyR * 0.075, 0, 0, Math.PI * 2); ctx.fill(); } }
+      const fx = look.x * bodyR * 0.42, fy = look.y * bodyR * 0.36;
+      const ink = paper ? "#0d1110" : `rgb(${t})`;
+      ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineCap = "round";
+      const pulse = mw.talk * 0.22 * Math.sin(now / 150);
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, bodyR, 0, Math.PI * 2); ctx.clip();
+      drawEye(cur.l.map((v, i) => (i === 3 ? v * (1 + pulse) : v)), fx, fy, bodyR, closed, -1);
+      drawEye(cur.r.map((v, i) => (i === 3 ? v * (1 - pulse) : v)), fx, fy, bodyR, closed, 1);
       ctx.restore();
-      if (s === "sleepy") { ctx.fillStyle = "rgba(160,190,180,.9)"; ctx.font = `700 ${size * 0.16}px sans-serif`; const zz = (now / 900) % 1; ctx.globalAlpha = 1 - zz; ctx.fillText("z", size * 0.68 + zz * size * 0.08, size * 0.28 - zz * size * 0.12); ctx.globalAlpha = 1; }
-      ctx.strokeStyle = "rgba(11,15,13,.12)"; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(R, R + bob, R * 0.84, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      if (s === "sleepy") { ctx.fillStyle = paper ? "rgba(255,255,255,.85)" : "rgba(20,28,24,.7)"; ctx.font = `700 ${size * 0.16}px sans-serif`; const zz = (now / 900) % 1; ctx.globalAlpha = 1 - zz; ctx.fillText("z", size * 0.68 + zz * size * 0.08, size * 0.28 - zz * size * 0.12); ctx.globalAlpha = 1; }
       if (!reduce) raf = requestAnimationFrame(visible ? draw : wait);
     };
     const wait = () => { last = performance.now(); raf = requestAnimationFrame(visible ? draw : wait); };

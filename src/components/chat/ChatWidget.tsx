@@ -19,6 +19,8 @@ const hasConsent = () => {
 const HIDDEN = [/^\/checkout\//, /^\/onboard/, /^\/__tpl/];
 /** Pages with a sticky bottom action bar on phones: sit the launcher above it. */
 const RAISED: RegExp[] = [];
+/** Pages that get the full dock (orb + primary action + menu); elsewhere Sid is just the orb launcher. */
+const DOCK = [/^\/$/, /^\/(packages|pricing|faq|how-it-works|demo|work)/, /^\/solutions\//];
 
 export function ChatWidget() {
   const { pathname } = useLocation();
@@ -60,6 +62,7 @@ export function ChatWidget() {
   }, [pathname]);
 
   if (HIDDEN.some((r) => r.test(pathname))) return null;
+  const full = DOCK.some((r) => r.test(pathname));
   const raised = RAISED.some((r) => r.test(pathname));
 
   const close = () => {
@@ -70,7 +73,7 @@ export function ChatWidget() {
   return (
     <>
       {!open && consented && (
-        <div className={`sid-dock ${raised ? "is-raised" : ""}`} data-mini={mini}>
+        <div className={`sid-dock ${raised ? "is-raised" : ""} ${full ? "is-full" : "is-solo"}`} data-mini={mini}>
           <button
             ref={launcher}
             type="button"
@@ -88,7 +91,8 @@ export function ChatWidget() {
             <SidOrb size={48} />
             <span className="sid-fab__t"><b>Ask Sid</b><i>Questions, prices, where to start</i></span>
           </button>
-          {!/^\/(start|contact)/.test(pathname) && <Link to="/start" className="sid-dock__cta">Get started</Link>}
+          {full && <Link to="/start" className="sid-dock__cta">Get started</Link>}
+          {full && <button type="button" className="sid-dock__menu" aria-label="Open menu" onClick={() => window.dispatchEvent(new Event("oss:open-menu"))}><i /><i /><i /></button>}
         </div>
       )}
       {(open || everOpened) && (
