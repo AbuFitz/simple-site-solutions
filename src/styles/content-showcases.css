@@ -777,3 +777,39 @@ html[data-theme="dark"] .fqx__ask a { background: #f4f4f1; color: #09090b; }
   .fqx__n { display: none; }
   .fqx__list details > p { padding: 0 18px 20px; font-size: 16px; }
 }
+
+/* Booking stack on phones: a cut-off composition, not the desktop squeezed. Phone bleeds off the bottom, two small cards overlap its edge, no photo behind. */
+@media (max-width: 620px) {
+  .cx-stack__bg, .cx-stack__frame > .cx-browser { display: none !important; }
+  .cx-stack__frame::after { display: none; }
+  .cx-stack__frame { height: 112cqw; background: radial-gradient(70% 55% at 80% 20%, #d3ecdd, transparent 70%), linear-gradient(160deg, #eef3ee, #dfe9e1) !important; overflow: hidden; }
+  .cx-stack__frame > .cx-phone { width: 52cqw !important; right: 4cqw !important; left: auto !important; top: 9cqw !important; bottom: auto !important; }
+  .cx-stack__p--page { left: 3cqw !important; top: 22cqw !important; width: 46cqw !important; }
+  .cx-stack__p--page .wg-head { display: none; }
+  .cx-stack__p--sms { left: 3cqw !important; bottom: 12cqw !important; width: 50cqw !important; }
+  .cx-stack__p--sms .wg-head { display: none; }
+}
+/* Work marquee: iOS Safari drops animated rows under a large CSS mask, so fade the edges with overlays instead. */
+@media (max-width: 760px) {
+  .v2 .mq { -webkit-mask-image: none; mask-image: none; position: relative; }
+  .v2 .mq::before, .v2 .mq::after { content: ""; position: absolute; top: 0; bottom: 0; width: 8%; z-index: 2; pointer-events: none; }
+  .v2 .mq::before { left: 0; background: linear-gradient(90deg, #050506, transparent); }
+  .v2 .mq::after { right: 0; background: linear-gradient(270deg, #050506, transparent); }
+  .v2 .mq__track { will-change: auto; }
+}
+@media (max-width: 620px) {
+  /* One clean rounded edge instead of a ring inside a ring. */
+  .cx-stack.cx-shell { padding: 0; background: none; border: 0; box-shadow: none; }
+  .cx-stack__frame { border-radius: 28px; box-shadow: 0 0 0 1px rgba(11,15,13,.08), 0 30px 50px -30px rgba(11,15,13,.35) !important; }
+  .cx-stack__frame > .cx-phone { top: 14cqw !important; }
+  html[data-theme="dark"] .cx-stack__frame { background: radial-gradient(70% 55% at 80% 20%, #1f4a39, transparent 70%), linear-gradient(160deg, #18201b, #0f1512) !important; box-shadow: 0 0 0 1px rgba(255,255,255,.1) !important; }
+}
+/* The stage is size-contained, so in the phone column layout it must be told to take the full width or it collapses to nothing. */
+.cx-human__stage { width: 100%; align-self: stretch; }
+/* Phone screen: bezel as a border and a white screen with a little breathing room, so the screenshot is no longer cropped flush to the left edge. */
+.cx-phone, .cx-stack__frame > .cx-phone { box-sizing: border-box; padding: 0; border: 7px solid #0c0e10; background: #fefefe; }
+.cx-phone img { width: 92%; height: auto; aspect-ratio: 780 / 1688; margin: 0 auto; object-fit: contain; border-radius: 0; }
+.cx-phone::after { left: 0; right: 0; top: 0; }
+.cx-phone img { margin-top: 9%; }
+.cx-phone__island { top: 9px; width: 26%; }
+.cx-phone::after { aspect-ratio: 780 / 134; border-radius: 0; }
