@@ -61,6 +61,20 @@ export default function Pricing() {
 
       <PlanShowcase />
 
+      <section className="v-sec" aria-label="How payment works">
+        <div className="v-wrap">
+          <h2 className="v-h2">Pay in step with the work.</h2>
+          <p className="v-lede">Nothing is taken before you have agreed the scope in writing. Here is when each website package is paid.</p>
+          <div className="payf" role="list">
+            <div className="payf__ax" aria-hidden="true"><span>Work begins</span><span>Launch</span><span>After launch</span></div>
+            <div className="payf__row" role="listitem"><h3>Launch</h3><div className="payf__bar"><span className="payf__s payf__s--full"><b>£189</b>before work begins</span><span className="payf__live">Live in 5 to 7 working days</span></div></div>
+            <div className="payf__row" role="listitem"><h3>Growth</h3><div className="payf__bar"><span className="payf__s"><b>£244.50</b>to begin</span><span className="payf__s payf__s--b"><b>£244.50</b>before launch</span><span className="payf__live">Live in 10 to 14 working days</span></div></div>
+            <div className="payf__row" role="listitem"><h3>Hosting &amp; Care</h3><div className="payf__bar payf__bar--m"><span className="payf__m"><b>£29 a month</b>Optional. Month to month, cancel with 30 days&apos; notice.</span></div></div>
+          </div>
+          <p className="v-note">Delivery times start once we have the agreed information, assets, account access and initial payment.</p>
+        </div>
+      </section>
+
       <section className="v-sec tone-bone" aria-label="Compare website packages">
         <div className="v-wrap">
           <h2 className="v-h2">Launch or Growth.</h2>
