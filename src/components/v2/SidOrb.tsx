@@ -94,7 +94,7 @@ export function SidOrb({ size = 96, state = "idle", className = "" }: { size?: n
     let bodyFill = "#fff";
     const drawEye = (e: number[], x: number, y: number, bodyR: number, closed: number, side: number) => {
       const [dx, dy, w0, h0, roll, lid, slant, cheek] = e;
-      const w = Math.max(0.02, w0) * bodyR * 1.35, h = Math.max(w * 0.42, h0 * bodyR * 1.35 * (1 - closed * 0.92));
+      const w = Math.max(0.02, w0) * bodyR * 1.2, h = Math.max(w * 0.42, h0 * bodyR * 1.2 * (1 - closed * 0.92));
       ctx.save(); ctx.translate(x + dx * bodyR, y + dy * bodyR); ctx.rotate(roll);
       ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w / 2); ctx.fill();
       ctx.fillStyle = bodyFill;

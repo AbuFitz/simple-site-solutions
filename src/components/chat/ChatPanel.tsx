@@ -42,7 +42,7 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-export default function ChatPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function ChatPanel({ open, onClose, ask }: { open: boolean; onClose: () => void; ask?: { q: string; n: number } }) {
   const [msgs, setMsgs] = useState<Msg[]>(load);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -163,6 +163,12 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
     },
     [msgs, busy, offline, mobile],
   );
+
+  // A question handed over by a nudge or a page button is asked as soon as the panel is open, once.
+  const asked = useRef(0);
+  useEffect(() => {
+    if (open && ask && ask.n !== asked.current && !busy) { asked.current = ask.n; void send(ask.q); }
+  }, [open, ask, busy, send]);
 
   const reset = () => {
     abort.current?.abort();
