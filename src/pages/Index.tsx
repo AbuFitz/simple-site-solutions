@@ -62,7 +62,7 @@ export default function Index() {
 
       <section className="v-sec" aria-label="What we build" style={{ paddingTop: 0 }}>
         <div className="v-wrap">
-          <h2 className="h-title">What we build for you.</h2>
+          <h2 className="h-title">Pick what you need.</h2>
           <div className="ofr">
             {OFFERS.map((o) => (
               <Reveal key={o.to}>
