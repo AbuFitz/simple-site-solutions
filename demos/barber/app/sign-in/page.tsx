@@ -21,6 +21,9 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
   const safe = next.startsWith('/') && !next.startsWith('//') ? next : '/account';
   if (!(await dbAvailable())) return <main id="main" className="theme-paper"><OfflineNotice what="Sign-in" /></main>;
   if (await getViewer()) redirect(safe);
+  // Open demo: there is no login page. The proxy already signs /studio visitors in as the owner; anything that still lands here
+  // (an expired link, a blocked cookie) goes to the one-tap demo picker instead of a form.
+  if (env.demoMode()) redirect('/demo');
   return (
     <div className="signin">
       <main id="main" className="signin-main">

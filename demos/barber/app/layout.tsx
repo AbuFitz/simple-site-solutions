@@ -20,6 +20,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB">
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
+        {/* Sent to barbers we message: if they like what they see, one tap to the OneSimpleSite barber page. */}
+        <div className="preview-bar" role="note">
+          OneSimpleSite demo · Like what you see?{' '}
+          <a href="https://onesimplesite.co.uk/solutions/barbers-salons">Get a site like this for your shop</a>
+        </div>
         {children}
       </body>
     </html>
