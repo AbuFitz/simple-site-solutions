@@ -39,7 +39,7 @@ export default function Pricing() {
       <Seo path="/pricing" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])} />
       <section className="pr">
         <div className="v-wrap">
-          <h1 className="pr__h">Clear where it can be. <span className="v-grad">Quoted where it has to be.</span></h1>
+          <h1 className="pr__h">Prices you can see before we start.</h1>
           <div className="pp">
             {PLANS.map((pl) => (
               <Reveal key={pl.name}>

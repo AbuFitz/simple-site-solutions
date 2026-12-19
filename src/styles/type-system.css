@@ -307,3 +307,7 @@ html[data-theme="light"] .sid-follow.is-list button::after { border-color: rgba(
 /* "Try asking" rows stay plain rows, not glass chips. */
 .sid-follow.is-list button, html[data-theme="light"] .sid-follow.is-list button { background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html[data-theme="light"] .sid-follow.is-list button { border-bottom-color: rgba(0,0,0,.1); }
+
+/* No glow or coloured halo on primary buttons, including the menu's "Tell us about your business". */
+.vn .btn.pri, html[data-theme=dark] .vn .btn.pri, .v2 .v-btn--pri, .vn .sheet .sheet__cta { box-shadow: none; filter: none; }
+.v2 .v-btn--pri:hover, .vn .btn.pri:hover { box-shadow: none; }
