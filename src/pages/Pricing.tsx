@@ -39,7 +39,7 @@ export default function Pricing() {
       <Seo path="/pricing" jsonLd={breadcrumb([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])} />
       <section className="pr">
         <div className="v-wrap">
-          <h1 className="pr__h">What everything costs.</h1>
+          <h1 className="pr__h">Pricing</h1>
           <div className="pp">
             {PLANS.map((pl) => (
               <Reveal key={pl.name}>
