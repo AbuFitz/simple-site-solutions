@@ -140,7 +140,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 /* ------------------------------------------------------------ preview bar, floating header, footer */
 .preview-bar { background: #26b07d; color: #0e1311; font-size: 0.75rem; letter-spacing: 0.02em; font-weight: 600; text-align: center; padding: 6px var(--gutter); }
 .theme-paper .preview-bar { background: #26b07d; color: #0e1311; }
-.preview-bar a { text-underline-offset: 3px; }
+.preview-bar a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .site-header { position: sticky; top: 0; z-index: 40; padding-top: 10px; background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9) 55%, transparent); }
 .site-header .container {
   display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 16px;
