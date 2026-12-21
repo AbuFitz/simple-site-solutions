@@ -1,0 +1,102 @@
+"""Shared print components for the OneSimpleSite brochures: type system, browser frame, phone frame, feature row, QR, logo.
+All imagery is real: captures of the live barber demo (print/img) and the site's own work/portal screenshots (src/assets)."""
+import os, base64, io, segno
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(os.path.dirname(__file__), "out"); os.makedirs(OUT, exist_ok=True)
+A = lambda p: "file://" + os.path.join(ROOT, p)
+PHONE = "07732 420976"
+def qr(url, fg="#0a0a0a"):
+    b = io.BytesIO(); segno.make(url, error="m").save(b, kind="svg", scale=1, border=0, dark=fg, light=None, xmldecl=False, svgns=True)
+    return "data:image/svg+xml;base64," + base64.b64encode(b.getvalue()).decode()
+def start_qr(slug): return qr(f"https://onesimplesite.co.uk/start?utm_source=brochure&utm_medium=print&utm_campaign={slug}")
+IMG = lambda n: A("print/img/" + n)
+AS = lambda n: A("src/assets/" + n)
+WM_ON_DARK = A("public/brand/onesimplesite-wordmark-light.svg"); WM_ON_LIGHT = A("public/brand/onesimplesite-wordmark-dark.svg")
+WM = lambda src, h: f'<img src="{src}" style="height:{h}mm;width:auto;display:block" alt="OneSimpleSite">'
+
+def icon(name, color="#0a0a0a"):
+    d = {
+     "page": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+     "cal": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+     "chairs": '<rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/>',
+     "off": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+     "list": '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 3-5 5.5-5s4.9 1.6 5.5 5M17 6.5a3 3 0 0 1 0 5.5M20.5 19c-.3-2-1.3-3.3-2.8-4"/>',
+     "phone": '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/>',
+     "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+     "pen": '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/>',
+     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+     "bolt": '<path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/>',
+     "bag": '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/>',
+     "box": '<path d="M3.5 7.500L12 3l8.500 4.500v9L12 21l-8.500-4.500z"/><path d="M3.500 7.500L12 12l8.500-4.500M12 12v9"/>',
+     "card": '<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+     "truck": '<path d="M3 6h11v10H3zM14 9.500h4l3 3.500v3h-7z"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/>',
+     "chart": '<path d="M4 20V5M4 20h16M8 16v-4M13 16V8M18 16v-6"/>',
+     "lock": '<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
+    }[name]
+    return f'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="{color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+
+CSS = f"""
+@font-face {{ font-family: Geist; src: url("{A('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')}"); font-weight: 100 900; }}
+@font-face {{ font-family: "Geist Mono"; src: url("{A('node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')}"); font-weight: 100 900; }}
+@page {{ size: 297mm 210mm; margin: 0; }}
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+:root {{ --ink:#0a0a0a; --ink2:#131513; --g:#26b07d; --gl:#62e3ae; --gd:#0f7a55; --paper:#f4f2ec; --acc:#26b07d; --acc-l:#62e3ae; --acc-d:#0f7a55; }}
+html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+body {{ font-family: Geist, sans-serif; letter-spacing: -.01em; }}
+.page {{ width:297mm; height:210mm; display:flex; page-break-after:always; overflow:hidden; }}
+.p {{ width:99mm; height:210mm; position:relative; padding:14mm 11mm 12mm; overflow:hidden; display:flex; flex-direction:column; }}
+.dk {{ background:var(--ink); color:#fff; }} .dk2 {{ background:var(--ink2); color:#fff; }} .pp {{ background:var(--paper); color:var(--ink); }} .gn {{ background:var(--acc); color:var(--ink); }}
+.h {{ font-weight:800; font-size:27pt; line-height:.97; letter-spacing:-.04em; }}
+.h em {{ font-style:normal; color:var(--acc-l); }} .pp .h em {{ color:var(--acc-d); }}
+.lead {{ font-size:10.6pt; line-height:1.38; font-weight:450; margin-top:3.5mm; }} .dk .lead, .dk2 .lead {{ color:#c9d0cb; }} .pp .lead {{ color:#3c443e; }}
+.cap {{ font-family:"Geist Mono",monospace; font-size:6.8pt; letter-spacing:.1em; text-transform:uppercase; font-weight:500; color:var(--acc-l); }} .pp .cap {{ color:var(--acc-d); }} .gn .cap {{ color:var(--ink); }}
+.feat {{ display:grid; grid-template-columns:10mm 1fr; gap:3.6mm; align-items:center; padding:2.8mm 0; border-top:.25mm solid rgba(0,0,0,.14); }}
+.dk .feat, .dk2 .feat {{ border-color:rgba(255,255,255,.16); }}
+.feat:first-of-type {{ border-top:0; }}
+.feat i {{ width:10mm; height:10mm; background:var(--acc); border-radius:2.8mm; display:block; padding:2.2mm; }}
+.feat b {{ display:block; font-size:11.4pt; font-weight:700; letter-spacing:-.025em; line-height:1.1; }} .feat span {{ display:block; font-size:8.8pt; opacity:.72; line-height:1.3; margin-top:.6mm; }}
+.pair {{ padding:6mm 0; border-top:.25mm solid rgba(255,255,255,.16); }}
+.pair .q {{ font-size:18pt; font-weight:700; letter-spacing:-.04em; line-height:1.02; color:#fff; }}
+.pair .a {{ margin-top:2mm; font-size:10pt; color:var(--acc-l); font-weight:550; display:flex; gap:2mm; }} .pair .a::before {{ content:"\\2192"; }}
+.cta {{ display:flex; gap:4mm; align-items:center; background:var(--ink); color:#fff; border-radius:3.2mm; padding:3.8mm; }}
+.cta img {{ width:21mm; height:21mm; background:#fff; padding:1.4mm; border-radius:1.8mm; }} .cta b {{ display:block; font-size:12pt; letter-spacing:-.025em; line-height:1.1; }} .cta span {{ display:block; font-size:9pt; color:#c9d0cb; margin-top:1mm; }}
+.chip {{ background:rgba(0,0,0,.09); border-radius:2.8mm; padding:2.8mm 3.6mm; }} .chip b {{ font-size:10.6pt; letter-spacing:-.02em; }} .chip span {{ font-size:8.6pt; opacity:.82; }}
+/* browser frame */
+.bw {{ background:#fff; border-radius:2.4mm; overflow:hidden; box-shadow:0 2.4mm 7mm rgba(0,0,0,.42), 0 0 0 .22mm rgba(0,0,0,.22); position:relative; }}
+.bw .bar {{ height:4.6mm; background:#ecece8; display:flex; align-items:center; gap:1.1mm; padding:0 2mm; }}
+.bw .bar i {{ width:1.5mm; height:1.5mm; border-radius:50%; background:#c9c9c4; }} .bw .bar i:nth-child(1) {{ background:#ff6b5e; }} .bw .bar i:nth-child(2) {{ background:#f5be2f; }} .bw .bar i:nth-child(3) {{ background:#38c24a; }}
+.bw .bar u {{ text-decoration:none; margin-left:2mm; flex:1; height:2.6mm; border-radius:1.4mm; background:#fff; font:500 5pt/2.6mm "Geist Mono",monospace; color:#6b716c; padding:0 2mm; letter-spacing:0; }}
+.bw .scr {{ display:block; width:100%; aspect-ratio:1440/900; background-size:cover; background-position:top left; }}
+/* phone frame */
+.ph {{ background:#0b0b0b; border-radius:5.4mm; padding:1.1mm; box-shadow:0 2.4mm 7mm rgba(0,0,0,.5), 0 0 0 .25mm rgba(255,255,255,.28), inset 0 0 0 .3mm #3a3a3a; position:relative; }}
+.ph .scr {{ display:block; width:100%; aspect-ratio:390/760; border-radius:4.4mm; background-size:cover; background-position:top center; background-color:#fff; overflow:hidden; }}
+.ph::after {{ content:""; position:absolute; top:2.4mm; left:50%; width:7mm; height:1.8mm; margin-left:-3.5mm; background:#050505; border-radius:2mm; }}
+"""
+def desk(img, w, url="yourshop.co.uk", pos="top left"):
+    return f'<div class="bw" style="width:{w}mm"><div class="bar"><i></i><i></i><i></i><u>{url}</u></div><span class="scr" style="background-image:url(\'{img}\');background-position:{pos}"></span></div>'
+def phone(img, w, pos="top center"):
+    return f'<div class="ph" style="width:{w}mm"><span class="scr" style="background-image:url(\'{img}\');background-position:{pos}"></span></div>'
+def feat(ic, title, line):
+    return f'<div class="feat"><i>{icon(ic)}</i><div><b>{title}</b><span>{line}</span></div></div>'
+def back_panel(slug, h, lead, demo_qr=None, demo_label="Try the demo"):
+    s = start_qr(slug)
+    first = f'<div style="background:#fff;border:.25mm solid rgba(0,0,0,.14);border-radius:3mm;padding:3.4mm"><img src="{demo_qr}" style="width:100%;display:block"><b style="display:block;font-size:11pt;letter-spacing:-.02em;margin-top:2.4mm">{demo_label}</b></div>' if demo_qr else ''
+    cols = "1fr 1fr" if demo_qr else "1fr"
+    return f"""<section class="p pp">
+ <p class="cap">Ready when you are</p>
+ <h2 class="h" style="margin-top:3mm">{h}</h2>
+ <p class="lead">{lead}</p>
+ <div style="display:grid;grid-template-columns:{cols};gap:3mm;margin-top:10mm;{'max-width:44mm' if not demo_qr else ''}">
+  {first}
+  <div style="background:var(--acc);border-radius:3mm;padding:3.4mm"><div style="background:#fff;padding:1.4mm;border-radius:1.6mm"><img src="{s}" style="width:100%;display:block"></div><b style="display:block;font-size:11pt;letter-spacing:-.02em;margin-top:2.4mm">Get started</b></div>
+ </div>
+ <p class="cap" style="margin-top:12mm">Call or text</p>
+ <div style="font-size:27pt;font-weight:800;letter-spacing:-.04em;line-height:1.05">{PHONE}</div>
+ <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">{WM(WM_ON_LIGHT,6.4)}<span style="font-family:'Geist Mono';font-size:8pt;font-weight:600">onesimplesite.co.uk</span></div>
+</section>"""
+def write(slug, title, left_out, mid_out, right_out, left_in, mid_in, right_in, accent=("#26b07d","#62e3ae","#0f7a55")):
+    a, al, ad = accent
+    css = CSS + f":root {{ --acc:{a}; --acc-l:{al}; --acc-d:{ad}; }}"
+    html = f"""<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{title}</title><style>{css}</style><body>
+<div class="page">{left_out}{mid_out}{right_out}</div><div class="page">{left_in}{mid_in}{right_in}</div></body></html>"""
+    open(os.path.join(OUT, slug + ".html"), "w").write(html)
