@@ -113,3 +113,7 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 - Owner-stated from the repo, not independently verified for print: single-slot protection against simultaneous bookings; booked appointments keep the price and duration they were booked at; late changes become requests approved by staff; time off removes online availability; barbers can be restricted to their own chair; client list export. Status: PROVISIONAL until demonstrated in the live demo.
 - "£29 a month, whole shop" (not per barber): PROVISIONAL, owner instruction; does not name competitors in print.
 - Competitor research (Trustpilot/Capterra reviews) used only for themes (forced app download, fees, support), never quoted or named in print.
+
+## Brochure back panel (added 21 December 2026)
+- "Please recycle me after use" and the small-print terms: owner request. Terms text avoids VAT, company name and registered details because those are still BLOCKED above.
+- FSC and carbon-balanced marks: NOT printed. Two blank 14 x 17 mm slots are reserved on the back panel; the printer must supply the marks, the FSC licence code and any carbon-balanced claim. Do not add either mark without the printer's certificate.

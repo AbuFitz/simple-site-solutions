@@ -153,13 +153,13 @@ def vis_panel(cls, main, sub, desc, stage_html):
 def steps_panel(main, steps, bottom=""):
     rows = "".join(f'<div class="step"><b class="n">{i+1}</b><div><div class="s">{a}</div><div class="t">{b}</div></div></div>' for i,(a,b) in enumerate(steps))
     return f'''<section class="p dk2"><div class="m">{main}</div><div style="margin-top:7mm">{rows}</div><div style="margin-top:auto;display:flex;justify-content:center">{bottom}</div></section>'''
-def back2(slug, main, sub, desc, demo_qr=None, closer=''):
+def back2(slug, main, sub, desc, demo_qr=None, closer='', legal=''):
     first = f'<div style="background:#fff;border:.3mm solid rgba(0,0,0,.18);border-radius:3mm;padding:3.4mm"><img src="{demo_qr}" style="width:100%;display:block"><div class="s" style="font-size:11pt;margin-top:2mm">Try the demo</div></div>' if demo_qr else ''
     cols = "1fr 1fr" if demo_qr else "1fr"
     return f'''<section class="p pp"><div class="m">{main}</div><div class="s">{sub}</div><div class="t">{desc}</div>
- <div style="display:grid;grid-template-columns:{cols};gap:3mm;margin-top:9mm;{'max-width:44mm' if not demo_qr else ''}">{first}<div style="background:var(--acc);border-radius:3mm;padding:3.4mm"><div style="background:#fff;padding:1.4mm;border-radius:1.6mm"><img src="{start_qr(slug)}" style="width:100%;display:block"></div><div class="s" style="font-size:11pt;margin-top:2mm">Get started</div></div></div>
- <div style="margin-top:9mm;background:var(--ink);color:#fff;border-radius:4mm;padding:4.4mm 5mm;text-align:center"><div class="t" style="margin:0;font-size:9.6pt">Call or text</div><div style="font-size:25pt;font-weight:800;letter-spacing:-.045em;line-height:1.05">{PHONE}</div></div>
- <div class="m" style="margin-top:auto;margin-bottom:6mm;font-size:21pt">{closer}</div><div style="display:flex;justify-content:space-between;align-items:center">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div></section>'''
+ <div style="display:grid;grid-template-columns:{cols};gap:3mm;margin-top:6mm;{'max-width:44mm' if not demo_qr else ''}">{first}<div style="background:var(--acc);border-radius:3mm;padding:3.4mm"><div style="background:#fff;padding:1.4mm;border-radius:1.6mm"><img src="{start_qr(slug)}" style="width:100%;display:block"></div><div class="s" style="font-size:11pt;margin-top:2mm">Get started</div></div></div>
+ <div style="margin-top:5mm;background:var(--ink);color:#fff;border-radius:4mm;padding:3.4mm 5mm;text-align:center"><div class="t" style="margin:0;font-size:9.6pt">Call or text</div><div style="font-size:25pt;font-weight:800;letter-spacing:-.045em;line-height:1.05">{PHONE}</div></div>
+ <div class="m" style="margin-top:auto;padding-top:5mm;margin-bottom:4mm;font-size:23pt">{closer}</div><div style="display:flex;justify-content:space-between;align-items:center">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div>{legal}</section>'''
 def stage(d, m, flip=False):
     return f'<div class="stage{" flip" if flip else ""}"><div class="d">{d}</div><div class="m">{m}</div></div>'
 def money(amount, was=None, size=40):
@@ -194,3 +194,10 @@ def write(slug, title, left_out, mid_out, right_out, left_in, mid_in, right_in, 
     html = f"""<!doctype html><html lang="en-GB"><meta charset="utf-8"><title>{title}</title><style>{css}</style><body>
 <div class="page">{left_out}{mid_out}{right_out}</div><div class="page">{left_in}{mid_in}{right_in}</div></body></html>"""
     open(os.path.join(OUT, slug + ".html"), "w").write(html)
+
+RECYCLE = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.2 12 3l3.5 2.2M12 3l3.200 5.800"/><path d="M19.200 12.500 21 16.200l-4 .6M21 16.200 15.500 15"/><path d="M6 19.200 3 17l3.200-3.300M3 17h6.300"/><path d="M4.800 10.800 8.200 4.500M17 17.800H11M7 19.200h6"/></svg>'
+def legal_strip(terms):
+    return f'''<div style="margin-top:5mm;border-top:.3mm solid rgba(0,0,0,.25);padding-top:3mm">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:3mm"><div style="display:flex;align-items:center;gap:2mm;font-weight:700;font-size:8pt;letter-spacing:-.01em"><span style="width:7mm;height:7mm;display:block">{RECYCLE}</span>Please recycle me<br>after use.</div>
+<div style="display:flex;gap:2mm"><div style="width:14mm;height:17mm"></div><div style="width:14mm;height:17mm"></div></div></div>
+<div style="font-size:5.4pt;line-height:1.35;color:#555;margin-top:2mm;letter-spacing:0">{terms}</div></div>'''

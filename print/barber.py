@@ -28,7 +28,8 @@ flap = f"""<section class="p dk2"><div class="m">Sound <em>familiar?</em></div>
 </div></section>"""
 
 # BACK: funny
-back = back2(SLUG, "Mid-fade? Scan now, <em>call later.</em>", "Tell us about your shop.", "We reply with a clear plan and a written price. Your clippers can wait.", DEMO, closer="No app to download.<br>No marketplace.<br><em>No faff.</em>")
+back = back2(SLUG, "Mid-fade? Scan now, <em>call later.</em>", "Tell us about your shop.", "We reply with a clear plan and a written price. Your clippers can wait.", DEMO, closer="No app to download.<br>No marketplace.<br><em>No faff.</em>",
+  legal=legal_strip("Terms and conditions. Prices are correct at December 2026 and may change; a written price is agreed before any work begins. Deposits, card payments and text reminders are optional extras, and text messages are charged per message by the SMS provider. Photographs are illustrative and product screens are from a sample shop, Halden &amp; Co. Full terms at onesimplesite.co.uk/terms."))
 
 # COVER: own composition (not the trade-directory pattern)
 cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12mm 11mm">
@@ -54,7 +55,7 @@ in2 = f"""<section class="p dk"><div class="m" style="font-size:34pt">The portal
 <div class="t" style="font-size:11pt">Who is in, who is next and what is booked. You see every chair. Each barber sees their own.</div>
 <div style="position:relative;flex:1;margin-top:3mm"><div style="position:absolute;left:-5mm;top:2mm">{tilt(laptop(lt_crop(B('today-d'),.17,.07,.66), 82), ry=-10, rx=3, rz=-2)}</div>
 <div style="position:absolute;right:-1mm;bottom:3mm">{tilt(phone(B('diary-m'),40), ry=-12, rx=3, rz=3)}</div></div>
-<div class="s" style="font-size:12pt;margin-top:2mm;text-align:center">The website books the chair. <em>The portal runs the shop.</em></div></section>"""
+<div class="s" style="font-size:17pt;line-height:1.02;letter-spacing:-.04em;margin-top:3mm;text-align:left;font-weight:800">The website books the chair. <em>The portal runs the shop.</em></div></section>"""
 
 # INSIDE 3: what it does
 def it(ic, a, b): return f'<div class="item" style="padding:2.6mm 0;display:grid;grid-template-columns:11mm 1fr;gap:3.6mm;align-items:center"><i style="width:11mm;height:11mm;background:#0a0a0a;border-radius:3mm;display:block;padding:2.4mm">{icon(ic, "#62e3ae")}</i><div><div class="s" style="font-size:13pt">{a}</div><div class="t" style="font-size:10pt;margin-top:.8mm">{b}</div></div></div>'
