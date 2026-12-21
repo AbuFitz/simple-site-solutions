@@ -105,6 +105,44 @@ CSS += """
 .cv .ph-photo { position:absolute; left:5mm; right:5mm; bottom:5mm; height:100mm; background-size:cover; background-position:center; border-radius:55mm 0 4mm 4mm; }
 .badge { position:absolute; right:10mm; top:94mm; width:25mm; height:25mm; border-radius:50%; background:#fff; color:var(--cv); display:flex; align-items:center; justify-content:center; text-align:center; font-weight:800; font-size:9.6pt; line-height:1.05; letter-spacing:-.03em; padding:2mm; box-shadow:0 1.4mm 4mm rgba(0,0,0,.3); z-index:2; }
 """
+
+CSS += """
+/* realistic devices: titanium-edged phone with island and keys, laptop with notch and base */
+.ph2 { position:relative; background:linear-gradient(145deg,#6a6d72 0%,#1b1c1e 28%,#050505 50%,#2a2b2e 74%,#74777c 100%); box-shadow:0 0 0 .18mm rgba(0,0,0,.55), 0 5mm 9mm rgba(0,0,0,.38), 0 1mm 2mm rgba(0,0,0,.3); }
+.ph2 .bz { background:#000; position:relative; overflow:hidden; }
+.ph2 .bz img { display:block; width:100%; height:auto; background:#fff; }
+.ph2 .bz::after { content:""; position:absolute; inset:0; background:linear-gradient(120deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%); pointer-events:none; }
+.ph2 .isl { position:absolute; left:50%; background:#000; border-radius:99mm; z-index:3; box-shadow:0 0 0 .12mm rgba(255,255,255,.06); }
+.ph2 .btn { position:absolute; width:.7mm; background:linear-gradient(90deg,#3a3c40,#0c0c0d); border-radius:.4mm; }
+.lt { position:relative; }
+.lt .lid { background:linear-gradient(160deg,#2b2c2f,#050505 40%,#1a1b1d); border-radius:2.6mm 2.6mm .6mm .6mm; padding:1.5mm 1.5mm 1.8mm; box-shadow:0 0 0 .18mm rgba(0,0,0,.6); position:relative; }
+.lt .lid::before { content:""; position:absolute; top:.55mm; left:50%; width:.9mm; height:.9mm; margin-left:-.45mm; border-radius:50%; background:#1f2f45; }
+.lt .scr { position:relative; aspect-ratio:16/10; overflow:hidden; background:#fff; border-radius:.6mm; }
+.lt .scr img.f { position:absolute; display:block; }
+.lt .base { height:2.4mm; margin:0 -5%; background:linear-gradient(#dfe0e3,#9a9ca1); border-radius:0 0 3mm 3mm; position:relative; box-shadow:0 3mm 5mm rgba(0,0,0,.4); }
+.lt .base::before { content:""; position:absolute; left:50%; top:0; width:18%; height:.9mm; margin-left:-9%; background:#7c7e83; border-radius:0 0 1.2mm 1.2mm; }
+"""
+def phone(img, w, pos=None):
+    R = .17*w; b = .034*w; m = .5
+    isl = f'<i class="isl" style="top:{.03*w:.2f}mm;width:{.30*w:.2f}mm;height:{.088*w:.2f}mm;margin-left:{-.15*w:.2f}mm"></i>'
+    btns = "".join(f'<i class="btn" style="left:-.55mm;top:{y*w:.2f}mm;height:{h*w:.2f}mm"></i>' for y,h in ((.30,.045),(.40,.085),(.52,.085)))
+    btns += f'<i class="btn" style="right:-.55mm;left:auto;top:{.46*w:.2f}mm;height:{.13*w:.2f}mm"></i>'
+    try:
+        from PIL import Image
+        im = Image.open(img.replace("file://", "")).convert("RGB"); px = im.crop((0, 0, im.width, 6)).resize((1, 1)).getpixel((0, 0))
+        bar = "#%02x%02x%02x" % px
+    except Exception: bar = "#fff"
+    band = .08*w
+    return (f'<div class="ph2" style="width:{w}mm;border-radius:{R}mm;padding:{m}mm">{btns}'
+            f'<div class="bz" style="border-radius:{R-m}mm;padding:{b}mm;"><div style="border-radius:{R-m-b}mm;overflow:hidden;position:relative;background:{bar}"><div style="height:{band:.2f}mm"></div><img src="{img}">{isl}</div></div></div>')
+def laptop(inner, w):
+    return f'<div class="lt" style="width:{w}mm"><div class="lid"><div class="scr">{inner}</div></div><div class="base"></div></div>'
+def lt_crop(img, fx=0, fy=0, fw=1):
+    # source aspect 16:10, so a square fraction (fw by fw) fills the 16:10 screen exactly
+    return f'<img class="f" src="{img}" style="width:{100/fw:.3f}%;left:{-fx/fw*100:.3f}%;top:{-fy/fw*100:.3f}%">'
+def desk(img, w, url="yourshop.co.uk", pos=None):
+    return laptop(f'<img src="{img}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">', w)
+
 def cover(photo, main, sub, desc, badge, pos="center", cv="#0f7a55"):
     return f'''<section class="p" style="padding:0;--cv:{cv}"><div class="cv"><div class="frame"></div>
  <div style="position:absolute;left:0;right:0;top:12mm;display:flex;justify-content:center"><span class="pill" style="padding:2mm 6mm">{WM(WM_ON_LIGHT,5.6)}</span></div>
