@@ -52,7 +52,7 @@ export default function Index() {
             <h1 className="gt"><span>Everything online,</span> <span className="gt__m"><span>built for </span><span className="sr-only">your business.</span><span aria-hidden="true"><Rotator words={ROTATE} /></span></span></h1>
             <p className="v-lede">Websites, online stores and booking systems for UK small businesses. Priced up front, built around how you work, and looked after once you are live.</p>
             <div className="v-actions">
-              <Link className="v-btn v-btn--pri" to="/contact">Tell us about your business <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="v-btn v-btn--pri" to="/start">Tell us about your business <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="v-btn" to="/pricing">See pricing</Link>
             </div>
           </div>
