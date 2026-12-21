@@ -76,8 +76,8 @@ CSS += """
 .ph::after { content:""; position:absolute; bottom:2.3mm; left:50%; width:11mm; height:.8mm; margin-left:-5.5mm; background:rgba(255,255,255,.85); border-radius:1mm; mix-blend-mode:difference; z-index:2; }
 .ph .key { position:absolute; right:-.5mm; top:22mm; width:.5mm; height:9mm; background:#2a2a2a; border-radius:.3mm; }
 /* stage: desktop top-right, whole phone bottom-left, never overlapping copy */
-.stage { position:relative; height:102mm; margin-top:3mm; }
-.stage .d { position:absolute; right:0; top:0; } .stage .m { position:absolute; left:0; top:18mm; }
+.stage { position:relative; height:118mm; margin-top:3mm; }
+.stage .d { position:absolute; right:0; top:0; } .stage .m { position:absolute; left:0; top:20mm; }
 .stage.flip .d { right:auto; left:0; } .stage.flip .m { left:auto; right:0; }
 /* price component: pound sign as a real glyph */
 .price { display:flex; align-items:flex-start; font-weight:800; letter-spacing:-.06em; line-height:.9; }
@@ -88,6 +88,40 @@ def desk(img, w, url="yourshop.co.uk", pos=None):
     return f'<div class="bw" style="width:{w}mm"><div class="bar"><i></i><i></i><i></i><u>{url}</u></div><img src="{img}"></div>'
 def phone(img, w, pos=None):
     return f'<div class="ph" style="width:{w}mm"><img src="{img}"><i class="key"></i></div>'
+CSS += """
+/* three text styles only: main header, sub header, description */
+.m { font-weight:800; font-size:29pt; line-height:.96; letter-spacing:-.045em; }
+.s { font-weight:700; font-size:13.5pt; line-height:1.12; letter-spacing:-.03em; margin-top:3mm; }
+.t { font-weight:450; font-size:10.6pt; line-height:1.4; margin-top:2mm; opacity:.86; }
+.m em, .s em { font-style:normal; color:var(--acc-l); } .pp .m em, .pp .s em { color:var(--acc-d); }
+.item { padding:4.2mm 0; border-top:.3mm solid rgba(0,0,0,.2); } .item:first-of-type { border-top:0; } .dk .item, .dk2 .item { border-color:rgba(255,255,255,.18); }
+.item .s { margin-top:0; }
+.step { display:grid; grid-template-columns:13mm 1fr; align-items:start; padding:5mm 0; border-top:.3mm solid rgba(255,255,255,.18); }
+.step b.n { font-size:34pt; font-weight:800; letter-spacing:-.06em; line-height:.85; color:var(--acc-l); }
+.step .s { margin-top:0; } 
+.pill { display:inline-flex; align-items:center; background:#fff; color:var(--ink); border-radius:99mm; padding:1.8mm 5mm; font-weight:800; letter-spacing:-.02em; }
+.cv { position:absolute; inset:0; background:var(--cv); color:#fff; }
+.cv .frame { position:absolute; inset:5mm; border:.7mm solid rgba(255,255,255,.9); border-radius:5mm; }
+.cv .ph-photo { position:absolute; left:5mm; right:5mm; bottom:5mm; height:100mm; background-size:cover; background-position:center; border-radius:55mm 0 4mm 4mm; }
+.badge { position:absolute; right:10mm; top:94mm; width:25mm; height:25mm; border-radius:50%; background:#fff; color:var(--cv); display:flex; align-items:center; justify-content:center; text-align:center; font-weight:800; font-size:9.6pt; line-height:1.05; letter-spacing:-.03em; padding:2mm; box-shadow:0 1.4mm 4mm rgba(0,0,0,.3); z-index:2; }
+"""
+def cover(photo, main, sub, desc, badge, pos="center", cv="#0f7a55"):
+    return f'''<section class="p" style="padding:0;--cv:{cv}"><div class="cv"><div class="frame"></div>
+ <div style="position:absolute;left:0;right:0;top:12mm;display:flex;justify-content:center"><span class="pill" style="padding:2mm 6mm">{WM(WM_ON_LIGHT,5.6)}</span></div>
+ <div style="position:absolute;left:12mm;right:12mm;top:30mm;text-align:center"><div class="m" style="font-size:33pt">{main}</div><div class="s" style="font-size:14pt;margin-top:3.4mm">{sub}</div><div class="t" style="margin-top:2mm">{desc}</div></div>
+ <div class="ph-photo" style="background-image:url('{photo}');background-position:{pos}"></div><div class="badge">{badge}</div></div></section>'''
+def vis_panel(cls, main, sub, desc, stage_html):
+    return f'''<section class="p {cls}"><div class="m" style="font-size:33pt">{main}</div><div class="s" style="font-size:15pt;margin-top:3.6mm">{sub}</div><div class="t" style="font-size:11.4pt">{desc}</div><div style="margin-top:auto">{stage_html}</div></section>'''
+def steps_panel(main, steps, bottom=""):
+    rows = "".join(f'<div class="step"><b class="n">{i+1}</b><div><div class="s">{a}</div><div class="t">{b}</div></div></div>' for i,(a,b) in enumerate(steps))
+    return f'''<section class="p dk2"><div class="m">{main}</div><div style="margin-top:7mm">{rows}</div><div style="margin-top:auto;display:flex;justify-content:center">{bottom}</div></section>'''
+def back2(slug, main, sub, desc, demo_qr=None):
+    first = f'<div style="background:#fff;border:.3mm solid rgba(0,0,0,.18);border-radius:3mm;padding:3.4mm"><img src="{demo_qr}" style="width:100%;display:block"><div class="s" style="font-size:11pt;margin-top:2mm">Try the demo</div></div>' if demo_qr else ''
+    cols = "1fr 1fr" if demo_qr else "1fr"
+    return f'''<section class="p pp"><div class="m">{main}</div><div class="s">{sub}</div><div class="t">{desc}</div>
+ <div style="display:grid;grid-template-columns:{cols};gap:3mm;margin-top:9mm;{'max-width:44mm' if not demo_qr else ''}">{first}<div style="background:var(--acc);border-radius:3mm;padding:3.4mm"><div style="background:#fff;padding:1.4mm;border-radius:1.6mm"><img src="{start_qr(slug)}" style="width:100%;display:block"></div><div class="s" style="font-size:11pt;margin-top:2mm">Get started</div></div></div>
+ <div style="margin-top:9mm;background:var(--ink);color:#fff;border-radius:4mm;padding:4.4mm 5mm;text-align:center"><div class="t" style="margin:0;font-size:9.6pt">Call or text</div><div style="font-size:25pt;font-weight:800;letter-spacing:-.045em;line-height:1.05">{PHONE}</div></div>
+ <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div></section>'''
 def stage(d, m, flip=False):
     return f'<div class="stage{" flip" if flip else ""}"><div class="d">{d}</div><div class="m">{m}</div></div>'
 def money(amount, was=None, size=40):
