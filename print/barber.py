@@ -57,15 +57,15 @@ in2 = f"""<section class="p dk"><div class="m" style="font-size:34pt">The portal
 <div class="s" style="font-size:12pt;margin-top:2mm;text-align:center">The website books the chair. <em>The portal runs the shop.</em></div></section>"""
 
 # INSIDE 3: what it does
-def it(a, b): return f'<div class="item" style="padding:2.8mm 0"><div class="s" style="font-size:13pt">{a}</div><div class="t" style="font-size:10pt;margin-top:.8mm">{b}</div></div>'
+def it(ic, a, b): return f'<div class="item" style="padding:2.6mm 0;display:grid;grid-template-columns:11mm 1fr;gap:3.6mm;align-items:center"><i style="width:11mm;height:11mm;background:#0a0a0a;border-radius:3mm;display:block;padding:2.4mm">{icon(ic, "#62e3ae")}</i><div><div class="s" style="font-size:13pt">{a}</div><div class="t" style="font-size:10pt;margin-top:.8mm">{b}</div></div></div>'
 in3 = f"""<section class="p gn"><div class="m" style="font-size:31pt">What your <br>portal does.</div>
 <div style="margin-top:3mm">
-{it("Every booking, one diary.", "Online, phone and walk-in. No clashes, no guessing.")}
-{it("Each barber, their own chair.", "Barbers see their day. You see the whole shop.")}
-{it("Holiday? Lunch? Blocked.", "Block it once and nobody can book it online.")}
-{it("Late changes go through you.", "Inside your notice window, clients send a request. You say yes or no.")}
-{it("Your rules, your fees.", "Set notice, cancellation and no-show terms to suit your shop.")}
-{it("Emails that sound like you.", "Confirmations and reminders in your shop's own words and look.")}
+{it("cal", "Every booking, one diary.", "Online, phone and walk-in. No clashes, no guessing.")}
+{it("chairs", "Each barber, their own chair.", "Barbers see their day. You see the whole shop.")}
+{it("off", "Holiday? Lunch? Blocked.", "Block it once and nobody can book it online.")}
+{it("pen", "Late changes go through you.", "Inside your notice window, clients send a request. You say yes or no.")}
+{it("lock", "Your rules, your fees.", "Set notice, cancellation and no-show terms to suit your shop.")}
+{it("mail", "Emails that sound like you.", "Confirmations and reminders in your shop's own words and look.")}
 </div>
 <div class="cta" style="margin-top:auto"><img src="{start_qr(SLUG)}"><div><b>£29 a month, whole shop.</b><span style="font-size:8.2pt">Scan, or call {PHONE}</span></div></div></section>"""
 
