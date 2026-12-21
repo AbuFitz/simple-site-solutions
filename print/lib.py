@@ -195,7 +195,7 @@ def write(slug, title, left_out, mid_out, right_out, left_in, mid_in, right_in, 
 <div class="page">{left_out}{mid_out}{right_out}</div><div class="page">{left_in}{mid_in}{right_in}</div></body></html>"""
     open(os.path.join(OUT, slug + ".html"), "w").write(html)
 
-RECYCLE = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.2 12 3l3.5 2.2M12 3l3.200 5.800"/><path d="M19.200 12.500 21 16.200l-4 .6M21 16.200 15.500 15"/><path d="M6 19.200 3 17l3.200-3.300M3 17h6.300"/><path d="M4.800 10.800 8.200 4.500M17 17.800H11M7 19.200h6"/></svg>'
+RECYCLE = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0 12 14.2)"><path d="M5.60 17.20 L10.20 8.40 M7.27 10.12 L10.20 8.40 L10.46 11.79"/></g><g transform="rotate(120 12 14.2)"><path d="M5.60 17.20 L10.20 8.40 M7.27 10.12 L10.20 8.40 L10.46 11.79"/></g><g transform="rotate(240 12 14.2)"><path d="M5.60 17.20 L10.20 8.40 M7.27 10.12 L10.20 8.40 L10.46 11.79"/></g></svg>'
 def legal_strip(terms):
     return f'''<div style="margin-top:5mm;border-top:.3mm solid rgba(0,0,0,.25);padding-top:3mm">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:3mm"><div style="display:flex;align-items:center;gap:2mm;font-weight:700;font-size:8pt;letter-spacing:-.01em"><span style="width:7mm;height:7mm;display:block">{RECYCLE}</span>Please recycle me<br>after use.</div>
