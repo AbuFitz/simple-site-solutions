@@ -108,3 +108,8 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 | Barber and salon customers also get their own website, built alongside the booking system | PROVISIONAL | Owner instruction, 21 December 2026. Whether the £29 a month covers the website or it is quoted separately is not stated; the brochure says "Your website and booking system for £29 a month". Confirm before printing. |
 | "Commission and fees" as how booking apps charge, against "One monthly price" for us | PROVISIONAL | Generalised from the comparison already on `/solutions/barbers-salons` (marketplaces take commission, subscription apps often charge per team member). No competitor is named. |
 | Brochure logo | VERIFIED | The same wordmark SVGs the site header uses (`public/brand/onesimplesite-wordmark-*.svg`). |
+
+## Barber brochure v6 (added 21 December 2026)
+- Owner-stated from the repo, not independently verified for print: single-slot protection against simultaneous bookings; booked appointments keep the price and duration they were booked at; late changes become requests approved by staff; time off removes online availability; barbers can be restricted to their own chair; client list export. Status: PROVISIONAL until demonstrated in the live demo.
+- "£29 a month, whole shop" (not per barber): PROVISIONAL, owner instruction; does not name competitors in print.
+- Competitor research (Trustpilot/Capterra reviews) used only for themes (forced app download, fees, support), never quoted or named in print.
