@@ -22,5 +22,11 @@ export function trackEvent(name: "enquiry_sent" | "start_brief_sent" | "partner_
   try {
     if (isTestVisitor()) return;
     vercelTrack(name, data);
+    /* The same events go to Google Analytics when the visitor accepted it. A submitted enquiry also counts as GA's standard "generate_lead" event. */
+    const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+    if (g) {
+      g("event", name, data);
+      if (/_sent$/.test(name)) g("event", "generate_lead", { lead_type: name });
+    }
   } catch { /* analytics must never break a form */ }
 }

@@ -14,6 +14,8 @@ Source: `OneSimpleSite-Organic-Enquiry-Intelligence-Volume-02.md` (with PDF and 
 - Pricing mechanics (section 9): the guide `barber-booking-software-costs` explains the four ways booking software is charged (flat, per team member, per booking, text credits) and the questions to ask. It quotes no competitor prices, in line with the existing guide rule that only our own prices appear.
 - Search language (section 4.2): the barbers and salons description now carries "barbershop appointment software" and "branded online booking page", which are phrases the report found on competitor pages.
 
+- Google Analytics 4 (G-9Y5LVMS0Z9) is live behind the cookie choice. Enquiry events (`enquiry_sent`, `start_brief_sent`, `partner_enquiry_sent`) are sent to it, plus GA's standard `generate_lead`, so section 10's session-to-enquiry rate can be read directly. Owner and developer visits are excluded with `?oss-test=1`.
+
 ## Not acted on, and why
 - No garage features copied from competitors (MOT reminders, job cards, check sheets, supplier parts data). Volume 02 section 9.1 says to confirm production capability first; the fact ledger does not evidence them.
 - No detailing, valeting or beauty-salon pages. Volume 02 shows the car-detailing SERP is specialist on Google, but there is no OneSimpleSite product evidence for detailers.
