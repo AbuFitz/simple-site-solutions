@@ -50,7 +50,7 @@ body {{ font-family: Geist, sans-serif; letter-spacing: -.01em; }}
 .h em {{ font-style:normal; color:var(--acc-l); }} .pp .h em {{ color:var(--acc-d); }}
 .lead {{ font-size:10.6pt; line-height:1.38; font-weight:450; margin-top:3.5mm; }} .dk .lead, .dk2 .lead {{ color:#c9d0cb; }} .pp .lead {{ color:#3c443e; }}
 .cap {{ font-family:"Geist Mono",monospace; font-size:6.8pt; letter-spacing:.1em; text-transform:uppercase; font-weight:500; color:var(--acc-l); }} .pp .cap {{ color:var(--acc-d); }} .gn .cap {{ color:var(--ink); }}
-.feat {{ display:grid; grid-template-columns:10mm 1fr; gap:3.6mm; align-items:center; padding:2.8mm 0; border-top:.25mm solid rgba(0,0,0,.14); }}
+.feat {{ display:grid; grid-template-columns:10mm 1fr; gap:3.6mm; align-items:center; padding:2.5mm 0; border-top:.25mm solid rgba(0,0,0,.14); }}
 .dk .feat, .dk2 .feat {{ border-color:rgba(255,255,255,.16); }}
 .feat:first-of-type {{ border-top:0; }}
 .feat i {{ width:10mm; height:10mm; background:var(--acc); border-radius:2.8mm; display:block; padding:2.2mm; }}
@@ -61,21 +61,38 @@ body {{ font-family: Geist, sans-serif; letter-spacing: -.01em; }}
 .cta {{ display:flex; gap:4mm; align-items:center; background:var(--ink); color:#fff; border-radius:3.2mm; padding:3.8mm; }}
 .cta img {{ width:21mm; height:21mm; background:#fff; padding:1.4mm; border-radius:1.8mm; }} .cta b {{ display:block; font-size:12pt; letter-spacing:-.025em; line-height:1.1; }} .cta span {{ display:block; font-size:9pt; color:#c9d0cb; margin-top:1mm; }}
 .chip {{ background:rgba(0,0,0,.09); border-radius:2.8mm; padding:2.8mm 3.6mm; }} .chip b {{ font-size:10.6pt; letter-spacing:-.02em; }} .chip span {{ font-size:8.6pt; opacity:.82; }}
-/* browser frame */
-.bw {{ background:#fff; border-radius:2.4mm; overflow:hidden; box-shadow:0 2.4mm 7mm rgba(0,0,0,.42), 0 0 0 .22mm rgba(0,0,0,.22); position:relative; }}
-.bw .bar {{ height:4.6mm; background:#ecece8; display:flex; align-items:center; gap:1.1mm; padding:0 2mm; }}
-.bw .bar i {{ width:1.5mm; height:1.5mm; border-radius:50%; background:#c9c9c4; }} .bw .bar i:nth-child(1) {{ background:#ff6b5e; }} .bw .bar i:nth-child(2) {{ background:#f5be2f; }} .bw .bar i:nth-child(3) {{ background:#38c24a; }}
-.bw .bar u {{ text-decoration:none; margin-left:2mm; flex:1; height:2.6mm; border-radius:1.4mm; background:#fff; font:500 5pt/2.6mm "Geist Mono",monospace; color:#6b716c; padding:0 2mm; letter-spacing:0; }}
-.bw .scr {{ display:block; width:100%; aspect-ratio:1440/900; background-size:cover; background-position:top left; }}
-/* phone frame */
-.ph {{ background:#0b0b0b; border-radius:5.4mm; padding:1.1mm; box-shadow:0 2.4mm 7mm rgba(0,0,0,.5), 0 0 0 .25mm rgba(255,255,255,.28), inset 0 0 0 .3mm #3a3a3a; position:relative; }}
-.ph .scr {{ display:block; width:100%; aspect-ratio:390/760; border-radius:4.4mm; background-size:cover; background-position:top center; background-color:#fff; overflow:hidden; }}
-.ph::after {{ content:""; position:absolute; top:2.4mm; left:50%; width:7mm; height:1.8mm; margin-left:-3.5mm; background:#050505; border-radius:2mm; }}
 """
-def desk(img, w, url="yourshop.co.uk", pos="top left"):
-    return f'<div class="bw" style="width:{w}mm"><div class="bar"><i></i><i></i><i></i><u>{url}</u></div><span class="scr" style="background-image:url(\'{img}\');background-position:{pos}"></span></div>'
-def phone(img, w, pos="top center"):
-    return f'<div class="ph" style="width:{w}mm"><span class="scr" style="background-image:url(\'{img}\');background-position:{pos}"></span></div>'
+CSS += """
+/* browser frame: full image, natural aspect */
+.bw { background:#fff; border-radius:2.4mm; overflow:hidden; box-shadow:0 2.4mm 7mm rgba(0,0,0,.42), 0 0 0 .22mm rgba(0,0,0,.22); position:relative; }
+.bw .bar { height:4.6mm; background:#ecece8; display:flex; align-items:center; gap:1.1mm; padding:0 2mm; }
+.bw .bar i { width:1.5mm; height:1.5mm; border-radius:50%; background:#c9c9c4; } .bw .bar i:nth-child(1) { background:#ff6b5e; } .bw .bar i:nth-child(2) { background:#f5be2f; } .bw .bar i:nth-child(3) { background:#38c24a; }
+.bw .bar u { text-decoration:none; margin-left:2mm; flex:1; height:2.6mm; border-radius:1.4mm; background:#fff; font:500 5pt/2.6mm "Geist Mono",monospace; color:#6b716c; padding:0 2mm; letter-spacing:0; }
+.bw img { display:block; width:100%; height:auto; }
+/* phone frame: whole screen visible, island, home bar, side keys */
+.ph { background:#0b0b0b; border-radius:6mm; padding:1.25mm; box-shadow:0 2.4mm 7mm rgba(0,0,0,.5), 0 0 0 .25mm rgba(255,255,255,.3), inset 0 0 0 .3mm #3a3a3a; position:relative; }
+.ph img { display:block; width:100%; height:auto; border-radius:4.8mm; background:#fff; }
+.ph::before { content:""; position:absolute; top:2.5mm; left:50%; width:8mm; height:2mm; margin-left:-4mm; background:#050505; border-radius:2mm; z-index:2; }
+.ph::after { content:""; position:absolute; bottom:2.3mm; left:50%; width:11mm; height:.8mm; margin-left:-5.5mm; background:rgba(255,255,255,.85); border-radius:1mm; mix-blend-mode:difference; z-index:2; }
+.ph .key { position:absolute; right:-.5mm; top:22mm; width:.5mm; height:9mm; background:#2a2a2a; border-radius:.3mm; }
+/* stage: desktop top-right, whole phone bottom-left, never overlapping copy */
+.stage { position:relative; height:102mm; margin-top:3mm; }
+.stage .d { position:absolute; right:0; top:0; } .stage .m { position:absolute; left:0; top:18mm; }
+.stage.flip .d { right:auto; left:0; } .stage.flip .m { left:auto; right:0; }
+/* price component: pound sign as a real glyph */
+.price { display:flex; align-items:flex-start; font-weight:800; letter-spacing:-.06em; line-height:.9; }
+.price em { font-style:normal; } .price .pound { font-size:.5em; margin:.14em .06em 0 0; letter-spacing:0; }
+.price s { font-weight:600; opacity:.55; font-size:.34em; margin:.55em 0 0 .5em; letter-spacing:-.02em; }
+"""
+def desk(img, w, url="yourshop.co.uk", pos=None):
+    return f'<div class="bw" style="width:{w}mm"><div class="bar"><i></i><i></i><i></i><u>{url}</u></div><img src="{img}"></div>'
+def phone(img, w, pos=None):
+    return f'<div class="ph" style="width:{w}mm"><img src="{img}"><i class="key"></i></div>'
+def stage(d, m, flip=False):
+    return f'<div class="stage{" flip" if flip else ""}"><div class="d">{d}</div><div class="m">{m}</div></div>'
+def money(amount, was=None, size=40):
+    w = f'<s>£{was}</s>' if was else ''
+    return f'<div class="price" style="font-size:{size}pt"><em class="pound">£</em><em>{amount}</em>{w}</div>'
 def feat(ic, title, line):
     return f'<div class="feat"><i>{icon(ic)}</i><div><b>{title}</b><span>{line}</span></div></div>'
 def back_panel(slug, h, lead, demo_qr=None, demo_label="Try the demo"):
@@ -92,6 +109,11 @@ def back_panel(slug, h, lead, demo_qr=None, demo_label="Try the demo"):
  </div>
  <p class="cap" style="margin-top:12mm">Call or text</p>
  <div style="font-size:27pt;font-weight:800;letter-spacing:-.04em;line-height:1.05">{PHONE}</div>
+ <div style="margin-top:12mm;border-top:.25mm solid rgba(0,0,0,.16)">
+  <div style="display:grid;grid-template-columns:8mm 1fr;padding:2.6mm 0;border-bottom:.25mm solid rgba(0,0,0,.16);align-items:baseline"><b style="font-size:16pt;letter-spacing:-.04em;color:var(--acc-d)">1</b><span style="font-size:10pt;font-weight:650">Scan or call us</span></div>
+  <div style="display:grid;grid-template-columns:8mm 1fr;padding:2.6mm 0;border-bottom:.25mm solid rgba(0,0,0,.16);align-items:baseline"><b style="font-size:16pt;letter-spacing:-.04em;color:var(--acc-d)">2</b><span style="font-size:10pt;font-weight:650">We reply with a clear plan</span></div>
+  <div style="display:grid;grid-template-columns:8mm 1fr;padding:2.6mm 0;align-items:baseline"><b style="font-size:16pt;letter-spacing:-.04em;color:var(--acc-d)">3</b><span style="font-size:10pt;font-weight:650">You approve it, we build it</span></div>
+ </div>
  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">{WM(WM_ON_LIGHT,6.4)}<span style="font-family:'Geist Mono';font-size:8pt;font-weight:600">onesimplesite.co.uk</span></div>
 </section>"""
 def write(slug, title, left_out, mid_out, right_out, left_in, mid_in, right_in, accent=("#26b07d","#62e3ae","#0f7a55")):

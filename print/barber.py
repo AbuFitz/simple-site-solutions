@@ -21,18 +21,14 @@ cover = f"""<section class="p dk" style="padding:0;background:radial-gradient(12
   <p class="cap">Website + booking for barbers and salons</p>
   <h1 class="h" style="font-size:36pt;margin-top:3.4mm">Every chair <em style="color:#fff">booked.</em><br><em>Every client yours.</em></h1>
  </div>
- <div style="position:absolute;left:20mm;top:100mm">{desk(B('home-d'),86,'yourshop.co.uk')}</div>
- <div style="position:absolute;left:9mm;top:120mm">{phone(B('services-m'),38)}</div>
+ <div style="position:absolute;left:11mm;top:98mm">{desk(B('home-d'),78,'yourshop.co.uk')}</div>
+ <div style="position:absolute;right:8mm;top:112mm">{phone(B('services-m'),38)}</div>
 </section>"""
 
 in1 = f"""<section class="p pp">
  <p class="cap">1 · Your website</p>
  <h2 class="h" style="margin-top:3mm">A site that <em>books for you.</em></h2>
- <div style="position:relative;margin:7mm -3mm 0 -3mm;height:84mm">
-  <div style="position:absolute;right:0;top:0">{desk(B('services-d'),66,'yourshop.co.uk/services')}</div>
-  <div style="position:absolute;left:0;top:18mm">{phone(B('home-m'),30)}</div>
-  <div style="position:absolute;right:6mm;top:44mm">{phone(B('book-m'),25)}</div>
- </div>
+ {stage(desk(B('services-d'),70,'yourshop.co.uk'), phone(B('home-m'),36))}
  <div style="margin-top:auto">
   {feat('page','Your name on it','Your photos, services and prices.')}
   {feat('cal','Book a cut, any hour','Pick a barber, a service, a time.')}
@@ -43,11 +39,7 @@ in1 = f"""<section class="p pp">
 in2 = f"""<section class="p dk">
  <p class="cap">2 · Your studio</p>
  <h2 class="h" style="margin-top:3mm">Run the shop <em>anywhere.</em></h2>
- <div style="position:relative;margin:7mm -3mm 0 -3mm;height:84mm">
-  <div style="position:absolute;left:0;top:0">{desk(B('diary-d'),66,'yourshop.co.uk/studio')}</div>
-  <div style="position:absolute;right:0;top:18mm">{phone(B('today-m'),30)}</div>
-  <div style="position:absolute;left:4mm;top:44mm">{phone(B('diary-m'),25)}</div>
- </div>
+ {stage(desk(B('diary-d'),70,'yourshop.co.uk/studio'), phone(B('today-m'),36), flip=True)}
  <div style="margin-top:auto">
   {feat('chairs','A diary for every chair','Walk-ins and time off go in too.')}
   {feat('list','Your client list','Everyone in one place, with export.')}
@@ -64,9 +56,12 @@ in3 = f"""<section class="p gn">
   {feat('bolt','One monthly price','No commission, no surprises.')}
   {feat('off','Moved across, no gap','Your old setup runs until you are live.')}
  </div>
- <div style="margin-top:5mm;background:rgba(0,0,0,.1);border-radius:3mm;padding:3.6mm 4mm"><b style="font-size:12pt;letter-spacing:-.03em">Website and booking, £29 a month.</b><span style="display:block;font-size:8.6pt;margin-top:.8mm;color:#0a2a1e">Deposits and text reminders are optional extras. Texts are charged per message by the SMS provider. Confirmed in writing before you start.</span></div>
- <div class="cta" style="margin-top:auto"><img src="{start_qr(SLUG)}"><div><b>Tell us about your shop</b><span>Scan, or call {PHONE}</span></div></div>
- <p style="font-size:7.2pt;margin-top:2.6mm;color:#0a2a1e">Prices as at December 2026.</p>
+ <div style="margin-top:5mm;background:rgba(0,0,0,.1);border-radius:3mm;padding:3.6mm 4mm;display:flex;align-items:center;gap:4mm">
+  <div style="color:var(--ink)">{money('29',size=34)}</div>
+  <div><b style="font-size:12pt;letter-spacing:-.025em;display:block;line-height:1.1">a month</b><span style="display:block;font-size:8.6pt;margin-top:.8mm;color:#0a2a1e;line-height:1.3">Website and booking. Deposits and text reminders are optional extras.</span></div>
+ </div>
+ <div class="cta" style="margin-top:auto"><img src="{start_qr(SLUG)}"><div><b>Scan to get started</b><span>Or call {PHONE}</span></div></div>
+ <p style="font-size:7.2pt;margin-top:2.6mm;color:#0a2a1e">Texts are charged per message by the SMS provider. Confirmed in writing before you start. Prices as at December 2026.</p>
 </section>"""
 write(SLUG, "OneSimpleSite: website and booking for barbers and salons", flap, back, cover, in1, in2, in3)
 print("ok")
