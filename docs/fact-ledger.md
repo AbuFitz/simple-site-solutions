@@ -100,3 +100,11 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 | Business phone number | VERIFIED | 07732 420976, supplied by the owner. Set as `SITE.phone`; shown on the contact page, in the footer and in organisation structured data. |
 | Social profile links (Instagram, Facebook, TikTok, LinkedIn) in `src/data/site.ts` | VERIFIED | Confirmed correct by the owner, 16 December 2026. Supersedes earlier "provisional" notes. |
 | About page quote: "The best part of what we do is making something complicated feel easy for the person actually running the business." attributed to Abukar S, Product & Operations Director | VERIFIED | Wording and job title supplied by the owner, 18 December 2026. Individual team pages were removed at the owner's request. |
+
+## Barber brochure (added 21 December 2026)
+
+| Fact | Status | Source / note |
+|---|---|---|
+| Barber and salon customers also get their own website, built alongside the booking system | PROVISIONAL | Owner instruction, 21 December 2026. Whether the £29 a month covers the website or it is quoted separately is not stated; the brochure says "Your website and booking system for £29 a month". Confirm before printing. |
+| "Commission and fees" as how booking apps charge, against "One monthly price" for us | PROVISIONAL | Generalised from the comparison already on `/solutions/barbers-salons` (marketplaces take commission, subscription apps often charge per team member). No competitor is named. |
+| Brochure logo | VERIFIED | The same wordmark SVGs the site header uses (`public/brand/onesimplesite-wordmark-*.svg`). |
