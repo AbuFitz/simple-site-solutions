@@ -182,5 +182,6 @@ BROCHURES = [
   cta="Plan my store", price_fine="Card processing is charged by Stripe. Prices as at December 2026.",
   back_h="Ready to sell online?", back_p="Tell us what you sell. We'll send a clear plan and a written price."),
 ]
-for b in BROCHURES: build(b)
+for b in BROCHURES:
+    if b["slug"] != "barbers-salons": build(b)  # barbers has its own file: print/barber.py
 print("built", [b["slug"] for b in BROCHURES])
