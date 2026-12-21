@@ -44,9 +44,9 @@ cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12m
 in1 = f"""<section class="p pp"><div class="m" style="font-size:34pt">The website <em>books the chair.</em></div>
 <div class="s" style="font-size:14.5pt">Three taps, all on your own site.</div>
 <div class="t" style="font-size:11pt">Pick a service, pick a barber, pick a time. No marketplace page and no other shops next to yours.</div>
-<div style="position:relative;flex:1;margin-top:3mm"><div style="position:absolute;right:-8mm;top:34mm;filter:drop-shadow(0 3mm 4mm rgba(0,0,0,.3))">{tilt(laptop(lt_crop(B('services-d'),.45,.45,.55), 52), ry=14, rx=3, rz=3)}</div>
-<div style="position:absolute;left:0;top:0">{tilt(phone(B('home-m'), 46), ry=-14, rx=3, rz=-3)}</div></div>
-<div class="s" style="font-size:12.5pt;margin-top:0;text-align:center">Instagram <em>&rarr;</em> your brand <em>&rarr;</em> next free chair <em>&rarr;</em> booked.</div></section>"""
+<div style="position:relative;flex:1;margin-top:3mm">
+<div style="position:absolute;right:-2mm;top:12mm">{tilt(phone(B('services-m'), 44), rz=7)}</div>
+<div style="position:absolute;left:-1mm;top:0">{tilt(phone(B('home-m'), 50), rz=-5)}</div></div></section>"""
 
 # INSIDE 2: the portal runs the shop
 in2 = f"""<section class="p dk"><div class="m" style="font-size:34pt">The portal <em>runs the shop.</em></div>
