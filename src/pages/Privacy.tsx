@@ -65,7 +65,7 @@ const SECTIONS: LegalSection[] = [
   ) },
   { id: "children", title: "Children", body: (<p>Our services are for businesses and are not aimed at under-18s. We do not knowingly collect their data.</p>) },
   { id: "cookies", title: "Cookies and changes", body: (<>
-    <p>We use no tracking or advertising cookies. Visits and enquiry counts are measured without cookies and without identifying you. See the <Link to="/cookies">cookie policy</Link> for the detail.</p>
+    <p>We use no advertising cookies. Visits are counted with cookieless analytics, and with Google Analytics only if you choose Accept on the cookie notice. Google then receives your IP address and page activity. See the <Link to="/cookies">cookie policy</Link> for the detail.</p>
     <p>If we change this notice in a meaningful way we will update the date above and, where it affects you, tell you directly.</p>
   </>) },
 ];

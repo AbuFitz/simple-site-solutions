@@ -5,7 +5,7 @@ import { expectNoHorizontalOverflow, settle, watchErrors } from "./helpers";
 type Reply = { status?: number; body: Record<string, unknown>; delay?: number };
 
 async function mockChat(page: Page, reply: (q: string) => Reply) {
-  await page.addInitScript(() => window.localStorage.setItem("oss_cookie_consent", "accepted"));
+  await page.addInitScript(() => { window.localStorage.setItem("oss_cookie_consent", "accepted"); window.localStorage.setItem("oss_analytics", "no"); });
   const seen: string[] = [];
   await page.route("**/api/chat", async (route) => {
     const q = JSON.parse(route.request().postData() ?? "{}").messages.at(-1).content as string;
@@ -138,6 +138,6 @@ test("the launcher waits until the cookie notice is dismissed", async ({ page })
   await settle(page);
   await expect(page.getByRole("dialog", { name: "Cookie notice" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Open chat with Sid/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Close cookie notice" }).click();
+  await page.getByRole("button", { name: "Essential only" }).click();
   await expect(page.getByRole("button", { name: /Open chat with Sid/ })).toBeVisible();
 });

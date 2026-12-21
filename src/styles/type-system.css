@@ -311,3 +311,8 @@ html[data-theme="light"] .sid-follow.is-list button { border-bottom-color: rgba(
 /* No glow or coloured halo on primary buttons, including the menu's "Tell us about your business". */
 .vn .btn.pri, html[data-theme=dark] .vn .btn.pri, .v2 .v-btn--pri, .vn .sheet .sheet__cta { box-shadow: none; filter: none; }
 .v2 .v-btn--pri:hover, .vn .btn.pri:hover { box-shadow: none; }
+
+/* Cookie notice: two equal choices. */
+.oss-cookie__btns { display: flex; gap: 8px; flex: none; }
+.oss-cookie .oss-cookie__no { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); }
+@media (max-width: 520px) { .oss-cookie { flex-wrap: wrap; } .oss-cookie p { flex: 1 1 100%; } .oss-cookie__btns { width: 100%; } .oss-cookie__btns button { flex: 1; } }
