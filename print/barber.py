@@ -13,18 +13,18 @@ def crop(n, w, h, fx, fy, fw, rot=0, extra=""):
             f'<img src="{B(n)}" style="position:absolute;width:{iw}mm;height:{ih}mm;left:{-fx*iw}mm;top:{-fy*ih}mm"></div>')
 
 def tilt(html, ry=-16, rx=5, rz=2):
-    return f'<div style="transform:perspective(260mm) rotateY({ry}deg) rotateX({rx}deg) rotateZ({rz}deg);transform-origin:50% 50%;filter:drop-shadow(0 6mm 6mm rgba(0,0,0,.35))">{html}</div>'
+    return f'<div class="dev" style="transform:rotate({rz}deg);transform-origin:50% 50%;filter:drop-shadow(0 6mm 6mm rgba(0,0,0,.35))">{html}</div>'
 
 def pair(q, a): return f'<div class="pair"><div class="q">{q}</div><div class="a">{a}</div></div>'
 
 # FLAP: problems we remove, in their words
 flap = f"""<section class="p dk2"><div class="m">Sound <em>familiar?</em></div>
 <div style="margin-top:6mm">
-{pair("“Download our app to book.”", "Your clients book on your own website. No app.")}
-{pair("Phone rings mid-fade.", "Staff add calls and walk-ins to the same diary.")}
-{pair("Two clients, one slot.", "A chair can only be booked once, even if two tap at the same second.")}
-{pair("Prices go up, old bookings change.", "Booked appointments keep the price they were booked at.")}
-{pair("Staff move on, so do clients.", "Your client list stays yours, with export.")}
+{pair("“Download our app to book.”", "Your clients book on your own website. Nothing to install.")}
+{pair("Phone rings mid-fade.", "Add the call to the diary in seconds, right beside the online bookings.")}
+{pair("Two clients, one slot.", "A chair can only be booked once, even if two people tap at the same second.")}
+{pair("“Sorry, I thought it was £18.”", "Change a price whenever you like. Bookings already made keep the price they were made at.")}
+{pair("Your best barber leaves.", "Your regulars don't. The client list belongs to the shop, with export.")}
 </div></section>"""
 
 # BACK: funny
@@ -42,16 +42,16 @@ cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12m
 
 # INSIDE 1: the website books the chair
 in1 = f"""<section class="p pp"><div class="m" style="font-size:34pt">The website <em>books the chair.</em></div>
-<div class="s" style="font-size:14.5pt">Service, barber, time, done.</div>
-<div class="t" style="font-size:11pt">Clients stay on your brand the whole way. No marketplace page, no other shops beside you.</div>
+<div class="s" style="font-size:14.5pt">Three taps, all on your own site.</div>
+<div class="t" style="font-size:11pt">Pick a service, pick a barber, pick a time. No marketplace page and no other shops next to yours.</div>
 <div style="position:relative;flex:1;margin-top:3mm"><div style="position:absolute;right:-8mm;top:34mm;filter:drop-shadow(0 3mm 4mm rgba(0,0,0,.3))">{tilt(laptop(lt_crop(B('services-d'),.45,.45,.55), 52), ry=14, rx=3, rz=3)}</div>
 <div style="position:absolute;left:0;top:0">{tilt(phone(B('home-m'), 46), ry=-14, rx=3, rz=-3)}</div></div>
 <div class="s" style="font-size:12.5pt;margin-top:0;text-align:center">Instagram <em>&rarr;</em> your brand <em>&rarr;</em> next free chair <em>&rarr;</em> booked.</div></section>"""
 
 # INSIDE 2: the portal runs the shop
 in2 = f"""<section class="p dk"><div class="m" style="font-size:34pt">The portal <em>runs the shop.</em></div>
-<div class="s" style="font-size:14.5pt">Your own barbershop operating system.</div>
-<div class="t" style="font-size:11pt">Today at a glance, every chair, every booking.</div>
+<div class="s" style="font-size:14.5pt">Your shop, on one screen.</div>
+<div class="t" style="font-size:11pt">Who is in, who is next and what is booked. You see every chair. Each barber sees their own.</div>
 <div style="position:relative;flex:1;margin-top:3mm"><div style="position:absolute;left:-5mm;top:2mm">{tilt(laptop(lt_crop(B('today-d'),.17,.07,.66), 82), ry=-10, rx=3, rz=-2)}</div>
 <div style="position:absolute;right:-1mm;bottom:3mm">{tilt(phone(B('diary-m'),40), ry=-12, rx=3, rz=3)}</div></div>
 <div class="s" style="font-size:12pt;margin-top:2mm;text-align:center">The website books the chair. <em>The portal runs the shop.</em></div></section>"""
@@ -60,12 +60,12 @@ in2 = f"""<section class="p dk"><div class="m" style="font-size:34pt">The portal
 def it(a, b): return f'<div class="item" style="padding:2.8mm 0"><div class="s" style="font-size:13pt">{a}</div><div class="t" style="font-size:10pt;margin-top:.8mm">{b}</div></div>'
 in3 = f"""<section class="p gn"><div class="m" style="font-size:31pt">What your <br>portal does.</div>
 <div style="margin-top:3mm">
-{it("One diary for everything.", "Online, phone and walk-ins together.")}
-{it("Every barber, their own chair.", "Owners see the whole shop.")}
-{it("Holidays block the diary.", "Time off vanishes from online booking.")}
-{it("Late changes need your OK.", "Clients request, you approve.")}
-{it("Your rules, your fees.", "Notice, no-shows and cancellations.")}
-{it("Your wording, your emails.", "Branded confirmations and reminders.")}
+{it("Every booking, one diary.", "Online, phone and walk-in. No clashes, no guessing.")}
+{it("Each barber, their own chair.", "Barbers see their day. You see the whole shop.")}
+{it("Holiday? Lunch? Blocked.", "Block it once and nobody can book it online.")}
+{it("Late changes go through you.", "Inside your notice window, clients send a request. You say yes or no.")}
+{it("Your rules, your fees.", "Set notice, cancellation and no-show terms to suit your shop.")}
+{it("Emails that sound like you.", "Confirmations and reminders in your shop's own words and look.")}
 </div>
 <div class="cta" style="margin-top:auto"><img src="{start_qr(SLUG)}"><div><b>£29 a month, whole shop.</b><span style="font-size:8.2pt">Scan, or call {PHONE}</span></div></div></section>"""
 
