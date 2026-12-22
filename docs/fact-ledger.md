@@ -126,3 +126,8 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 | "We write it for you", "built to work on every screen", "you see it before it goes live", enquiry form to inbox | PROVISIONAL | Carried from earlier brochure copy and the process described by the owner; confirm before print. |
 | Example sites shown (FixNow Mechanics, BrightLearn, Wedsent, True to Detail) | NEEDS OWNER CONFIRMATION | Confirm each client agrees to appear in print. Legal strip says only "illustrative". |
 | Hosting & Care £29/month | Not printed | Still provisional. |
+
+### Websites brochure v7 (22 Dec 2026), objections panel
+- Flap objections ("too small", "no time", "too expensive", "don't know where to start") come from published UK/US surveys on why small businesses lack a website (GoDaddy UK, Forbes Advisor, vendor guides). Used as themes only. No statistics printed.
+- Replies are PROVISIONAL claims: "Customers look you up before they call" is general behaviour, not a measured stat; "We reply with a plan" depends on the reply-time promise, which is BLOCKED and not printed.
+- Example sites shown: FixNow Mechanics (own), BrightLearn, Wedsent, True to Detail. Client permission still needed for the last three.

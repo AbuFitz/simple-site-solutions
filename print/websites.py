@@ -20,15 +20,14 @@ cvr = f"""<section class="p" style="background:#0a0a0a;color:#fff;padding:12mm 1
 <div style="position:absolute;right:8mm;top:8mm;width:20mm;height:20mm;border-radius:50%;background:#26b07d;color:#0a0a0a;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:8.6pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.4)">From<br>£189</div>
 </section>"""
 
-# ---------- FLAP (green): three ways to get a website ----------
-def way(ic, title, body, hero=False):
-    bg, fg, sub = ("#0a0a0a", "#fff", "#c9d0cb") if hero else ("rgba(0,0,0,.12)", "#0a0a0a", "#0a0a0a")
-    tag = f'<div style="display:inline-block;background:#26b07d;color:#0a0a0a;border-radius:99mm;padding:.8mm 2.6mm;font-weight:800;font-size:7.4pt;margin-bottom:2mm">OneSimpleSite</div>' if hero else ''
-    icn = tk(ic, 11 if hero else 9.5, "#26b07d" if hero else "#0a0a0a", "#0a0a0a" if hero else "#62e3ae", 2.1, .24)
-    return f'<div style="background:{bg};color:{fg};border-radius:4mm;padding:{"5.6mm" if hero else "4.6mm"} 5mm;margin-top:4.4mm;display:flex;gap:4mm;align-items:flex-start">{icn}<div>{tag}<div style="font-weight:800;font-size:{"20" if hero else "15"}pt;letter-spacing:-.04em;line-height:1.03">{title}</div><div style="font-size:{"10.8" if hero else "10"}pt;font-weight:600;letter-spacing:-.015em;line-height:1.22;color:{sub};margin-top:1.4mm">{body}</div></div></div>'
-flap = f"""<section class="p gn"><div class="m" style="font-size:29pt;line-height:.98">Three ways to <span style="color:#fff">get a website.</span></div>
-<div style="margin-top:3mm">{way("hourglass","Do it yourself", "You design it, write it and build it. Usually in the evenings.")}{way("briefcase","Hire an agency", "Briefs, meetings and a quote to wait for.")}{way("mouse-pointer-click","Fill in one form.", "We design, write and build it for you. Fixed price from £189, live in 5 to 7 working days.", True)}</div>
-<div style="margin-top:auto;font-weight:800;font-size:19pt;letter-spacing:-.045em;line-height:1">Which would <span style="color:#fff">you pick?</span></div>
+# ---------- FLAP (dark): what owners say, what we say back (from the research) ----------
+def said(t): return f'<div style="margin-top:5.4mm;max-width:80%;background:#262b27;color:#fff;border-radius:4.4mm 4.4mm 4.4mm 1mm;padding:3.4mm 4mm;font-weight:800;font-size:11.6pt;letter-spacing:-.03em;line-height:1.1">{t}</div>'
+def reply(t): return f'<div style="margin-top:2mm;margin-left:auto;max-width:84%;background:#26b07d;color:#0a0a0a;border-radius:4.4mm 4.4mm 1mm 4.4mm;padding:3.4mm 4mm;font-weight:700;font-size:10.4pt;letter-spacing:-.02em;line-height:1.16">{t}</div>'
+flap = f"""<section class="p dk2"><div class="m" style="font-size:28pt;line-height:.98">What we hear. <em>What we say.</em></div>
+{said("“My business is too small for a website.”")}{reply("Customers look you up before they call. One page is enough to start.")}
+{said("“I haven't got the time.”")}{reply("One short form. We design, write and build the rest.")}
+{said("“It'll cost a fortune.”")}{reply("Fixed price from £189, written down before we start.")}
+{said("“I wouldn't know where to begin.”")}{reply("Tell us about your business. We reply with a plan.")}
 </section>"""
 
 # ---------- BACK (beige): what happens after you scan ----------
@@ -47,28 +46,21 @@ back = f"""<section class="p pp">
 # ---------- INSIDE 1: proof across trades ----------
 def lab(t): return f'<div style="text-align:center;font-weight:800;font-size:9pt;letter-spacing:-.02em;margin-top:2mm">{t}</div>'
 def cap(t, sub): return f'<div style="text-align:center;width:27mm"><div style="font-weight:800;font-size:8.6pt;letter-spacing:-.02em;line-height:1.05">{t}</div><div style="font-size:7pt;font-weight:600;color:#555;margin-top:.4mm">{sub}</div></div>'
-in1 = f"""<section class="p pp"><div class="m" style="font-size:29pt;line-height:.98">Every trade. <em>Its own look.</em></div>
+in1 = f"""<section class="p pp"><div class="m" style="font-size:29pt;line-height:.98">Whatever you do, <em>it looks like you.</em></div>
 <div class="s" style="font-size:12.2pt;margin-top:3.5mm;line-height:1.12">Your colours, your photos, wording written for you.</div>
 <div style="position:relative;flex:1;margin-top:2mm">
 <div style="position:absolute;left:-8mm;top:30mm">{tilt(phone(M('brightlearn-m'),42), rz=-8)}</div>
 <div style="position:absolute;right:-8mm;top:30mm">{tilt(phone(M('true-to-detail-m'),42), rz=8)}</div>
 <div style="position:absolute;left:16mm;top:0">{tilt(phone(M('wedsent-m'),46), rz=0)}</div></div>
-<div style="display:flex;justify-content:space-between;padding-top:2mm">{cap("Maths tutoring","Calm and clear")}{cap("Wedding invitations","Dark and dramatic")}{cap("Mobile valeting","Bold and direct")}</div></section>"""
+<div style="display:flex;justify-content:space-between;padding-top:2mm">{cap("Tutoring","Calm and clear")}{cap("Invitations","Dark and dramatic")}{cap("Valeting","Bold and direct")}</div></section>"""
 
 # ---------- INSIDE 2: what you are spared ----------
-def pill(t, style): return f'<div style="position:absolute;{style};background:#26b07d;color:#0a0a0a;border-radius:99mm;padding:1.3mm 3mm;font-weight:800;font-size:8.2pt;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1.4mm 3mm rgba(0,0,0,.4)">{t}</div>'
-def chk(t): return f'<div style="display:flex;gap:2.4mm;align-items:center;padding:2.1mm 0;border-top:.3mm solid #2c322e"><i style="display:block;flex:none;width:5mm;height:5mm">{lucide("circle-check","#62e3ae",2.6)}</i><span style="font-weight:700;font-size:10pt;letter-spacing:-.02em">{t}</span></div>'
+def lbl(ic, t): return f'<div style="display:flex;align-items:center;gap:2.2mm;background:#1d211e;border:.25mm solid #333a35;border-radius:3mm;padding:2.2mm 2.6mm">{tk(ic,6.4,"#26b07d","#0a0a0a",2.4,.2)}<span style="font-weight:800;font-size:8.8pt;letter-spacing:-.025em;line-height:1.05">{t}</span></div>'
+def chk(t): return f'<div style="display:flex;gap:2.4mm;align-items:center;padding:2.3mm 0;border-top:.3mm solid #2c322e"><i style="display:block;flex:none;width:5mm;height:5mm">{lucide("circle-check","#62e3ae",2.6)}</i><span style="font-weight:700;font-size:10pt;letter-spacing:-.02em">{t}</span></div>'
 in2 = f"""<section class="p dk"><div class="m" style="font-size:29pt;line-height:.98">You do one thing. <em>We do the rest.</em></div>
-<div style="position:relative;height:76mm;margin-top:6mm">
-<div style="position:absolute;left:-6mm;top:6mm">{tilt(laptop(lt_crop(M('wedsent-d'),.0,.0,1.0), 92), rz=-2)}</div>
-{pill("Wording written for you","left:2mm;top:-1mm")}
-{pill("Enquiry form, to your inbox","right:-3mm;top:30mm")}
-{pill("Looks right on phones","left:0;top:64mm")}
-{pill("Set up to be found","right:0;top:64mm")}
-</div>
-<div style="margin-top:4mm">
-{chk("Your design, built to your brand")}{chk("Pages written for your customers")}{chk("A draft to review before it goes live")}{chk("Business email set up (Growth)")}
-</div>
+<div style="position:relative;height:60mm;margin-top:5mm"><div style="position:absolute;left:-6mm;top:0">{tilt(laptop(lt_crop(M('true-to-detail-d'),.0,.0,1.0), 92), rz=-2)}</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;margin-top:3mm">{lbl('pen-line','Wording written for you')}{lbl('inbox','Enquiries to your inbox')}{lbl('smartphone','Works on every screen')}{lbl('search','Set up to be found')}</div>
+<div style="margin-top:4mm">{chk("Design built around your brand")}{chk("A draft to review before it goes live")}{chk("Business email set up (Growth)")}</div>
 <div style="margin-top:auto;padding-top:3mm;font-weight:800;font-size:12pt;letter-spacing:-.03em;color:#62e3ae">Your one job: fill in a short form.</div></section>"""
 
 # ---------- INSIDE 3: the price ----------
