@@ -156,7 +156,7 @@ def steps_panel(main, steps, bottom=""):
 def back2(slug, main, sub, desc, demo_qr=None, closer='', legal=''):
     first = f'<div style="background:#fff;border:.3mm solid rgba(0,0,0,.18);border-radius:3mm;padding:3.4mm"><img src="{demo_qr}" style="width:100%;display:block"><div class="s" style="font-size:11pt;margin-top:2mm">Try the demo</div></div>' if demo_qr else ''
     cols = "1fr 1fr" if demo_qr else "1fr"
-    return f'''<section class="p pp"><div class="m">{main}</div><div class="s">{sub}</div><div class="t">{desc}</div>
+    return f'''<section class="p pp"><div class="m" style="transform:rotate(-2.5deg);transform-origin:left top">{main}</div><div class="s" style="margin-top:5mm">{sub}</div><div class="t">{desc}</div>
  <div style="display:grid;grid-template-columns:{cols};gap:3mm;margin-top:6mm;{'max-width:44mm' if not demo_qr else ''}">{first}<div style="background:var(--acc);border-radius:3mm;padding:3.4mm"><div style="background:#fff;padding:1.4mm;border-radius:1.6mm"><img src="{start_qr(slug)}" style="width:100%;display:block"></div><div class="s" style="font-size:11pt;margin-top:2mm">Get started</div></div></div>
  <div style="margin-top:5mm;background:var(--ink);color:#fff;border-radius:4mm;padding:3.4mm 5mm;text-align:center"><div class="t" style="margin:0;font-size:9.6pt">Call or text</div><div style="font-size:25pt;font-weight:800;letter-spacing:-.045em;line-height:1.05">{PHONE}</div></div>
  <div class="m" style="margin-top:auto;padding-top:5mm;margin-bottom:4mm;font-size:23pt">{closer}</div><div style="display:flex;justify-content:space-between;align-items:center">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div>{legal}</section>'''
@@ -201,3 +201,14 @@ def legal_strip(terms):
 <div style="display:flex;align-items:center;justify-content:space-between;gap:3mm"><div style="display:flex;align-items:center;gap:2mm;font-weight:700;font-size:8pt;letter-spacing:-.01em"><span style="width:7mm;height:7mm;display:block">{RECYCLE}</span>Please recycle me<br>after use.</div>
 <div style="display:flex;gap:2mm"><div style="width:14mm;height:17mm"></div><div style="width:14mm;height:17mm"></div></div></div>
 <div style="font-size:5.4pt;line-height:1.35;color:#555;margin-top:2mm;letter-spacing:0">{terms}</div></div>'''
+
+import re as _re
+def lucide(name, color="currentColor", sw=2):
+    """Inline a Lucide icon (ISC licence) from node_modules, so icons are a real set, not hand-drawn."""
+    js = open(os.path.join(ROOT, "node_modules/lucide-react/dist/esm/icons", name + ".js")).read()
+    body = js[js.index("createLucideIcon("):]
+    out = ""
+    for tag, props in _re.findall(r'\[\s*"(\w+)"\s*,\s*\{([^}]*)\}\s*\]', body):
+        attrs = " ".join(f'{k}="{v}"' for k, v in _re.findall(r'([\w-]+):\s*"([^"]*)"', props) if k != "key")
+        out += f"<{tag} {attrs}/>"
+    return f'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{out}</svg>'
