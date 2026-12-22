@@ -38,7 +38,7 @@ back = back2(SLUG, '<span style="display:block;white-space:nowrap;font-size:41pt
 # COVER: says what it is, in your face
 def chip(n, t): return f'<div style="display:flex;align-items:center;gap:1.6mm;background:#fff;border-radius:99mm;padding:1.3mm 3.2mm 1.3mm 1.6mm;font-weight:800;font-size:9.4pt;letter-spacing:-.03em">{tk(n,5.6,"#0a0a0a","#62e3ae",2.4,.2)}{t}</div>'
 cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12mm 11mm">
-<div>{WM(WM_ON_LIGHT,6)}</div>
+<div>{WM(IMG("wordmark-cream.svg"),6)}</div>
 <div style="margin-top:9mm">{W("Stop handing clients to the", 14.5, "#0a0a0a", -.03, "margin-bottom:2mm")}{W("barber", 66, "#fff", -.07)}{W("next door.", 45, "#0a0a0a", -.06, "margin-top:1.5mm")}</div>
 <div class="s" style="font-size:11.5pt;margin-top:4mm">The website and booking system for barbers and salons.</div>
 <div style="display:flex;gap:1.8mm;margin-top:4.5mm">{chip('globe','Website')}{chip('calendar-check','Booking')}{chip('users','Clients')}</div>
@@ -51,11 +51,11 @@ cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12m
 def step(n, t): return f'<div style="display:flex;align-items:center;gap:1.8mm;background:#0a0a0a;color:#fff;border-radius:99mm;padding:1.4mm 3.4mm 1.4mm 1.6mm;font-weight:800;font-size:10pt;letter-spacing:-.03em">{tk(n,6,"#26b07d","#0a0a0a",2.4,.2)}{t}</div>'
 chev = f'<i style="display:block;width:8mm;height:8mm">{lucide("chevrons-right","#0f7a55",3)}</i>'
 in1 = f"""<section class="p pp"><div style="transform:rotate(-3deg);transform-origin:left top">{W("The website", 17, "#0a0a0a", -.03, "margin-bottom:1mm")}{W("books", 60, GD)}{W("the chair.", 33, "#0a0a0a", -.05, "margin-top:1mm")}</div>
-<div class="s" style="font-size:14.5pt;margin-top:4mm">Three taps. Your own site.</div>
+<div class="s" style="font-size:13.5pt;margin-top:4mm;line-height:1.12">Clients pick a cut, a barber and a time. All on your own site.</div>
 <div style="position:relative;flex:1;margin-top:3mm">
-<div style="position:absolute;right:-2mm;top:12mm">{tilt(phone(B('services-m'), 44), rz=7)}</div>
-<div style="position:absolute;left:-1mm;top:0">{tilt(phone(B('home-m'), 50), rz=-5)}</div></div>
-<div style="display:flex;align-items:center;justify-content:space-between">{step('scissors','Service')}{chev}{step('users','Barber')}{chev}{step('clock','Time')}</div></section>"""
+<div style="position:absolute;right:-2mm;top:10mm">{tilt(phone(B('services-m'), 47), rz=7)}</div>
+<div style="position:absolute;left:-1mm;top:0">{tilt(phone(B('home-m'), 53), rz=-5)}</div></div>
+</section>"""
 
 # INSIDE 2: portal
 in2 = f"""<section class="p dk">{W("The portal runs the", 17, "#fff", -.03, "margin-bottom:1mm")}{W("shop.", 74, G, -.07)}
