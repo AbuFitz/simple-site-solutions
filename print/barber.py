@@ -17,70 +17,69 @@ def W(txt, pt, color="inherit", ls=-.065, extra=""):
     return f'<div style="font-weight:800;font-size:{pt}pt;line-height:.86;letter-spacing:{ls}em;color:{color};{extra}">{txt}</div>'
 G="#62e3ae"; GD="#0f7a55"; WH="#fff"
 
-# FLAP: pains struck through, answers with a check
-def row(pain, ans, deg):
-    return f"""<div style="margin-top:9mm;transform:rotate({deg}deg);transform-origin:left center">
-<div style="font-weight:800;font-size:17pt;letter-spacing:-.045em;line-height:1.02;text-decoration:line-through;text-decoration-thickness:.7mm;text-decoration-color:#62e3ae">{pain}</div>
-<div style="display:flex;align-items:center;gap:2.6mm;margin-top:2.2mm">{tk('check',6.2,'#62e3ae','#0a0a0a',3.2,.16)}<div style="font-weight:700;font-size:12pt;letter-spacing:-.025em;color:#62e3ae">{ans}</div></div></div>"""
+
+# ---------- FLAP: the five things a barber actually puts up with ----------
+def row(pain, ans):
+    return f"""<div style="margin-top:11mm">
+<div style="font-weight:800;font-size:16.5pt;letter-spacing:-.04em;line-height:1.02;text-decoration:line-through;text-decoration-thickness:.65mm;text-decoration-color:#62e3ae">{pain}</div>
+<div style="display:flex;align-items:flex-start;gap:2.6mm;margin-top:2.4mm">{tk('check',6,'#62e3ae','#0a0a0a',3.2,.16)}<div style="font-weight:650;font-size:10.6pt;letter-spacing:-.02em;line-height:1.18;color:#62e3ae">{ans}</div></div></div>"""
 flap = f"""<section class="p dk2"><div class="m" style="font-size:30pt;line-height:.98">Sound <em>familiar?</em></div>
-<div style="margin-top:2mm">
-{row("“Download our app to book.”", "Book on your own site. No app!", 0)}
-{row("Phone rings mid-fade.", "Log calls and walk-ins in seconds.", 0)}
-{row("Two clients, one slot.", "One chair, one booking. No clashes!", 0)}
-{row("“Sorry, I thought it was £18.”", "Old bookings keep the old price.", 0)}
-{row("Your best barber leaves.", "Your clients stay with the shop.", 0)}
-</div>
-<div style="margin-top:9mm;background:#fff;color:#0a0a0a;border-radius:4mm;overflow:hidden;font-size:8.6pt;font-weight:700;letter-spacing:-.02em">
-<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;background:#0a0a0a;color:#fff;font-weight:800"><div style="padding:2.2mm 2.6mm;white-space:nowrap"></div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#aaa">Marketplace</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;background:#26b07d;color:#0a0a0a">Your site</div></div>
-<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;border-top:.3mm solid #e4e1d8"><div style="padding:2.2mm 2.6mm;white-space:nowrap">Whose name leads</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#777;font-weight:600">Theirs</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#0f7a55;font-weight:800">Yours</div></div>
-<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;border-top:.3mm solid #e4e1d8"><div style="padding:2.2mm 2.6mm;white-space:nowrap">Rivals beside you</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#777;font-weight:600">Yes</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#0f7a55;font-weight:800">No</div></div>
-<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;border-top:.3mm solid #e4e1d8"><div style="padding:2.2mm 2.6mm;white-space:nowrap">Where clients book</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#777;font-weight:600">Their app</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#0f7a55;font-weight:800">Your website</div></div>
-</div>
+{row("An empty chair and no warning.", "Set your own notice and fee rules. Add reminders or deposits if you want them.")}
+{row("Phone rings mid-fade.", "Clients book themselves. Add the odd call in seconds.")}
+{row("Their app. Their name. Rivals next to you.", "Your website. Your name. Only your shop.")}
+{row("Bookings in DMs, texts and a notebook.", "One diary for all of it.")}
+{row("Your best barber leaves.", "Your clients stay with the shop, not the chair.")}
 </section>"""
 
-back = back2(SLUG, 'Mid-fade? Scan now, <em>call later!</em>', "Tell us about your shop.", "We reply with a plan and a written price.", DEMO,
-  closer="No app to download.<br>No marketplace.<br><em>No faff.</em>",
-  legal=legal_strip("Terms and conditions. Prices are correct at December 2026 and may change; a written price is agreed before any work begins. Deposits, card payments and text reminders are optional extras, and text messages are charged per message by the SMS provider. Photographs are illustrative and product screens are from a sample shop, Halden &amp; Co. Full terms at onesimplesite.co.uk/terms."))
+# ---------- BACK: try it, then start, in a clear order ----------
+legal = legal_strip("Terms and conditions. Prices are correct at December 2026 and may change; a written price is agreed before any work begins. Deposits, card payments and text reminders are optional extras, and text messages are charged per message by the SMS provider. Photographs are illustrative and product screens are from a sample shop, Halden &amp; Co. Full terms at onesimplesite.co.uk/terms.")
+def no(t, last=False):
+    return f'<div style="display:flex;align-items:center;justify-content:space-between;padding:2.4mm 0;border-top:.3mm solid rgba(0,0,0,.2);{"border-bottom:.3mm solid rgba(0,0,0,.2);" if last else ""}"><span style="font-weight:800;font-size:15pt;letter-spacing:-.04em;{"color:#0f7a55" if last else ""}">{t}</span><i style="display:block;width:6mm;height:6mm;color:#0f7a55">{lucide("circle-x" if not last else "circle-check","#0f7a55",2.2)}</i></div>'
+back = f"""<section class="p pp">
+<div class="m" style="font-size:26pt;line-height:.98">Mid-fade? Scan now, <em>call later.</em></div>
+<div style="margin-top:6mm;background:#0a0a0a;color:#fff;border-radius:4mm;padding:4mm;display:flex;gap:4mm;align-items:center">
+<img src="{DEMO}" style="width:29mm;height:29mm;background:#fff;padding:1.6mm;border-radius:2mm">
+<div><div style="font-weight:800;font-size:17pt;letter-spacing:-.04em;line-height:1">Try it first.</div><div style="font-size:8.8pt;color:#c9d0cb;margin-top:1.8mm;line-height:1.25">Scan, book a cut in our sample shop, then see the diary behind it.</div></div></div>
+<div style="margin-top:5mm;display:flex;align-items:center;justify-content:space-between;gap:3mm">
+<div><div style="font-weight:700;font-size:9pt;color:#0f7a55">Ready? Call or text</div><div style="font-weight:800;font-size:23pt;letter-spacing:-.05em;line-height:1.05">{PHONE}</div></div>
+<div style="text-align:center"><img src="{start_qr(SLUG)}" style="width:19mm;height:19mm;display:block"><div style="font-size:7pt;font-weight:700;margin-top:.8mm">Start online</div></div></div>
+<div style="margin-top:6mm">{no("No app to download.")}{no("No marketplace.")}{no("No faff.", True)}</div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:4mm">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div>{legal}</section>"""
 
-# COVER: says what it is, in your face
-def chip(n, t): return f'<div style="display:flex;align-items:center;gap:1.6mm;background:#fff;border-radius:99mm;padding:1.3mm 3.2mm 1.3mm 1.6mm;font-weight:800;font-size:9.4pt;letter-spacing:-.03em">{tk(n,5.6,"#0a0a0a","#62e3ae",2.4,.2)}{t}</div>'
+# ---------- COVER ----------
+def chip(n, t): return f'<div style="display:flex;align-items:center;gap:1.6mm;background:#fff;border-radius:99mm;padding:1.3mm 3.2mm 1.3mm 1.6mm;font-weight:800;font-size:9pt;white-space:nowrap;letter-spacing:-.03em">{tk(n,5.6,"#0a0a0a","#62e3ae",2.4,.2)}{t}</div>'
 cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12mm 11mm">
 <div>{WM(IMG("wordmark-cream.svg"),6)}</div>
-<div style="margin-top:10mm">{W("For barbers and salons", 13, "#0a0a0a", -.02, "margin-bottom:3mm")}{W("Booked", 63, "#fff", -.07)}{W("while you cut.", 33, "#0a0a0a", -.05, "margin-top:2mm")}</div>
-<div class="s" style="font-size:11.5pt;margin-top:4mm">Your own website and booking diary, not a listing on someone else's app.</div>
-<div style="display:flex;gap:1.8mm;margin-top:4.5mm">{chip('globe','Website')}{chip('calendar-check','Booking')}{chip('users','Clients')}</div>
-<div style="margin-top:4mm;display:inline-flex;align-items:center;gap:2mm;background:#0a0a0a;color:#fff;border-radius:99mm;padding:1.8mm 4mm;font-weight:800;font-size:9.6pt;letter-spacing:-.02em">Scan the back to try the live demo</div>
+<div style="margin-top:9mm">{W("For barbers and salons", 12, "#0a0a0a", -.02, "margin-bottom:3mm")}{W("Clients book", 25, "#0a0a0a", -.05, "margin-bottom:1mm")}{W("you.", 88, "#fff", -.07, "margin-top:-5mm")}{W("Not the shop down the road.", 17.5, "#0a0a0a", -.04, "margin-top:2.5mm")}</div>
+<div class="s" style="font-size:11.2pt;margin-top:4mm;line-height:1.12">Your own website with online booking built in.</div>
+<div style="display:flex;gap:1.6mm;margin-top:4mm">{chip('calendar-check','Booking')}{chip('globe','Website')}{chip('users','Walk-ins')}</div>
 <div style="position:absolute;left:-7mm;bottom:12mm;width:56mm;height:66mm;border-radius:5mm;border:1.4mm solid #fff;background:url('{AS("photo/barber-client.webp")}') 32% 40%/cover;transform:rotate(-6deg);box-shadow:0 4mm 8mm rgba(0,0,0,.3)"></div>
 <div style="position:absolute;right:10mm;bottom:8mm">{tilt(phone(B('home-m'),40), rz=6)}</div>
-<div style="position:absolute;left:3mm;top:116mm;width:26mm;height:26mm;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:10pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(-9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.3)">£29 a month,<br>whole shop</div>
+<div style="position:absolute;left:3mm;top:114mm;width:26mm;height:26mm;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:10pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(-9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.3)">£29 a month,<br>whole shop</div>
 </section>"""
 
-# INSIDE 1: phones and three icon steps
-def step(n, t): return f'<div style="display:flex;align-items:center;gap:1.8mm;background:#0a0a0a;color:#fff;border-radius:99mm;padding:1.4mm 3.4mm 1.4mm 1.6mm;font-weight:800;font-size:10pt;letter-spacing:-.03em">{tk(n,6,"#26b07d","#0a0a0a",2.4,.2)}{t}</div>'
-chev = f'<i style="display:block;width:8mm;height:8mm">{lucide("chevrons-right","#0f7a55",3)}</i>'
-in1 = f"""<section class="p pp"><div style="transform:rotate(-3deg);transform-origin:left top">{W("They book at", 19, "#0a0a0a", -.03, "margin-bottom:1mm")}{W("2am.", 82, GD)}{W("You sleep!", 32, "#0a0a0a", -.05, "margin-top:1.5mm")}</div>
-<div class="s" style="font-size:13.5pt;margin-top:4mm;line-height:1.12">Your website takes bookings while the shop is shut.</div>
+# ---------- INSIDE 1: the website ----------
+in1 = f"""<section class="p pp"><div style="transform:rotate(-3deg);transform-origin:left top">{W("Clients book at", 19, "#0a0a0a", -.03, "margin-bottom:1mm")}{W("2am.", 82, GD)}{W("You're asleep.", 28, "#0a0a0a", -.05, "margin-top:1.5mm")}</div>
+<div class="s" style="font-size:13pt;margin-top:4mm;line-height:1.12">They pick a cut, a barber and a time. It lands in your diary.</div>
 <div style="position:relative;flex:1;margin-top:3mm">
 <div style="position:absolute;right:-2mm;top:10mm">{tilt(phone(B('services-m'), 47), rz=7)}</div>
-<div style="position:absolute;left:-1mm;top:0">{tilt(phone(B('home-m'), 53), rz=-5)}</div></div>
-</section>"""
+<div style="position:absolute;left:-1mm;top:0">{tilt(phone(B('home-m'), 53), rz=-5)}</div></div></section>"""
 
-# INSIDE 2: portal
-in2 = f"""<section class="p dk"><div class="m" style="font-size:30pt;line-height:1">Your whole day, <em>at a glance.</em></div>
-<div class="s" style="font-size:13pt;margin-top:4mm">Every chair, every booking, every client.</div>
+# ---------- INSIDE 2: the portal ----------
+in2 = f"""<section class="p dk"><div class="m" style="font-size:29pt;line-height:1">See your day <em>before it starts.</em></div>
+<div class="s" style="font-size:13pt;margin-top:4mm;line-height:1.12">Who's in, who's next, and what the day is worth.</div>
 <div style="position:relative;flex:1;margin-top:3mm"><div style="position:absolute;left:-6mm;top:6mm">{tilt(laptop(lt_crop(B('today-d'),.17,.07,.66), 90), rz=-3)}</div>
-<div style="position:absolute;right:-1mm;bottom:2mm">{tilt(phone(B('diary-m'),46), rz=4)}</div></div>
-</section>"""
+<div style="position:absolute;right:-1mm;bottom:2mm">{tilt(phone(B('diary-m'),46), rz=4)}</div></div></section>"""
 
-# INSIDE 3: tile grid, titles only
-def tile(n, t, deg):
-    return f"""<div style="background:#0a0a0a;color:#fff;border-radius:4mm;padding:3.4mm;height:29.5mm;display:flex;flex-direction:column;justify-content:space-between;transform:rotate({deg}deg);box-shadow:0 1.6mm 3mm rgba(0,0,0,.25)">
-{tk(n,10,'#26b07d','#0a0a0a',2.2,.24)}<div style="font-weight:800;font-size:11.4pt;letter-spacing:-.035em;line-height:1.06">{t}</div></div>"""
-in3 = f"""<section class="p gn"><div class="m" style="font-size:30pt;line-height:.98">Your back office, <span style="color:#fff">in your pocket.</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin-top:5mm">
-{tile('calendar-days','See every chair at once',-1)}{tile('armchair','Barbers see only their own day',1)}
-{tile('calendar-off','Lunch? Holiday? Blocked!',1)}{tile('reply','Late change? You decide',-1)}
-{tile('sliders-horizontal','Your rules for no-shows',-1)}{tile('mail','Emails that sound like you',1)}
+# ---------- INSIDE 3: the shop rules ----------
+def tile(n, t, line):
+    return f"""<div style="background:#0a0a0a;color:#fff;border-radius:4mm;padding:3.4mm;height:33mm;display:flex;flex-direction:column;justify-content:space-between">
+{tk(n,10,'#26b07d','#0a0a0a',2.2,.24)}<div><div style="font-weight:800;font-size:10.4pt;letter-spacing:-.035em;line-height:1.05;hyphens:none">{t}</div><div style="font-size:7.8pt;color:#c9d0cb;margin-top:1mm;line-height:1.2">{line}</div></div></div>"""
+in3 = f"""<section class="p gn"><div class="m" style="font-size:29pt;line-height:.98">Run the shop <span style="color:#fff">from your phone.</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:3.2mm;margin-top:6mm">
+{tile('calendar-days','Walk-ins and calls','Add them to the same diary.')}{tile('armchair','Barbers\' own diaries','They see their day, not the whole shop.')}
+{tile('calendar-off','Time off, blocked','Lunch or holiday. Nobody can book it.')}{tile('reply','Late changes','Clients ask. You say yes or no.')}
+{tile('sliders-horizontal','No-show rules','Set your notice and fee policy.')}{tile('mail','Emails in your words','Confirmations that sound like your shop.')}
 </div>
 <div class="cta" style="margin-top:auto"><img src="{DEMO}"><div><b>Try it on your phone.</b><span style="font-size:8.6pt">Scan to play with a real shop. £29 a month, whole shop. Or call {PHONE}</span></div></div></section>"""
 
