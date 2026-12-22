@@ -77,7 +77,7 @@ def tile(n, t, line):
 {tk(n,10,'#26b07d','#0a0a0a',2.2,.24)}<div><div style="font-weight:800;font-size:10.4pt;letter-spacing:-.035em;line-height:1.05;hyphens:none">{t}</div><div style="font-size:7.8pt;color:#c9d0cb;margin-top:1mm;line-height:1.2">{line}</div></div></div>"""
 in3 = f"""<section class="p gn"><div class="m" style="font-size:29pt;line-height:.98">Run the shop <span style="color:#fff">from your phone.</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:3.2mm;margin-top:6mm">
-{tile('calendar-days','Walk-ins and calls','Add them to the same diary.')}{tile('armchair','Barbers\' own diaries','They see their day, not the whole shop.')}
+{tile('calendar-days','Walk-ins and calls','Add them to the same diary.')}{tile('book-user','Barbers\' own diaries','They see their day, not the whole shop.')}
 {tile('calendar-off','Time off, blocked','Lunch or holiday. Nobody can book it.')}{tile('reply','Late changes','Clients ask. You say yes or no.')}
 {tile('sliders-horizontal','No-show rules','Set your notice and fee policy.')}{tile('mail','Emails in your words','Confirmations that sound like your shop.')}
 </div>
