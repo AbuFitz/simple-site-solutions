@@ -30,6 +30,12 @@ flap = f"""<section class="p dk2"><div class="m" style="font-size:30pt;line-heig
 {row("“Sorry, I thought it was £18.”", "Old bookings keep the old price.", 0)}
 {row("Your best barber leaves.", "Your clients stay with the shop.", 0)}
 </div>
+<div style="margin-top:9mm;background:#fff;color:#0a0a0a;border-radius:4mm;overflow:hidden;font-size:8.6pt;font-weight:700;letter-spacing:-.02em">
+<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;background:#0a0a0a;color:#fff;font-weight:800"><div style="padding:2.2mm 2.6mm;white-space:nowrap"></div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#aaa">Marketplace</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;background:#26b07d;color:#0a0a0a">Your site</div></div>
+<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;border-top:.3mm solid #e4e1d8"><div style="padding:2.2mm 2.6mm;white-space:nowrap">Whose name leads</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#777;font-weight:600">Theirs</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#0f7a55;font-weight:800">Yours</div></div>
+<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;border-top:.3mm solid #e4e1d8"><div style="padding:2.2mm 2.6mm;white-space:nowrap">Rivals beside you</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#777;font-weight:600">Yes</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#0f7a55;font-weight:800">No</div></div>
+<div style="display:grid;grid-template-columns:1.7fr .95fr .95fr;border-top:.3mm solid #e4e1d8"><div style="padding:2.2mm 2.6mm;white-space:nowrap">Where clients book</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#777;font-weight:600">Their app</div><div style="padding:2.2mm 2.6mm;white-space:nowrap;color:#0f7a55;font-weight:800">Your website</div></div>
+</div>
 </section>"""
 
 back = back2(SLUG, 'Mid-fade? Scan now, <em>call later!</em>', "Tell us about your shop.", "We reply with a plan and a written price.", DEMO,
@@ -40,9 +46,10 @@ back = back2(SLUG, 'Mid-fade? Scan now, <em>call later!</em>', "Tell us about yo
 def chip(n, t): return f'<div style="display:flex;align-items:center;gap:1.6mm;background:#fff;border-radius:99mm;padding:1.3mm 3.2mm 1.3mm 1.6mm;font-weight:800;font-size:9.4pt;letter-spacing:-.03em">{tk(n,5.6,"#0a0a0a","#62e3ae",2.4,.2)}{t}</div>'
 cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12mm 11mm">
 <div>{WM(IMG("wordmark-cream.svg"),6)}</div>
-<div style="margin-top:10mm">{W("Barbers and salons:", 13, "#0a0a0a", -.02, "margin-bottom:3mm")}{W("Get", 28, "#0a0a0a", -.04, "margin-bottom:1mm")}{W("fully", 66, "#fff", -.07)}{W("booked!", 58, "#0a0a0a", -.07, "margin-top:1mm")}</div>
+<div style="margin-top:10mm">{W("For barbers and salons", 13, "#0a0a0a", -.02, "margin-bottom:3mm")}{W("Booked", 63, "#fff", -.07)}{W("while you cut.", 33, "#0a0a0a", -.05, "margin-top:2mm")}</div>
 <div class="s" style="font-size:11.5pt;margin-top:4mm">Your own website and booking diary, not a listing on someone else's app.</div>
 <div style="display:flex;gap:1.8mm;margin-top:4.5mm">{chip('globe','Website')}{chip('calendar-check','Booking')}{chip('users','Clients')}</div>
+<div style="margin-top:4mm;display:inline-flex;align-items:center;gap:2mm;background:#0a0a0a;color:#fff;border-radius:99mm;padding:1.8mm 4mm;font-weight:800;font-size:9.6pt;letter-spacing:-.02em">Scan the back to try the live demo</div>
 <div style="position:absolute;left:-7mm;bottom:12mm;width:56mm;height:66mm;border-radius:5mm;border:1.4mm solid #fff;background:url('{AS("photo/barber-client.webp")}') 32% 40%/cover;transform:rotate(-6deg);box-shadow:0 4mm 8mm rgba(0,0,0,.3)"></div>
 <div style="position:absolute;right:10mm;bottom:8mm">{tilt(phone(B('home-m'),40), rz=6)}</div>
 <div style="position:absolute;left:3mm;top:116mm;width:26mm;height:26mm;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:10pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(-9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.3)">£29 a month,<br>whole shop</div>
@@ -52,7 +59,7 @@ cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12m
 def step(n, t): return f'<div style="display:flex;align-items:center;gap:1.8mm;background:#0a0a0a;color:#fff;border-radius:99mm;padding:1.4mm 3.4mm 1.4mm 1.6mm;font-weight:800;font-size:10pt;letter-spacing:-.03em">{tk(n,6,"#26b07d","#0a0a0a",2.4,.2)}{t}</div>'
 chev = f'<i style="display:block;width:8mm;height:8mm">{lucide("chevrons-right","#0f7a55",3)}</i>'
 in1 = f"""<section class="p pp"><div style="transform:rotate(-3deg);transform-origin:left top">{W("They book at", 19, "#0a0a0a", -.03, "margin-bottom:1mm")}{W("2am.", 82, GD)}{W("You sleep!", 32, "#0a0a0a", -.05, "margin-top:1.5mm")}</div>
-<div class="s" style="font-size:13.5pt;margin-top:4mm;line-height:1.12">Your website takes bookings all night. Your phone stays quiet.</div>
+<div class="s" style="font-size:13.5pt;margin-top:4mm;line-height:1.12">Your website takes bookings while the shop is shut.</div>
 <div style="position:relative;flex:1;margin-top:3mm">
 <div style="position:absolute;right:-2mm;top:10mm">{tilt(phone(B('services-m'), 47), rz=7)}</div>
 <div style="position:absolute;left:-1mm;top:0">{tilt(phone(B('home-m'), 53), rz=-5)}</div></div>
@@ -75,7 +82,7 @@ in3 = f"""<section class="p gn"><div class="m" style="font-size:30pt;line-height
 {tile('calendar-off','Lunch? Holiday? Blocked!',1)}{tile('reply','Late change? You decide',-1)}
 {tile('sliders-horizontal','Your rules for no-shows',-1)}{tile('mail','Emails that sound like you',1)}
 </div>
-<div class="cta" style="margin-top:auto"><img src="{start_qr(SLUG)}"><div><b>£29 a month, whole shop.</b><span style="font-size:8.2pt">Scan, or call {PHONE}</span></div></div></section>"""
+<div class="cta" style="margin-top:auto"><img src="{DEMO}"><div><b>Try it on your phone.</b><span style="font-size:8.6pt">Scan to play with a real shop. £29 a month, whole shop. Or call {PHONE}</span></div></div></section>"""
 
 write(SLUG, "OneSimpleSite: website and booking for barbers and salons", flap, back, cvr, in1, in2, in3)
 print("ok")
