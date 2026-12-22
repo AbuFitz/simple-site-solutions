@@ -124,5 +124,5 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 |---|---|---|
 | Launch £189 (was £249), 3 pages, 5 to 7 working days, 1 round of changes; Growth £489 (was £649), 10 pages, 10 to 14 working days, 3 rounds, advanced SEO, business email, basic analytics | PROVISIONAL | Owner-supplied package data (see packages row above). |
 | "We write it for you", "built to work on every screen", "you see it before it goes live", enquiry form to inbox | PROVISIONAL | Carried from earlier brochure copy and the process described by the owner; confirm before print. |
-| Example sites shown (True to Detail, Stonebridge, ReadySold, BrightLearn, FixNow Mechanics) | NEEDS OWNER CONFIRMATION | Confirm each client agrees to appear in print. Legal strip says only "illustrative". |
+| Example sites shown (FixNow Mechanics, BrightLearn, Wedsent, True to Detail) | NEEDS OWNER CONFIRMATION | Confirm each client agrees to appear in print. Legal strip says only "illustrative". |
 | Hosting & Care £29/month | Not printed | Still provisional. |
