@@ -1,66 +1,77 @@
-"""Websites tri-fold v4: pain-led, one explosive price panel, plans as cards."""
-import re
-exec(open('barber.py').read().split('# ---------- FLAP')[0].replace('from lib import *','from lib import *').replace('SLUG = "barbers-salons"','SLUG = "websites"'))
+"""Websites tri-fold v5: black cover about the 'they look you up' moment, three-ways comparison, proof across trades."""
+exec(open('barber.py').read().split('# ---------- FLAP')[0].replace('SLUG = "barbers-salons"','SLUG = "websites"'))
 M = lambda n: AS("marquee/" + n + ".webp")
 
-# FLAP: objections a small-business owner actually has, answered
-def obj(q, a):
-    return f"""<div style="margin-top:10mm"><div style="font-weight:800;font-size:15.5pt;letter-spacing:-.04em;line-height:1.04">“{q}”</div>
-<div style="display:flex;align-items:flex-start;gap:2.6mm;margin-top:2.4mm">{tk('check',6,'#62e3ae','#0a0a0a',3.2,.16)}<div style="font-weight:650;font-size:10.6pt;letter-spacing:-.02em;line-height:1.18;color:#62e3ae">{a}</div></div></div>"""
-flap = f"""<section class="p dk2"><div class="m" style="font-size:30pt;line-height:.98">Still putting it <em>off?</em></div>
-{obj("I haven't got the time.", "Fill in one short form. We do the rest.")}
-{obj("I don't know what to write.", "We write it for you.")}
-{obj("I don't want a surprise bill.", "Fixed price, agreed before we start.")}
-{obj("Will it work on a phone?", "Built to work on every screen.")}
-{obj("What if I don't like it?", "You see it before it goes live.")}
+# ---------- COVER (black): the moment a customer looks you up ----------
+def dchip(n, t): return f'<div style="display:flex;align-items:center;gap:1.4mm;background:#1d211e;border:.25mm solid #333a35;border-radius:99mm;padding:.8mm 2mm .8mm 1mm;font-weight:800;font-size:7.6pt;white-space:nowrap;letter-spacing:-.03em;color:#fff">{tk(n,4.6,"#26b07d","#0a0a0a",2.4,.2)}{t}</div>'
+bar = lambda w, c="#d8d5cc": f'<div style="height:2mm;width:{w}%;background:{c};border-radius:1mm;margin-top:1.6mm"></div>'
+search = f"""<div style="width:50mm;background:#fff;border-radius:4mm;padding:3mm;color:#0a0a0a;box-shadow:0 4mm 8mm rgba(0,0,0,.5)">
+<div style="display:flex;align-items:center;gap:2mm;background:#efebe3;border-radius:99mm;padding:1.8mm 3mm;font-weight:700;font-size:8.6pt"><i style="display:block;width:4.2mm;height:4.2mm">{lucide('search','#0a0a0a',2.6)}</i>builders near me</div>
+<div style="margin-top:3mm">{bar(55,'#0a0a0a')}{bar(90)}{bar(70)}</div>
+<div style="margin-top:3mm">{bar(48,'#0a0a0a')}{bar(86)}{bar(64)}</div>
+<div style="margin-top:3.4mm;border:.6mm dashed #26b07d;border-radius:2.4mm;padding:2.2mm 2.6mm;font-weight:800;font-size:8.4pt;color:#0f7a55;letter-spacing:-.02em">Your business?</div></div>"""
+cvr = f"""<section class="p" style="background:#0a0a0a;color:#fff;padding:12mm 11mm">
+<div>{WM(WM_ON_DARK,6)}</div>
+<div style="margin-top:12mm">{W("Before they ring you, they", 13.5, "#fff", -.02, "margin-bottom:3mm")}{W("look", 70, "#fff", -.07)}{W("you up.", 62, "#26b07d", -.07, "margin-top:1mm")}</div>
+<div style="font-size:11.4pt;font-weight:650;letter-spacing:-.02em;line-height:1.16;margin-top:5mm;color:#e8e6df">Make sure there is a proper website to find. Designed, written and built for you.</div>
+<div style="display:flex;gap:1mm;margin-top:4mm">{dchip('pen-line','Done for you')}{dchip('pound-sterling','Fixed price')}{dchip('clock','Live in days')}</div>
+<div style="position:absolute;left:6mm;bottom:16mm;transform:rotate(-5deg)">{search}</div>
+<div style="position:absolute;right:9mm;bottom:10mm">{tilt(phone(M('stonebridge-m'),34), rz=6)}</div>
+<div style="position:absolute;right:8mm;top:8mm;width:20mm;height:20mm;border-radius:50%;background:#26b07d;color:#0a0a0a;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:8.6pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.4)">From<br>£189</div>
 </section>"""
 
-# BACK: steps, then contact
-legal = legal_strip("Terms and conditions. Prices are correct at December 2026 and may change; a written price is agreed before any work begins. Launch and Growth packages are described at onesimplesite.co.uk. Example sites and photographs are illustrative. Full terms at onesimplesite.co.uk/terms.")
-def stp(n, t, last=False):
-    return f'<div style="display:flex;align-items:center;gap:4mm;padding:2.8mm 0;border-top:.3mm solid rgba(0,0,0,.2);{"border-bottom:.3mm solid rgba(0,0,0,.2);" if last else ""}"><b style="font-size:21pt;letter-spacing:-.05em;color:#0f7a55;width:7mm">{n}</b><span style="font-weight:800;font-size:12.6pt;letter-spacing:-.035em;line-height:1.08">{t}</span></div>'
+# ---------- FLAP (green): three ways to get a website ----------
+def way(title, body, hero=False):
+    bg, fg, sub = ("#0a0a0a", "#fff", "#c9d0cb") if hero else ("rgba(0,0,0,.12)", "#0a0a0a", "#0a0a0a")
+    tag = f'<div style="display:inline-block;background:#26b07d;color:#0a0a0a;border-radius:99mm;padding:.8mm 2.6mm;font-weight:800;font-size:7.4pt;margin-bottom:2mm">OneSimpleSite</div>' if hero else ''
+    return f'<div style="background:{bg};color:{fg};border-radius:4mm;padding:{"6mm" if hero else "5.4mm"} 5.4mm;margin-top:5mm">{tag}<div style="font-weight:800;font-size:{"21" if hero else "16"}pt;letter-spacing:-.04em;line-height:1.03">{title}</div><div style="font-size:{"11.4" if hero else "10.6"}pt;font-weight:600;letter-spacing:-.015em;line-height:1.22;color:{sub};margin-top:1.6mm">{body}</div></div>'
+flap = f"""<section class="p gn"><div class="m" style="font-size:29pt;line-height:.98">Three ways to <span style="color:#fff">get a website.</span></div>
+<div style="margin-top:3mm">{way("Do it yourself", "You design it, write it and build it. Usually in the evenings.")}{way("Hire an agency", "Briefs, meetings and a quote to wait for.")}{way("Fill in one form.", "We design, write and build it for you. Fixed price from £189, live in 5 to 7 working days.", True)}</div>
+<div style="margin-top:auto;font-weight:800;font-size:19pt;letter-spacing:-.045em;line-height:1">Which would <span style="color:#fff">you pick?</span></div>
+</section>"""
+
+# ---------- BACK (beige): what happens after you scan ----------
+legal = legal_strip("Terms and conditions. Prices are correct at December 2026 and may change; a written price is agreed before any work begins. Launch and Growth are described at onesimplesite.co.uk. Example sites and photographs are illustrative. Full terms at onesimplesite.co.uk/terms.")
+def stp(n, t, s, last=False):
+    return f'<div style="display:flex;align-items:flex-start;gap:4mm;padding:3mm 0;border-top:.3mm solid rgba(0,0,0,.2);{"border-bottom:.3mm solid rgba(0,0,0,.2);" if last else ""}"><b style="font-size:22pt;letter-spacing:-.05em;color:#0f7a55;width:7mm;line-height:1">{n}</b><div><div style="font-weight:800;font-size:12.4pt;letter-spacing:-.035em;line-height:1.06">{t}</div><div style="font-size:8.6pt;font-weight:600;color:#444;margin-top:.8mm;line-height:1.2">{s}</div></div></div>'
 back = f"""<section class="p pp">
-<div class="m" style="font-size:26pt;line-height:.98">Ready? Tell us <em>about your business.</em></div>
-<div style="margin-top:6mm;background:#0a0a0a;color:#fff;border-radius:4mm;padding:4mm;display:flex;gap:4mm;align-items:center">
-<img src="{start_qr(SLUG)}" style="width:29mm;height:29mm;background:#fff;padding:1.6mm;border-radius:2mm">
-<div><div style="font-weight:800;font-size:17pt;letter-spacing:-.04em;line-height:1">Start here.</div><div style="font-size:8.8pt;color:#c9d0cb;margin-top:1.8mm;line-height:1.25">Scan and fill in a short form. We reply with a plan and a written price.</div></div></div>
-<div style="margin-top:5mm"><div style="font-weight:700;font-size:9pt;color:#0f7a55">Prefer to talk? Call or text</div><div style="font-weight:800;font-size:25pt;letter-spacing:-.05em;line-height:1.05">{PHONE}</div></div>
-<div style="margin-top:6mm">{stp("1","You tell us about your business.")}{stp("2","We design and write your draft.")}{stp("3","You review it. Then it goes live.", True)}</div>
-<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:4mm">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div>{legal}</section>"""
+<div class="m" style="font-size:27pt;line-height:.98">Your site, <em>in three steps.</em></div>
+<div style="margin-top:5mm">{stp("1","Tell us about your business.","A short form. A few minutes.")}{stp("2","We design and write your draft.","Your colours, your wording, your photos.")}{stp("3","You review it. Then it goes live.","Launch: 5 to 7 working days. Growth: 10 to 14.", True)}</div>
+<div style="margin-top:5mm;background:#0a0a0a;color:#fff;border-radius:4mm;padding:4mm;display:flex;gap:4mm;align-items:center">
+<img src="{start_qr(SLUG)}" style="width:27mm;height:27mm;background:#fff;padding:1.6mm;border-radius:2mm">
+<div><div style="font-weight:800;font-size:16pt;letter-spacing:-.04em;line-height:1">Start now.</div><div style="font-size:8.6pt;color:#c9d0cb;margin-top:1.6mm;line-height:1.25">Scan, fill in the form and we reply with a plan and a written price.</div></div></div>
+<div style="margin-top:4.5mm"><div style="font-weight:700;font-size:9pt;color:#0f7a55">Or call or text</div><div style="font-weight:800;font-size:24pt;letter-spacing:-.05em;line-height:1.05">{PHONE}</div></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:3mm">{WM(WM_ON_LIGHT,6.4)}<span class="pill" style="background:var(--ink);color:#fff;padding:1.4mm 4mm;font-size:9pt">onesimplesite.co.uk</span></div>{legal}</section>"""
 
-# COVER
-def chip(n, t): return f'<div style="display:flex;align-items:center;gap:1.6mm;background:#fff;border-radius:99mm;padding:1mm 2.6mm 1mm 1.2mm;font-weight:800;font-size:8.4pt;white-space:nowrap;letter-spacing:-.03em">{tk(n,5,"#0a0a0a","#62e3ae",2.4,.2)}{t}</div>'
-cvr = f"""<section class="p" style="background:#26b07d;color:#0a0a0a;padding:12mm 11mm">
-<div>{WM(IMG("wordmark-cream.svg"),6)}</div>
-<div style="margin-top:9mm">{W("For UK small businesses", 12, "#0a0a0a", -.02, "margin-bottom:3mm")}{W("They Googled you.", 22, "#0a0a0a", -.05, "margin-bottom:1mm")}{W("Nothing.", 56, "#fff", -.07, "margin-top:1mm")}</div>
-<div class="s" style="font-size:11.2pt;margin-top:4mm;line-height:1.12">A website designed, written and built for you.</div>
-<div style="display:flex;gap:1.2mm;margin-top:4mm">{chip('pen-line','Done for you')}{chip('pound-sterling','Fixed price')}{chip('clock','Live in days')}</div>
-<div style="position:absolute;left:-7mm;bottom:12mm;width:56mm;height:66mm;border-radius:5mm;border:1.4mm solid #fff;background:url('{AS("photo/mechanic.webp")}') 50% 30%/cover;transform:rotate(-6deg);box-shadow:0 4mm 8mm rgba(0,0,0,.3)"></div>
-<div style="position:absolute;right:10mm;bottom:8mm">{tilt(phone(M('fixnow-mechanics-m'),40), rz=6)}</div>
-<div style="position:absolute;left:3mm;top:114mm;width:26mm;height:26mm;border-radius:50%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:10pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(-9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.3)">From<br>£189</div>
-</section>"""
+# ---------- INSIDE 1: proof across trades ----------
+def lab(t): return f'<div style="text-align:center;font-weight:800;font-size:9pt;letter-spacing:-.02em;margin-top:2mm">{t}</div>'
+in1 = f"""<section class="p pp"><div class="m" style="font-size:29pt;line-height:.98">Every trade. <em>Its own look.</em></div>
+<div class="s" style="font-size:12.6pt;margin-top:3.5mm;line-height:1.12">Your colours, your photos and wording written for you.</div>
+<div style="position:relative;flex:1;margin-top:2mm">
+<div style="position:absolute;left:-1mm;top:40mm">{tilt(phone(M('true-to-detail-m'),45), rz=-7)}</div>
+<div style="position:absolute;right:-1mm;top:40mm">{tilt(phone(M('brightlearn-m'),45), rz=7)}</div>
+<div style="position:absolute;left:20mm;top:4mm">{tilt(phone(M('stonebridge-m'),55), rz=0)}</div></div></section>"""
 
-# INSIDE 1: the price is the hook
-in1 = f"""<section class="p pp"><div style="transform:rotate(-3deg);transform-origin:left top">{W("A proper website from", 16, "#0a0a0a", -.03, "margin-bottom:1mm")}{W("£189.", 80, GD)}{W("Fixed. Agreed upfront.", 22, "#0a0a0a", -.05, "margin-top:1.5mm")}</div>
-<div class="s" style="font-size:13pt;margin-top:4mm;line-height:1.12">Designed around your business, then written for you.</div>
-<div style="position:relative;flex:1;margin-top:3mm">
-<div style="position:absolute;left:-6mm;top:4mm">{tilt(laptop(lt_crop(M('true-to-detail-d'),.0,.0,1.0), 84), rz=-3)}</div>
-<div style="position:absolute;right:-1mm;bottom:2mm">{tilt(phone(M('stonebridge-m'),44), rz=5)}</div></div></section>"""
+# ---------- INSIDE 2: what you are spared ----------
+def item(n, t, s):
+    return f'<div style="display:flex;align-items:center;gap:4.4mm;padding:5mm 0;border-top:.3mm solid #2c322e">{tk(n,13.5,"#26b07d","#0a0a0a",2.1,.24)}<div><div style="font-weight:800;font-size:14pt;letter-spacing:-.035em;line-height:1.05">{t}</div><div style="font-size:9.4pt;color:#c9d0cb;margin-top:.8mm;line-height:1.2">{s}</div></div></div>'
+in2 = f"""<section class="p dk"><div class="m" style="font-size:29pt;line-height:.98">You do one thing. <em>We do the rest.</em></div>
+<div style="margin-top:7mm">
+{item('pen-line','Wording written for you','No blank page to stare at.')}
+{item('smartphone','Looks right on every screen','Phone, tablet and desktop.')}
+{item('mail','Enquiries to your inbox','A form on the site. The email lands with you.')}
+{item('search','Set up to be found','Essential SEO on Launch. Advanced on Growth.')}
+{item('badge-check','Review before it goes live','You see your draft first.')}
+</div>
+<div style="margin-top:auto;border-top:.3mm solid #2c322e;padding-top:4mm;font-weight:800;font-size:12pt;letter-spacing:-.03em;color:#62e3ae">Your one job: fill in a short form.</div></section>"""
 
-# INSIDE 2: enquiries
-in2 = f"""<section class="p dk"><div class="m" style="font-size:29pt;line-height:1">Enquiries land <em>in your inbox.</em></div>
-<div class="s" style="font-size:13pt;margin-top:4mm;line-height:1.12">Customers fill in the form. You get the email.</div>
-<div style="position:relative;flex:1;margin-top:3mm"><div style="position:absolute;right:-6mm;top:6mm">{tilt(laptop(lt_crop(M('readysold-d'),.0,.0,1.0), 88), rz=3)}</div>
-<div style="position:absolute;left:-1mm;bottom:2mm">{tilt(phone(M('brightlearn-m'),46), rz=-4)}</div></div></section>"""
-
-# INSIDE 3: two plans
-def li(t): return f'<div style="display:flex;gap:2mm;align-items:center;margin-top:1.8mm"><i style="display:block;flex:none;width:4.2mm;height:4.2mm">{lucide("circle-check","#26b07d",2.6)}</i><span style="font-size:8.8pt;font-weight:650;letter-spacing:-.015em">{t}</span></div>'
-def plan(name, price, was, items):
-    return f"""<div style="background:#0a0a0a;color:#fff;border-radius:4mm;padding:4mm 4.4mm"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;font-size:15pt;letter-spacing:-.04em">{name}</div>{money(price,was=was,size=30)}</div>{''.join(li(i) for i in items)}</div>"""
-in3 = f"""<section class="p gn"><div class="m" style="font-size:29pt;line-height:.98">Pick a plan. <span style="color:#fff">The price is fixed.</span></div>
-<div style="display:grid;gap:3.4mm;margin-top:6mm">
-{plan('Launch','189','249',['Up to 3 main pages','Live in 5 to 7 working days','Enquiry form to your inbox','Essential SEO','1 round of changes'])}
-{plan('Growth','489','649',['Up to 10 pages','Live in 10 to 14 working days','Advanced on-page SEO','Business email set up','Basic analytics','3 rounds of changes'])}
+# ---------- INSIDE 3: the price ----------
+def plan(name, price, was, line, deg=0):
+    return f"""<div style="background:#0a0a0a;color:#fff;border-radius:4mm;padding:5mm 5mm"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;font-size:16pt;letter-spacing:-.04em">{name}</div>{money(price,was=was,size=26)}</div><div style="font-size:10pt;font-weight:600;color:#c9d0cb;margin-top:2mm;line-height:1.25">{line}</div></div>"""
+in3 = f"""<section class="p gn"><div style="transform:rotate(-3deg);transform-origin:left top">{W("A proper website from", 15, "#0a0a0a", -.03, "margin-bottom:1mm")}{W("£189.", 80, "#fff", -.07)}{W("Fixed. Agreed before we start.", 15, "#0a0a0a", -.04, "margin-top:2mm")}</div>
+<div style="display:grid;gap:4mm;margin-top:8mm">
+{plan('Launch','189','249','Up to 3 main pages. Live in 5 to 7 working days. 1 round of changes. Essential SEO.')}
+{plan('Growth','489','649','Up to 10 pages. Live in 10 to 14 working days. 3 rounds of changes. Advanced SEO, business email, basic analytics.')}
 </div>
 <div class="cta" style="margin-top:auto"><img src="{start_qr(SLUG)}"><div><b>Start with a short form.</b><span style="font-size:8.6pt">Scan, or call {PHONE}</span></div></div></section>"""
 
