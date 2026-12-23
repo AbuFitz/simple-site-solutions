@@ -10,15 +10,20 @@ search = f"""<div style="width:50mm;background:#fff;border-radius:4mm;padding:3m
 <div style="margin-top:3mm">{bar(55,'#0a0a0a')}{bar(90)}{bar(70)}</div>
 <div style="margin-top:3mm">{bar(48,'#0a0a0a')}{bar(86)}{bar(64)}</div>
 <div style="margin-top:3.4mm;border:.6mm dashed #26b07d;border-radius:2.4mm;padding:2.2mm 2.6mm;font-weight:800;font-size:8.4pt;color:#0f7a55;letter-spacing:-.02em">Your business?</div></div>"""
-def grey(w1,w2): return f'<div style="padding:2.4mm 3.2mm;opacity:.55"><div style="height:1.6mm;width:30%;background:#cfcbc1;border-radius:1mm"></div><div style="height:2.4mm;width:{w1}%;background:#9aa3ff;border-radius:1mm;margin-top:1.4mm"></div><div style="height:1.6mm;width:{w2}%;background:#d8d5cc;border-radius:1mm;margin-top:1.4mm"></div></div>'
-serp = f"""<div style="position:absolute;left:8mm;right:8mm;bottom:9mm"><div style="background:#fff;color:#0a0a0a;border-radius:4mm;box-shadow:0 4mm 9mm rgba(0,0,0,.55);overflow:hidden">
-<div style="display:flex;align-items:center;gap:2.4mm;margin:3mm 3mm 2mm;background:#efebe3;border-radius:99mm;padding:2.2mm 3.4mm"><i style="display:block;width:4.4mm;height:4.4mm;flex:none">{lucide('search','#0a0a0a',2.4)}</i><span style="font-weight:700;font-size:9.6pt;letter-spacing:-.02em">mobile mechanic near me</span></div>
-<div style="margin:0 3mm;border:.5mm solid #26b07d;background:#effaf5;border-radius:3mm;padding:2.6mm 3mm;display:flex;gap:3mm;align-items:flex-start">
-<div style="flex:1;min-width:0"><div style="font-size:6.8pt;color:#0f7a55;font-weight:700">fixnowmechanics.co.uk</div><div style="font-weight:800;font-size:10.2pt;letter-spacing:-.025em;color:#1a3fd1;line-height:1.08;margin-top:.6mm">FixNow Mechanics | Mobile Mechanic, Hertfordshire</div><div style="font-size:7.8pt;font-weight:600;color:#3a403c;line-height:1.2;margin-top:1mm">Car trouble? We bring the garage to your driveway. No trip needed.</div></div>
-<img src="{M('fixnow-mechanics-m')}" style="width:15mm;height:21mm;object-fit:cover;object-position:top;border-radius:2mm;flex:none;border:.3mm solid #cfcbc1"></div>
-<div style="margin:1.6mm 3mm 0;display:inline-block;background:#26b07d;color:#0a0a0a;border-radius:99mm;padding:.7mm 2.6mm;font-weight:800;font-size:7.4pt">A site we built</div>
-{grey(62,80)}{grey(48,70)}</div>
-<div style="text-align:center;margin-top:3mm;font-weight:800;font-size:10.4pt;letter-spacing:-.03em;color:#fff">Make sure it is <span style="color:#62e3ae">your site they find.</span></div></div>"""
+def uiphone(inner, w, h):
+    return f'<div style="width:{w}mm;height:{h}mm;border-radius:7.4mm;background:linear-gradient(145deg,#6a6d72,#1b1c1e 30%,#050505 55%,#2a2b2e 80%,#74777c);padding:.5mm;box-shadow:0 0 0 .18mm rgba(0,0,0,.6)"><div style="width:100%;height:100%;border-radius:6.9mm;background:#0a0a0a;padding:1.5mm"><div style="position:relative;width:100%;height:100%;border-radius:5.6mm;overflow:hidden;background:#f4f2ec;color:#0a0a0a">{inner}<i style="position:absolute;top:1.6mm;left:50%;margin-left:-6mm;width:12mm;height:3.4mm;border-radius:2mm;background:#0a0a0a"></i></div></div></div>'
+def sk(w1,w2): return f'<div style="padding:2mm 3mm;opacity:.5"><div style="height:1.2mm;width:34%;background:#cfcbc1;border-radius:1mm"></div><div style="height:2mm;width:{w1}%;background:#9aa3ff;border-radius:1mm;margin-top:1.2mm"></div><div style="height:1.2mm;width:{w2}%;background:#d8d5cc;border-radius:1mm;margin-top:1.2mm"></div></div>'
+screen = f"""<div style="height:7mm"></div>
+<div style="margin:1mm 2.6mm 2.4mm;display:flex;align-items:center;gap:1.6mm;background:#fff;border-radius:99mm;padding:1.8mm 2.6mm;box-shadow:0 .3mm 1mm rgba(0,0,0,.15)"><i style="display:block;width:3.4mm;height:3.4mm;flex:none">{lucide('search','#0a0a0a',2.6)}</i><span style="font-weight:700;font-size:6.6pt;letter-spacing:-.02em;white-space:nowrap">mobile mechanic near me</span></div>
+<div style="margin:0 2.2mm;background:#fff;border:.45mm solid #26b07d;border-radius:2.6mm;padding:2.4mm 2.6mm">
+<div style="font-size:5.6pt;color:#0f7a55;font-weight:700">yourbusiness.co.uk</div>
+<div style="font-weight:800;font-size:8.6pt;letter-spacing:-.03em;color:#1a3fd1;line-height:1.05;margin-top:.5mm">Your Business Name | Mobile Mechanic</div>
+<div style="font-size:6.2pt;font-weight:600;color:#3a403c;line-height:1.22;margin-top:.9mm">Fixed prices. Book online or call today.</div>
+<div style="display:flex;gap:1.4mm;margin-top:2mm"><div style="flex:1;background:#26b07d;border-radius:99mm;padding:1.3mm 0;text-align:center;font-weight:800;font-size:6.4pt;display:flex;align-items:center;justify-content:center;gap:1mm"><i style="display:block;width:2.8mm;height:2.8mm">{lucide('phone','#0a0a0a',2.6)}</i>Call</div><div style="flex:1;border:.35mm solid #0a0a0a;border-radius:99mm;padding:1.3mm 0;text-align:center;font-weight:800;font-size:6.4pt">Website</div></div></div>
+<div style="margin-top:2mm">{sk(58,84)}{sk(46,70)}{sk(62,78)}</div>"""
+callcard = f"""<div style="width:54mm;background:#1c1f1d;border:.3mm solid #3a403c;border-radius:5mm;padding:3.2mm 3.6mm;display:flex;align-items:center;gap:3mm;color:#fff"><div style="flex:1"><div style="font-size:6.6pt;font-weight:600;color:#9aa19c">Incoming call</div><div style="font-weight:800;font-size:10.4pt;letter-spacing:-.03em;line-height:1.05;margin-top:.4mm;white-space:nowrap">New customer</div></div><i style="display:block;width:8.4mm;height:8.4mm;border-radius:50%;background:#e5484d;padding:2mm">{lucide('phone-off','#fff',2.4)}</i><i style="display:block;width:8.4mm;height:8.4mm;border-radius:50%;background:#26b07d;padding:2mm">{lucide('phone','#0a0a0a',2.4)}</i></div>"""
+serp = f"""<div style="position:absolute;right:10mm;bottom:8mm">{tilt(uiphone(screen,46,93), rz=3)}</div>
+<div style="position:absolute;left:6mm;bottom:15mm">{tilt(callcard, rz=-5)}</div>"""
 cvr = f"""<section class="p" style="background:#0a0a0a;color:#fff;padding:12mm 11mm">
 <div>{WM(WM_ON_DARK,6)}</div>
 <div style="margin-top:12mm">{W("Before they ring you, they", 13.5, "#fff", -.02, "margin-bottom:3mm")}{W("look", 70, "#fff", -.07)}{W("you up.", 62, "#26b07d", -.07, "margin-top:1mm")}</div>
@@ -29,12 +34,14 @@ cvr = f"""<section class="p" style="background:#0a0a0a;color:#fff;padding:12mm 1
 </section>"""
 
 # ---------- FLAP (dark): what owners say, what we say back (from the research) ----------
-def frame(img, label, side):
-    pos = "margin-left:auto" if side=="r" else ""
-    return f"""<div style="width:54mm;{pos};margin-top:3.6mm"><div style="background:#fff;border-radius:2.4mm;overflow:hidden;box-shadow:0 2mm 5mm rgba(0,0,0,.28)"><div style="height:4.4mm;background:#e9e6de;display:flex;gap:1.1mm;align-items:center;padding-left:2mm"><i style="width:1.3mm;height:1.3mm;border-radius:50%;background:#bbb"></i><i style="width:1.3mm;height:1.3mm;border-radius:50%;background:#bbb"></i><i style="width:1.3mm;height:1.3mm;border-radius:50%;background:#bbb"></i></div><img src="{img}" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top"></div><div style="display:inline-block;margin-top:1.4mm;background:#0a0a0a;color:#fff;border-radius:99mm;padding:.8mm 2.8mm;font-weight:800;font-size:8pt;letter-spacing:-.02em">{label}</div></div>"""
-flap = f"""<section class="p dk2" style="background:#26b07d;color:#0a0a0a"><div class="m" style="font-size:28pt;line-height:.98">Built by us.<br><em style="color:#fff">Like yours.</em></div>
-<div style="margin-top:1mm">{frame(M('readysold-d'),'Car selling service','l')}{frame(M('graceful-divine-melts-d'),'Handmade shop','r')}{frame(M('pokepiece-tcg-d'),'Online store','l')}</div>
-<div style="margin-top:auto;font-weight:800;font-size:11pt;letter-spacing:-.03em;line-height:1.1">Each one designed and written for the business it belongs to.</div>
+def fld(label, ph): return f'<div style="margin-top:2.2mm"><div style="font-size:6.6pt;font-weight:700;color:#555">{label}</div><div style="margin-top:.7mm;border:.35mm solid #cfcbc1;border-radius:1.8mm;padding:1.9mm 2.4mm;font-size:8.4pt;font-weight:600;color:#9a9a9a;background:#fbfaf7">{ph}</div></div>'
+form = f"""<div style="width:62mm;background:#fff;border-radius:3.4mm;padding:4mm 4.4mm 4.2mm;box-shadow:0 2mm 6mm rgba(0,0,0,.25)"><div style="font-weight:800;font-size:12pt;letter-spacing:-.035em">Get a quote</div>{fld('Name','Sam')}{fld('Phone','07700 900123')}{fld('What do you need?','Can you quote for...')}<div style="margin-top:3.2mm;background:#26b07d;border-radius:99mm;padding:2.3mm 0;text-align:center;font-weight:800;font-size:9.4pt">Send enquiry</div></div>"""
+note = f"""<div style="width:68mm;background:#0a0a0a;color:#fff;border-radius:4mm;padding:3.6mm 4mm;display:flex;gap:3.2mm;align-items:center;box-shadow:0 2mm 6mm rgba(0,0,0,.35)"><i style="display:block;flex:none;width:10mm;height:10mm;border-radius:50%;background:#26b07d;padding:2.4mm">{lucide('mail','#0a0a0a',2.4)}</i><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:6.6pt;color:#9aa19c;font-weight:600"><span>Your inbox</span><span>now</span></div><div style="font-weight:800;font-size:10.6pt;letter-spacing:-.03em;line-height:1.05;margin-top:.5mm">New enquiry from Sam</div><div style="font-size:8pt;font-weight:600;color:#c9d0cb;margin-top:.6mm">07700 900123: Can you quote for...</div></div></div>"""
+flap = f"""<section class="p dk2" style="background:#26b07d;color:#0a0a0a"><div class="m" style="font-size:27pt;line-height:.98">They fill in a form. <em style="color:#fff">You get the email.</em></div>
+<div style="margin-top:9mm;transform:rotate(-2deg);transform-origin:left top">{form}</div>
+<div style="display:flex;justify-content:center;margin:4mm 0"><i style="display:block;width:9mm;height:9mm;border-radius:50%;background:#0a0a0a;padding:2mm">{lucide('arrow-down','#62e3ae',2.6)}</i></div>
+<div style="margin-left:auto;transform:rotate(1.4deg)">{note}</div>
+<div style="margin-top:auto;font-weight:800;font-size:11.6pt;letter-spacing:-.03em;line-height:1.1">Every enquiry from your website goes straight to your inbox.</div>
 </section>"""
 
 # ---------- BACK (beige): what happens after you scan ----------

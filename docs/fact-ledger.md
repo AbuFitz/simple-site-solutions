@@ -144,3 +144,8 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 ### Websites brochure v10 (23 Dec 2026)
 - Cover: search-results component. Top result is FixNow Mechanics (own business; title/snippet taken from its live site), tagged "A site we built". Grey results are placeholders, no competitors named.
 - Flap: "Built by us. Like yours." with ReadySold, Graceful Divine Melts, PokePiece TCG desktop frames. Client permission NEEDS OWNER CONFIRMATION for any not owned by us.
+
+### Websites brochure v11 (23 Dec 2026)
+- Cover: drawn phone UI (search result with Call button, incoming-call card). Illustrative; "Your Business Name" is a placeholder, no real brand or review.
+- Flap: drawn enquiry form and inbox notification ("Sam", 07700 900123 are placeholders). Depends on the enquiry-form-to-inbox claim, PROVISIONAL.
+- No site screenshots used on the flap any more.
