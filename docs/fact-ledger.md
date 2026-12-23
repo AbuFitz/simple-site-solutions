@@ -149,3 +149,6 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 - Cover: drawn phone UI (search result with Call button, incoming-call card). Illustrative; "Your Business Name" is a placeholder, no real brand or review.
 - Flap: drawn enquiry form and inbox notification ("Sam", 07700 900123 are placeholders). Depends on the enquiry-form-to-inbox claim, PROVISIONAL.
 - No site screenshots used on the flap any more.
+
+### Websites brochure v12 (23 Dec 2026), copy edit
+- Rewrote headlines and lines; removed duplicated claims. "Search basics set up" = Essential SEO (Launch). "Basic analytics" and "business email" are Growth only. "Priced in writing first" matches the written-price-before-work term. "Servicing and repairs at your door" is placeholder phone UI copy.
