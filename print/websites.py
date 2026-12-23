@@ -54,7 +54,7 @@ in1 = f"""<section class="p" style="background:{BONE};color:{INK}">
 {H("Whatever you sell,<br><span style='color:"+GD+"'>we build the site.</span>", 23.5)}
 <div style="font-size:10.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.22;margin-top:3.4mm;color:#2c332e">Mechanics, valeters, tutors, shops. Each site is designed around the business.</div>
 <div style="position:relative;margin-top:5mm">{photo('p8470679.jpg','100%',88,'50% 40%',3)}
-<div style="position:absolute;right:-2mm;bottom:-24mm">{tilt(phone(M('true-to-detail-m'),40), rz=4)}</div></div>
+<div style="position:absolute;right:-2mm;bottom:-24mm">{tilt(phone(M('fixnow-mechanics-m'),40), rz=4)}</div></div>
 </section>"""
 
 # ---------------- INSIDE 2 ----------------
