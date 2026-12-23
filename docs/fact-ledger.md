@@ -131,3 +131,8 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 - Flap objections ("too small", "no time", "too expensive", "don't know where to start") come from published UK/US surveys on why small businesses lack a website (GoDaddy UK, Forbes Advisor, vendor guides). Used as themes only. No statistics printed.
 - Replies are PROVISIONAL claims: "Customers look you up before they call" is general behaviour, not a measured stat; "We reply with a plan" depends on the reply-time promise, which is BLOCKED and not printed.
 - Example sites shown: FixNow Mechanics (own), BrightLearn, Wedsent, True to Detail. Client permission still needed for the last three.
+
+### Websites brochure v8 (23 Dec 2026), wording pass
+- Flap is now a "To do" list scene (illustrative, no claims beyond "customers look you up before they call", a general behaviour claim; no statistic printed).
+- Headlines replaced: "Whatever you sell, we build the site." and "A website that's ready for customers." Removed "You do one thing" and "Your one job" lines.
+- "Changes included after your first draft" reflects 1 round (Launch) / 3 rounds (Growth), PROVISIONAL.
