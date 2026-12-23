@@ -3,7 +3,7 @@ from studio import *
 SLUG = "websites"
 INK="#0b0d0c"; INK2="#161a18"; BONE="#f4f2ec"; G="#26b07d"; GL="#62e3ae"; GD="#0f7a55"; MUTE="#a9b3ad"
 M = lambda n: AS("marquee/" + n + ".webp")
-START,_ = styled_qr("https://onesimplesite.co.uk/start?c=w", fg=INK, bg="#ffffff", ecc="q")
+START,_ = styled_qr("https://onesimplesite.co.uk/start?utm_source=brochure&utm_medium=websites", fg=INK, bg="#ffffff", ecc="q")
 def H(txt, pt=29, color="inherit", extra=""): return f'<div style="font-weight:800;font-size:{pt}pt;line-height:.97;letter-spacing:-.045em;color:{color};{extra}">{txt}</div>'
 def chip(ic, t): return f'<div style="display:flex;align-items:center;gap:1.4mm;background:rgba(11,13,12,.62);border:.25mm solid rgba(255,255,255,.28);border-radius:99mm;padding:.8mm 2.2mm .8mm 1mm;font-weight:800;font-size:7.6pt;white-space:nowrap;color:#fff"><i style="display:block;width:5mm;height:5mm;border-radius:50%;background:{G};padding:1mm">{lucide(ic,INK,2.6)}</i>{t}</div>'
 
@@ -17,7 +17,7 @@ cover = f"""<section class="p" style="padding:0;background:{INK};color:#fff">
 <div style="position:absolute;left:11mm;right:11mm;top:70mm">
 <div style="font-weight:800;font-size:12pt;letter-spacing:-.03em;color:{BONE}">Before they ring you, they</div>
 {big("look you up.",38,GL,-.06,"margin-top:1.4mm")}
-<div style="font-size:10.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:3.6mm;color:{BONE}">A website that makes you look the part. We design it, write it and build it. You fill in one short form.</div>
+<div style="font-size:10.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:3.6mm;color:{BONE}">A website that makes you look the part. We design it, write it and build it. You answer a few questions.</div>
 <div style="display:flex;gap:3.4mm;margin-top:5mm;align-items:center">{mini('fixnow-mechanics-m')}{mini('true-to-detail-m')}
 <div><div style="display:inline-block;background:{G};color:{INK};border-radius:99mm;padding:.7mm 2.4mm;font-weight:800;font-size:7.4pt">Live now</div><div style="font-weight:800;font-size:11pt;letter-spacing:-.035em;line-height:1.05;margin-top:2mm">FixNow Mechanics</div><div style="font-weight:800;font-size:11pt;letter-spacing:-.035em;line-height:1.05;margin-top:1mm">True to Detail</div><div style="font-size:7.8pt;font-weight:600;color:{MUTE};margin-top:1.6mm;line-height:1.2">Built by us. Look them up.</div></div></div>
 </div>
@@ -29,7 +29,7 @@ def doubt(q, a): return f'<div style="padding:5mm 0;border-top:.3mm solid #2b312
 flap = f"""<section class="p" style="background:{INK};color:#fff">
 {H("Not sure yet?<br><span style='color:"+GL+"'>Fair enough.</span>", 27)}
 <div style="margin-top:5mm">
-{doubt("&#8220;I haven&#8217;t got time.&#8221;","One short form. We do the rest.")}
+{doubt("&#8220;I haven&#8217;t got time.&#8221;","A few quick questions. We do the rest.")}
 {doubt("&#8220;I don&#8217;t know what to write.&#8221;","We write the wording for you.")}
 {doubt("&#8220;What will it cost?&#8221;","Fixed price, in writing, before we start.")}
 {doubt("&#8220;Will it look cheap?&#8221;","Judge for yourself. Two live sites on the cover.")}
@@ -42,8 +42,8 @@ def step(n, t, sub): return f'<div style="display:flex;gap:4mm;align-items:flex-
 legal = legal_strip("Terms and conditions. Prices are correct at December 2026 and may change; a written price is agreed before any work begins. Launch and Growth are described at onesimplesite.co.uk. Example sites and photographs are illustrative. Full terms at onesimplesite.co.uk/terms.")
 back = f"""<section class="p" style="background:{BONE};color:{INK}">
 {H("Form in.<br><span style='color:"+GD+"'>Website out.</span>", 27)}
-<div style="margin-top:5mm">{step(1,"Tell us about your business.","A short form. A few minutes.")}{step(2,"We design and write your draft.","Built around your colours and photos. We write the wording.")}{step(3,"You review it. Then it goes live.","Launch: 5 to 7 working days. Growth: 10 to 14.")}<div style="border-top:.3mm solid rgba(11,13,12,.22)"></div></div>
-<div style="margin-top:5mm;background:{INK};color:#fff;border-radius:4mm;padding:3.6mm;display:flex;gap:4mm;align-items:center"><div style="flex:none;width:32mm;background:#fff;border-radius:2mm;padding:.5mm"><img src="{START}" style="display:block;width:100%"></div><div><div style="font-weight:800;font-size:15pt;letter-spacing:-.04em;line-height:1.02">Start now.</div><div style="font-size:8.6pt;color:{MUTE};margin-top:1.4mm;line-height:1.25">Scan and fill in the short form. We come back to you with a written price.</div></div></div>
+<div style="margin-top:5mm">{step(1,"Tell us about your business.","A few quick questions online.")}{step(2,"We design and write your draft.","Built around your colours and photos. We write the wording.")}{step(3,"You review it. Then it goes live.","Launch: 5 to 7 working days. Growth: 10 to 14.")}<div style="border-top:.3mm solid rgba(11,13,12,.22)"></div></div>
+<div style="margin-top:5mm;background:{INK};color:#fff;border-radius:4mm;padding:3.6mm;display:flex;gap:4mm;align-items:center"><div style="flex:none;width:32mm;background:#fff;border-radius:2mm;padding:.5mm"><img src="{START}" style="display:block;width:100%"></div><div><div style="font-weight:800;font-size:15pt;letter-spacing:-.04em;line-height:1.02">Start now.</div><div style="font-size:8.6pt;color:{MUTE};margin-top:1.4mm;line-height:1.25">Scan, choose Launch or Growth and tell us about your business. We come back with a written price.</div></div></div>
 <div style="margin-top:4mm;font-size:8.6pt;font-weight:700;color:{GD}">Prefer to talk? Call or text</div>
 <div style="font-weight:800;font-size:23pt;letter-spacing:-.05em;line-height:1;margin-top:.4mm">{PHONE}</div>
 <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:3mm">{WM(WM_ON_LIGHT,6.2)}<span style="background:{INK};color:#fff;border-radius:99mm;padding:1.3mm 3.6mm;font-weight:800;font-size:8.6pt">onesimplesite.co.uk</span></div>
@@ -75,7 +75,7 @@ in3 = f"""<section class="p" style="background:{G};color:{INK}"><div style="tran
 {plan('Launch','189','249','Up to 3 main pages. Live in 5 to 7 working days. 1 round of changes. Essential SEO.',['Home','Services','Contact'])}
 {plan('Growth','489','649','Up to 10 pages. Live in 10 to 14 working days. 3 rounds of changes. Advanced SEO, business email, basic analytics.',['Home','About','Services','Gallery','Pricing','FAQ','Contact','+3 more'])}
 </div>
-<div style="margin-top:auto;background:{INK};color:#fff;border-radius:4mm;padding:3.6mm;display:flex;gap:4mm;align-items:center"><div style="flex:none;width:28mm;background:#fff;border-radius:2mm;padding:.5mm"><img src="{START}" style="display:block;width:100%"></div><div><div style="font-weight:800;font-size:13pt;letter-spacing:-.04em;line-height:1.04">Start with a short form.</div><div style="font-size:8.4pt;color:{MUTE};margin-top:1.2mm">Scan, or call {PHONE}</div></div></div></section>"""
+<div style="margin-top:auto;background:{INK};color:#fff;border-radius:4mm;padding:3.6mm;display:flex;gap:4mm;align-items:center"><div style="flex:none;width:28mm;background:#fff;border-radius:2mm;padding:.5mm"><img src="{START}" style="display:block;width:100%"></div><div><div style="font-weight:800;font-size:13pt;letter-spacing:-.04em;line-height:1.04">Start online.</div><div style="font-size:8.4pt;color:{MUTE};margin-top:1.2mm">Scan, or call {PHONE}</div></div></div></section>"""
 
 write(SLUG, "OneSimpleSite websites for small businesses", flap, back, cover, in1, in2, in3)
 print("ok")

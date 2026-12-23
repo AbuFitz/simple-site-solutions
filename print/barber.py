@@ -3,8 +3,8 @@ from studio import *
 SLUG = "barbers-salons"
 INK="#0e0d0c"; INK2="#1a1815"; CREAM="#f3ece0"; BRASS="#d4a24c"; BRASS_D="#8a5d10"; MUTE="#b9b0a2"
 B = lambda n: IMG("barber-" + n + ".jpg")
-DEMO,_ = styled_qr("https://barber.onesimplesite.co.uk/?c=b-demo", fg=INK, bg="#ffffff", ecc="q")
-START,_ = styled_qr("https://onesimplesite.co.uk/start?c=b", fg=INK, bg="#ffffff", ecc="q")
+DEMO,_ = styled_qr("https://barber.onesimplesite.co.uk/?utm_source=brochure&utm_medium=barbers", fg=INK, bg="#ffffff", ecc="q")
+START,_ = styled_qr("https://onesimplesite.co.uk/start?utm_source=brochure&utm_medium=barbers", fg=INK, bg="#ffffff", ecc="q")
 def sec(bg, fg, extra="", cls="p"): return f'<section class="{cls}" style="background:{bg};color:{fg};{extra}">'
 def H(txt, pt=29, color="inherit", extra=""): return f'<div style="font-weight:800;font-size:{pt}pt;line-height:.97;letter-spacing:-.045em;color:{color};{extra}">{txt}</div>'
 

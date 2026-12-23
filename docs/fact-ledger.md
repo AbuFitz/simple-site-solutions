@@ -173,3 +173,8 @@ Rebuilt from scratch with the `print/skills/brochure-studio/SKILL.md` method. Pa
 - No guarantee, reply-time promise, VAT, company or address details printed.
 
 **QR codes**: custom rounded renderer in `print/studio.py` (ECC Q, 4-module quiet zone, dark on white). Decoded successfully from the rendered PNG with OpenCV. Barber demo QR: barber.onesimplesite.co.uk/?c=b-demo. Start QRs: onesimplesite.co.uk/start?c=b (barbers) and ?c=w (websites). The `c` tag needs reading on the site's side to track scans (PROVISIONAL: confirm the pages ignore or log it). Test on 3 phones from the printed proof.
+
+## Brochures, tracking and copy fix (23 Dec 2026)
+- QR links now use `utm_source=brochure&utm_medium=websites` (start form) and `utm_medium=barbers` (demo shop). VERIFIED in code: `src/lib/attribution.ts` records utm_source/utm_medium and sends them with the Start form (X-OSS-Source header), so the owner's email shows the brochure source. The barber demo app does not record them (PROVISIONAL: add if scans of the demo need counting). Campaign/batch tags are not read; use utm_medium variants per print batch if needed.
+- QR decode re-verified from the 300 dpi PDF render for both brochures (OpenCV).
+- Copy corrected to match the product: `/start` is a four-step online wizard (package, add-ons, hosting plan, details), so the brochure says "a few quick questions", not "one short form" or "two minutes".
