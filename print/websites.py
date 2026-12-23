@@ -7,27 +7,35 @@ START,_ = styled_qr("https://onesimplesite.co.uk/start?c=w", fg=INK, bg="#ffffff
 def H(txt, pt=29, color="inherit", extra=""): return f'<div style="font-weight:800;font-size:{pt}pt;line-height:.97;letter-spacing:-.045em;color:{color};{extra}">{txt}</div>'
 def chip(ic, t): return f'<div style="display:flex;align-items:center;gap:1.4mm;background:rgba(11,13,12,.62);border:.25mm solid rgba(255,255,255,.28);border-radius:99mm;padding:.8mm 2.2mm .8mm 1mm;font-weight:800;font-size:7.6pt;white-space:nowrap;color:#fff"><i style="display:block;width:5mm;height:5mm;border-radius:50%;background:{G};padding:1mm">{lucide(ic,INK,2.6)}</i>{t}</div>'
 
-# ---------------- COVER ----------------
+# ---------------- COVER: hook, proof, offer, action ----------------
+def mini(img): return f'<div style="flex:none">{tilt(phone(M(img),24.5), rz=0)}</div>'
 cover = f"""<section class="p" style="padding:0;background:{INK};color:#fff">
-<div style="position:absolute;inset:0;background:url({IMG('people/p7154641.jpg')}) 64% 35%/cover"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,12,.7) 0,rgba(11,13,12,0) 28%,rgba(11,13,12,0) 40%,rgba(11,13,12,.95) 76%)"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:92mm;background:url({IMG('people/p7154641.jpg')}) 62% 30%/cover"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:92mm;background:linear-gradient(180deg,rgba(11,13,12,.88) 0,rgba(11,13,12,.3) 16%,rgba(11,13,12,0) 34%,rgba(11,13,12,0) 55%,{INK} 100%)"></div>
 <div style="position:absolute;left:11mm;top:12mm">{WM(WM_ON_DARK,6)}</div>
-<div style="position:absolute;right:8mm;top:9mm;width:20mm;height:20mm;border-radius:50%;background:{G};color:{INK};display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:8.6pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(9deg)">From<br>£189</div>
-<div style="position:absolute;left:11mm;right:11mm;bottom:13mm">
-<div style="font-weight:800;font-size:13pt;letter-spacing:-.03em;color:#fff">Before they ring you, they</div>
-{big("look you up.",40,GL,-.06,"margin-top:2mm")}
-<div style="font-size:11pt;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:5mm;color:{BONE}">We design, write and build your website. You fill in one short form.</div>
-<div style="display:flex;gap:1mm;margin-top:4.4mm">{chip('pen-line','Done for you')}{chip('pound-sterling','Fixed price')}{chip('clock','Live in days')}</div>
-</div></section>"""
+<div style="position:absolute;right:7mm;top:40mm;width:25mm;height:25mm;border-radius:50%;background:{G};color:{INK};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:8pt;line-height:1.05;letter-spacing:-.02em;transform:rotate(9deg)"><span>Websites from</span><span style="font-size:17pt;letter-spacing:-.05em">£189</span></div>
+<div style="position:absolute;left:11mm;right:11mm;top:70mm">
+<div style="font-weight:800;font-size:12pt;letter-spacing:-.03em;color:{BONE}">Before they ring you, they</div>
+{big("look you up.",38,GL,-.06,"margin-top:1.4mm")}
+<div style="font-size:10.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:3.6mm;color:{BONE}">A website that makes you look the part. We design it, write it and build it. You fill in one short form.</div>
+<div style="display:flex;gap:3.4mm;margin-top:5mm;align-items:center">{mini('fixnow-mechanics-m')}{mini('true-to-detail-m')}
+<div><div style="display:inline-block;background:{G};color:{INK};border-radius:99mm;padding:.7mm 2.4mm;font-weight:800;font-size:7.4pt">Live now</div><div style="font-weight:800;font-size:11pt;letter-spacing:-.035em;line-height:1.05;margin-top:2mm">FixNow Mechanics</div><div style="font-weight:800;font-size:11pt;letter-spacing:-.035em;line-height:1.05;margin-top:1mm">True to Detail</div><div style="font-size:7.8pt;font-weight:600;color:{MUTE};margin-top:1.6mm;line-height:1.2">Built by us. Look them up.</div></div></div>
+</div>
+<div style="position:absolute;left:8mm;right:8mm;bottom:8mm;background:{G};color:{INK};border-radius:4mm;padding:3mm 3.4mm;display:flex;gap:3.4mm;align-items:center"><div style="flex:none;width:25mm;background:#fff;border-radius:1.6mm;padding:.4mm"><img src="{START}" style="display:block;width:100%"></div><div><div style="font-weight:800;font-size:12.6pt;letter-spacing:-.04em;line-height:1.02">Scan to start.</div><div style="font-size:8.2pt;font-weight:700;margin-top:1mm;line-height:1.2">Fixed price in writing first.<br>Or call {PHONE}</div></div></div>
+</section>"""
 
-# ---------------- FLAP: proof ----------------
-def proof(img, name, trade, extra=""):
-    return f"""<div style="display:flex;gap:4.4mm;align-items:center;background:{INK2};border:.3mm solid #2b312e;border-radius:4mm;padding:4mm;margin-top:4.6mm"><div style="flex:none;{extra}">{tilt(phone(M(img),29), rz=0)}</div><div><div style="font-weight:800;font-size:13.5pt;letter-spacing:-.04em;line-height:1.02">{name}</div><div style="font-size:9pt;font-weight:600;color:{MUTE};margin-top:1.4mm;line-height:1.25">{trade}</div><div style="margin-top:2.6mm;display:inline-block;background:{G};color:{INK};border-radius:99mm;padding:.7mm 2.6mm;font-weight:800;font-size:7.4pt">Live website</div></div></div>"""
+# ---------------- FLAP: the doubts, answered ----------------
+def doubt(q, a): return f'<div style="padding:5mm 0;border-top:.3mm solid #2b312e"><div style="font-weight:700;font-size:10pt;letter-spacing:-.02em;color:{MUTE}">{q}</div><div style="font-weight:800;font-size:13.4pt;letter-spacing:-.035em;line-height:1.08;margin-top:1.2mm;color:#fff">{a}</div></div>'
 flap = f"""<section class="p" style="background:{INK};color:#fff">
-{H("Already live for <span style='color:"+GL+"'>local businesses.</span>", 27)}
-{proof('fixnow-mechanics-m','FixNow Mechanics','Mobile mechanic serving Hertfordshire and beyond.')}
-{proof('true-to-detail-m','True to Detail','Mobile car valeting, delivered to your driveway.')}
-<div style="margin-top:auto;font-weight:700;font-size:9.6pt;letter-spacing:-.02em;line-height:1.25;color:{BONE}">Both designed, written and built by OneSimpleSite.</div></section>"""
+{H("Not sure yet?<br><span style='color:"+GL+"'>Fair enough.</span>", 27)}
+<div style="margin-top:5mm">
+{doubt("&#8220;I haven&#8217;t got time.&#8221;","One short form. We do the rest.")}
+{doubt("&#8220;I don&#8217;t know what to write.&#8221;","We write the wording for you.")}
+{doubt("&#8220;What will it cost?&#8221;","Fixed price, in writing, before we start.")}
+{doubt("&#8220;Will it look cheap?&#8221;","Judge for yourself. Two live sites on the cover.")}
+{doubt("&#8220;What if I hate the draft?&#8221;","You review it first. It goes live when you say.")}
+<div style="border-top:.3mm solid #2b312e"></div></div>
+<div style="margin-top:auto;font-weight:700;font-size:9.6pt;letter-spacing:-.02em;line-height:1.25;color:{BONE}">Questions? Call or text {PHONE}.</div></section>"""
 
 # ---------------- BACK ----------------
 def step(n, t, sub): return f'<div style="display:flex;gap:4mm;align-items:flex-start;padding:3.4mm 0;border-top:.3mm solid rgba(11,13,12,.22)"><b style="font-size:24pt;letter-spacing:-.06em;line-height:.9;color:{GD};width:7mm;flex:none">{n}</b><div><div style="font-weight:800;font-size:12pt;letter-spacing:-.035em;line-height:1.05">{t}</div><div style="font-size:9pt;font-weight:600;color:#3d443f;margin-top:.8mm;line-height:1.22">{sub}</div></div></div>'

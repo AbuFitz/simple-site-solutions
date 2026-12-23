@@ -87,3 +87,6 @@ Then say plainly what is still unproven. A brochure does not convert on its own;
 - BrianRWagner/ai-marketing-claude-code-skills: positioning five questions, competitor mapping.
 - coreyhaines31/marketingskills: copywriting, copy-editing, offers, cro, marketing-psychology.
 - Note: onewave-ai stock-photo-finder is an empty template; not used.
+
+## 13. Convert-by-itself test (run on every cover and every panel)
+A leave-behind has no salesperson, so the cover alone must carry: (1) who it is for, (2) the promise, (3) proof you can check, (4) the price or offer, (5) one action with a QR and a phone number. Missing any one fails the cover. Then, per panel, answer a buyer doubt (time, cost, "will it look cheap", "what if I hate it") with a fact we can back. Never print a number, speed or outcome that is not in the fact ledger ("two minutes" failed this test). Review each version as the sceptical buyer, then as the owner who has to honour every claim.

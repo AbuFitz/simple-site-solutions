@@ -15,8 +15,9 @@ cover = f"""<section class="p" style="padding:0;background:{INK};color:#fff">
 <div style="position:absolute;left:11mm;top:12mm">{WM(WM_ON_DARK,6)}</div>
 <div style="position:absolute;left:11mm;right:11mm;bottom:13mm">
 {H("Take bookings", 31, "#fff")}{H("while you cut.", 31, BRASS, "margin-top:1.2mm")}
-<div style="font-size:11.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:5mm;color:{CREAM}">Your own website with online booking built in.</div>
-<div style="display:inline-flex;align-items:center;gap:2mm;margin-top:5mm;background:{BRASS};color:{INK};border-radius:99mm;padding:1.8mm 4.4mm;font-weight:800;font-size:10pt;letter-spacing:-.02em">£29 a month for the whole shop</div>
+<div style="font-size:11.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:3.4mm;color:{CREAM}">Your own website with online booking built in.</div>
+<div style="display:inline-flex;align-items:center;gap:2mm;margin-top:4mm;background:{BRASS};color:{INK};border-radius:99mm;padding:1.6mm 4.2mm;font-weight:800;font-size:9.6pt;letter-spacing:-.02em">£29 a month for the whole shop</div>
+<div style="margin-top:3.4mm;display:flex;gap:3mm;align-items:center;background:rgba(255,255,255,.12);border:.25mm solid rgba(255,255,255,.3);border-radius:3mm;padding:2mm 2.6mm"><div style="flex:none;width:19mm;background:#fff;border-radius:1.4mm;padding:.4mm"><img src="{DEMO}" style="display:block;width:100%"></div><div style="font-weight:800;font-size:9.6pt;letter-spacing:-.03em;line-height:1.1">Scan. Book a cut in the demo shop.</div></div>
 </div></section>"""
 
 # ---------------- FLAP: pain, then relief ----------------
