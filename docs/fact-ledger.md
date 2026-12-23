@@ -152,3 +152,24 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 
 ### Websites brochure v12 (23 Dec 2026), copy edit
 - Rewrote headlines and lines; removed duplicated claims. "Search basics set up" = Essential SEO (Launch). "Basic analytics" and "business email" are Growth only. "Priced in writing first" matches the written-price-before-work term. "Servicing and repairs at your door" is placeholder phone UI copy.
+
+## Brochures v9 (barber/salon) and v13 (websites), 23 Dec 2026: Brochure Studio rebuild
+
+Rebuilt from scratch with the `print/skills/brochure-studio/SKILL.md` method. Palette, structure and imagery changed (barber: ink, cream, brass; websites: ink, bone, green). The online-stores brochure is not being produced.
+
+**Imagery (people photos, Pexels free licence: commercial use allowed, no attribution required, must not imply endorsement; files in `print/img/people/`)**
+- p1836983 (barber cover), p2076930 (barber flap), p4952625 (barber inside 1): photographer Th2city Santana on Pexels for p1836983/p2076930; p4952625 photographer to confirm on the Pexels page before print.
+- p7154641 (websites cover, detailer): Torque Detail. p8470679 (websites inside 1, mechanic): photographer to confirm.
+- Photos are illustrative only. They are not clients and not testimonials. Printed note: "Photographs are illustrative."
+
+**Client proof**
+- FixNow Mechanics and True to Detail: VERIFIED as OneSimpleSite clients (owner confirmation in session). Their live sites are shown as screenshots and named. PROVISIONAL: written permission to print their names/screens, and no quotes are used. Get approval before print.
+
+**Claims**
+- "Take bookings while you cut", £29 a month for the whole shop: PROVISIONAL (price; whether it includes the website).
+- Launch £189 (was £249) and Growth £489 (was £649), page counts, 5 to 7 / 10 to 14 working days, revision rounds: as previous ledger entries.
+- "Local businesses already run their websites with us, including FixNow Mechanics and True to Detail": VERIFIED per the above, subject to permission.
+- Barber flap lines (notice and no-show rules, own diaries per barber, time off, late changes, emails in your words) describe the demo app features; the demo is the source.
+- No guarantee, reply-time promise, VAT, company or address details printed.
+
+**QR codes**: custom rounded renderer in `print/studio.py` (ECC Q, 4-module quiet zone, dark on white). Decoded successfully from the rendered PNG with OpenCV. Barber demo QR: barber.onesimplesite.co.uk/?c=b-demo. Start QRs: onesimplesite.co.uk/start?c=b (barbers) and ?c=w (websites). The `c` tag needs reading on the site's side to track scans (PROVISIONAL: confirm the pages ignore or log it). Test on 3 phones from the printed proof.
