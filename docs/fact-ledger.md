@@ -140,3 +140,7 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 ### Websites brochure v9 (23 Dec 2026)
 - Cover: single FixNow Mechanics phone (own business), captioned "A site we built". Search-card mock removed.
 - Flap "What it takes from you": 1 short form, 1 written price (agreed before work begins), 5-7 working days (Launch; Growth 10-14), draft reviewed before going live. All PROVISIONAL package claims, as above; "No surprises later" is tone, not a guarantee.
+
+### Websites brochure v10 (23 Dec 2026)
+- Cover: search-results component. Top result is FixNow Mechanics (own business; title/snippet taken from its live site), tagged "A site we built". Grey results are placeholders, no competitors named.
+- Flap: "Built by us. Like yours." with ReadySold, Graceful Divine Melts, PokePiece TCG desktop frames. Client permission NEEDS OWNER CONFIRMATION for any not owned by us.
