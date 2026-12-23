@@ -15,24 +15,22 @@ cvr = f"""<section class="p" style="background:#0a0a0a;color:#fff;padding:12mm 1
 <div style="margin-top:12mm">{W("Before they ring you, they", 13.5, "#fff", -.02, "margin-bottom:3mm")}{W("look", 70, "#fff", -.07)}{W("you up.", 62, "#26b07d", -.07, "margin-top:1mm")}</div>
 <div style="font-size:11.4pt;font-weight:650;letter-spacing:-.02em;line-height:1.16;margin-top:5mm;color:#e8e6df">A proper website, designed, written and built for you. You fill in one form.</div>
 <div style="display:flex;gap:1mm;margin-top:4mm">{dchip('pen-line','Done for you')}{dchip('pound-sterling','Fixed price')}{dchip('clock','Live in days')}</div>
-<div style="position:absolute;left:6mm;bottom:16mm;transform:rotate(-5deg)">{search}</div>
-<div style="position:absolute;right:9mm;bottom:10mm">{tilt(phone(M('fixnow-mechanics-m'),34), rz=6)}</div>
+<div style="position:absolute;left:50%;margin-left:-22mm;bottom:11mm">{tilt(phone(M('fixnow-mechanics-m'),44), rz=0)}</div>
+<div style="position:absolute;left:0;right:0;bottom:4.4mm;text-align:center;font-size:6.8pt;font-weight:600;color:#8a8f8b;letter-spacing:.02em">A site we built: FixNow Mechanics</div>
 <div style="position:absolute;right:8mm;top:8mm;width:20mm;height:20mm;border-radius:50%;background:#26b07d;color:#0a0a0a;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:8.6pt;line-height:1.05;letter-spacing:-.03em;transform:rotate(9deg);box-shadow:0 2mm 5mm rgba(0,0,0,.4)">From<br>£189</div>
 </section>"""
 
 # ---------- FLAP (dark): what owners say, what we say back (from the research) ----------
-def todo(t, done=True):
-    box = f'<i style="display:block;flex:none;width:6.4mm;height:6.4mm">{lucide("circle-check","#26b07d",2.4)}</i>' if done else '<i style="display:block;flex:none;width:5.6mm;height:5.6mm;border:.7mm solid #0a0a0a;border-radius:50%;margin:.4mm"></i>'
-    st = "color:#8a8f8b;text-decoration:line-through;font-weight:700" if done else "color:#0a0a0a;font-weight:800"
-    return f'<div style="display:flex;gap:3.4mm;align-items:center;padding:3.2mm 0;border-top:.3mm solid #d9d5cb"><div style="margin-left:0">{box}</div><span style="font-size:11.6pt;letter-spacing:-.025em;{st}">{t}</span></div>'
-flap = f"""<section class="p dk2" style="background:#26b07d;color:#0a0a0a"><div class="m" style="font-size:29pt;line-height:.98">That job you<br>keep <em style="color:#fff">putting off.</em></div>
-<div style="background:#f4f2ec;border-radius:4mm;padding:4.6mm 5mm 3mm;margin-top:7mm;box-shadow:0 2mm 5mm rgba(0,0,0,.18);transform:rotate(-1.5deg)">
-<div style="font-weight:800;font-size:8pt;letter-spacing:.12em;color:#0f7a55;margin-bottom:1.4mm">TO DO</div>
-{todo("Send the invoices")}{todo("Order more stock")}{todo("Renew the insurance")}
-{todo("Sort out the website", False)}
+def stat(n, size, t, sub):
+    return f'<div style="display:flex;gap:4mm;align-items:center;padding:4.4mm 0;border-top:.4mm solid rgba(0,0,0,.22)"><div style="flex:none;width:27mm;font-weight:800;font-size:{size}pt;letter-spacing:-.07em;line-height:.9;color:#fff">{n}</div><div><div style="font-weight:800;font-size:12.4pt;letter-spacing:-.035em;line-height:1.05">{t}</div><div style="font-size:9.2pt;font-weight:600;line-height:1.2;margin-top:1mm;color:#0a3a28">{sub}</div></div></div>'
+flap = f"""<section class="p dk2" style="background:#26b07d;color:#0a0a0a"><div class="m" style="font-size:29pt;line-height:.98">What it takes <em style="color:#fff">from you.</em></div>
+<div style="margin-top:8mm">
+{stat("1",64,"short form","Your business, what you do, what you want on the site.")}
+{stat("1",64,"written price","Agreed before any work begins. No surprises later.")}
+{stat("5-7",44,"working days","From form to live site on Launch. Growth takes 10 to 14.")}
 </div>
-<div style="font-weight:800;font-size:13.5pt;letter-spacing:-.035em;line-height:1.08;margin-top:7mm">Customers look you up before they call. A missing or out-of-date site is easy to scroll past.</div>
-<div style="background:#0a0a0a;color:#fff;border-radius:4mm;padding:4.4mm 5mm;margin-top:auto"><div style="font-weight:800;font-size:15pt;letter-spacing:-.04em;line-height:1.04"><span style="color:#62e3ae">Tick it off.</span> One short form, and we design, write and build it.</div><div style="font-size:9.6pt;font-weight:600;color:#c9d0cb;margin-top:1.6mm">Fixed price from £189. Live in 5 to 7 working days.</div></div>
+<div style="font-weight:800;font-size:13pt;letter-spacing:-.035em;line-height:1.1;margin-top:5mm">Then you look over the draft. It only goes live when you are happy.</div>
+<div style="background:#0a0a0a;color:#fff;border-radius:4mm;padding:4.2mm 5mm;margin-top:auto"><div style="font-weight:800;font-size:14pt;letter-spacing:-.04em;line-height:1.05">We design it. We write it. <span style="color:#62e3ae">We build it.</span></div></div>
 </section>"""
 
 # ---------- BACK (beige): what happens after you scan ----------

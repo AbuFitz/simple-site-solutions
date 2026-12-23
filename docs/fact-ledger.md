@@ -136,3 +136,7 @@ Recommendation thresholds (`recommendPackage()`) are INFERRED business rules awa
 - Flap is now a "To do" list scene (illustrative, no claims beyond "customers look you up before they call", a general behaviour claim; no statistic printed).
 - Headlines replaced: "Whatever you sell, we build the site." and "A website that's ready for customers." Removed "You do one thing" and "Your one job" lines.
 - "Changes included after your first draft" reflects 1 round (Launch) / 3 rounds (Growth), PROVISIONAL.
+
+### Websites brochure v9 (23 Dec 2026)
+- Cover: single FixNow Mechanics phone (own business), captioned "A site we built". Search-card mock removed.
+- Flap "What it takes from you": 1 short form, 1 written price (agreed before work begins), 5-7 working days (Launch; Growth 10-14), draft reviewed before going live. All PROVISIONAL package claims, as above; "No surprises later" is tone, not a guarantee.
